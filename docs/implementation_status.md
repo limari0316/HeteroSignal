@@ -1,6 +1,7 @@
 # Implementation status
 
-This page distinguishes committed code from planned research work.
+This page distinguishes committed code from planned research work. A committed
+module is not automatically considered scientifically validated.
 
 ## Implemented in the repository
 
@@ -9,23 +10,36 @@ This page distinguishes committed code from planned research work.
 - Descriptive data-quality profiling for missing values and duplicate rows.
 - Standardisation of economic observation tables (column names, text dimensions, dates, numeric values).
 - An initial CSV pipeline connecting ingestion, profiling, and standardisation.
-- A small synthetic economic-indicator CSV for demonstrations.
-- Initial PostgreSQL-compatible relational schema and example analytical SQL.
-- An interpretable, rule-based text signal prototype with a documented keyword lexicon and synthetic text sample.
-- Unit and integration test files for ingestion, profiling, standardisation, text signals, and forecasting baselines.
+- Synthetic numeric and country-tagged text samples using fictional countries.
+- Initial PostgreSQL-compatible relational schema and example analytical SQL (no live database adapter yet).
+- An interpretable rule-based text signal prototype with a documented keyword lexicon, auditable matched phrases, and whole-phrase matching.
+- Country-month integration of numeric indicators and text-derived signals, including document counts and explicit source-coverage indicators.
+- Naive and moving-average forecasting baselines with MAE/RMSE evaluation helpers.
+- An experimental Random Forest regression utility with chronological holdout evaluation and MAE/RMSE/R-squared metrics.
+- Unit and integration tests for ingestion, profiling, standardisation, text signals, forecasting, feature integration, and supervised modelling.
+- A runnable synthetic integration demonstration at `examples/run_demo.py`.
 - GitHub Actions workflow configured to run pytest on pushes and pull requests.
 
 ## Verification status
 
-The initial data-pipeline test suite passed in GitHub Actions. A later text-analytics test exposed an incorrect expected value in the test itself; that expectation was corrected. The expanded suite, including forecasting tests, is awaiting the latest GitHub Actions result. No model performance claims are made.
+- The initial CSV pipeline test suite passed in GitHub Actions.
+- Whole-phrase NLP matching was added after CI exposed a substring collision: the word "disinflation" was also being counted as "inflation".
+- The country-month integration and supervised modelling modules have been committed with dedicated tests.
+- The latest expanded test suite is being checked in GitHub Actions. See the repository Actions page for the current run result.
+- The Random Forest tests use generated data to verify implementation behaviour only. They do not establish economic predictive performance.
 
 ## Planned
 
-- Select real, openly licensed economic data sources and record provenance.
-- Add source-specific validation and robust date/frequency handling.
+- Select real, openly licensed economic data sources and record provenance and retrieval dates.
+- Add source-specific validation, frequency reconciliation, and publication-delay metadata.
 - Implement database loading and integration tests against PostgreSQL.
-- Add licensed text ingestion, entity/topic extraction, and evaluate the current rule-based signal baseline.
-- Add rolling-origin evaluation and compare forecasting baselines on licensed real-world data.
-- Add model evaluation, uncertainty analysis, and visual reporting.
+- Add licensed text ingestion, entity resolution, topic extraction, and multilingual NLP evaluation.
+- Evaluate the rule-based text baseline against a manually reviewed annotation set.
+- Add rolling-origin or expanding-window evaluation and compare all models on licensed real-world data.
+- Add uncertainty analysis, explainability, and visual reporting/dashboard.
+- Add reproducible experiment configuration and a documented end-to-end command-line workflow.
 
-Synthetic sample values are not official statistics and must not be used to support economic claims.
+Synthetic sample values and documents are fictional demonstration material. They
+are not official statistics or real news and must not be used to support
+substantive economic claims. The current NLP and ML components are prototypes,
+not validated early-warning models.
