@@ -10,7 +10,7 @@ on:
 permissions:
   contents: write
 
-# Serialize manifest writers so concurrent pushes cannot race on main.
+# Serialize manifest writers; the retry loop also handles unrelated pushes.
 concurrency:
   group: processed-data-integrity-manifest
   cancel-in-progress: false
@@ -27,16 +27,25 @@ jobs:
           python-version: "3.11"
       - name: Install project
         run: python -m pip install -e .
-      - name: Build SHA-256 manifest
-        run: python scripts/build_integrity_manifest.py
-      - name: Commit manifest
+      - name: Refresh and commit manifest
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f data/processed/integrity_manifest.json
-          if git diff --cached --quiet; then
-            echo "Integrity manifest is already up to date."
-            exit 0
-          fi
-          git commit -m "chore: refresh processed-data integrity manifest"
-          git push
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            python scripts/build_integrity_manifest.py
+            git add -f data/processed/integrity_manifest.json
+            if git diff --cached --quiet; then
+              echo "Integrity manifest is already up to date."
+              exit 0
+            fi
+            git commit -m "chore: refresh processed-data integrity manifest"
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push raced with another main-branch update; retrying."
+            sleep 2
+          done
+          echo "Unable to update integrity manifest after three attempts."
+          exit 1
