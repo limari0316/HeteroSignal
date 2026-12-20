@@ -53,8 +53,11 @@ recorded in the metadata.
 ## Limitations
 
 - Only titles and RSS summaries are analysed; full articles are not fetched.
-- The keyword lexicon is English-only and rule-based. It does not understand
-  context, negation, paraphrases, or all economic terminology.
+- The configured live feeds currently use English-language sources. The
+  reusable lexicon module contains English, French, Spanish, Italian, and
+  German phrase sets, but those language variants have not been evaluated on
+  a representative multilingual corpus. The method remains rule-based and
+  does not reliably understand context, negation, or paraphrases.
 - Central-bank communications are not a representative sample of all economic
   news and may reflect institutional messaging rather than the whole economy.
 - RSS retention and item counts vary by publisher.
