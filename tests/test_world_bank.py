@@ -108,3 +108,36 @@ def test_download_world_bank_countries_rejects_duplicate_codes() -> None:
         world_bank.download_world_bank_countries(
             ["USA", "usa"], ["NY.GDP.MKTP.CD"], 2000, 2023
         )
+
+def test_download_world_bank_countries_isolates_each_indicator(monkeypatch) -> None:
+    requested = []
+
+    def fake_download(country, indicators, start_year, end_year, *, timeout=30):
+        requested.append((country, indicators))
+        return __import__("pandas").DataFrame(
+            columns=world_bank.OUTPUT_COLUMNS
+        )
+
+    monkeypatch.setattr(world_bank, "download_world_bank_indicators", fake_download)
+    world_bank.download_world_bank_countries(
+        ["USA", "GBR"], ["GDP", "CPI"], 2000, 2023
+    )
+
+    assert requested == [
+        ("USA", ["GDP"]),
+        ("USA", ["CPI"]),
+        ("GBR", ["GDP"]),
+        ("GBR", ["CPI"]),
+    ]
+
+
+def test_download_world_bank_countries_adds_context_to_api_errors(monkeypatch) -> None:
+    def fake_download(country, indicators, start_year, end_year, *, timeout=30):
+        raise ValueError("invalid API parameter")
+
+    monkeypatch.setattr(world_bank, "download_world_bank_indicators", fake_download)
+    with pytest.raises(ValueError, match="country USA and indicator GDP"):
+        world_bank.download_world_bank_countries(
+            ["USA"], ["GDP", "CPI"], 2000, 2023
+        )
+
