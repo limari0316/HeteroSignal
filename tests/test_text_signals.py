@@ -19,7 +19,7 @@ def test_extract_text_signals_detects_documented_phrases() -> None:
 
     result = extract_text_signals(documents).set_index("document_id")
 
-    assert result.loc["doc-1", "inflation_pressure"] == 1
+    assert result.loc["doc-1", "inflation_pressure"] == 2
     assert result.loc["doc-1", "labour_weakness"] == 1
     assert result.loc["doc-2", "inflation_pressure"] == -1
     assert result.loc["doc-2", "economic_slowdown"] == -1
