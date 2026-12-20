@@ -63,7 +63,7 @@ def evaluate_text_signals(
         if score.isna().any() or not score.map(lambda value: abs(float(value)) != float("inf")).all():
             raise ValueError(f"Rule scores for {category} must be finite and non-missing")
         predicted = (score > threshold).astype(int)
-        precision, recall, f1, support = precision_recall_fscore_support(
+        precision, recall, f1, _ = precision_recall_fscore_support(
             human.astype(int),
             predicted,
             average="binary",
@@ -78,7 +78,7 @@ def evaluate_text_signals(
                 "precision": float(precision),
                 "recall": float(recall),
                 "f1": float(f1),
-                "support": int(support),
+                "support": int(human.sum()),
                 "threshold": float(threshold),
             }
         )
