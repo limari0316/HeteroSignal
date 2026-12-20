@@ -17,6 +17,8 @@ module is not automatically considered scientifically validated.
 - An expanding-window evaluation script that benchmarks naive and moving-average forecasts separately for each real country-indicator series, retaining out-of-sample predictions and MAE/RMSE; first results are documented in `docs/real_data_baseline_results.md`.
 - PostgreSQL-compatible relational schema for sources, indicators, numeric observations, text documents, and auditable text-signal results, with monthly cross-source analytical SQL examples. No live database adapter or database execution tests yet.
 - An interpretable rule-based text signal prototype with a documented keyword lexicon, auditable matched phrases, and whole-phrase matching.
+- RSS/Atom ingestion for four official central-bank publishers, with explicit country/region mapping, publication timestamps, stable document IDs, and a weekly GitHub Actions retrieval workflow. The first successful run captured 46 feed entries; raw text is not stored in the committed signal extract.
+- Integration of precomputed text-signal records with numeric country-period observations, so provenance-safe RSS extracts can be joined without retaining full article text.
 - Country-period integration of numeric indicators and text-derived signals, including document counts and explicit source-coverage indicators.
 - Naive and moving-average forecasting baselines with MAE/RMSE evaluation helpers, plus an expanding-window rolling-origin comparison utility.
 - An experimental Random Forest regression utility with chronological holdout evaluation and MAE/RMSE/R-squared metrics.
@@ -31,6 +33,7 @@ module is not automatically considered scientifically validated.
 - Whole-phrase NLP matching was added after CI exposed a substring collision: the word "disinflation" was also being counted as "inflation".
 - The country-period integration and supervised modelling modules have dedicated tests.
 - The expanded Python test suite passed in GitHub Actions on the latest tested revision.
+- The official RSS workflow successfully retrieved 46 records from the ECB, Federal Reserve, Reserve Bank of Australia, and Bank of Canada feeds. The first attempt exposed a Federal Reserve 403 response; adding a descriptive User-Agent resolved it. The feed output stores derived keyword signals and provenance, not raw article text.
 - A live World Bank WDI extract has been retrieved and committed: 2,878 non-null annual observations for 20 countries, six indicators, and 2000–2023. The coverage validator checked all 120 country-indicator pairs; mean coverage is 99.9%. Luxembourg's FDI series is missing 2000 and 2001; these gaps remain explicit and were not imputed. The CSV, UTC provenance JSON, and coverage report are stored under `data/processed/`.
 - Random Forest tests use generated data to verify implementation behaviour only. They do not establish economic predictive performance.
 
