@@ -60,8 +60,16 @@ def download_world_bank_indicators(
         with urlopen(url, timeout=timeout) as response:
             payload = json.loads(response.read().decode("utf-8"))
 
-        if not isinstance(payload, list) or len(payload) != 2 or not isinstance(payload[0], dict):
-            raise ValueError("Unexpected World Bank API response structure")
+        if (
+            not isinstance(payload, list)
+            or len(payload) != 2
+            or not isinstance(payload[0], dict)
+        ):
+            preview = json.dumps(payload, ensure_ascii=False)[:1200]
+            raise ValueError(
+                "Unexpected World Bank API response structure; "
+                f"response preview: {preview}"
+            )
         metadata, records = payload
         total_pages = int(metadata.get("pages", 1))
         if records is None:
