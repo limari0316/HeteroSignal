@@ -48,6 +48,15 @@ def load_indicator_names() -> dict[str, str]:
 
 
 @st.cache_data
+def load_provenance_graph_metadata() -> dict[str, object]:
+    return json.loads(
+        (PROCESSED / "heterosignal_provenance_graph.metadata.json").read_text(
+            encoding="utf-8"
+        )
+    )
+
+
+@st.cache_data
 def load_demo_features() -> pd.DataFrame:
     observations = pd.read_csv(ROOT / "data/sample/economic_indicators.csv")
     documents = pd.read_csv(ROOT / "data/sample/economic_news_aligned_sample.csv")
@@ -188,6 +197,21 @@ if mode == "Official data":
         st.info("No national coverage report exists for this geography.")
     else:
         st.dataframe(geo_coverage, use_container_width=True, hide_index=True)
+
+    graph_metadata = load_provenance_graph_metadata()
+    st.subheader("Heterogeneous provenance graph")
+    graph_nodes, graph_edges = st.columns(2)
+    graph_nodes.metric("Graph nodes", int(graph_metadata["node_count"]))
+    graph_edges.metric("Graph edges", int(graph_metadata["edge_count"]))
+    st.caption(
+        "GraphML links sources, geographies, numeric observations, official "
+        "documents, and non-zero rule-based signal categories. It is a provenance "
+        "graph, not a causal or semantic knowledge graph."
+    )
+    st.json({
+        "node_types": graph_metadata["node_type_counts"],
+        "edge_types": graph_metadata["edge_type_counts"],
+    })
 
     st.subheader("GDP-growth model benchmark")
     st.dataframe(model_metrics, use_container_width=True, hide_index=True)
