@@ -1,4 +1,4 @@
-"""Streamlit dashboard for official and synthetic HeteroSignal datasets."""
+"""Interactive Streamlit dashboard for HeteroSignal."""
 
 from __future__ import annotations
 
@@ -6,283 +6,274 @@ import json
 from pathlib import Path
 
 import pandas as pd
+import plotly.express as px
 import streamlit as st
 
-from heterosignal.feature_integration import build_integrated_features
-
-
 ROOT = Path(__file__).resolve().parent
-PROCESSED = ROOT / "data" / "processed"
+DATA = ROOT / "data" / "processed"
+
+INDICATORS = {
+    "NY.GDP.MKTP.KD.ZG": "GDP growth",
+    "FP.CPI.TOTL.ZG": "Inflation",
+    "SL.UEM.TOTL.ZS": "Unemployment",
+    "SP.POP.TOTL": "Population",
+    "NE.TRD.GNFS.ZS": "Trade (% of GDP)",
+    "BX.KLT.DINV.WD.GD.ZS": "FDI net inflows (% of GDP)",
+}
+SIGNALS = {
+    "inflation_pressure": "Inflation pressure",
+    "labour_weakness": "Labour weakness",
+    "economic_slowdown": "Economic slowdown",
+}
 
 
 @st.cache_data
-def load_official_data() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame]:
-    observations = pd.read_csv(PROCESSED / "international_indicators.csv")
-    documents = pd.read_csv(PROCESSED / "official_economic_text_signals.csv")
-    coverage = pd.read_csv(PROCESSED / "coverage_report.csv")
-    model_metrics = pd.read_csv(PROCESSED / "ml_gdp_growth_metrics.csv")
-    bls_observations = pd.read_csv(PROCESSED / "us_monthly_indicators.csv")
-    monthly_integrated = pd.read_csv(
-        PROCESSED / "us_monthly_integrated_features.csv"
-    )
-    integrated = build_integrated_features(
-        observations, documents, frequency="annual"
-    )
-    return (
-        observations,
-        documents,
-        coverage,
-        model_metrics,
-        integrated,
-        bls_observations,
-        monthly_integrated,
-    )
+def read_csv(name: str) -> pd.DataFrame:
+    path = DATA / name
+    return pd.read_csv(path) if path.exists() else pd.DataFrame()
 
 
 @st.cache_data
-def load_indicator_names() -> dict[str, str]:
-    config = json.loads(
-        (ROOT / "configs" / "international_comparison.json").read_text(encoding="utf-8")
-    )
-    return {item["code"]: item["name"] for item in config["indicators"]}
+def read_json(name: str) -> dict:
+    path = DATA / name
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
 
-@st.cache_data
-def load_provenance_graph_metadata() -> dict[str, object]:
-    return json.loads(
-        (PROCESSED / "heterosignal_provenance_graph.metadata.json").read_text(
-            encoding="utf-8"
-        )
-    )
-
-
-@st.cache_data
-def load_demo_features() -> pd.DataFrame:
-    observations = pd.read_csv(ROOT / "data/sample/economic_indicators.csv")
-    documents = pd.read_csv(ROOT / "data/sample/economic_news_aligned_sample.csv")
-    return build_integrated_features(observations, documents)
-
-
-st.set_page_config(page_title="HeteroSignal", page_icon="📊", layout="wide")
-st.title("HeteroSignal")
-st.caption("Heterogeneous economic data integration and experimental early-warning signals")
-
-mode = st.sidebar.radio("Dataset", ["Official data", "Synthetic demonstration"])
-
-if mode == "Official data":
-    (
-        observations,
-        documents,
-        coverage,
-        model_metrics,
-        integrated,
-        bls_observations,
-        monthly_integrated,
-    ) = load_official_data()
-    indicator_names = load_indicator_names()
-
-    st.info(
-        "Official-data view: annual World Bank WDI observations cover 2000–2023. "
-        "Monthly BLS CPI, unemployment, and payroll series cover the recent U.S. period "
-        "and overlap with Federal Reserve RSS communications. Other central-bank "
-        "geographies remain separate where no matching numeric source is configured."
-    )
-
-    geographies = sorted(
-        set(observations["country"].dropna().astype(str))
-        | set(documents["country"].dropna().astype(str))
-    )
-    selected_geography = st.selectbox("Geography", geographies)
-    selected_indicator = st.selectbox(
-        "Economic indicator",
-        sorted(observations["indicator"].unique()),
-        format_func=lambda code: f"{indicator_names.get(code, code)} ({code})",
-    )
-
-    geo_observations = observations.loc[
-        (observations["country"] == selected_geography)
-        & (observations["indicator"] == selected_indicator)
-    ].copy()
-    geo_documents = documents.loc[
-        documents["country"] == selected_geography
-    ].copy()
-    geo_coverage = coverage.loc[
-        (coverage["country"] == selected_geography)
-        & (coverage["indicator"] == selected_indicator)
-    ].copy()
-    geo_integrated = integrated.loc[
-        integrated["country"] == selected_geography
-    ].copy()
-
-    monthly_geo = monthly_integrated.loc[
-        monthly_integrated["country"] == selected_geography
-    ].copy()
-    signal_fields = [
-        "inflation_pressure",
-        "labour_weakness",
-        "economic_slowdown",
-    ]
-    nonzero_signal_documents = (
-        geo_documents[signal_fields].fillna(0).abs().sum(axis=1).gt(0).sum()
-        if not geo_documents.empty else 0
-    )
-    first, second, third, fourth, fifth = st.columns(5)
-    first.metric("Numeric observations", len(geo_observations))
-    second.metric("Official feed items", len(geo_documents))
-    third.metric("Non-zero text signals", int(nonzero_signal_documents))
-    fourth.metric(
-        "Months with both sources",
-        int((monthly_geo["source_coverage"] == "both").sum()),
-    )
-    fifth.metric(
-        "WDI completeness",
-        f"{geo_coverage['completeness_pct'].mean():.1f}%"
-        if not geo_coverage.empty else "N/A",
-    )
-
-    st.subheader("World Bank economic time series")
-    if geo_observations.empty:
-        st.info("No national WDI series is available for this geography selection.")
-    else:
-        chart_data = geo_observations.sort_values("date").set_index("date")[["value"]]
-        st.line_chart(chart_data)
-        st.caption(
-            f"{indicator_names.get(selected_indicator, selected_indicator)} · "
-            f"{geo_observations['unit'].iloc[0]} · "
-            "World Development Indicators (WDI)"
-        )
-
-    st.subheader("Recent U.S. monthly indicators")
-    geo_bls = bls_observations.loc[
-        bls_observations["country"] == selected_geography
-    ].copy()
-    if geo_bls.empty:
-        st.info("Monthly BLS series are currently configured for the United States only.")
-    else:
-        bls_series = st.selectbox(
-            "BLS monthly series",
-            sorted(geo_bls["indicator"].unique()),
-            format_func=lambda code: geo_bls.loc[
-                geo_bls["indicator"] == code, "series_name"
-            ].iloc[0],
-        )
-        selected_bls = geo_bls.loc[geo_bls["indicator"] == bls_series].copy()
-        st.line_chart(selected_bls.sort_values("date").set_index("date")[["value"]])
-        st.caption(
-            f"{selected_bls['unit'].iloc[0]} · U.S. Bureau of Labor Statistics"
-        )
-
-    st.subheader("Monthly numeric-text integration")
-    if monthly_geo.empty:
-        st.info("No monthly integrated records are available for this geography.")
-    else:
-        st.dataframe(
-            monthly_geo.sort_values("period"),
-            use_container_width=True,
-            hide_index=True,
-        )
-
-    st.subheader("Official central-bank text signals")
-    if geo_documents.empty:
-        st.info("No official RSS signal records are currently available for this geography.")
-    else:
-        signal_columns = [
-            "published_at",
-            "source",
-            "title",
-            "inflation_pressure",
-            "labour_weakness",
-            "economic_slowdown",
-            "matched_terms",
-            "source_url",
-        ]
-        st.dataframe(
-            geo_documents[signal_columns].sort_values("published_at", ascending=False),
-            use_container_width=True,
-            hide_index=True,
-        )
-
-    st.subheader("Data coverage")
-    if geo_coverage.empty:
-        st.info("No national coverage report exists for this geography.")
-    else:
-        st.dataframe(geo_coverage, use_container_width=True, hide_index=True)
-
-    graph_metadata = load_provenance_graph_metadata()
-    st.subheader("Heterogeneous provenance graph")
-    graph_nodes, graph_edges = st.columns(2)
-    graph_nodes.metric("Graph nodes", int(graph_metadata["node_count"]))
-    graph_edges.metric("Graph edges", int(graph_metadata["edge_count"]))
-    st.caption(
-        "GraphML links sources, geographies, numeric observations, official "
-        "documents, and non-zero rule-based signal categories. It is a provenance "
-        "graph, not a causal or semantic knowledge graph."
-    )
-    st.json({
-        "node_types": graph_metadata["node_type_counts"],
-        "edge_types": graph_metadata["edge_type_counts"],
-    })
-
-    st.subheader("GDP-growth model benchmark")
-    st.dataframe(model_metrics, use_container_width=True, hide_index=True)
-    st.caption(
-        "The Random Forest has lower MAE/RMSE than the simple baselines on one "
-        "chronological holdout, but its R² is negative. This is exploratory, "
-        "not validated forecasting performance."
-    )
-
-    st.subheader("Integrated country-period view")
-    st.dataframe(geo_integrated, use_container_width=True, hide_index=True)
-
-    st.markdown(
-        "Methods: [WDI data](docs/world_bank_data.md) · "
-        "[RSS ingestion](docs/rss_ingestion.md) · "
-        "[Feature integration](docs/feature_integration.md) · "
-        "[ML experiment](docs/real_data_ml_experiment.md)"
-    )
-
-else:
-    st.warning(
-        "Synthetic demonstration mode: the bundled observations and news documents "
-        "use fictional countries and do not describe real economic conditions."
-    )
-    features = load_demo_features()
-    countries = sorted(features["country"].dropna().unique())
-    selected_country = st.selectbox("Country", countries)
-    country_data = features.loc[features["country"] == selected_country].copy()
-
-    first, second, third = st.columns(3)
-    first.metric("Country-month records", len(country_data))
-    second.metric("Text documents", int(country_data["document_count"].fillna(0).sum()))
-    third.metric(
-        "Periods with both sources",
-        int((country_data["source_coverage"] == "both").sum()),
-    )
-
-    st.subheader("Quantitative indicators")
-    indicator_columns = [
-        column
-        for column in ("inflation_rate", "unemployment_rate")
-        if column in country_data.columns and country_data[column].notna().any()
-    ]
-    if indicator_columns:
-        st.line_chart(country_data.set_index("period")[indicator_columns])
-    else:
-        st.info("No numeric indicator values are available for this selection.")
-
-    st.subheader("Text-derived economic signals")
-    signal_columns = [
-        column
-        for column in ("inflation_pressure", "labour_weakness", "economic_slowdown")
-        if column in country_data.columns
-    ]
-    if signal_columns:
-        st.bar_chart(country_data.set_index("period")[signal_columns])
-
-    st.subheader("Integrated synthetic dataset")
-    st.dataframe(country_data, use_container_width=True, hide_index=True)
-
-st.caption(
-    "Signal values are transparent keyword matches, not sentiment probabilities, "
-    "causal effects, or validated forecasts."
+st.set_page_config(
+    page_title="HeteroSignal | Economic Intelligence",
+    page_icon="🌐",
+    layout="wide",
+    initial_sidebar_state="expanded",
 )
+
+st.markdown(
+    """
+    <style>
+    .block-container {padding-top: 2rem; padding-bottom: 3rem; max-width: 1440px;}
+    [data-testid="stMetric"] {background: rgba(120,130,150,.08); padding: 14px 16px; border-radius: 12px;}
+    .hero {padding: 1.4rem 1.6rem; border: 1px solid rgba(128,140,160,.25);
+           border-radius: 18px; background: linear-gradient(120deg, rgba(28,78,100,.18), rgba(90,70,120,.12));}
+    .muted {color: #8993a4; font-size: .9rem;}
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
+observations = read_csv("international_indicators.csv")
+documents = read_csv("official_economic_text_signals.csv")
+coverage = read_csv("coverage_report.csv")
+ml_metrics = read_csv("ml_gdp_growth_metrics.csv")
+forecast_metrics = read_csv("forecast_baseline_metrics.csv")
+bls = read_csv("us_monthly_indicators.csv")
+monthly = read_csv("us_monthly_integrated_features.csv")
+graph = read_json("heterosignal_provenance_graph.metadata.json")
+
+if observations.empty:
+    st.error("The official WDI dataset could not be loaded. Check the repository data files.")
+    st.stop()
+
+observations["date"] = pd.to_datetime(observations["date"], errors="coerce")
+if not documents.empty:
+    documents["published_at"] = pd.to_datetime(documents["published_at"], errors="coerce", utc=True)
+if not bls.empty:
+    bls["date"] = pd.to_datetime(bls["date"], errors="coerce")
+
+st.sidebar.title("HeteroSignal")
+st.sidebar.caption("Heterogeneous economic data integration")
+page = st.sidebar.radio(
+    "Explore",
+    ["Overview", "Economic Data", "Forecasting & ML", "NLP & Signals", "Knowledge Graph"],
+)
+st.sidebar.divider()
+st.sidebar.caption("Dataset mode")
+st.sidebar.info("Official observations are shown by default. Synthetic examples are not mixed into these results.")
+st.sidebar.caption("Sources: World Bank WDI · U.S. BLS · official central-bank feeds")
+
+st.markdown(
+    '<div class="hero"><h1>HeteroSignal</h1>'
+    '<p>Connecting heterogeneous economic data to explore early-warning signals.</p>'
+    '<span class="muted">Research prototype · Official data and transparent experimental methods</span></div>',
+    unsafe_allow_html=True,
+)
+
+countries = sorted(observations["country"].dropna().astype(str).unique())
+years = sorted(observations["date"].dropna().dt.year.unique().tolist())
+latest_year = int(max(years))
+total_obs = len(observations)
+doc_count = len(documents)
+nonzero_docs = 0
+if not documents.empty and all(c in documents for c in SIGNALS):
+    nonzero_docs = int(documents[list(SIGNALS)].fillna(0).abs().sum(axis=1).gt(0).sum())
+
+if page == "Overview":
+    st.subheader("Project at a glance")
+    a, b, c, d = st.columns(4)
+    a.metric("Countries", f"{observations['country'].nunique():,}")
+    b.metric("WDI observations", f"{total_obs:,}")
+    c.metric("Official feed items", f"{doc_count:,}")
+    d.metric("Graph structure", f"{graph.get('node_count', '—')} nodes · {graph.get('edge_count', '—')} edges")
+
+    st.markdown("### International economic coverage")
+    overview_indicator = st.selectbox(
+        "Indicator", list(INDICATORS), format_func=lambda x: INDICATORS[x], key="overview_indicator"
+    )
+    latest = observations.loc[observations["indicator"] == overview_indicator].copy()
+    latest = latest.sort_values("date").groupby("country", as_index=False).tail(1)
+    left, right = st.columns([1.35, 1])
+    with left:
+        fig = px.choropleth(
+            latest, locations="country", color="value", hover_name="country",
+            color_continuous_scale="Tealgrn", projection="natural earth",
+            title=f"{INDICATORS[overview_indicator]} · latest available observation",
+        )
+        fig.update_layout(margin=dict(l=0, r=0, t=48, b=0), height=420)
+        st.plotly_chart(fig, use_container_width=True)
+    with right:
+        st.markdown("#### Latest country values")
+        st.dataframe(
+            latest[["country", "date", "value", "unit"]].sort_values("value", ascending=False),
+            use_container_width=True, hide_index=True, height=360,
+        )
+    st.caption("The map uses the latest available year for each country; dates can differ where coverage is incomplete.")
+
+    st.markdown("### Data pipeline")
+    p1, p2, p3 = st.columns(3)
+    p1.metric("Numeric source", "World Bank WDI")
+    p2.metric("Text source", "Official RSS / Atom")
+    p3.metric("Integration", "Country + period keys")
+    st.info("The project combines structured macroeconomic observations with rule-based signals extracted from official economic publications. Missing matches are preserved rather than treated as zero.")
+
+elif page == "Economic Data":
+    st.subheader("Economic Data Explorer")
+    c1, c2, c3 = st.columns(3)
+    country = c1.selectbox("Country", countries, index=countries.index("USA") if "USA" in countries else 0)
+    indicator = c2.selectbox("Indicator", list(INDICATORS), format_func=lambda x: INDICATORS[x])
+    min_year, max_year = int(min(years)), int(max(years))
+    year_range = c3.slider("Year range", min_year, max_year, (min_year, max_year))
+    subset = observations[
+        (observations.country == country)
+        & (observations.indicator == indicator)
+        & observations.date.dt.year.between(year_range[0], year_range[1])
+    ].sort_values("date")
+    x, y, z = st.columns(3)
+    x.metric("Observations", len(subset))
+    y.metric("Latest value", f"{subset.value.iloc[-1]:,.2f}" if not subset.empty else "N/A")
+    z.metric("Latest year", str(subset.date.dt.year.iloc[-1]) if not subset.empty else "N/A")
+    if not subset.empty:
+        fig = px.line(subset, x="date", y="value", markers=True, title=f"{INDICATORS[indicator]} · {country}")
+        fig.update_layout(height=430, yaxis_title=subset.unit.iloc[0], xaxis_title="")
+        st.plotly_chart(fig, use_container_width=True)
+        st.dataframe(subset[["date", "value", "unit", "source"]], use_container_width=True, hide_index=True)
+    else:
+        st.warning("No observations for this selection.")
+
+    st.markdown("### Compare countries")
+    compare_indicator = st.selectbox("Comparison indicator", list(INDICATORS), format_func=lambda x: INDICATORS[x], key="compare_indicator")
+    compare_year = st.select_slider("Comparison year", options=years, value=latest_year)
+    comp = observations[(observations.indicator == compare_indicator) & (observations.date.dt.year == compare_year)]
+    comp = comp.sort_values("value", ascending=False)
+    if not comp.empty:
+        fig = px.bar(comp, x="country", y="value", title=f"{INDICATORS[compare_indicator]} by country · {compare_year}", hover_data=["unit"])
+        fig.update_layout(height=400, xaxis_title="", yaxis_title=comp.unit.iloc[0])
+        st.plotly_chart(fig, use_container_width=True)
+
+    st.markdown("### Coverage quality")
+    if not coverage.empty:
+        cov = coverage.groupby("country", as_index=False).completeness_pct.mean().sort_values("completeness_pct")
+        fig = px.bar(cov, x="completeness_pct", y="country", orientation="h", title="Average indicator completeness by country")
+        fig.update_layout(height=520, xaxis_title="Completeness (%)", yaxis_title="")
+        st.plotly_chart(fig, use_container_width=True)
+        st.caption("Completeness is calculated against expected annual observations; it is not an economic performance score.")
+
+elif page == "Forecasting & ML":
+    st.subheader("Forecasting & Machine Learning")
+    st.markdown("### GDP-growth model benchmark")
+    if not ml_metrics.empty:
+        display = ml_metrics.copy()
+        display["model"] = display["model"].str.replace("_", " ").str.title()
+        m1, m2, m3 = st.columns(3)
+        rf = ml_metrics.loc[ml_metrics.model == "random_forest"]
+        if not rf.empty:
+            m1.metric("Random Forest MAE", f"{rf.mae.iloc[0]:.3f}")
+            m2.metric("Random Forest RMSE", f"{rf.rmse.iloc[0]:.3f}")
+            m3.metric("Random Forest R²", f"{rf.r2.iloc[0]:.3f}")
+        fig = px.bar(display, x="model", y=["mae", "rmse"], barmode="group", title="Holdout error comparison (lower is better)")
+        fig.update_layout(height=400, xaxis_title="", yaxis_title="Error")
+        st.plotly_chart(fig, use_container_width=True)
+        st.dataframe(display, use_container_width=True, hide_index=True)
+        st.warning("Interpretation: the Random Forest has lower MAE/RMSE than the simple baselines in this holdout, but its negative R² indicates weak explanatory/predictive performance. This is an exploratory benchmark, not a validated early-warning model.")
+
+    st.markdown("### Rolling-origin baseline results")
+    if not forecast_metrics.empty:
+        f1, f2, f3 = st.columns(3)
+        f1.metric("Country-indicator combinations", forecast_metrics.groupby(["country", "indicator"]).ngroups)
+        f2.metric("Forecasts evaluated", int(forecast_metrics.n_forecasts.sum()))
+        f3.metric("Methods", forecast_metrics.model.nunique())
+        fc_country = st.selectbox("Forecast country", sorted(forecast_metrics.country.unique()))
+        fc_indicator = st.selectbox("Forecast indicator", sorted(forecast_metrics.indicator.unique()), format_func=lambda x: INDICATORS.get(x, x))
+        fc = forecast_metrics[(forecast_metrics.country == fc_country) & (forecast_metrics.indicator == fc_indicator)]
+        if not fc.empty:
+            fig = px.bar(fc, x="model", y=["mae", "rmse"], barmode="group", title=f"Forecast errors · {fc_country} · {INDICATORS.get(fc_indicator, fc_indicator)}")
+            fig.update_layout(height=380, xaxis_title="", yaxis_title="Error")
+            st.plotly_chart(fig, use_container_width=True)
+            st.dataframe(fc, use_container_width=True, hide_index=True)
+    st.caption("Forecast metrics summarize back-tested baseline errors. The dashboard does not present future values as if they were observed.")
+
+elif page == "NLP & Signals":
+    st.subheader("NLP & Official Economic Signals")
+    st.caption("Transparent multilingual keyword rules; these are not sentiment probabilities or a trained language model.")
+    if documents.empty:
+        st.warning("No official text records are available.")
+    else:
+        signal_cols = list(SIGNALS)
+        for col in signal_cols:
+            if col not in documents:
+                documents[col] = 0
+        docs = documents.copy()
+        docs["published_at"] = pd.to_datetime(docs["published_at"], errors="coerce", utc=True)
+        docs["signal_total"] = docs[signal_cols].fillna(0).sum(axis=1)
+        n1, n2, n3 = st.columns(3)
+        n1.metric("Documents", len(docs))
+        n2.metric("Documents with ≥1 matched signal", int((docs.signal_total > 0).sum()))
+        n3.metric("Languages represented", docs.language.nunique() if "language" in docs else "N/A")
+        signal_summary = docs[signal_cols].sum().rename(index=SIGNALS).rename("matches").reset_index(names="signal")
+        fig = px.bar(signal_summary, x="signal", y="matches", title="Rule-based signal matches by category")
+        fig.update_layout(height=350, xaxis_title="", yaxis_title="Matched documents")
+        st.plotly_chart(fig, use_container_width=True)
+        timeline = docs.dropna(subset=["published_at"]).set_index("published_at")[signal_cols].resample("W").sum().reset_index().melt(id_vars="published_at", var_name="signal", value_name="matches")
+        if not timeline.empty:
+            timeline["signal"] = timeline.signal.map(SIGNALS)
+            fig = px.line(timeline, x="published_at", y="matches", color="signal", title="Weekly signal activity")
+            fig.update_layout(height=380, xaxis_title="", yaxis_title="Matches")
+            st.plotly_chart(fig, use_container_width=True)
+        chosen_signal = st.selectbox("Filter documents by signal", ["All documents"] + signal_cols, format_func=lambda x: "All documents" if x == "All documents" else SIGNALS[x])
+        filtered = docs if chosen_signal == "All documents" else docs[docs[chosen_signal].fillna(0) > 0]
+        columns = [c for c in ["published_at", "country", "source", "title", "language", *signal_cols, "source_url"] if c in filtered]
+        st.dataframe(filtered[columns].sort_values("published_at", ascending=False), use_container_width=True, hide_index=True)
+        st.caption(f"Current snapshot: {nonzero_docs} of {doc_count} documents contain at least one non-zero rule-based signal. Low matches may reflect limited lexicon coverage.")
+
+elif page == "Knowledge Graph":
+    st.subheader("Knowledge Graph & Data Provenance")
+    if graph:
+        a, b, c = st.columns(3)
+        a.metric("Nodes", graph.get("node_count", "—"))
+        b.metric("Edges", graph.get("edge_count", "—"))
+        c.metric("Raw article text stored", "No" if not graph.get("raw_text_stored", False) else "Yes")
+        node_types = pd.DataFrame({"Node type": list(graph.get("node_type_counts", {}).keys()), "Count": list(graph.get("node_type_counts", {}).values())})
+        edge_types = pd.DataFrame({"Relationship": list(graph.get("edge_type_counts", {}).keys()), "Count": list(graph.get("edge_type_counts", {}).values())})
+        left, right = st.columns(2)
+        with left:
+            fig = px.pie(node_types, names="Node type", values="Count", hole=.48, title="Node composition")
+            st.plotly_chart(fig, use_container_width=True)
+        with right:
+            fig = px.bar(edge_types, x="Count", y="Relationship", orientation="h", title="Relationship types")
+            fig.update_layout(height=360, xaxis_title="Edges", yaxis_title="")
+            st.plotly_chart(fig, use_container_width=True)
+        st.markdown("#### GraphML file")
+        st.link_button("Open GraphML in Gephi Lite", "https://lite.gephi.org/?file=https%3A%2F%2Fraw.githubusercontent.com%2Flimari0316%2FHeteroSignal%2Fmain%2Fdata%2Fprocessed%2Fheterosignal_provenance.graphml")
+        st.caption("This graph records explicit data provenance relationships among sources, documents, geographies, indicators and observations. It is not a causal or semantic graph.")
+    else:
+        st.warning("Graph metadata is unavailable.")
+
+st.divider()
+st.caption("HeteroSignal · Research prototype · Data sources and methodological limitations are documented in the GitHub repository.")
