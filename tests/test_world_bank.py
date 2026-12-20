@@ -55,6 +55,7 @@ def test_download_world_bank_indicators_paginates_and_normalises(monkeypatch) ->
     )
 
     assert len(requests) == 2
+    assert "date=2022:2023" in requests[0][0]
     assert result.to_dict("records") == [
         {
             "country": "USA",
