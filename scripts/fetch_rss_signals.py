@@ -1,0 +1,93 @@
+"""Fetch official RSS/Atom feeds and save derived signals with provenance only."""
+
+from __future__ import annotations
+
+import argparse
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+
+import pandas as pd
+
+from heterosignal.rss_ingestion import build_rss_signal_extract, fetch_rss_documents
+
+
+def fetch_configured_signals(
+    config_path: Path,
+    output_path: Path,
+) -> tuple[pd.DataFrame, dict[str, object]]:
+    config = json.loads(config_path.read_text(encoding="utf-8"))
+    max_items = int(config.get("max_items_per_source", 40))
+    documents: list[pd.DataFrame] = []
+    successful_sources: list[str] = []
+    errors: list[dict[str, str]] = []
+
+    for source in config["sources"]:
+        try:
+            frame = fetch_rss_documents(
+                [source], max_items_per_source=max_items
+            )
+            documents.append(frame)
+            successful_sources.append(source["source_id"])
+        except Exception as exc:  # Keep one unavailable feed from blocking the others.
+            errors.append(
+                {
+                    "source_id": source.get("source_id", "unknown"),
+                    "error_type": type(exc).__name__,
+                    "message": str(exc)[:500],
+                }
+            )
+
+    if documents:
+        all_documents = pd.concat(documents, ignore_index=True)
+    else:
+        all_documents = pd.DataFrame()
+
+    if all_documents.empty:
+        raise RuntimeError(
+            "No RSS/Atom entries were retrieved; inspect feed availability and configuration."
+        )
+
+    signals = build_rss_signal_extract(all_documents)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    signals.to_csv(output_path, index=False)
+
+    metadata: dict[str, object] = {
+        "dataset_name": config.get("dataset_name", "official_economic_text_signals"),
+        "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
+        "configured_sources": [source["source_id"] for source in config["sources"]],
+        "successful_sources": successful_sources,
+        "source_errors": errors,
+        "document_count": len(all_documents),
+        "signal_rows": len(signals),
+        "output_file": output_path.name,
+        "note": (
+            "Derived rule-based signals from RSS/Atom titles and summaries. "
+            "Raw feed text is not stored. Review source terms and copyright "
+            "conditions before redistribution or research use."
+        ),
+    }
+    output_path.with_suffix(".metadata.json").write_text(
+        json.dumps(metadata, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    return signals, metadata
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(
+        description="Fetch official economic RSS feeds and extract auditable text signals."
+    )
+    parser.add_argument("--config", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    signals, metadata = fetch_configured_signals(args.config, args.output)
+    print(
+        f"Saved {len(signals)} official-feed signal records from "
+        f"{len(metadata['successful_sources'])} sources to {args.output}"
+    )
+    print(f"Saved retrieval metadata to {args.output.with_suffix('.metadata.json')}")
+
+
+if __name__ == "__main__":
+    main()
