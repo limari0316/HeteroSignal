@@ -24,6 +24,7 @@ Economic information is distributed across numerical indicators, statistical tab
 
 - An optional Streamlit dashboard for exploring the synthetic integrated dataset.
 - PostgreSQL schema, optional idempotent WDI loader, and analytical SQL; PostgreSQL integration tests run against a service container in CI.
+- SHA-256 integrity manifests for processed datasets, provenance sidecars, metrics, and graph exports; see [data integrity](docs/data_integrity.md).
 - Automated tests and a GitHub Actions workflow.
 
 A command-line World Bank retrieval workflow writes a CSV extract and a UTC-stamped JSON provenance sidecar. A committed configuration defines an initial annual comparison across 20 countries and six macroeconomic indicators; an automated GitHub Actions workflow attempts retrieval and produces a coverage report. See [CLI instructions](docs/cli.md) and [implementation status](docs/implementation_status.md) for what is implemented, awaiting verification, and planned. Method details are available in [feature integration](docs/feature_integration.md), [supervised modelling](docs/modeling.md), [World Bank data access](docs/world_bank_data.md), and [official RSS ingestion](docs/rss_ingestion.md).
