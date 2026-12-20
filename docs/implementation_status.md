@@ -19,6 +19,7 @@ module is not automatically considered scientifically validated.
 - An experimental Random Forest regression utility with chronological holdout evaluation and MAE/RMSE/R-squared metrics.
 - Unit and integration tests for ingestion, profiling, standardisation, text signals, forecasting, feature integration, and supervised modelling.
 - A runnable synthetic integration demonstration at `examples/run_demo.py`.
+- An optional Streamlit dashboard for exploring the synthetic integrated dataset.
 - GitHub Actions workflow configured to run pytest on pushes and pull requests.
 
 ## Verification status
@@ -37,7 +38,7 @@ module is not automatically considered scientifically validated.
 - Add licensed text ingestion, entity resolution, topic extraction, and multilingual NLP evaluation.
 - Evaluate the rule-based text baseline against a manually reviewed annotation set.
 - Add rolling-origin or expanding-window evaluation and compare all models on licensed real-world data.
-- Add uncertainty analysis, explainability, and visual reporting/dashboard.
+- Extend the dashboard to real-data workflows after source validation; add uncertainty analysis and model explainability.
 - Add reproducible experiment configuration and a documented end-to-end command-line workflow.
 
 Synthetic sample values and documents are fictional demonstration material. They
