@@ -65,7 +65,7 @@ key based on document, signal category, extraction method, and method version.
 
 The CI workflow starts a temporary PostgreSQL 16 service and runs integration
 tests for schema creation, metadata registration, idempotent numeric upserts,
-and idempotent text-document/signal upserts. Tests can be skipped outside CI when
+and idempotent text-document/signal upserts, including the committed RSS extract. Tests can be skipped outside CI when
 `HETEROSIGNAL_TEST_DATABASE_URL` is not configured.
 
 
