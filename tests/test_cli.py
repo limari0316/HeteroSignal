@@ -73,7 +73,7 @@ def test_fetch_world_bank_supports_multiple_countries(tmp_path, monkeypatch) -> 
         )
 
     monkeypatch.setattr(cli, "download_world_bank_countries", fake_download)
-    countries = ["GBR", "ITA", "ESP", "BEL", "AUT", "FRA", "USA", "AUS", "RUS", "LUX"]
+    countries = ["GBR", "ITA", "ESP", "BEL", "AUT", "FRA", "USA", "AUS", "RUS", "LUX", "DEU", "NLD", "SWE", "CHE", "CAN", "JPN", "KOR", "IND", "BRA"]
     output = tmp_path / "multi_country.csv"
 
     cli.fetch_world_bank(
