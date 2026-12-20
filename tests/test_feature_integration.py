@@ -82,3 +82,42 @@ def test_synthetic_sample_files_can_be_integrated() -> None:
     assert "inflation_rate" in result.columns
     assert "inflation_pressure" in result.columns
     assert set(result["source_coverage"]).issubset({"both", "left_only", "right_only"})
+
+
+def test_annual_frequency_aligns_annual_data_with_all_documents_in_year() -> None:
+    observations = pd.DataFrame(
+        {
+            "country": ["Alandia", "Alandia"],
+            "indicator": ["gdp", "gdp"],
+            "date": ["2023-01-01", "2024-01-01"],
+            "value": [100.0, 110.0],
+        }
+    )
+    documents = pd.DataFrame(
+        {
+            "country": ["Alandia", "Alandia", "Alandia"],
+            "published_at": ["2023-02-01", "2023-11-15", "2024-04-10"],
+            "document_id": ["d1", "d2", "d3"],
+            "text": ["Economic growth is strong.", "Inflation remains high.", "Jobs are weakening."],
+        }
+    )
+
+    result = build_integrated_features(observations, documents, frequency="annual")
+
+    assert list(result["period"]) == ["2023", "2024"]
+    assert result.loc[0, "document_count"] == 2
+    assert result.loc[1, "document_count"] == 1
+    assert set(result["source_coverage"]) == {"both"}
+
+
+def test_feature_integration_rejects_unknown_frequency() -> None:
+    observations = pd.DataFrame(
+        {"country": ["Alandia"], "indicator": ["gdp"], "date": ["2024-01-01"], "value": [1]}
+    )
+    documents = pd.DataFrame(
+        {"country": ["Alandia"], "published_at": ["2024-01-01"],
+         "document_id": ["d1"], "text": ["Economic growth."]}
+    )
+
+    with pytest.raises(ValueError, match="frequency"):
+        build_integrated_features(observations, documents, frequency="quarterly")
