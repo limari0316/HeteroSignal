@@ -54,7 +54,7 @@ def download_world_bank_indicators(
         # Some API gateways reject the percent-encoded form (%3A).
         query = (
             f"date={start_year}:{end_year}&format=json"
-            f"&per_page=20000&page={page}"
+            f"&per_page=20000&page={page}&source=2"
         )
         url = f"{API_ROOT}/country/{country}/indicator/{indicators}?{query}"
         for attempt in range(3):
