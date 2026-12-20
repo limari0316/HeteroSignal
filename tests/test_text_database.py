@@ -76,6 +76,7 @@ def test_postgres_text_loader_is_idempotent_and_does_not_store_raw_text():
     assert result == {"source_count": 2, "document_count": 2, "signal_count": 6}
 
     # A second load updates the same document/signal keys rather than duplicating them.
+    frame["inflation_pressure"] = frame["inflation_pressure"].astype(float)
     frame.loc[0, "inflation_pressure"] = 0.5
     repeated = load_text_documents_and_signals(DATABASE_URL, frame)
     assert repeated == {"source_count": 2, "document_count": 2, "signal_count": 6}
