@@ -31,32 +31,38 @@
     {
       "code": "NY.GDP.MKTP.KD.ZG",
       "name": "GDP growth (annual %)",
-      "role": "real economic growth"
+      "role": "real economic growth",
+      "unit": "%"
     },
     {
       "code": "FP.CPI.TOTL.ZG",
       "name": "Inflation, consumer prices (annual %)",
-      "role": "price stability"
+      "role": "price stability",
+      "unit": "%"
     },
     {
       "code": "SL.UEM.TOTL.ZS",
       "name": "Unemployment, total (% of total labour force)",
-      "role": "labour market"
+      "role": "labour market",
+      "unit": "% of labour force"
     },
     {
       "code": "SP.POP.TOTL",
       "name": "Population, total",
-      "role": "country scale and demographic context"
+      "role": "country scale and demographic context",
+      "unit": "persons"
     },
     {
       "code": "NE.TRD.GNFS.ZS",
       "name": "Trade (% of GDP)",
-      "role": "external economic openness"
+      "role": "external economic openness",
+      "unit": "% of GDP"
     },
     {
       "code": "BX.KLT.DINV.WD.GD.ZS",
       "name": "Foreign direct investment, net inflows (% of GDP)",
-      "role": "investment and international capital"
+      "role": "investment and international capital",
+      "unit": "% of GDP"
     }
   ],
   "notes": [
