@@ -15,7 +15,7 @@ Economic information is distributed across numerical indicators, statistical tab
 - A reproducible initial CSV pipeline.
 - An interpretable rule-based NLP prototype for economic text signals (not a trained model), with whole-phrase matching.
 - Country-month integration of numeric indicators and text-derived signals, with explicit full-outer-join coverage.
-- Naive and moving-average forecasting baselines, with MAE/RMSE evaluation helpers.
+- Naive and moving-average forecasting baselines, expanding-window rolling-origin evaluation, and MAE/RMSE helpers.
 - An experimental Random Forest regression baseline with chronological holdout evaluation (not validated on real economic data).
 - An optional Streamlit dashboard for exploring the synthetic integrated dataset.
 - PostgreSQL schema and example analytical SQL (database runtime integration is not yet implemented).
