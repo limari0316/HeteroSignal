@@ -41,3 +41,24 @@ holdout is not enough to establish robust predictive performance. The model
 must be compared across multiple rolling-origin folds and tested for
 sensitivity to indicator definitions, country composition, and structural
 breaks before any substantive claim is made.
+
+## First committed result
+
+The automated run used 420 complete country-year rows across 20 countries.
+The first three years are reserved for lag construction; 60 initial rows are
+therefore excluded. The chronological holdout trained on 300 rows through
+2017 and tested on 120 rows from 2018–2023.
+
+| Model | MAE | RMSE | R² |
+|---|---:|---:|---:|
+| Random Forest | 2.668 | 3.914 | -0.084 |
+| Naive (previous year) | 4.004 | 5.835 | -1.410 |
+| Three-year moving average | 3.237 | 4.449 | -0.401 |
+
+On this single holdout, the Random Forest has lower MAE and RMSE than both
+simple baselines. However, its R² is still negative, indicating that the
+model does not explain the test-set variation well relative to a constant
+mean predictor. This is a useful first benchmark, not evidence of strong
+predictive performance. More time-based folds, alternative horizons, and
+real-time data-vintage controls are required.
+
