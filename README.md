@@ -21,7 +21,7 @@ Economic information is distributed across numerical indicators, statistical tab
 - PostgreSQL schema and example analytical SQL (database runtime integration is not yet implemented).
 - Automated tests and a GitHub Actions workflow.
 
-See [implementation status](docs/implementation_status.md) for what is implemented, awaiting verification, and planned. Method details are available in [feature integration](docs/feature_integration.md), [supervised modelling](docs/modeling.md), and [World Bank data access](docs/world_bank_data.md).
+A command-line World Bank retrieval workflow writes a CSV extract and a UTC-stamped JSON provenance sidecar; see [CLI instructions](docs/cli.md).\n\nSee [implementation status](docs/implementation_status.md) for what is implemented, awaiting verification, and planned. Method details are available in [feature integration](docs/feature_integration.md), [supervised modelling](docs/modeling.md), and [World Bank data access](docs/world_bank_data.md).
 
 ## Planned workflow
 
