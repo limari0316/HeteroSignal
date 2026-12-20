@@ -75,3 +75,36 @@ def test_download_world_bank_indicators_validates_country_code() -> None:
 def test_download_world_bank_indicators_validates_year_range() -> None:
     with pytest.raises(ValueError, match="year range"):
         world_bank.download_world_bank_indicators("USA", ["NY.GDP.MKTP.CD"], 2025, 2020)
+
+
+
+def test_download_world_bank_countries_combines_and_sorts(monkeypatch) -> None:
+    requested = []
+
+    def fake_download(country, indicators, start_year, end_year, *, timeout=30):
+        requested.append(country)
+        return __import__("pandas").DataFrame(
+            [{
+                "country": country,
+                "indicator": "NY.GDP.MKTP.CD",
+                "date": "2020-01-01",
+                "value": 10.0,
+                "unit": "",
+                "source": "World Bank: Indicators API",
+            }]
+        )
+
+    monkeypatch.setattr(world_bank, "download_world_bank_indicators", fake_download)
+    result = world_bank.download_world_bank_countries(
+        ["usa", "gbr"], ["NY.GDP.MKTP.CD"], 2000, 2023
+    )
+
+    assert requested == ["USA", "GBR"]
+    assert result["country"].tolist() == ["GBR", "USA"]
+
+
+def test_download_world_bank_countries_rejects_duplicate_codes() -> None:
+    with pytest.raises(ValueError, match="duplicates"):
+        world_bank.download_world_bank_countries(
+            ["USA", "usa"], ["NY.GDP.MKTP.CD"], 2000, 2023
+        )
