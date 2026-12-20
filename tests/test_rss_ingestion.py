@@ -118,3 +118,50 @@ def test_build_rss_signal_extract_keeps_provenance_but_not_raw_text() -> None:
 def test_fetch_rss_documents_validates_source_configuration() -> None:
     with pytest.raises(ValueError, match="Feed configuration"):
         rss_ingestion.fetch_rss_documents([{"source_id": "missing"}])
+
+def test_fetch_configured_signals_saves_only_derived_output(tmp_path, monkeypatch) -> None:
+    from scripts import fetch_rss_signals
+
+    config_path = tmp_path / "sources.json"
+    config_path.write_text(
+        __import__("json").dumps({
+            "dataset_name": "demo",
+            "max_items_per_source": 5,
+            "sources": [{
+                "source_id": "fed",
+                "source_name": "Federal Reserve",
+                "feed_url": "https://example.org/feed.xml",
+                "country": "USA",
+                "geography_level": "country",
+                "language": "en",
+            }],
+        }),
+        encoding="utf-8",
+    )
+    documents = pd.DataFrame([{
+        "document_id": "doc-1",
+        "country": "USA",
+        "geography_level": "country",
+        "published_at": "2024-01-01T00:00:00+00:00",
+        "source": "Federal Reserve",
+        "source_url": "https://example.org/release",
+        "title": "Inflation pressure",
+        "language": "en",
+        "text": "Inflation and job losses increased.",
+    }])
+    monkeypatch.setattr(
+        fetch_rss_signals,
+        "fetch_rss_documents",
+        lambda sources, max_items_per_source: documents,
+    )
+
+    output = tmp_path / "signals.csv"
+    signals, metadata = fetch_rss_signals.fetch_configured_signals(config_path, output)
+
+    assert output.exists()
+    assert output.with_suffix(".metadata.json").exists()
+    assert "text" not in signals.columns
+    assert "text" not in pd.read_csv(output).columns
+    assert metadata["successful_sources"] == ["fed"]
+    assert metadata["document_count"] == 1
+
