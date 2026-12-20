@@ -16,15 +16,27 @@ PROCESSED = ROOT / "data" / "processed"
 
 
 @st.cache_data
-def load_official_data() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+def load_official_data() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     observations = pd.read_csv(PROCESSED / "international_indicators.csv")
     documents = pd.read_csv(PROCESSED / "official_economic_text_signals.csv")
     coverage = pd.read_csv(PROCESSED / "coverage_report.csv")
     model_metrics = pd.read_csv(PROCESSED / "ml_gdp_growth_metrics.csv")
+    bls_observations = pd.read_csv(PROCESSED / "us_monthly_indicators.csv")
+    monthly_integrated = pd.read_csv(
+        PROCESSED / "us_monthly_integrated_features.csv"
+    )
     integrated = build_integrated_features(
         observations, documents, frequency="annual"
     )
-    return observations, documents, coverage, model_metrics, integrated
+    return (
+        observations,
+        documents,
+        coverage,
+        model_metrics,
+        integrated,
+        bls_observations,
+        monthly_integrated,
+    )
 
 
 @st.cache_data
@@ -49,14 +61,22 @@ st.caption("Heterogeneous economic data integration and experimental early-warni
 mode = st.sidebar.radio("Dataset", ["Official data", "Synthetic demonstration"])
 
 if mode == "Official data":
-    observations, documents, coverage, model_metrics, integrated = load_official_data()
+    (
+        observations,
+        documents,
+        coverage,
+        model_metrics,
+        integrated,
+        bls_observations,
+        monthly_integrated,
+    ) = load_official_data()
     indicator_names = load_indicator_names()
 
     st.info(
         "Official-data view: annual World Bank WDI observations cover 2000–2023. "
-        "Official central-bank RSS signals are recent 2026 communications. "
-        "These time windows do not overlap, so the integrated table preserves "
-        "their unmatched source coverage rather than implying a contemporaneous relationship."
+        "Monthly BLS CPI, unemployment, and payroll series cover the recent U.S. period "
+        "and overlap with Federal Reserve RSS communications. Other central-bank "
+        "geographies remain separate where no matching numeric source is configured."
     )
 
     geographies = sorted(
@@ -88,9 +108,12 @@ if mode == "Official data":
     first, second, third, fourth = st.columns(4)
     first.metric("Numeric observations", len(geo_observations))
     second.metric("Official feed items", len(geo_documents))
+    monthly_geo = monthly_integrated.loc[
+        monthly_integrated["country"] == selected_geography
+    ].copy()
     third.metric(
-        "Years with both sources",
-        int((geo_integrated["source_coverage"] == "both").sum()),
+        "Months with both sources",
+        int((monthly_geo["source_coverage"] == "both").sum()),
     )
     fourth.metric(
         "WDI completeness",
@@ -108,6 +131,36 @@ if mode == "Official data":
             f"{indicator_names.get(selected_indicator, selected_indicator)} · "
             f"{geo_observations['unit'].iloc[0]} · "
             "World Development Indicators (WDI)"
+        )
+
+    st.subheader("Recent U.S. monthly indicators")
+    geo_bls = bls_observations.loc[
+        bls_observations["country"] == selected_geography
+    ].copy()
+    if geo_bls.empty:
+        st.info("Monthly BLS series are currently configured for the United States only.")
+    else:
+        bls_series = st.selectbox(
+            "BLS monthly series",
+            sorted(geo_bls["indicator"].unique()),
+            format_func=lambda code: geo_bls.loc[
+                geo_bls["indicator"] == code, "series_name"
+            ].iloc[0],
+        )
+        selected_bls = geo_bls.loc[geo_bls["indicator"] == bls_series].copy()
+        st.line_chart(selected_bls.sort_values("date").set_index("date")[["value"]])
+        st.caption(
+            f"{selected_bls['unit'].iloc[0]} · U.S. Bureau of Labor Statistics"
+        )
+
+    st.subheader("Monthly numeric-text integration")
+    if monthly_geo.empty:
+        st.info("No monthly integrated records are available for this geography.")
+    else:
+        st.dataframe(
+            monthly_geo.sort_values("period"),
+            use_container_width=True,
+            hide_index=True,
         )
 
     st.subheader("Official central-bank text signals")
