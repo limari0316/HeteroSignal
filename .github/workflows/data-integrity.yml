@@ -35,6 +35,7 @@ jobs:
             git fetch origin main
             git reset --hard origin/main
             python scripts/build_integrity_manifest.py
+            python scripts/verify_integrity_manifest.py
             git add -f data/processed/integrity_manifest.json
             if git diff --cached --quiet; then
               echo "Integrity manifest is already up to date."
