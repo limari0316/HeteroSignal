@@ -16,7 +16,7 @@ Economic information is distributed across numerical indicators, statistical tab
 - CSV ingestion, data validation, quality profiling, and standardisation.
 - A paginated World Bank Indicators API v2 connector with source attribution and provenance; live retrieval runs in GitHub Actions while unit tests use mocked API responses.
 - A reproducible initial CSV pipeline.
-- An interpretable multilingual rule-based NLP prototype for English, French, Spanish, Italian, and German economic text signals (not a trained model), with whole-phrase matching and explicit unsupported-language handling.
+- An interpretable multilingual rule-based NLP prototype for English, French, Spanish, Italian, and German economic text signals (not a trained model), with whole-phrase matching, explicit unsupported-language handling, and a human-annotation evaluation harness. The annotation template is intentionally blank; real-world NLP performance is not yet evaluated.
 - Provenance-aware RSS/Atom ingestion for official central-bank communications; the first live run retrieved 46 items from four publishers. Raw feed text is processed in memory and excluded from committed signal extracts.
 - An official BLS monthly U.S. macro panel (CPI, unemployment, nonfarm payrolls) integrated with central-bank RSS signals; the first run produced one matched month. See [BLS data](docs/bls_data.md) and [integration results](docs/real_data_monthly_integration.md).
 - A GraphML provenance graph connecting geographies, sources, indicators, observations, documents, and derived signal categories; see [knowledge graph design](docs/knowledge_graph.md).
