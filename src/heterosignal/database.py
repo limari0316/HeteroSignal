@@ -304,7 +304,7 @@ def load_text_documents_and_signals(
                         "published_at": row.published_at.to_pydatetime(),
                         "language": None if pd.isna(row.language) else str(row.language),
                         "content_uri": None if pd.isna(row.source_url) else str(row.source_url),
-                        "content_hash": str(row.document_id),
+                        "content_hash": None,
                     },
                 ).scalar_one()
                 document_count += 1
