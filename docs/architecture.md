@@ -1,64 +1,65 @@
-# HeteroSignal — Initial Architecture
+# HeteroSignal architecture
 
-## Design principle
+## System objective
 
-HeteroSignal is organised as a sequence of explicit stages. Each stage should have a clear input, output, and validation rule. This makes the workflow easier to test, reproduce, and explain.
+HeteroSignal explores a reproducible way to integrate heterogeneous economic
+information: structured indicator observations and unstructured text. The
+current implementation is an educational prototype, not a validated
+early-warning service.
 
-## Planned data flow
+## Architecture overview
 
-```text
-External economic sources
-        |
-        v
-Data ingestion
-        |
-        v
-Validation and standardisation
-        |
-        v
-Structured storage (SQL)
-        |
-        +----------------------+
-        |                      |
-        v                      v
-Quantitative indicators   Text documents
-        |                      |
-        v                      v
-Feature engineering       NLP signal extraction
-        |                      |
-        +----------+-----------+
-                   |
-                   v
-          Integrated feature set
-                   |
-                   v
-       Baseline forecasting / ML
-                   |
-                   v
-       Evaluation and interpretation
+```mermaid
+flowchart TD
+    A[World Bank Indicators API v2] --> B[Ingestion and provenance]
+    C[CSV datasets] --> B
+    B --> D[Validation and standardisation]
+    D --> E[Numeric observations]
+    F[Licensed text source - planned] --> G[Text documents]
+    G --> H[Rule-based NLP prototype]
+    E --> I[Country-month feature integration]
+    H --> I
+    I --> J[Statistical forecasting baselines]
+    I --> K[Chronological Random Forest baseline]
+    J --> L[Evaluation and interpretation]
+    K --> L
+    I --> M[Streamlit demonstration dashboard]
+    N[PostgreSQL schema and SQL examples] -. planned runtime adapter .-> E
+    N -. planned runtime adapter .-> G
 ```
 
-## Current implementation
+## Implemented components
 
-The first implementation milestone contains:
-- CSV ingestion without silent transformations;
-- reusable checks for required columns and empty tables;
-- automated tests for those checks;
-- basic Python packaging and development configuration.
+- CSV ingestion, quality profiling, and standardisation.
+- World Bank Indicators API v2 client for annual observations, including
+  pagination and normalisation to the project observation schema.
+- PostgreSQL schema for source metadata, numeric observations, text documents,
+  and auditable text-signal results.
+- Rule-based text signal extraction with matched-term outputs.
+- Country-month integration of numeric indicators and document-level text
+  signals. Full outer join semantics preserve source-only periods.
+- Naive and moving-average forecasting baselines.
+- An experimental Random Forest regression helper with chronological holdout.
+- Synthetic integration example, optional Streamlit dashboard, automated tests,
+  and GitHub Actions checks.
 
-## Planned milestones
+## Planned components
 
-1. **Foundation:** package structure, ingestion, validation, and tests.
-2. **Data model:** define a documented schema for economic observations and source metadata.
-3. **Storage:** persist validated observations in a relational database and query them with SQL.
-4. **Text pipeline:** process a small, licensed corpus of economic documents and extract candidate signals.
-5. **Modelling:** create transparent baselines and compare forecasting approaches.
-6. **Evaluation:** assess data quality, predictive performance, robustness, and limitations.
+1. Licensed text ingestion and source-specific metadata.
+2. Live World Bank data retrieval for selected indicators and a documented
+   reproducible research dataset.
+3. PostgreSQL loading adapter and database integration tests.
+4. Entity resolution, topic extraction, and multilingual NLP evaluation.
+5. Rolling-origin validation, model comparison, uncertainty, and explainability.
+6. Dashboard support for validated real-data experiments.
 
-## Data provenance
+## Data provenance and responsible use
 
-Every external dataset should have a source name, source URL, retrieval date, licence or usage terms, and a description of its variables. Raw data should remain separate from processed data.
+Each source should record its publisher, URL, retrieval timestamp, licence,
+indicator/document metadata, and transformations. World Bank data are
+generally CC BY 4.0 unless indicator metadata specifies otherwise; third-party
+datasets may have additional restrictions. Do not imply World Bank endorsement.
 
-## Important limitation
-
-The architecture is a development plan, not a claim that all components already exist. Features will be marked as implemented only after code and tests support that claim.
+Synthetic records are fictional and are used only to test software behaviour.
+The current text and ML methods have not been validated for operational or
+policy use.
