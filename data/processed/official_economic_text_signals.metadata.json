@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_official_economic_text_signals",
-  "retrieved_at_utc": "2026-12-20T21:37:18.036591+00:00",
+  "retrieved_at_utc": "2026-12-20T21:51:25.320397+00:00",
   "configured_sources": [
     "ecb_press",
     "federal_reserve_press",
