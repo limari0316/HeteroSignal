@@ -1,0 +1,77 @@
+"""Tests for the World Bank Indicators API client without network access."""
+
+import json
+from io import BytesIO
+from urllib.parse import parse_qs, urlparse
+
+import pytest
+
+from heterosignal import world_bank
+
+
+def test_download_world_bank_indicators_paginates_and_normalises(monkeypatch) -> None:
+    requests = []
+
+    pages = {
+        1: [
+            {"page": 1, "pages": 2},
+            [
+                {
+                    "countryiso3code": "USA",
+                    "country": {"id": "US"},
+                    "indicator": {"id": "NY.GDP.MKTP.CD"},
+                    "date": "2022",
+                    "value": 100.5,
+                    "unit": "",
+                    "source": {"value": "World Development Indicators"},
+                }
+            ],
+        ],
+        2: [
+            {"page": 2, "pages": 2},
+            [
+                {
+                    "countryiso3code": "USA",
+                    "country": {"id": "US"},
+                    "indicator": {"id": "NY.GDP.MKTP.CD"},
+                    "date": "2023",
+                    "value": None,
+                    "unit": "",
+                    "source": {"value": "World Development Indicators"},
+                }
+            ],
+        ],
+    }
+
+    def fake_urlopen(url, timeout):
+        requests.append((url, timeout))
+        page = int(parse_qs(urlparse(url).query)["page"][0])
+        return BytesIO(json.dumps(pages[page]).encode("utf-8"))
+
+    monkeypatch.setattr(world_bank, "urlopen", fake_urlopen)
+
+    result = world_bank.download_world_bank_indicators(
+        "usa", ["NY.GDP.MKTP.CD"], 2022, 2023
+    )
+
+    assert len(requests) == 2
+    assert result.to_dict("records") == [
+        {
+            "country": "USA",
+            "indicator": "NY.GDP.MKTP.CD",
+            "date": "2022-01-01",
+            "value": 100.5,
+            "unit": "",
+            "source": "World Bank: World Development Indicators",
+        }
+    ]
+
+
+def test_download_world_bank_indicators_validates_country_code() -> None:
+    with pytest.raises(ValueError, match="ISO3"):
+        world_bank.download_world_bank_indicators("US", ["NY.GDP.MKTP.CD"], 2020, 2023)
+
+
+def test_download_world_bank_indicators_validates_year_range() -> None:
+    with pytest.raises(ValueError, match="year range"):
+        world_bank.download_world_bank_indicators("USA", ["NY.GDP.MKTP.CD"], 2025, 2020)
