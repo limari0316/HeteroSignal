@@ -121,3 +121,33 @@ def test_feature_integration_rejects_unknown_frequency() -> None:
 
     with pytest.raises(ValueError, match="frequency"):
         build_integrated_features(observations, documents, frequency="quarterly")
+
+def test_precomputed_official_text_signals_integrate_without_raw_text() -> None:
+    observations = pd.DataFrame(
+        {
+            "country": ["CAN"],
+            "indicator": ["inflation"],
+            "date": ["2026-01-01"],
+            "value": [2.4],
+        }
+    )
+    documents = pd.DataFrame(
+        {
+            "country": ["CAN", "CAN"],
+            "published_at": ["2026-03-01", "2026-08-01"],
+            "document_id": ["release-1", "release-2"],
+            "inflation_pressure": [1, 0],
+            "labour_weakness": [0, 1],
+            "economic_slowdown": [0, 0],
+        }
+    )
+
+    result = build_integrated_features(observations, documents, frequency="annual")
+    row = result.iloc[0]
+
+    assert row["source_coverage"] == "both"
+    assert row["inflation"] == pytest.approx(2.4)
+    assert row["inflation_pressure"] == pytest.approx(0.5)
+    assert row["labour_weakness"] == pytest.approx(0.5)
+    assert row["document_count"] == 2
+
