@@ -9,6 +9,22 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: heterosignal_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d heterosignal_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      HETEROSIGNAL_TEST_DATABASE_URL: postgresql+psycopg://postgres:postgres@localhost:5432/heterosignal_test
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -17,7 +33,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install project and development dependencies
-        run: python -m pip install -e ".[dev]"
+        run: python -m pip install -e ".[dev,db]"
       - name: Compile Python modules
         run: python -m compileall -q src examples scripts app.py
       - name: Run test suite
