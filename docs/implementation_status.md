@@ -54,12 +54,11 @@ module is not automatically considered scientifically validated.
 - Review indicator-level source notes, definitions, and applicable licensing or third-party restrictions before substantive analysis; extend metadata with source-specific publication and revision details.
 - Extend baseline evaluation to additional forecast horizons, publication-delay-aware features, and uncertainty estimates; compare results only within compatible series.
 - Expand monthly numeric coverage beyond the United States and extend the RSS history so that a meaningful multi-month text/numeric panel can be evaluated.
-- Add persistence for text documents and derived signal results, with source-level provenance and retention policies.
 - Extend the provenance graph with expert-reviewed entities, topic hierarchies, and multilingual concept alignment; do not infer semantic or causal edges from keyword matches.
-- Expand language coverage with expert-reviewed lexicons or evaluated multilingual models; add entity resolution, topic extraction, and human-annotated evaluation.
+- Review and expand multilingual lexicons with domain experts; add evaluated entity resolution and topic extraction.
 - Complete a manually reviewed annotation set and run the implemented text-signal evaluation harness; the annotation protocol and blank template are available, but no real labels have been collected.
-- Extend ML evaluation to multiple expanding-window folds, alternative horizons, and publication-delay-aware data vintages.
-- Extend the dashboard to real-data workflows after source validation; add uncertainty analysis and model explainability.
+- Run the implemented expanding-window Random Forest utility on real WDI data; evaluate alternative horizons and publication-delay-aware data vintages before reporting multi-fold predictive performance.
+- Extend the existing real-data dashboard with uncertainty analysis and model explainability, and improve monthly source coverage after validation.
 
 Synthetic sample values and documents are fictional demonstration material.
 They are not official statistics or real news and must not be used to support
