@@ -72,19 +72,21 @@ def build_parser() -> argparse.ArgumentParser:
         help="download annual observations from the World Bank Indicators API",
     )
     world_bank.add_argument(
+        "--config",
+        help="JSON configuration file containing country_codes_iso3, indicators, and year range",
+    )
+    world_bank.add_argument(
         "--countries",
         "--country",
         dest="countries",
-        required=True,
-        help="comma-separated ISO3 codes (e.g. GBR,ITA,ESP,BEL,AUT,FRA,USA,AUS,RUS,LUX)",
+        help="comma-separated ISO3 codes (used when --config is not supplied)",
     )
     world_bank.add_argument(
         "--indicators",
-        required=True,
-        help="comma-separated World Bank indicator codes",
+        help="comma-separated World Bank indicator codes (used when --config is not supplied)",
     )
-    world_bank.add_argument("--start-year", required=True, type=int)
-    world_bank.add_argument("--end-year", required=True, type=int)
+    world_bank.add_argument("--start-year", type=int)
+    world_bank.add_argument("--end-year", type=int)
     world_bank.add_argument("--output", required=True, help="destination CSV path")
     return parser
 
@@ -92,12 +94,28 @@ def build_parser() -> argparse.ArgumentParser:
 def main() -> None:
     args = build_parser().parse_args()
     if args.command == "fetch-world-bank":
-        indicators = [code.strip() for code in args.indicators.split(",") if code.strip()]
+        if args.config:
+            configuration = json.loads(Path(args.config).read_text(encoding="utf-8"))
+            countries = configuration["country_codes_iso3"]
+            indicators = [item["code"] for item in configuration["indicators"]]
+            start_year = int(configuration["start_year"])
+            end_year = int(configuration["end_year"])
+        else:
+            if not all([args.countries, args.indicators, args.start_year, args.end_year]):
+                raise SystemExit(
+                    "Provide --config or all of --countries, --indicators, "
+                    "--start-year, and --end-year."
+                )
+            countries = [code.strip() for code in args.countries.split(",") if code.strip()]
+            indicators = [code.strip() for code in args.indicators.split(",") if code.strip()]
+            start_year = args.start_year
+            end_year = args.end_year
+
         output = fetch_world_bank(
-            countries=[code.strip() for code in args.countries.split(",") if code.strip()],
+            countries=countries,
             indicators=indicators,
-            start_year=args.start_year,
-            end_year=args.end_year,
+            start_year=start_year,
+            end_year=end_year,
             output=args.output,
         )
         print(f"Saved World Bank observations to {output}")
