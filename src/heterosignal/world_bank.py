@@ -116,12 +116,22 @@ def download_world_bank_countries(
     normalised = [code.upper() for code in country_codes]
     if len(set(normalised)) != len(normalised):
         raise ValueError("country_codes must not contain duplicates")
-    frames = [
-        download_world_bank_indicators(
-            code, indicator_codes, start_year, end_year, timeout=timeout
-        )
-        for code in normalised
-    ]
+    # Fetch indicators separately. This isolates API-level invalid-code errors
+    # and avoids losing an entire multi-indicator extract when one series is
+    # temporarily unavailable in the selected API source.
+    frames: list[pd.DataFrame] = []
+    for country_code in normalised:
+        for indicator_code in indicator_codes:
+            try:
+                frame = download_world_bank_indicators(
+                    country_code, [indicator_code], start_year, end_year, timeout=timeout
+                )
+            except ValueError as exc:
+                raise ValueError(
+                    f"World Bank retrieval failed for country {country_code} "
+                    f"and indicator {indicator_code}: {exc}"
+                ) from exc
+            frames.append(frame)
     combined = pd.concat(frames, ignore_index=True)
     if not combined.empty:
         combined = combined.sort_values(
