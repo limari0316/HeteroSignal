@@ -196,7 +196,10 @@ def load_text_documents_and_signals(
     if documents.empty:
         raise ValueError("Text documents must contain at least one row")
 
-    frame = documents[list(required)].copy()
+    selected_columns = list(required)
+    if "matched_terms_by_category" in documents.columns:
+        selected_columns.append("matched_terms_by_category")
+    frame = documents[selected_columns].copy()
     if frame["document_id"].isna().any() or frame["document_id"].duplicated().any():
         raise ValueError("Document IDs must be present and unique")
     if frame[["source", "published_at"]].isna().any().any():
