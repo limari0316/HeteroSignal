@@ -19,6 +19,7 @@ module is not automatically considered scientifically validated.
 - Optional SQLAlchemy/psycopg PostgreSQL loader for idempotent WDI observation upserts; CI integration tests run against PostgreSQL 16. A dedicated text-document persistence adapter remains planned.
 - An interpretable rule-based text signal prototype with a documented keyword lexicon, auditable matched phrases, and whole-phrase matching.
 - RSS/Atom ingestion for four official central-bank publishers, with explicit country/region mapping, publication timestamps, stable document IDs, and a weekly GitHub Actions retrieval workflow. The first successful run captured 46 feed entries; raw text is not stored in the committed signal extract.
+- An official BLS API v1 connector for monthly U.S. CPI, unemployment, and nonfarm payroll series, plus an automated workflow that integrates these with RSS-derived signals by geography-month.
 - Integration of precomputed text-signal records with numeric country-period observations, so provenance-safe RSS extracts can be joined without retaining full article text.
 - Country-period integration of numeric indicators and text-derived signals, including document counts and explicit source-coverage indicators.
 - Naive and moving-average forecasting baselines with MAE/RMSE evaluation helpers, plus an expanding-window rolling-origin comparison utility.
@@ -37,6 +38,7 @@ module is not automatically considered scientifically validated.
 - The expanded Python test suite passed in GitHub Actions on the latest tested revision, including live PostgreSQL schema-creation and upsert integration tests.
 - The Streamlit dashboard now has separate official-data and synthetic-demonstration modes; official annual WDI and recent RSS feeds are shown separately because their periods do not overlap.
 - The official RSS workflow successfully retrieved 46 records from the ECB, Federal Reserve, Reserve Bank of Australia, and Bank of Canada feeds. The first attempt exposed a Federal Reserve 403 response; adding a descriptive User-Agent resolved it. The feed output stores derived keyword signals and provenance, not raw article text.
+- The BLS workflow retrieved 103 monthly observations across three U.S. series (2024–2026) and produced 43 integrated geography-month rows with one numeric-text match in November 2026. The small overlap is documented as a proof of integration, not evidence for inference.
 - The real-data Random Forest benchmark ran successfully on 420 complete country-year rows (300 train, 120 test; 2018–2023 holdout) and was compared with two simple baselines. Its negative R-squared is documented rather than hidden.
 - A live World Bank WDI extract has been retrieved and committed: 2,878 non-null annual observations for 20 countries, six indicators, and 2000–2023. The coverage validator checked all 120 country-indicator pairs; mean coverage is 99.9%. Luxembourg's FDI series is missing 2000 and 2001; these gaps remain explicit and were not imputed. The CSV, UTC provenance JSON, and coverage report are stored under `data/processed/`.
 - Random Forest tests use generated data to verify implementation behaviour only. They do not establish economic predictive performance.
@@ -45,7 +47,7 @@ module is not automatically considered scientifically validated.
 
 - Review indicator-level source notes, definitions, and applicable licensing or third-party restrictions before substantive analysis; extend metadata with source-specific publication and revision details.
 - Extend baseline evaluation to additional forecast horizons, publication-delay-aware features, and uncertainty estimates; compare results only within compatible series.
-- Add source-specific validation, frequency reconciliation, and publication-delay metadata.
+- Expand monthly numeric coverage beyond the United States and extend the RSS history so that a meaningful multi-month text/numeric panel can be evaluated.
 - Add persistence for text documents and derived signal results, with source-level provenance and retention policies.
 - Add licensed text ingestion, entity resolution, topic extraction, and multilingual NLP evaluation.
 - Evaluate the rule-based text baseline against a manually reviewed annotation set.
