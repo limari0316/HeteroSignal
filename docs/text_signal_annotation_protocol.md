@@ -1,0 +1,87 @@
+# Human annotation protocol for economic text signals
+
+## Purpose
+
+This protocol defines a future human-reviewed evaluation set for the
+rule-based text-signal baseline. The repository currently contains a blank
+annotation template, not a labelled research corpus. No accuracy claim should
+be made until the template has been completed and reviewed.
+
+## Unit of annotation
+
+One row represents one RSS document identified by its stable `document_id`.
+Annotators should review the publisher's original item using the source URL
+and title in `data/processed/official_economic_text_signals.csv`. Review the
+available title and feed summary, not an inferred interpretation of the
+publisher or the economy.
+
+Do not copy full article text into the repository. Follow publisher terms and
+record only the document ID, binary labels, annotator identifier, and concise
+annotation notes.
+
+## Label definitions
+
+For each category, use:
+
+- `1`: the title or available summary explicitly contains evidence relevant
+  to the category.
+- `0`: the available title or summary does not contain such evidence.
+
+| Category | Positive evidence examples | Do not label positive merely because |
+|---|---|---|
+| `inflation_pressure` | Explicit inflation, rising consumer prices, price pressures, or inflation expectations | A release mentions interest rates or monetary policy without explicit price/inflation evidence |
+| `labour_weakness` | Explicit unemployment increases, job losses, layoffs, or weakening employment | A release mentions wages or labour-market policy without weakness evidence |
+| `economic_slowdown` | Explicit contraction, recession, slowing growth, falling output, or weakening demand | A release mentions GDP or economic growth without evidence of slowdown |
+
+Labels are independent: a document may be positive for multiple categories,
+one category, or none.
+
+## Ambiguous and insufficient items
+
+- Use `0` when the available feed title/summary does not provide explicit
+  evidence. Do not infer a positive label from general institutional context.
+- If the feed summary is too short, unavailable, or unclear to decide, do not
+  guess. Exclude the item from the completed evaluation set or resolve it
+  through a documented adjudication process.
+- Keep the annotation unit consistent: the current baseline processes feed
+  titles and summaries, not the full article body.
+- Record a short note for borderline decisions in `annotation_notes`.
+
+## Recommended review process
+
+1. Select a sample across all configured publishers and available dates.
+2. Have two annotators independently label the same documents.
+3. Compare disagreements by category and resolve them through discussion or
+   a third reviewer.
+4. Save one adjudicated row per document in a copy of
+   `annotation_template.csv`.
+5. Preserve the source file version, annotation date, annotator identifiers,
+   and any exclusions in a separate study log.
+6. Run the evaluation command and report the number of labelled documents,
+   positive examples, precision, recall, and F1 for each category.
+
+The current evaluation utility reports binary precision, recall, and F1 for
+rule scores above a configurable threshold. It does not calculate
+inter-annotator agreement. Agreement statistics should be reported separately
+before adjudication if two annotators are used.
+
+## Run evaluation
+
+After filling the template with reviewed labels:
+
+```bash
+python scripts/evaluate_text_signals.py \
+  --annotations data/annotations/reviewed_annotations.csv \
+  --predictions data/processed/official_economic_text_signals.csv \
+  --output data/processed/text_signal_human_evaluation.csv
+```
+
+The evaluator requires unique document IDs, all three binary label columns,
+and matching rule-based prediction rows. It fails on missing IDs or invalid
+labels rather than silently dropping them.
+
+## Current status
+
+The protocol, template, evaluation function, CLI, and synthetic unit tests are
+implemented. The repository does not yet contain human-labelled records, so
+real-world NLP performance remains unevaluated.
