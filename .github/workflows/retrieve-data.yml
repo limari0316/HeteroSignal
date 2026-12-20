@@ -9,6 +9,7 @@ on:
       - "src/heterosignal/cli.py"
       - "scripts/validate_world_bank_extract.py"
       - "scripts/evaluate_world_bank_baselines.py"
+      - "scripts/run_world_bank_ml_experiment.py"
       - ".github/workflows/retrieve-data.yml"
   workflow_dispatch:
 
@@ -48,6 +49,13 @@ jobs:
             --input data/processed/international_indicators.csv \
             --metrics-output data/processed/forecast_baseline_metrics.csv \
             --predictions-output data/processed/forecast_baseline_predictions.csv
+      - name: Run lagged-feature Random Forest benchmark
+        run: |
+          python scripts/run_world_bank_ml_experiment.py \
+            --input data/processed/international_indicators.csv \
+            --metrics-output data/processed/ml_gdp_growth_metrics.csv \
+            --predictions-output data/processed/ml_gdp_growth_predictions.csv \
+            --metadata-output data/processed/ml_gdp_growth_metadata.json
       - name: Commit retrieved data and provenance
         run: |
           git config user.name "github-actions[bot]"
@@ -56,7 +64,10 @@ jobs:
             data/processed/international_indicators.metadata.json \
             data/processed/coverage_report.csv \
             data/processed/forecast_baseline_metrics.csv \
-            data/processed/forecast_baseline_predictions.csv
+            data/processed/forecast_baseline_predictions.csv \
+            data/processed/ml_gdp_growth_metrics.csv \
+            data/processed/ml_gdp_growth_predictions.csv \
+            data/processed/ml_gdp_growth_metadata.json
           if git diff --cached --quiet; then
             echo "No data changes to commit."
           else
