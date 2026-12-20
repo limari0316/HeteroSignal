@@ -1,0 +1,50 @@
+# Heterogeneous provenance graph
+
+The project exports a GraphML provenance graph that links:
+
+- geographic entities (national ISO3 codes and explicitly labelled regions);
+- economic indicators and individual numeric observations;
+- data publishers and sources;
+- official RSS documents and their source URLs;
+- rule-based economic signal categories attached to documents.
+
+The graph is a **provenance and relationship graph**, not a semantic knowledge
+graph of people, organisations, events, or causal claims. It does not infer
+relationships from article content. Signal edges are created only when the
+corresponding rule-based score is non-zero.
+
+## Export
+
+The monthly data workflow builds:
+
+- `data/processed/heterosignal_provenance.graphml`
+- `data/processed/heterosignal_provenance_graph.metadata.json`
+
+Install the graph extra and run manually:
+
+```bash
+python -m pip install -e ".[graph]"
+python scripts/build_knowledge_graph.py \
+  --observations data/processed/us_monthly_indicators.csv \
+  --documents data/processed/official_economic_text_signals.csv \
+  --graph-output data/processed/heterosignal_provenance.graphml \
+  --metadata-output data/processed/heterosignal_provenance_graph.metadata.json
+```
+
+The GraphML file can be inspected with NetworkX or opened in compatible graph
+visualisation software. The graph contains source references and derived
+signal scores, not raw article text.
+
+## Geographic semantics
+
+National codes such as USA, CAN, and AUS are represented as country nodes.
+The euro area code EMU is represented as a region node. This prevents a
+regional ECB communication from being silently treated as a national
+observation for an individual euro-area country.
+
+## Limitations
+
+The current graph captures data lineage and explicit source relationships.
+It does not yet include entity resolution, topic hierarchies, multilingual
+concept alignment, or causal/semantic edges. Those require separately
+evaluated extraction methods and should not be inferred from keyword matches.
