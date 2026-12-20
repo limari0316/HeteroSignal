@@ -97,7 +97,7 @@ def test_fetch_world_bank_supports_multiple_countries(tmp_path, monkeypatch) -> 
 def test_cli_loads_country_and_indicator_configuration(tmp_path, monkeypatch) -> None:
     config = {
         "country_codes_iso3": ["GBR", "SGP"],
-        "indicators": [{"code": "NY.GDP.MKTP.KD.ZG"}],
+        "indicators": [{"code": "NY.GDP.MKTP.KD.ZG", "name": "GDP growth", "unit": "%"}],
         "start_year": 2000,
         "end_year": 2023,
     }
@@ -133,3 +133,5 @@ def test_cli_loads_country_and_indicator_configuration(tmp_path, monkeypatch) ->
     )
     metadata = json.loads(output.with_suffix(".metadata.json").read_text())
     assert metadata["country_codes"] == ["GBR", "SGP"]
+    assert metadata["indicator_metadata"][0]["unit"] == "%"
+    assert set(pd.read_csv(output)["unit"]) == {"%"}
