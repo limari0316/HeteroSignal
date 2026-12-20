@@ -1,5 +1,8 @@
 # HeteroSignal
 
+[![Python tests](https://github.com/limari0316/HeteroSignal/actions/workflows/tests.yml/badge.svg)](https://github.com/limari0316/HeteroSignal/actions/workflows/tests.yml)
+[![Data integrity manifest](https://github.com/limari0316/HeteroSignal/actions/workflows/data-integrity.yml/badge.svg)](https://github.com/limari0316/HeteroSignal/actions/workflows/data-integrity.yml)
+
 **An Intelligent System for Heterogeneous Economic Data Integration and Early Warning**
 
 HeteroSignal is an educational portfolio project exploring how heterogeneous economic information can be transformed into structured, interpretable signals for monitoring and early-warning analysis.
