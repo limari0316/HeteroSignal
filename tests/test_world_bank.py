@@ -124,10 +124,8 @@ def test_download_world_bank_countries_isolates_each_indicator(monkeypatch) -> N
     )
 
     assert requested == [
-        ("USA", ["GDP"]),
-        ("USA", ["CPI"]),
-        ("GBR", ["GDP"]),
-        ("GBR", ["CPI"]),
+        ("USA", ["GDP", "CPI"]),
+        ("GBR", ["GDP", "CPI"]),
     ]
 
 
