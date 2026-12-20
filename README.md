@@ -24,6 +24,7 @@ Economic information is distributed across numerical indicators, statistical tab
 
 - An optional Streamlit dashboard for exploring the synthetic integrated dataset.
 - PostgreSQL schema, optional idempotent WDI loader, and analytical SQL; PostgreSQL integration tests run against a service container in CI.
+- Optional idempotent PostgreSQL persistence for derived RSS text-document metadata and auditable signal scores; full article text is not stored.
 - SHA-256 integrity manifests for processed datasets, provenance sidecars, metrics, and graph exports; see [data integrity](docs/data_integrity.md).
 - Automated tests and a GitHub Actions workflow.
 
