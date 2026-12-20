@@ -25,7 +25,7 @@ module is not automatically considered scientifically validated.
 - GraphML provenance graph linking geography, sources, indicators, numeric observations, official documents, and non-zero text-signal categories; the current graph has 162 nodes and 402 edges.
 - Country-period integration of numeric indicators and text-derived signals, including document counts and explicit source-coverage indicators.
 - Naive and moving-average forecasting baselines with MAE/RMSE evaluation helpers, plus an expanding-window rolling-origin comparison utility.
-- An experimental Random Forest regression utility with chronological holdout evaluation and MAE/RMSE/R-squared metrics.
+- Experimental Random Forest regression utilities with chronological holdout evaluation and expanding-window rolling-origin folds, reporting MAE/RMSE/R-squared and out-of-sample predictions.
 - A real-data GDP-growth Random Forest benchmark using lagged macro indicators, one-hot country encoding, and naive/moving-average comparators. First results are documented in `docs/real_data_ml_experiment.md`; the Random Forest improves MAE/RMSE but still has negative R-squared, so it remains exploratory.
 - Unit and integration tests for ingestion, profiling, standardisation, text signals, forecasting, feature integration, and supervised modelling.
 - A runnable synthetic integration demonstration at `examples/run_demo.py`.
@@ -47,7 +47,7 @@ module is not automatically considered scientifically validated.
 - The provenance graph workflow exported a GraphML graph with 162 nodes and 402 edges; the metadata confirms raw article text is not stored.
 - The real-data Random Forest benchmark ran successfully on 420 complete country-year rows (300 train, 120 test; 2018–2023 holdout) and was compared with two simple baselines. Its negative R-squared is documented rather than hidden.
 - A live World Bank WDI extract has been retrieved and committed: 2,878 non-null annual observations for 20 countries, six indicators, and 2000–2023. The coverage validator checked all 120 country-indicator pairs; mean coverage is 99.9%. Luxembourg's FDI series is missing 2000 and 2001; these gaps remain explicit and were not imputed. The CSV, UTC provenance JSON, and coverage report are stored under `data/processed/`.
-- Random Forest tests use generated data to verify implementation behaviour only. They do not establish economic predictive performance.
+- Random Forest holdout and expanding-window utility tests use generated data to verify implementation behaviour only. They do not establish economic predictive performance.
 
 ## Planned
 
