@@ -11,7 +11,7 @@ def test_extract_multilingual_text_signals_uses_explicit_language_lexicons() -> 
         [
             {"document_id": "it", "language": "it-IT", "text": "Il rallentamento economico continua."},
             {"document_id": "fr", "language": "fr-FR", "text": "La hausse des prix reste forte."},
-            {"document_id": "es", "language": "es", "text": "Aumenta el desempleo."},
+            {"document_id": "es", "language": "es", "text": "Aumento del desempleo."},
             {"document_id": "de", "language": "de-DE", "text": "Der Inflationsdruck bleibt hoch."},
             {"document_id": "en", "language": "en-GB", "text": "Inflation and job losses increased."},
         ]
