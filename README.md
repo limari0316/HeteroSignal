@@ -23,7 +23,7 @@ Economic information is distributed across numerical indicators, statistical tab
 - Country-period integration of numeric indicators and precomputed text-derived signals, with explicit full-outer-join coverage.
 - Naive and moving-average forecasting baselines, expanding-window rolling-origin evaluation, and MAE/RMSE helpers.
 - Reproducible rolling-origin benchmark outputs for all 120 real country-indicator series; see [initial results](docs/real_data_baseline_results.md).
-- A lagged-feature Random Forest GDP-growth benchmark on real WDI data, compared against naive and moving-average baselines; the first holdout has negative R² and is explicitly treated as exploratory. See [ML experiment results](docs/real_data_ml_experiment.md).
+- A lagged-feature Random Forest GDP-growth benchmark on real WDI data, compared against naive and moving-average baselines; the first holdout has negative R² and is explicitly treated as exploratory. A reusable expanding-window Random Forest evaluation utility is also included. See [ML experiment results](docs/real_data_ml_experiment.md).
 
 - An optional Streamlit dashboard for exploring the synthetic integrated dataset.
 - PostgreSQL schema, optional idempotent WDI loader, and analytical SQL; PostgreSQL integration tests run against a service container in CI.
