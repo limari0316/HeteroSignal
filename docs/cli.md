@@ -26,9 +26,13 @@ using the extract in analysis. The output is not committed automatically; keep
 raw extracts separate from code and record any transformation steps.
 
 
-The initial multi-country comparison set includes the United Kingdom (GBR),
+The initial 19-country comparison set includes the United Kingdom (GBR),
 Italy (ITA), Spain (ESP), Belgium (BEL), Austria (AUT), France (FRA), the
-United States (USA), Australia (AUS), Russia (RUS), and Luxembourg (LUX).
+United States (USA), Australia (AUS), Russia (RUS), Luxembourg (LUX), Germany
+(DEU), the Netherlands (NLD), Sweden (SWE), Switzerland (CHE), Canada (CAN),
+Japan (JPN), South Korea (KOR), India (IND), and Brazil (BRA). The added
+countries broaden the sample across advanced European economies, North America,
+East Asia, and large emerging economies.
 Brussels is a city/region rather than a sovereign country, so it is not
 represented by Belgium's national observations. Brussels-Capital regional
 indicators require a separate regional source and will be integrated as a
