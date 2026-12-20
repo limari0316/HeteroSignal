@@ -3,18 +3,21 @@
 ## Purpose
 
 The integration layer combines structured economic observations with signals
-extracted from text. The current implementation uses an explicit geographic
-key and monthly time bucket; it never guesses a document's country.
+extracted from text. The implementation uses an explicit geographic key and an explicitly selected
+monthly or annual time bucket; it never guesses a document's country. Choose
+`frequency="annual"` when integrating annual World Bank observations. Annual
+values are often dated 1 January, but that date does not make them monthly data.
 
 ## Input contracts
 
 - Numeric observations: `country`, `indicator`, `date`, `value`.
 - Text documents: `country`, `published_at`, `document_id`, `text`.
 
-Both sources are reduced to a country-month grain before joining. Numeric
-observations are averaged within country, month, and indicator. Text category
-scores are averaged within country and month, and `document_count` indicates
-how many documents contributed.
+Both sources are reduced to a matching country-period grain before joining.
+Numeric observations are averaged within country, period, and indicator. Text
+category scores are averaged within country and period, and `document_count`
+indicates how many documents contributed. Monthly is the default; annual mode
+aggregates all documents in a calendar year alongside annual observations.
 
 ## Join semantics
 
