@@ -39,6 +39,8 @@ def test_fetch_world_bank_writes_csv_and_provenance(tmp_path, monkeypatch) -> No
     assert len(pd.read_csv(result)) == 1
     metadata = json.loads(output.with_suffix(".metadata.json").read_text())
     assert metadata["source"] == "The World Bank Indicators API v2"
+    assert metadata["world_bank_dataset"] == "World Development Indicators (WDI)"
+    assert metadata["world_bank_source_id"] == 2
     assert metadata["row_count"] == 1
     assert metadata["indicator_codes"] == ["NY.GDP.MKTP.CD"]
     assert metadata["retrieved_at_utc"].endswith("+00:00")
