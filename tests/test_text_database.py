@@ -23,11 +23,10 @@ def _sample_documents() -> pd.DataFrame:
                 "source_url": "https://example.org/release/1",
                 "language": "en",
                 "matched_terms": '["price pressures"]',
-                "matched_terms_by_category": {
-                    "inflation_pressure": ["price pressures"],
-                    "labour_weakness": [],
-                    "economic_slowdown": [],
-                },
+                "matched_terms_by_category": (
+                    "{'inflation_pressure': ['price pressures'], "
+                    "'labour_weakness': [], 'economic_slowdown': []}"
+                ),
                 "inflation_pressure": 1,
                 "labour_weakness": 0,
                 "economic_slowdown": 0,
