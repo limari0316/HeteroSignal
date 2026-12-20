@@ -78,21 +78,14 @@ def verify_integrity_manifest(
 ) -> dict:
     """Verify every file listed in a SHA-256 manifest against the local bytes.
 
-    The manifest must itself be inside the supplied root. Paths in the
-    manifest are checked for traversal and symlink escapes before reading.
+    The manifest may be stored outside the root. Paths listed inside it are
+    always checked for traversal and symlink escapes before reading.
     """
     base = Path(root).resolve()
     manifest_file = Path(manifest_path)
-    if manifest_file.is_absolute():
-        try:
-            manifest_file = manifest_file.resolve().relative_to(base)
-        except ValueError as exc:
-            raise ValueError("Manifest path must be inside root") from exc
-    manifest_file = (base / manifest_file).resolve()
-    try:
-        manifest_file.relative_to(base)
-    except ValueError as exc:
-        raise ValueError("Manifest path must be inside root") from exc
+    if not manifest_file.is_absolute():
+        manifest_file = base / manifest_file
+    manifest_file = manifest_file.resolve()
 
     payload = json.loads(manifest_file.read_text(encoding="utf-8"))
     if not isinstance(payload, dict):
