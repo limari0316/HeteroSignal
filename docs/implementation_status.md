@@ -18,6 +18,7 @@ module is not automatically considered scientifically validated.
 - PostgreSQL-compatible relational schema for sources, indicators, numeric observations, text documents, and auditable text-signal results, with analytical SQL examples.
 - Optional SQLAlchemy/psycopg PostgreSQL loader for idempotent WDI observation upserts; CI integration tests run against PostgreSQL 16. A dedicated text-document persistence adapter remains planned.
 - An interpretable rule-based text signal prototype with a documented keyword lexicon, auditable matched phrases, and whole-phrase matching.
+- Language-specific economic phrase lexicons for English, French, Spanish, Italian, and German. Language is explicitly supplied by source metadata; unsupported languages raise an error. The current live RSS sources remain English-only.
 - RSS/Atom ingestion for four official central-bank publishers, with explicit country/region mapping, publication timestamps, stable document IDs, and a weekly GitHub Actions retrieval workflow. The first successful run captured 46 feed entries; raw text is not stored in the committed signal extract.
 - An official BLS API v1 connector for monthly U.S. CPI, unemployment, and nonfarm payroll series, plus an automated workflow that integrates these with RSS-derived signals by geography-month.
 - Integration of precomputed text-signal records with numeric country-period observations, so provenance-safe RSS extracts can be joined without retaining full article text.
@@ -37,6 +38,7 @@ module is not automatically considered scientifically validated.
 - The country-period integration and supervised modelling modules have dedicated tests.
 - The expanded Python test suite passed in GitHub Actions on the latest tested revision, including live PostgreSQL schema-creation and upsert integration tests.
 - The Streamlit dashboard now has separate official-data and synthetic-demonstration modes; official annual WDI and recent RSS feeds are shown separately because their periods do not overlap.
+- Multilingual signal extraction tests cover five supported languages, regional language tags, and explicit rejection of unsupported languages.
 - The official RSS workflow successfully retrieved 46 records from the ECB, Federal Reserve, Reserve Bank of Australia, and Bank of Canada feeds. The first attempt exposed a Federal Reserve 403 response; adding a descriptive User-Agent resolved it. The feed output stores derived keyword signals and provenance, not raw article text.
 - The BLS workflow retrieved 103 monthly observations across three U.S. series (2024–2026) and produced 43 integrated geography-month rows with one numeric-text match in November 2026. The small overlap is documented as a proof of integration, not evidence for inference.
 - The real-data Random Forest benchmark ran successfully on 420 complete country-year rows (300 train, 120 test; 2018–2023 holdout) and was compared with two simple baselines. Its negative R-squared is documented rather than hidden.
@@ -49,7 +51,7 @@ module is not automatically considered scientifically validated.
 - Extend baseline evaluation to additional forecast horizons, publication-delay-aware features, and uncertainty estimates; compare results only within compatible series.
 - Expand monthly numeric coverage beyond the United States and extend the RSS history so that a meaningful multi-month text/numeric panel can be evaluated.
 - Add persistence for text documents and derived signal results, with source-level provenance and retention policies.
-- Add licensed text ingestion, entity resolution, topic extraction, and multilingual NLP evaluation.
+- Expand language coverage with expert-reviewed lexicons or evaluated multilingual models; add entity resolution, topic extraction, and human-annotated evaluation.
 - Evaluate the rule-based text baseline against a manually reviewed annotation set.
 - Extend ML evaluation to multiple expanding-window folds, alternative horizons, and publication-delay-aware data vintages.
 - Extend the dashboard to real-data workflows after source validation; add uncertainty analysis and model explainability.
