@@ -45,7 +45,7 @@ def test_run_world_bank_ml_experiment_uses_lagged_features_and_baselines(tmp_pat
     assert len(predictions) == 27
     assert metadata["rows_before_complete_case_filter"] == 36
     assert metadata["rows_used"] == 33
-    assert metadata["n_train"] == 27
+    assert metadata["n_train"] == 24
     assert metadata["n_test"] == 9
     assert metadata["split_date"] == "2021-01-01"
     assert (tmp_path / "metadata.json").exists()
