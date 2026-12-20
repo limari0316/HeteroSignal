@@ -1,0 +1,44 @@
+{
+  "dataset_name": "heterosignal_official_economic_text_signals",
+  "max_items_per_source": 40,
+  "sources": [
+    {
+      "source_id": "ecb_press",
+      "source_name": "European Central Bank press releases",
+      "feed_url": "https://www.ecb.europa.eu/rss/press.html",
+      "country": "EMU",
+      "geography_level": "region",
+      "language": "en"
+    },
+    {
+      "source_id": "federal_reserve_press",
+      "source_name": "Federal Reserve press releases",
+      "feed_url": "https://www.federalreserve.gov/feeds/press_all.xml",
+      "country": "USA",
+      "geography_level": "country",
+      "language": "en"
+    },
+    {
+      "source_id": "rba_media_releases",
+      "source_name": "Reserve Bank of Australia media releases",
+      "feed_url": "https://www.rba.gov.au/rss/rss-cb-media-releases.xml",
+      "country": "AUS",
+      "geography_level": "country",
+      "language": "en"
+    },
+    {
+      "source_id": "bank_of_canada_press",
+      "source_name": "Bank of Canada press releases",
+      "feed_url": "https://www.bankofcanada.ca/content_type/press-releases/feed/",
+      "country": "CAN",
+      "geography_level": "country",
+      "language": "en"
+    }
+  ],
+  "notes": [
+    "Geography is assigned from the official publisher's scope, not inferred from article text.",
+    "EMU denotes the euro area and is a region, not a sovereign country.",
+    "Only RSS/Atom titles and summaries are processed. Raw feed text is not written to the processed output.",
+    "Feed items are rolling recent-publication windows, not complete historical archives."
+  ]
+}
