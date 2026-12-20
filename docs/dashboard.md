@@ -1,7 +1,12 @@
 # Interactive dashboard
 
-The optional Streamlit application presents the synthetic country-month
-integration example as an interactive table and set of charts.
+The optional Streamlit application has two modes:
+
+- **Official data** (default): explores the committed World Bank WDI panel,
+  recent official central-bank RSS signal records, coverage diagnostics,
+  rolling-origin baseline results, and the GDP-growth ML benchmark.
+- **Synthetic demonstration**: explores the small fictional country dataset
+  used for the initial integration example.
 
 ## Run locally
 
@@ -12,7 +17,21 @@ python -m pip install -e ".[dashboard]"
 streamlit run app.py
 ```
 
-The dashboard currently uses only the bundled fictional sample datasets. It
-does not fetch live World Bank data, estimate a validated early-warning score,
-or display real economic conditions. The charts are exploratory views of
-keyword-derived text features and illustrative numeric observations.
+## Official-data interpretation
+
+The WDI observations cover 2000–2023 at annual frequency. The RSS feeds
+contain recent communications from 2026. These periods do not overlap, so the
+dashboard displays the two sources separately and the integrated table
+preserves unmatched source coverage. It does not imply a contemporaneous
+relationship between older annual indicators and newer text records.
+
+The GDP-growth Random Forest is an exploratory benchmark. It has lower MAE
+and RMSE than the naive and moving-average baselines on one chronological
+holdout, but its R-squared is negative. It is not a validated early-warning
+score or a production forecast.
+
+## Synthetic mode
+
+The synthetic demonstration uses fictional countries and illustrative values.
+It is intended to show the mechanics of country-period integration only and
+must not be interpreted as real economic evidence.
