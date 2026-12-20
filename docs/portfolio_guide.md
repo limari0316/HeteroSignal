@@ -59,7 +59,8 @@ their limitations.
 - The WDI ML experiment uses current-vintage historical values and one
   chronological holdout; it is not a true real-time backtest.
 - Keyword scores require human annotation and evaluation before being treated
-  as reliable economic signals.
+  as reliable economic signals. The repository includes an annotation
+  protocol and evaluation harness, but no human-labelled corpus yet.
 - Data definitions, revision histories, and publisher licensing conditions
   need source-by-source review before research or redistribution.
 
