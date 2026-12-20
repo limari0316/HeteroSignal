@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_us_monthly_multisource_integration",
-  "retrieved_at_utc": "2026-12-20T21:47:52.079163+00:00",
+  "retrieved_at_utc": "2026-12-20T21:50:25.425872+00:00",
   "numeric_source_file": "us_monthly_indicators.csv",
   "text_source_file": "official_economic_text_signals.csv",
   "numeric_observation_rows": 103,
