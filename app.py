@@ -236,7 +236,10 @@ elif page == "NLP & Signals":
         n1.metric("Documents", len(docs))
         n2.metric("Documents with ≥1 matched signal", int((docs.signal_total > 0).sum()))
         n3.metric("Languages represented", docs.language.nunique() if "language" in docs else "N/A")
-        signal_summary = docs[signal_cols].sum().rename(index=SIGNALS).rename("matches").reset_index(names="signal")
+        signal_summary = pd.DataFrame({
+            "signal": [SIGNALS[col] for col in signal_cols],
+            "matches": docs[signal_cols].sum().to_numpy(),
+        })
         fig = px.bar(signal_summary, x="signal", y="matches", title="Rule-based signal matches by category")
         fig.update_layout(height=350, xaxis_title="", yaxis_title="Matched documents")
         st.plotly_chart(fig, use_container_width=True)
