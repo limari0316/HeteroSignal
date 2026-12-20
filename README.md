@@ -32,12 +32,13 @@ Planned components will be described as completed only after they have been impl
 
 ```text
 HeteroSignal/
-├── data/                 # data documentation and local data instructions
+├── data/                 # sample data and local data instructions
 ├── notebooks/            # exploratory analysis and experiments
 ├── src/                  # reusable application code
 ├── tests/                # automated tests
-├── docs/                 # architecture and methodology
+├── docs/                 # architecture, methodology, and implementation status
 ├── requirements.txt      # project dependencies
+├── sql/                  # relational schema and analytical queries
 └── README.md
 ```
 
@@ -45,7 +46,7 @@ Large raw datasets and restricted files will not be committed unless their licen
 
 ## Current status
 
-**Stage: project foundation.** This README records the concept and intended workflow. Data sources, implementation, experiments, and evaluation will be added as they are completed.
+**Stage: initial data pipeline implemented.** The repository now includes CSV ingestion, data-quality profiling, observation standardisation, an orchestration function, starter SQL, and automated test files. See [implementation status](docs/implementation_status.md). CI is configured, but a successful run still needs to be confirmed in GitHub Actions.
 
 ## Research and learning objectives
 
