@@ -116,5 +116,5 @@ def test_build_rss_signal_extract_keeps_provenance_but_not_raw_text() -> None:
 
 
 def test_fetch_rss_documents_validates_source_configuration() -> None:
-    with pytest.raises(ValueError, match="source configuration"):
+    with pytest.raises(ValueError, match="Feed configuration"):
         rss_ingestion.fetch_rss_documents([{"source_id": "missing"}])
