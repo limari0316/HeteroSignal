@@ -63,3 +63,14 @@ recorded in the metadata.
 - RSS retention and item counts vary by publisher.
 - The derived scores are exploratory features, not validated sentiment
   measures or early-warning signals.
+
+
+## First committed extract diagnostics
+
+The committed retrieval on 20 December 2026 contains 46 feed entries from the
+four configured publishers. Only one document has a non-zero rule-based signal
+score. This low match rate is not evidence that the remaining documents are
+economically unimportant; it indicates that the small phrase lexicon has
+limited coverage of the available titles and summaries. The result motivates
+manual annotation and lexicon review rather than post-hoc widening of terms
+without evaluation.
