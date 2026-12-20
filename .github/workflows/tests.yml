@@ -6,9 +6,15 @@ on:
   pull_request:
     branches: [main]
 
+# Keep the newest branch state under test instead of queueing stale runs.
+concurrency:
+  group: heterosignal-tests-\${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     services:
       postgres:
         image: postgres:16
