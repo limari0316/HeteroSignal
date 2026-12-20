@@ -99,7 +99,7 @@ def download_bls_monthly_indicators(
                 continue
 
             raw_value = str(observation.get("value", "")).strip()
-            if not raw_value or raw_value == ".":
+            if raw_value in {"", ".", "-"}:
                 continue
             value = float(raw_value)
             footnotes = [
