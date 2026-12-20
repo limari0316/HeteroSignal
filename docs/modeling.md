@@ -28,10 +28,13 @@ made. The model must be evaluated on sufficiently large, licensed, real data,
 compared with naive and moving-average baselines, and assessed across multiple
 time-based folds before any substantive interpretation.
 
+## Real-data benchmark
+
+The first lagged-feature Random Forest benchmark on the committed WDI panel is documented in [real-data ML experiment](real_data_ml_experiment.md). It predicts current-year GDP growth from lagged macro indicators and compares the same chronological holdout with naive and moving-average baselines. The first Random Forest result improved MAE/RMSE over both baselines but retained a negative R-squared, so it is not considered a validated model.
+
 ## Next steps
 
-1. Build a documented real-data dataset with stable country/indicator/date keys.
-2. Define a forecasting target and its prediction horizon before feature design.
-3. Audit each feature for publication delay and look-ahead leakage.
-4. Use expanding-window or rolling-origin validation.
-5. Compare against naive and moving-average baselines and report uncertainty.
+1. Extend the single holdout to multiple expanding-window folds and alternative horizons.
+2. Audit historical publication delays and data revisions; use real-time data vintages if available.
+3. Compare feature sets and country generalisation, and report uncertainty.
+4. Evaluate model stability around structural breaks and outlier years.
