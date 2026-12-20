@@ -1,0 +1,120 @@
+from __future__ import annotations
+
+from io import BytesIO
+
+import pandas as pd
+import pytest
+
+from heterosignal import rss_ingestion
+
+
+RSS_XML = b"""<?xml version="1.0"?>
+<rss version="2.0">
+  <channel>
+    <item>
+      <title>Inflation pressure rises</title>
+      <link>https://example.org/releases/1</link>
+      <guid>release-1</guid>
+      <pubDate>Mon, 01 Jan 2024 12:00:00 GMT</pubDate>
+      <description><![CDATA[<p>Prices increased and unemployment remains elevated.</p>]]></description>
+    </item>
+    <item>
+      <title>Missing date item</title>
+      <link>https://example.org/releases/2</link>
+      <description>No date, so this entry is ignored.</description>
+    </item>
+  </channel>
+</rss>
+"""
+
+
+ATOM_XML = b"""<?xml version="1.0"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <entry>
+    <title>Economic slowdown reported</title>
+    <link href="https://example.net/news/1" rel="alternate" />
+    <id>atom-1</id>
+    <updated>2024-02-01T10:30:00Z</updated>
+    <summary>Output fell during the quarter.</summary>
+  </entry>
+</feed>
+"""
+
+
+def test_fetch_rss_documents_parses_rss_and_deduplicates(monkeypatch) -> None:
+    calls = []
+
+    def fake_urlopen(url, timeout):
+        calls.append((url, timeout))
+        return BytesIO(RSS_XML)
+
+    monkeypatch.setattr(rss_ingestion, "urlopen", fake_urlopen)
+    sources = [
+        {
+            "source_id": "fed",
+            "source_name": "Federal Reserve",
+            "feed_url": "https://example.org/feed.xml",
+            "country": "usa",
+            "geography_level": "country",
+            "language": "en",
+        }
+    ]
+    documents = rss_ingestion.fetch_rss_documents(sources, max_items_per_source=10)
+
+    assert len(calls) == 1
+    assert len(documents) == 1
+    assert documents.iloc[0]["country"] == "USA"
+    assert documents.iloc[0]["published_at"] == "2024-01-01T12:00:00+00:00"
+    assert documents.iloc[0]["text"] == (
+        "Inflation pressure rises. Prices increased and unemployment remains elevated."
+    )
+    assert documents.iloc[0]["document_id"]
+
+
+def test_fetch_rss_documents_supports_atom_feeds(monkeypatch) -> None:
+    monkeypatch.setattr(
+        rss_ingestion, "urlopen", lambda url, timeout: BytesIO(ATOM_XML)
+    )
+    documents = rss_ingestion.fetch_rss_documents(
+        [{
+            "source_id": "ecb",
+            "source_name": "European Central Bank",
+            "feed_url": "https://example.net/feed.xml",
+            "country": "EMU",
+            "geography_level": "region",
+        }]
+    )
+
+    assert len(documents) == 1
+    assert documents.iloc[0]["country"] == "EMU"
+    assert documents.iloc[0]["geography_level"] == "region"
+    assert documents.iloc[0]["source_url"] == "https://example.net/news/1"
+
+
+def test_build_rss_signal_extract_keeps_provenance_but_not_raw_text() -> None:
+    documents = pd.DataFrame(
+        [{
+            "document_id": "abc",
+            "country": "USA",
+            "geography_level": "country",
+            "published_at": "2024-01-01T12:00:00+00:00",
+            "source": "Federal Reserve",
+            "source_url": "https://example.org/release",
+            "title": "Inflation pressure rises",
+            "language": "en",
+            "text": "Inflation and job losses increased.",
+        }]
+    )
+
+    signals = rss_ingestion.build_rss_signal_extract(documents)
+
+    assert "text" not in signals.columns
+    assert signals.loc[0, "source_url"] == "https://example.org/release"
+    assert signals.loc[0, "inflation_pressure"] == 1
+    assert signals.loc[0, "labour_weakness"] == 1
+    assert signals.loc[0, "signal_count"] == 2
+
+
+def test_fetch_rss_documents_validates_source_configuration() -> None:
+    with pytest.raises(ValueError, match="source configuration"):
+        rss_ingestion.fetch_rss_documents([{"source_id": "missing"}])
