@@ -33,9 +33,47 @@
     "NE.TRD.GNFS.ZS",
     "BX.KLT.DINV.WD.GD.ZS"
   ],
+  "indicator_metadata": [
+    {
+      "code": "NY.GDP.MKTP.KD.ZG",
+      "name": "GDP growth (annual %)",
+      "role": "real economic growth",
+      "unit": "%"
+    },
+    {
+      "code": "FP.CPI.TOTL.ZG",
+      "name": "Inflation, consumer prices (annual %)",
+      "role": "price stability",
+      "unit": "%"
+    },
+    {
+      "code": "SL.UEM.TOTL.ZS",
+      "name": "Unemployment, total (% of total labour force)",
+      "role": "labour market",
+      "unit": "% of labour force"
+    },
+    {
+      "code": "SP.POP.TOTL",
+      "name": "Population, total",
+      "role": "country scale and demographic context",
+      "unit": "persons"
+    },
+    {
+      "code": "NE.TRD.GNFS.ZS",
+      "name": "Trade (% of GDP)",
+      "role": "external economic openness",
+      "unit": "% of GDP"
+    },
+    {
+      "code": "BX.KLT.DINV.WD.GD.ZS",
+      "name": "Foreign direct investment, net inflows (% of GDP)",
+      "role": "investment and international capital",
+      "unit": "% of GDP"
+    }
+  ],
   "start_year": 2000,
   "end_year": 2023,
-  "retrieved_at_utc": "2026-12-20T21:31:04.130535+00:00",
+  "retrieved_at_utc": "2026-12-20T21:31:58.405359+00:00",
   "row_count": 2878,
   "output_file": "international_indicators.csv",
   "note": "Review indicator metadata, source notes, units, frequency, and applicable licence or third-party restrictions before analysis."
