@@ -73,11 +73,15 @@ def run_random_forest_experiment(
         raise ValueError("model data must contain finite numeric values")
     frame = frame.sort_values(date_column, kind="stable").reset_index(drop=True)
 
-    split_at = int(len(frame) * (1 - test_fraction))
-    if split_at < 3 or len(frame) - split_at < 2:
-        raise ValueError("need at least 3 training rows and 2 test rows")
-    train = frame.iloc[:split_at]
-    test = frame.iloc[split_at:]
+    unique_dates = frame[date_column].drop_duplicates().sort_values().reset_index(drop=True)
+    split_at = int(len(unique_dates) * (1 - test_fraction))
+    if split_at < 3 or len(unique_dates) - split_at < 2:
+        raise ValueError("need at least 3 training dates and 2 test dates")
+    split_date = pd.Timestamp(unique_dates.iloc[split_at])
+    train = frame.loc[frame[date_column] < split_date]
+    test = frame.loc[frame[date_column] >= split_date]
+    if len(train) < 3 or len(test) < 2:
+        raise ValueError("chronological split must contain at least 3 train rows and 2 test rows")
 
     model = RandomForestRegressor(
         n_estimators=n_estimators,
@@ -100,5 +104,5 @@ def run_random_forest_experiment(
         test_index=test.index,
         predictions=predictions,
         metrics=metrics,
-        split_date=pd.Timestamp(test[date_column].iloc[0]),
+        split_date=split_date,
     )
