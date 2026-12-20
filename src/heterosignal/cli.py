@@ -41,6 +41,8 @@ def fetch_world_bank(
     metadata = {
         "source": "The World Bank Indicators API v2",
         "api_root": "https://api.worldbank.org/v2",
+        "world_bank_dataset": "World Development Indicators (WDI)",
+        "world_bank_source_id": 2,
         "country_codes": selected_countries,
         "indicator_codes": indicators,
         "start_year": start_year,
