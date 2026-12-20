@@ -135,20 +135,26 @@ def extract_text_signals(
         output: dict[str, object] = {
             "document_id": record[id_column],
             "matched_terms": [],
+            "matched_terms_by_category": {},
         }
         matched_terms: list[str] = []
+        matched_terms_by_category: dict[str, list[str]] = {}
 
         for category, polarities in rules.items():
             score = 0
+            category_terms: list[str] = []
             for polarity, weight in (("positive", 1), ("negative", -1)):
                 for phrase in polarities.get(polarity, ()):
                     phrase_normalised = _normalise_text(phrase)
                     if phrase_normalised and _contains_phrase(normalised, phrase_normalised):
                         score += weight
                         matched_terms.append(phrase)
+                        category_terms.append(phrase)
             output[category] = score
+            matched_terms_by_category[category] = category_terms
 
         output["matched_terms"] = matched_terms
+        output["matched_terms_by_category"] = matched_terms_by_category
         output["signal_count"] = len(matched_terms)
         rows.append(output)
 
