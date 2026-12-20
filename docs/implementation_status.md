@@ -16,7 +16,7 @@ module is not automatically considered scientifically validated.
 - A real-data coverage validator that reports missing country-years without imputing them and checks duplicate keys and configured dimensions.
 - An expanding-window evaluation script that benchmarks naive and moving-average forecasts separately for each real country-indicator series, retaining out-of-sample predictions and MAE/RMSE; first results are documented in `docs/real_data_baseline_results.md`.
 - PostgreSQL-compatible relational schema for sources, indicators, numeric observations, text documents, and auditable text-signal results, with analytical SQL examples.
-- Optional SQLAlchemy/psycopg PostgreSQL loader for idempotent WDI observation upserts; CI integration tests run against PostgreSQL 16. A dedicated text-document persistence adapter remains planned.
+- Optional SQLAlchemy/psycopg PostgreSQL loaders for idempotent WDI observation upserts and derived text-document/signal persistence; CI integration tests run against PostgreSQL 16. Full article text is not stored.
 - An interpretable rule-based text signal prototype with a documented keyword lexicon, auditable matched phrases, and whole-phrase matching.
 - Language-specific economic phrase lexicons for English, French, Spanish, Italian, and German. Language is explicitly supplied by source metadata; unsupported languages raise an error. The current live RSS sources remain English-only.
 - RSS/Atom ingestion for four official central-bank publishers, with explicit country/region mapping, publication timestamps, stable document IDs, and a weekly GitHub Actions retrieval workflow. The first successful run captured 46 feed entries; raw text is not stored in the committed signal extract.
