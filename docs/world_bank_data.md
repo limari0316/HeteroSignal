@@ -3,9 +3,9 @@
 ## Connector
 
 `heterosignal.world_bank.download_world_bank_indicators` uses the World Bank
-Indicators API v2 to retrieve annual observations for one ISO3 country and a
+Indicators API v2 (World Development Indicators, source ID 2) to retrieve annual observations for one ISO3 country and a
 list of indicator codes. The API does not require an API key. The connector
-handles pagination, omits null-valued observations, and returns the project's
+handles pagination, explicitly pins requests to WDI source 2, omits null-valued observations, and returns the project's
 long-form schema:
 
 `country, indicator, date, value, unit, source`.
