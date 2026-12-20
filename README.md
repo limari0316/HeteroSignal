@@ -8,6 +8,17 @@ HeteroSignal is an educational portfolio project exploring how heterogeneous eco
 
 Economic information is distributed across numerical indicators, statistical tables, reports, and news. Integrating these sources requires a reproducible workflow that preserves provenance, handles differences in structure, and connects text-derived information with quantitative data.
 
+## Implemented components
+
+- CSV ingestion, data validation, quality profiling, and standardisation.
+- A reproducible initial CSV pipeline.
+- An interpretable rule-based NLP prototype for economic text signals (not a trained model).
+- Naive and moving-average forecasting baselines, with MAE/RMSE evaluation helpers.
+- PostgreSQL schema and example analytical SQL (database runtime integration is not yet implemented).
+- Automated tests and a GitHub Actions workflow.
+
+See [implementation status](docs/implementation_status.md) for what is implemented, awaiting verification, and planned.
+
 ## Planned workflow
 
 1. **Data ingestion** — collect and document openly available economic datasets and text sources.
@@ -46,7 +57,7 @@ Large raw datasets and restricted files will not be committed unless their licen
 
 ## Current status
 
-**Stage: initial data pipeline implemented.** The repository now includes CSV ingestion, data-quality profiling, observation standardisation, an orchestration function, starter SQL, and automated test files. See [implementation status](docs/implementation_status.md). CI is configured, but a successful run still needs to be confirmed in GitHub Actions.
+**Stage: early prototype.** The repository includes an initial data pipeline, rule-based text signal extraction, and simple forecasting baselines. The expanded test suite is being checked in GitHub Actions; see [implementation status](docs/implementation_status.md) for verification details.
 
 ## Research and learning objectives
 
