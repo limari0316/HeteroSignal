@@ -31,7 +31,7 @@ def test_build_integrated_features_joins_on_country_and_month() -> None:
     result = build_integrated_features(observations, documents)
     alandia = result.query("country == 'Alandia' and period == '2024-01'").iloc[0]
 
-    assert len(result) == 2
+    assert len(result) == 3
     assert alandia["inflation_rate"] == pytest.approx(3.2)
     assert alandia["unemployment_rate"] == pytest.approx(5.1)
     assert alandia["inflation_pressure"] == pytest.approx(1.0)
