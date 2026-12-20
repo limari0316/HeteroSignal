@@ -24,6 +24,23 @@ The manifest covers files present in `data/processed/` at generation time,
 including CSV extracts, provenance sidecars, metrics, predictions, and graph
 exports. It excludes the manifest itself to avoid a self-referential digest.
 
+## Verify the complete manifest
+
+Verify every listed file from the repository root:
+
+```bash
+python scripts/verify_integrity_manifest.py
+```
+
+The command exits with status 1 if a listed file is missing, has a different
+byte size, or has a different SHA-256 digest. It prints a JSON report with the
+number of checked files and any mismatches. To verify a manifest stored
+elsewhere inside the repository:
+
+```bash
+python scripts/verify_integrity_manifest.py --root . --manifest path/to/manifest.json
+```
+
 ## Verify a file
 
 Recompute SHA-256 for an individual file and compare it with the corresponding
