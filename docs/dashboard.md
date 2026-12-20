@@ -19,11 +19,11 @@ streamlit run app.py
 
 ## Official-data interpretation
 
-The WDI observations cover 2000–2023 at annual frequency. The RSS feeds
-contain recent communications from 2026. These periods do not overlap, so the
-dashboard displays the two sources separately and the integrated table
-preserves unmatched source coverage. It does not imply a contemporaneous
-relationship between older annual indicators and newer text records.
+The WDI observations cover 2000–2023 at annual frequency. The additional BLS
+panel provides recent monthly U.S. CPI, unemployment, and payroll series. It
+currently overlaps with Federal Reserve RSS signals in one month only. The
+dashboard displays this small matched sample and preserves all unmatched
+periods; one month is not enough to infer a relationship or train a model.
 
 The GDP-growth Random Forest is an exploratory benchmark. It has lower MAE
 and RMSE than the naive and moving-average baselines on one chronological
