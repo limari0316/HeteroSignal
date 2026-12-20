@@ -11,6 +11,7 @@ module is not automatically considered scientifically validated.
 - Standardisation of economic observation tables (column names, text dimensions, dates, numeric values).
 - An initial CSV pipeline connecting ingestion, profiling, and standardisation.
 - Synthetic numeric and country-tagged text samples using fictional countries.
+- A paginated World Bank Indicators API v2 client that normalises annual observations to the project schema; API responses are tested with mocked fixtures, not live calls.
 - Initial PostgreSQL-compatible relational schema and example analytical SQL (no live database adapter yet).
 - An interpretable rule-based text signal prototype with a documented keyword lexicon, auditable matched phrases, and whole-phrase matching.
 - Country-month integration of numeric indicators and text-derived signals, including document counts and explicit source-coverage indicators.
@@ -30,7 +31,7 @@ module is not automatically considered scientifically validated.
 
 ## Planned
 
-- Select real, openly licensed economic data sources and record provenance and retrieval dates.
+- Run and validate the World Bank connector against selected indicators, review indicator-level metadata and third-party restrictions, and record retrieval dates and provenance.
 - Add source-specific validation, frequency reconciliation, and publication-delay metadata.
 - Implement database loading and integration tests against PostgreSQL.
 - Add licensed text ingestion, entity resolution, topic extraction, and multilingual NLP evaluation.
