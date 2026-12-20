@@ -16,6 +16,7 @@ Economic information is distributed across numerical indicators, statistical tab
 - An interpretable rule-based NLP prototype for economic text signals (not a trained model), with whole-phrase matching.
 - Country-month integration of numeric indicators and text-derived signals, with explicit full-outer-join coverage.
 - Naive and moving-average forecasting baselines, expanding-window rolling-origin evaluation, and MAE/RMSE helpers.
+- Reproducible rolling-origin benchmark outputs for all 120 real country-indicator series; see [initial results](docs/real_data_baseline_results.md).
 - An experimental Random Forest regression baseline with chronological holdout evaluation (not validated on real economic data).
 - An optional Streamlit dashboard for exploring the synthetic integrated dataset.
 - PostgreSQL schema and example analytical SQL (database runtime integration is not yet implemented).
