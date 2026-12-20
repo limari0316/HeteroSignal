@@ -23,6 +23,8 @@ def test_extract_text_signals_detects_documented_phrases() -> None:
     assert result.loc["doc-1", "labour_weakness"] == 1
     assert result.loc["doc-2", "inflation_pressure"] == -1
     assert result.loc["doc-2", "economic_slowdown"] == -1
+    assert result.loc["doc-1", "matched_terms_by_category"]["inflation_pressure"] == ["inflation"]
+    assert result.loc["doc-1", "matched_terms_by_category"]["labour_weakness"] == ["job losses"]
 
 
 def test_extract_text_signals_is_case_insensitive() -> None:
