@@ -55,16 +55,17 @@ print(result)
 
 The example metadata list should include all indicators in the input extract.
 The project also provides `load_text_documents_and_signals`, which persists
-publisher, geography, publication time, language, source URL, content hash, and
-three derived signal categories. It stores no raw article text and uses an
-idempotent key based on document, signal category, extraction method, and
-method version.
+publisher, geography, publication time, language, source URL, and three
+derived signal categories with category-specific matched phrases. It stores
+no raw article text. The optional content-hash field remains null because the
+RSS adapter does not retrieve full article bytes. The loader uses an idempotent
+key based on document, signal category, extraction method, and method version.
 
 ## Verification
 
 The CI workflow starts a temporary PostgreSQL 16 service and runs integration
-tests for schema creation, metadata registration, and idempotent observation
-upserts. Tests can be skipped outside CI when
+tests for schema creation, metadata registration, idempotent numeric upserts,
+and idempotent text-document/signal upserts. Tests can be skipped outside CI when
 `HETEROSIGNAL_TEST_DATABASE_URL` is not configured.
 
 
