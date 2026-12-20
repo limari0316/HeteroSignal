@@ -53,7 +53,7 @@ def build_integrated_features(
         .pivot(index=["country", "period"], columns="indicator", values="value")
         .reset_index()
     )
-    numeric_monthly.columns.name = None
+    numeric_periodic.columns.name = None
 
     text = documents[list(DOCUMENT_COLUMNS)].copy()
     text["published_at"] = pd.to_datetime(text["published_at"], errors="raise")
