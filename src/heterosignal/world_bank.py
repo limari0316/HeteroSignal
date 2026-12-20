@@ -92,3 +92,31 @@ def download_world_bank_indicators(
     if not result.empty:
         result = result.sort_values(["country", "indicator", "date"]).reset_index(drop=True)
     return result
+
+
+def download_world_bank_countries(
+    country_codes: list[str],
+    indicator_codes: list[str],
+    start_year: int,
+    end_year: int,
+    *,
+    timeout: int = 30,
+) -> pd.DataFrame:
+    """Download and combine the same annual indicators for several ISO3 countries."""
+    if not country_codes:
+        raise ValueError("country_codes must contain at least one ISO3 code")
+    normalised = [code.upper() for code in country_codes]
+    if len(set(normalised)) != len(normalised):
+        raise ValueError("country_codes must not contain duplicates")
+    frames = [
+        download_world_bank_indicators(
+            code, indicator_codes, start_year, end_year, timeout=timeout
+        )
+        for code in normalised
+    ]
+    combined = pd.concat(frames, ignore_index=True)
+    if not combined.empty:
+        combined = combined.sort_values(
+            ["country", "indicator", "date"]
+        ).reset_index(drop=True)
+    return combined
