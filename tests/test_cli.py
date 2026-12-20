@@ -114,7 +114,7 @@ def test_cli_loads_country_and_indicator_configuration(tmp_path, monkeypatch) ->
                 "indicator": indicators[0],
                 "date": "2023-01-01",
                 "value": 2.0,
-                "unit": "%",
+                "unit": "",
                 "source": "World Bank: Indicators API",
             } for country in countries]
         )
