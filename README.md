@@ -14,6 +14,7 @@ Economic information is distributed across numerical indicators, statistical tab
 - A paginated World Bank Indicators API v2 connector with source attribution guidance (network access is not run in CI).
 - A reproducible initial CSV pipeline.
 - An interpretable rule-based NLP prototype for economic text signals (not a trained model), with whole-phrase matching.
+- Provenance-aware RSS/Atom ingestion for official central-bank communications; raw feed text is processed in memory and excluded from committed signal extracts.
 - Country-month integration of numeric indicators and text-derived signals, with explicit full-outer-join coverage.
 - Naive and moving-average forecasting baselines, expanding-window rolling-origin evaluation, and MAE/RMSE helpers.
 - Reproducible rolling-origin benchmark outputs for all 120 real country-indicator series; see [initial results](docs/real_data_baseline_results.md).
@@ -22,7 +23,7 @@ Economic information is distributed across numerical indicators, statistical tab
 - PostgreSQL schema and example analytical SQL (database runtime integration is not yet implemented).
 - Automated tests and a GitHub Actions workflow.
 
-A command-line World Bank retrieval workflow writes a CSV extract and a UTC-stamped JSON provenance sidecar. A committed configuration defines an initial annual comparison across 20 countries and six macroeconomic indicators; an automated GitHub Actions workflow attempts retrieval and produces a coverage report. See [CLI instructions](docs/cli.md) and [implementation status](docs/implementation_status.md) for what is implemented, awaiting verification, and planned. Method details are available in [feature integration](docs/feature_integration.md), [supervised modelling](docs/modeling.md), and [World Bank data access](docs/world_bank_data.md).
+A command-line World Bank retrieval workflow writes a CSV extract and a UTC-stamped JSON provenance sidecar. A committed configuration defines an initial annual comparison across 20 countries and six macroeconomic indicators; an automated GitHub Actions workflow attempts retrieval and produces a coverage report. See [CLI instructions](docs/cli.md) and [implementation status](docs/implementation_status.md) for what is implemented, awaiting verification, and planned. Method details are available in [feature integration](docs/feature_integration.md), [supervised modelling](docs/modeling.md), [World Bank data access](docs/world_bank_data.md), and [official RSS ingestion](docs/rss_ingestion.md).
 
 ## Planned workflow
 
