@@ -79,6 +79,8 @@ licensing and retention terms permit it.
 | `method_version` | Version of the lexicon/model |
 | `extracted_at` | Extraction timestamp |
 
+The schema also supports idempotent persistence of derived RSS document metadata and category scores through `load_text_documents_and_signals`. Document URLs, publisher, timestamp, geography, language, and content hashes are retained; full article text is not stored. Signal extraction method and version are recorded for auditability.
+
 ## Country-month integration table (in-memory)
 
 The Python integration utility creates a country-month table with:
