@@ -6,6 +6,8 @@ on:
     paths:
       - "configs/official_rss_sources.json"
       - "src/heterosignal/rss_ingestion.py"
+      - "src/heterosignal/text_signals.py"
+      - "src/heterosignal/multilingual_signals.py"
       - "scripts/fetch_rss_signals.py"
       - ".github/workflows/retrieve-text-signals.yml"
   workflow_dispatch:
