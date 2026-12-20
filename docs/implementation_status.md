@@ -11,7 +11,7 @@ module is not automatically considered scientifically validated.
 - Standardisation of economic observation tables (column names, text dimensions, dates, numeric values).
 - An initial CSV pipeline connecting ingestion, profiling, and standardisation.
 - Synthetic numeric and country-tagged text samples using fictional countries.
-- A paginated World Bank Indicators API v2 client that normalises annual observations to the project schema; API responses are tested with mocked fixtures, not live calls.
+- A paginated World Bank Indicators API v2 client that normalises annual observations to the project schema; API responses are tested with mocked fixtures, not live calls.\n- A command-line retrieval workflow that writes a CSV extract and a UTC-timestamped JSON provenance sidecar.
 - PostgreSQL-compatible relational schema for sources, indicators, numeric observations, text documents, and auditable text-signal results, with monthly cross-source analytical SQL examples (no live database adapter or database execution tests yet).
 - An interpretable rule-based text signal prototype with a documented keyword lexicon, auditable matched phrases, and whole-phrase matching.
 - Country-month integration of numeric indicators and text-derived signals, including document counts and explicit source-coverage indicators.
@@ -27,12 +27,12 @@ module is not automatically considered scientifically validated.
 - The initial CSV pipeline test suite passed in GitHub Actions.
 - Whole-phrase NLP matching was added after CI exposed a substring collision: the word "disinflation" was also being counted as "inflation".
 - The country-month integration and supervised modelling modules have been committed with dedicated tests.
-- The latest expanded test suite is being checked in GitHub Actions. See the repository Actions page for the current run result.
+- The latest expanded test suite passed in GitHub Actions before the command-line retrieval workflow was added; the new CLI tests are now being checked by the next run. See the repository Actions page for the current run result.
 - The Random Forest tests use generated data to verify implementation behaviour only. They do not establish economic predictive performance.
 
 ## Planned
 
-- Run and validate the World Bank connector against selected indicators, review indicator-level metadata and third-party restrictions, and record retrieval dates and provenance.
+- Run and validate the World Bank connector against selected indicators, review indicator-level metadata and third-party restrictions, and inspect the generated retrieval provenance.
 - Add source-specific validation, frequency reconciliation, and publication-delay metadata.
 - Implement database loading and integration tests against PostgreSQL.
 - Add licensed text ingestion, entity resolution, topic extraction, and multilingual NLP evaluation.
