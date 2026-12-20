@@ -11,7 +11,8 @@ values are often dated 1 January, but that date does not make them monthly data.
 ## Input contracts
 
 - Numeric observations: `country`, `indicator`, `date`, `value`.
-- Text documents: `country`, `published_at`, `document_id`, `text`.
+- Raw text documents: `country`, `published_at`, `document_id`, `text`.
+- Alternatively, precomputed signal records may provide `country`, `published_at`, `document_id`, and all three score columns (`inflation_pressure`, `labour_weakness`, `economic_slowdown`). This mode supports derived RSS extracts without requiring raw article text to be stored.
 
 Both sources are reduced to a matching country-period grain before joining.
 Numeric observations are averaged within country, period, and indicator. Text
