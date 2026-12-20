@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import os
 
 import pandas as pd
@@ -22,6 +23,11 @@ def _sample_documents() -> pd.DataFrame:
                 "source_url": "https://example.org/release/1",
                 "language": "en",
                 "matched_terms": '["price pressures"]',
+                "matched_terms_by_category": {
+                    "inflation_pressure": ["price pressures"],
+                    "labour_weakness": [],
+                    "economic_slowdown": [],
+                },
                 "inflation_pressure": 1,
                 "labour_weakness": 0,
                 "economic_slowdown": 0,
@@ -34,6 +40,11 @@ def _sample_documents() -> pd.DataFrame:
                 "source_url": "https://example.org/release/2",
                 "language": "en",
                 "matched_terms": "[]",
+                "matched_terms_by_category": {
+                    "inflation_pressure": [],
+                    "labour_weakness": [],
+                    "economic_slowdown": ["economic slowdown"],
+                },
                 "inflation_pressure": 0,
                 "labour_weakness": 0,
                 "economic_slowdown": 1,
@@ -98,6 +109,16 @@ def test_postgres_text_loader_is_idempotent_and_does_not_store_raw_text():
                     """
                 )
             ).scalar_one()
+            stored_terms = connection.execute(
+                text(
+                    """
+                    SELECT s.matched_terms::text FROM text_signal_results AS s
+                    JOIN text_documents AS d ON d.document_id = s.document_id
+                    WHERE d.external_document_key = 'doc-001'
+                      AND s.signal_category = 'inflation_pressure'
+                    """
+                )
+            ).scalar_one()
             columns = connection.execute(
                 text(
                     """
@@ -109,6 +130,7 @@ def test_postgres_text_loader_is_idempotent_and_does_not_store_raw_text():
         assert docs == 2
         assert signals == 6
         assert float(updated_score) == pytest.approx(0.5)
+        assert json.loads(stored_terms) == ["price pressures"]
         assert "raw_text" not in columns
     finally:
         engine.dispose()
