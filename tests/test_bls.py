@@ -85,3 +85,44 @@ def test_download_bls_monthly_indicators_rejects_failed_api_response(monkeypatch
     )
     with pytest.raises(ValueError, match="invalid series"):
         bls.download_bls_monthly_indicators(SERIES, 2024, 2026)
+
+def test_fetch_configured_bls_writes_csv_and_provenance(tmp_path, monkeypatch) -> None:
+    import pandas as pd
+    from scripts import fetch_bls_monthly
+
+    config_path = tmp_path / "bls.json"
+    config_path.write_text(
+        json.dumps({
+            "dataset_name": "test_bls",
+            "start_year": 2024,
+            "end_year": 2026,
+            "series": SERIES,
+        }),
+        encoding="utf-8",
+    )
+    frame = pd.DataFrame([{
+        "country": "USA",
+        "indicator": "cpi_u_sa",
+        "date": "2026-01-01",
+        "value": 325.1,
+        "unit": "index",
+        "source": bls.BLS_SOURCE,
+        "source_series_id": "CUSR0000SA0",
+        "series_name": "CPI",
+        "frequency": "monthly",
+        "status": "observed",
+        "footnotes": "",
+    }])
+    monkeypatch.setattr(
+        fetch_bls_monthly,
+        "download_bls_monthly_indicators",
+        lambda series, start_year, end_year: frame,
+    )
+    output = tmp_path / "observations.csv"
+    metadata = fetch_bls_monthly.fetch_configured_bls(config_path, output)
+
+    assert output.exists()
+    assert output.with_suffix(".metadata.json").exists()
+    assert metadata["row_count"] == 1
+    assert metadata["first_observation"] == "2026-01-01"
+
