@@ -42,6 +42,8 @@ A command-line World Bank retrieval workflow writes a CSV extract and a UTC-stam
 
 Planned components will be described as completed only after they have been implemented and tested.
 
+Development setup, test commands, and data-handling rules are in [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Run the demonstration
 
 Run the integrated feature example from the repository root:
