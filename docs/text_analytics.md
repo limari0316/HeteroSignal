@@ -54,3 +54,13 @@ demonstrates source alignment, not predictive or causal value.
 4. Compare the lexicon baseline with suitable trained NLP models.
 5. Check whether text signals add out-of-sample predictive value beyond
    quantitative indicators.
+
+
+## Human-reviewed evaluation
+
+A blank annotation template and explicit labelling protocol are available in
+[data/annotations](../data/annotations/annotation_template.csv) and
+[the annotation protocol](text_signal_annotation_protocol.md). The evaluator
+reports per-category precision, recall, and F1 against binary human labels.
+No labelled research corpus is currently committed, so the baseline's
+real-world accuracy remains unknown.
