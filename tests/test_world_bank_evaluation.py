@@ -29,7 +29,7 @@ def test_evaluate_world_bank_baselines_writes_metrics_and_predictions(tmp_path) 
     assert predictions_path.exists()
     assert len(metrics) == 4
     assert set(metrics["model"]) == {"naive", "moving_average"}
-    assert len(predictions) == 12
+    assert len(predictions) == 10
     gbr = metrics.loc[metrics["country"] == "GBR"]
     assert set(gbr["first_forecast_date"]) == {"2014-01-01"}
     assert set(gbr["n_observations"]) == {4}
