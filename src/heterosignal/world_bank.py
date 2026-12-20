@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import json
 import re
+from time import sleep
+from urllib.error import URLError
 from urllib.parse import quote, urlencode
 from urllib.request import urlopen
 
@@ -23,7 +25,7 @@ def download_world_bank_indicators(
     start_year: int,
     end_year: int,
     *,
-    timeout: int = 30,
+    timeout: int = 60,
 ) -> pd.DataFrame:
     """Download annual observations for one ISO3 country and indicators.
 
@@ -57,8 +59,15 @@ def download_world_bank_indicators(
             }
         )
         url = f"{API_ROOT}/country/{country}/indicator/{indicators}?{query}"
-        with urlopen(url, timeout=timeout) as response:
-            payload = json.loads(response.read().decode("utf-8"))
+        for attempt in range(3):
+            try:
+                with urlopen(url, timeout=timeout) as response:
+                    payload = json.loads(response.read().decode("utf-8"))
+                break
+            except (TimeoutError, URLError):
+                if attempt == 2:
+                    raise
+                sleep(attempt + 1)
 
         if (
             not isinstance(payload, list)
