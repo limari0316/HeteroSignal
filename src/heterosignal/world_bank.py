@@ -10,7 +10,7 @@ import json
 import re
 from time import sleep
 from urllib.error import URLError
-from urllib.parse import quote, urlencode
+from urllib.parse import quote
 from urllib.request import urlopen
 
 import pandas as pd
@@ -50,13 +50,11 @@ def download_world_bank_indicators(
     total_pages = 1
 
     while page <= total_pages:
-        query = urlencode(
-            {
-                "date": f"{start_year}:{end_year}",
-                "format": "json",
-                "per_page": 20000,
-                "page": page,
-            }
+        # Keep the World Bank's documented date-range colon literal.
+        # Some API gateways reject the percent-encoded form (%3A).
+        query = (
+            f"date={start_year}:{end_year}&format=json"
+            f"&per_page=20000&page={page}"
         )
         url = f"{API_ROOT}/country/{country}/indicator/{indicators}?{query}"
         for attempt in range(3):
