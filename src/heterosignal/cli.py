@@ -18,8 +18,11 @@ def fetch_world_bank(
     start_year: int,
     end_year: int,
     output: str | Path,
+    indicator_units: dict[str, str] | None = None,
+    indicator_metadata: list[dict[str, str]] | None = None,
 ) -> Path:
     """Download a documented World Bank extract and write CSV plus metadata."""
+
     destination = Path(output)
     if destination.suffix.lower() != ".csv":
         raise ValueError("output path must have a .csv extension")
@@ -36,6 +39,11 @@ def fetch_world_bank(
         observations = download_world_bank_countries(
             selected_countries, indicators, start_year, end_year
         )
+    if indicator_units:
+        missing_unit = observations["unit"].fillna("").astype(str).str.strip().eq("")
+        observations.loc[missing_unit, "unit"] = (
+            observations.loc[missing_unit, "indicator"].map(indicator_units).fillna("")
+        )
     observations.to_csv(destination, index=False)
 
     metadata = {
@@ -45,6 +53,7 @@ def fetch_world_bank(
         "world_bank_source_id": 2,
         "country_codes": selected_countries,
         "indicator_codes": indicators,
+        "indicator_metadata": indicator_metadata or [],
         "start_year": start_year,
         "end_year": end_year,
         "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -100,6 +109,12 @@ def main() -> None:
             configuration = json.loads(Path(args.config).read_text(encoding="utf-8"))
             countries = configuration["country_codes_iso3"]
             indicators = [item["code"] for item in configuration["indicators"]]
+            indicator_units = {
+                item["code"]: item["unit"]
+                for item in configuration["indicators"]
+                if item.get("unit")
+            }
+            indicator_metadata = configuration["indicators"]
             start_year = int(configuration["start_year"])
             end_year = int(configuration["end_year"])
         else:
@@ -110,6 +125,8 @@ def main() -> None:
                 )
             countries = [code.strip() for code in args.countries.split(",") if code.strip()]
             indicators = [code.strip() for code in args.indicators.split(",") if code.strip()]
+            indicator_units = {}
+            indicator_metadata = []
             start_year = args.start_year
             end_year = args.end_year
 
@@ -119,6 +136,8 @@ def main() -> None:
             start_year=start_year,
             end_year=end_year,
             output=args.output,
+            indicator_units=indicator_units,
+            indicator_metadata=indicator_metadata,
         )
         print(f"Saved World Bank observations to {output}")
         print(f"Saved retrieval metadata to {output.with_suffix('.metadata.json')}")
