@@ -4,7 +4,11 @@ import json
 
 import pytest
 
-from heterosignal.integrity import build_integrity_manifest, write_integrity_manifest
+from heterosignal.integrity import (
+    build_integrity_manifest,
+    verify_integrity_manifest,
+    write_integrity_manifest,
+)
 
 
 def test_manifest_records_sha256_size_and_sorted_paths(tmp_path):
@@ -61,3 +65,43 @@ def test_manifest_writer_creates_parent_and_valid_json(tmp_path):
 
     assert output.is_file()
     assert json.loads(output.read_text(encoding="utf-8")) == manifest
+
+
+
+def test_integrity_verifier_accepts_unchanged_files(tmp_path):
+    (tmp_path / "data.csv").write_bytes(b"stable data")
+    manifest = build_integrity_manifest(tmp_path, ["data.csv"])
+    write_integrity_manifest(manifest, tmp_path / "integrity.json")
+
+    result = verify_integrity_manifest(tmp_path, "integrity.json")
+
+    assert result == {
+        "valid": True,
+        "checked_files": 1,
+        "issue_count": 0,
+        "issues": [],
+    }
+
+
+def test_integrity_verifier_reports_modified_file(tmp_path):
+    (tmp_path / "data.csv").write_bytes(b"original")
+    manifest = build_integrity_manifest(tmp_path, ["data.csv"])
+    write_integrity_manifest(manifest, tmp_path / "integrity.json")
+    (tmp_path / "data.csv").write_bytes(b"changed")
+
+    result = verify_integrity_manifest(tmp_path, "integrity.json")
+
+    assert result["valid"] is False
+    assert result["issues"] == [
+        {"path": "data.csv", "issue": "size mismatch"}
+    ]
+
+
+def test_integrity_verifier_rejects_manifest_path_outside_root(tmp_path):
+    outside = tmp_path.parent / "outside-manifest.json"
+    outside.write_text(
+        json.dumps({"algorithm": "sha256", "file_count": 0, "files": []}),
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="inside root"):
+        verify_integrity_manifest(tmp_path, outside)
