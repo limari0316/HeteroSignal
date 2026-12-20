@@ -1,5 +1,8 @@
-"""Streamlit interface for exploring the synthetic HeteroSignal prototype."""
+"""Streamlit dashboard for official and synthetic HeteroSignal datasets."""
 
+from __future__ import annotations
+
+import json
 from pathlib import Path
 
 import pandas as pd
@@ -9,6 +12,27 @@ from heterosignal.feature_integration import build_integrated_features
 
 
 ROOT = Path(__file__).resolve().parent
+PROCESSED = ROOT / "data" / "processed"
+
+
+@st.cache_data
+def load_official_data() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    observations = pd.read_csv(PROCESSED / "international_indicators.csv")
+    documents = pd.read_csv(PROCESSED / "official_economic_text_signals.csv")
+    coverage = pd.read_csv(PROCESSED / "coverage_report.csv")
+    model_metrics = pd.read_csv(PROCESSED / "ml_gdp_growth_metrics.csv")
+    integrated = build_integrated_features(
+        observations, documents, frequency="annual"
+    )
+    return observations, documents, coverage, model_metrics, integrated
+
+
+@st.cache_data
+def load_indicator_names() -> dict[str, str]:
+    config = json.loads(
+        (ROOT / "configs" / "international_comparison.json").read_text(encoding="utf-8")
+    )
+    return {item["code"]: item["name"] for item in config["indicators"]}
 
 
 @st.cache_data
@@ -22,53 +46,156 @@ st.set_page_config(page_title="HeteroSignal", page_icon="📊", layout="wide")
 st.title("HeteroSignal")
 st.caption("Heterogeneous economic data integration and experimental early-warning signals")
 
-st.warning(
-    "Demonstration mode: all bundled observations and news documents are synthetic. "
-    "This dashboard does not display real economic conditions or validated forecasts."
-)
+mode = st.sidebar.radio("Dataset", ["Official data", "Synthetic demonstration"])
 
-features = load_demo_features()
-countries = sorted(features["country"].dropna().unique())
-selected_country = st.selectbox("Country", countries)
-country_data = features.loc[features["country"] == selected_country].copy()
+if mode == "Official data":
+    observations, documents, coverage, model_metrics, integrated = load_official_data()
+    indicator_names = load_indicator_names()
 
-first, second, third = st.columns(3)
-first.metric("Country-month records", len(country_data))
-second.metric("Text documents", int(country_data["document_count"].fillna(0).sum()))
-third.metric(
-    "Periods with both sources",
-    int((country_data["source_coverage"] == "both").sum()),
-)
+    st.info(
+        "Official-data view: annual World Bank WDI observations cover 2000–2023. "
+        "Official central-bank RSS signals are recent 2026 communications. "
+        "These time windows do not overlap, so the integrated table preserves "
+        "their unmatched source coverage rather than implying a contemporaneous relationship."
+    )
 
-st.subheader("Quantitative indicators")
-indicator_columns = [
-    column
-    for column in ("inflation_rate", "unemployment_rate")
-    if column in country_data.columns and country_data[column].notna().any()
-]
-if indicator_columns:
-    st.line_chart(country_data.set_index("period")[indicator_columns])
+    geographies = sorted(
+        set(observations["country"].dropna().astype(str))
+        | set(documents["country"].dropna().astype(str))
+    )
+    selected_geography = st.selectbox("Geography", geographies)
+    selected_indicator = st.selectbox(
+        "Economic indicator",
+        sorted(observations["indicator"].unique()),
+        format_func=lambda code: f"{indicator_names.get(code, code)} ({code})",
+    )
+
+    geo_observations = observations.loc[
+        (observations["country"] == selected_geography)
+        & (observations["indicator"] == selected_indicator)
+    ].copy()
+    geo_documents = documents.loc[
+        documents["country"] == selected_geography
+    ].copy()
+    geo_coverage = coverage.loc[
+        (coverage["country"] == selected_geography)
+        & (coverage["indicator"] == selected_indicator)
+    ].copy()
+    geo_integrated = integrated.loc[
+        integrated["country"] == selected_geography
+    ].copy()
+
+    first, second, third, fourth = st.columns(4)
+    first.metric("Numeric observations", len(geo_observations))
+    second.metric("Official feed items", len(geo_documents))
+    third.metric(
+        "Years with both sources",
+        int((geo_integrated["source_coverage"] == "both").sum()),
+    )
+    fourth.metric(
+        "WDI completeness",
+        f"{geo_coverage['completeness_pct'].mean():.1f}%"
+        if not geo_coverage.empty else "N/A",
+    )
+
+    st.subheader("World Bank economic time series")
+    if geo_observations.empty:
+        st.info("No national WDI series is available for this geography selection.")
+    else:
+        chart_data = geo_observations.sort_values("date").set_index("date")[["value"]]
+        st.line_chart(chart_data)
+        st.caption(
+            f"{indicator_names.get(selected_indicator, selected_indicator)} · "
+            f"{geo_observations['unit'].iloc[0]} · "
+            "World Development Indicators (WDI)"
+        )
+
+    st.subheader("Official central-bank text signals")
+    if geo_documents.empty:
+        st.info("No official RSS signal records are currently available for this geography.")
+    else:
+        signal_columns = [
+            "published_at",
+            "source",
+            "title",
+            "inflation_pressure",
+            "labour_weakness",
+            "economic_slowdown",
+            "matched_terms",
+            "source_url",
+        ]
+        st.dataframe(
+            geo_documents[signal_columns].sort_values("published_at", ascending=False),
+            use_container_width=True,
+            hide_index=True,
+        )
+
+    st.subheader("Data coverage")
+    if geo_coverage.empty:
+        st.info("No national coverage report exists for this geography.")
+    else:
+        st.dataframe(geo_coverage, use_container_width=True, hide_index=True)
+
+    st.subheader("GDP-growth model benchmark")
+    st.dataframe(model_metrics, use_container_width=True, hide_index=True)
+    st.caption(
+        "The Random Forest has lower MAE/RMSE than the simple baselines on one "
+        "chronological holdout, but its R² is negative. This is exploratory, "
+        "not validated forecasting performance."
+    )
+
+    st.subheader("Integrated country-period view")
+    st.dataframe(geo_integrated, use_container_width=True, hide_index=True)
+
+    st.markdown(
+        "Methods: [WDI data](docs/world_bank_data.md) · "
+        "[RSS ingestion](docs/rss_ingestion.md) · "
+        "[Feature integration](docs/feature_integration.md) · "
+        "[ML experiment](docs/real_data_ml_experiment.md)"
+    )
+
 else:
-    st.info("No numeric indicator values are available for this selection.")
+    st.warning(
+        "Synthetic demonstration mode: the bundled observations and news documents "
+        "use fictional countries and do not describe real economic conditions."
+    )
+    features = load_demo_features()
+    countries = sorted(features["country"].dropna().unique())
+    selected_country = st.selectbox("Country", countries)
+    country_data = features.loc[features["country"] == selected_country].copy()
 
-st.subheader("Text-derived economic signals")
-signal_columns = [
-    column
-    for column in ("inflation_pressure", "labour_weakness", "economic_slowdown")
-    if column in country_data.columns
-]
-if signal_columns:
-    st.bar_chart(country_data.set_index("period")[signal_columns])
+    first, second, third = st.columns(3)
+    first.metric("Country-month records", len(country_data))
+    second.metric("Text documents", int(country_data["document_count"].fillna(0).sum()))
+    third.metric(
+        "Periods with both sources",
+        int((country_data["source_coverage"] == "both").sum()),
+    )
 
-st.subheader("Integrated country-month dataset")
-st.dataframe(country_data, use_container_width=True, hide_index=True)
+    st.subheader("Quantitative indicators")
+    indicator_columns = [
+        column
+        for column in ("inflation_rate", "unemployment_rate")
+        if column in country_data.columns and country_data[column].notna().any()
+    ]
+    if indicator_columns:
+        st.line_chart(country_data.set_index("period")[indicator_columns])
+    else:
+        st.info("No numeric indicator values are available for this selection.")
+
+    st.subheader("Text-derived economic signals")
+    signal_columns = [
+        column
+        for column in ("inflation_pressure", "labour_weakness", "economic_slowdown")
+        if column in country_data.columns
+    ]
+    if signal_columns:
+        st.bar_chart(country_data.set_index("period")[signal_columns])
+
+    st.subheader("Integrated synthetic dataset")
+    st.dataframe(country_data, use_container_width=True, hide_index=True)
 
 st.caption(
-    "Signal values are transparent keyword counts aggregated as monthly means. "
-    "They are not sentiment probabilities, causal effects, or forecasts."
-)
-st.markdown(
-    "Methodology: [Feature integration](docs/feature_integration.md) · "
-    "[Text analytics](docs/text_analytics.md) · "
-    "[Implementation status](docs/implementation_status.md)"
+    "Signal values are transparent keyword matches, not sentiment probabilities, "
+    "causal effects, or validated forecasts."
 )
