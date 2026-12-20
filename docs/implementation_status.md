@@ -27,7 +27,7 @@ module is not automatically considered scientifically validated.
 - The initial CSV pipeline test suite passed in GitHub Actions.
 - Whole-phrase NLP matching was added after CI exposed a substring collision: the word "disinflation" was also being counted as "inflation".
 - The country-month integration and supervised modelling modules have been committed with dedicated tests.
-- The latest expanded test suite passed in GitHub Actions before the command-line retrieval workflow was added; the multi-country CLI extension and latest syntax correction are being checked by GitHub Actions. See the repository Actions page for the current run result.
+- The latest expanded test suite passed in GitHub Actions before the command-line retrieval workflow was added; the multi-country CLI extension, JSON-config loading, and latest syntax correction passed the compile and test steps in GitHub Actions. A live 20-country API extraction has not yet been run. See the repository Actions page for the current run result.
 - The Random Forest tests use generated data to verify implementation behaviour only. They do not establish economic predictive performance.
 
 ## Planned
