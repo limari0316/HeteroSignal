@@ -32,6 +32,8 @@ module is not automatically considered scientifically validated.
 - An optional Streamlit dashboard for exploring official WDI data, recent central-bank RSS signals, model metrics, and a separate synthetic demonstration mode.
 - GitHub Actions workflow configured to run pytest on pushes and pull requests.
 
+- SHA-256 integrity manifest utility and tests for processed-data file digests, path safety, and JSON output.
+
 ## Verification status
 
 - The initial CSV pipeline test suite passed in GitHub Actions.
