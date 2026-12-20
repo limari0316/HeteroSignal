@@ -15,7 +15,7 @@ Economic information is distributed across numerical indicators, statistical tab
 - A reproducible initial CSV pipeline.
 - An interpretable rule-based NLP prototype for economic text signals (not a trained model), with whole-phrase matching.
 - Provenance-aware RSS/Atom ingestion for official central-bank communications; the first live run retrieved 46 items from four publishers. Raw feed text is processed in memory and excluded from committed signal extracts.
-- An official BLS monthly U.S. macro panel (CPI, unemployment, nonfarm payrolls) designed to overlap with Federal Reserve RSS signals; see [BLS data and integration](docs/bls_data.md).
+- An official BLS monthly U.S. macro panel (CPI, unemployment, nonfarm payrolls) integrated with central-bank RSS signals; the first run produced one matched month. See [BLS data](docs/bls_data.md) and [integration results](docs/real_data_monthly_integration.md).
 - Country-period integration of numeric indicators and precomputed text-derived signals, with explicit full-outer-join coverage.
 - Naive and moving-average forecasting baselines, expanding-window rolling-origin evaluation, and MAE/RMSE helpers.
 - Reproducible rolling-origin benchmark outputs for all 120 real country-indicator series; see [initial results](docs/real_data_baseline_results.md).
@@ -83,7 +83,7 @@ Large raw datasets and restricted files will not be committed unless their licen
 
 ## Current status
 
-**Stage: integrated prototype with real numeric and text-source ingestion.** The repository contains 2,878 WDI observations for 20 countries and six indicators (2000–2023), 46 recent RSS signal records from four central-bank publishers, 120 country-indicator rolling-origin evaluations, and a real-data GDP-growth Random Forest benchmark. A PostgreSQL loader and dashboard are included; the model remains exploratory (negative R² on its first holdout), and the real text and numeric feeds do not yet overlap in time. Synthetic files under `data/sample/` remain demonstration fixtures. Automated test status is tracked in [GitHub Actions](https://github.com/limari0316/HeteroSignal/actions).
+**Stage: integrated prototype with real numeric and text-source ingestion.** The repository contains 2,878 WDI observations for 20 countries and six indicators (2000–2023), 46 recent RSS signal records from four central-bank publishers, 120 country-indicator rolling-origin evaluations, and a real-data GDP-growth Random Forest benchmark. A PostgreSQL loader and dashboard are included; the model remains exploratory (negative R² on its first holdout). The monthly BLS and RSS sources currently overlap for one month only, which is not enough for time-series inference. Synthetic files under `data/sample/` remain demonstration fixtures. Automated test status is tracked in [GitHub Actions](https://github.com/limari0316/HeteroSignal/actions).
 
 ## Research and learning objectives
 
