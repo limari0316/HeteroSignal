@@ -1,0 +1,7 @@
+country,indicator,date,value,unit,source
+Alandia,inflation_rate,2024-01-01,3.2,percent,synthetic_demo
+Alandia,inflation_rate,2024-02-01,3.4,percent,synthetic_demo
+Alandia,unemployment_rate,2024-01-01,5.1,percent,synthetic_demo
+Borealia,inflation_rate,2024-01-01,2.7,percent,synthetic_demo
+Borealia,inflation_rate,2024-02-01,2.9,percent,synthetic_demo
+Borealia,unemployment_rate,2024-01-01,6.3,percent,synthetic_demo
