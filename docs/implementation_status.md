@@ -12,7 +12,7 @@ module is not automatically considered scientifically validated.
 - An initial CSV pipeline connecting ingestion, profiling, and standardisation.
 - Synthetic numeric and country-tagged text samples using fictional countries.
 - A paginated World Bank Indicators API v2 client that normalises annual observations to the project schema; API responses are tested with mocked fixtures, not live calls.
-- Initial PostgreSQL-compatible relational schema and example analytical SQL (no live database adapter yet).
+- PostgreSQL-compatible relational schema for sources, indicators, numeric observations, text documents, and auditable text-signal results, with monthly cross-source analytical SQL examples (no live database adapter or database execution tests yet).
 - An interpretable rule-based text signal prototype with a documented keyword lexicon, auditable matched phrases, and whole-phrase matching.
 - Country-month integration of numeric indicators and text-derived signals, including document counts and explicit source-coverage indicators.
 - Naive and moving-average forecasting baselines with MAE/RMSE evaluation helpers.
