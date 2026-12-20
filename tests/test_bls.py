@@ -36,6 +36,7 @@ def test_download_bls_monthly_indicators_parses_months_and_footnotes(monkeypatch
                         {"year": "2026", "period": "M01", "value": "325.1", "footnotes": [{}]},
                         {"year": "2026", "period": "M13", "value": "324.0", "footnotes": [{}]},
                         {"year": "2026", "period": "M02", "value": ".", "footnotes": [{}]},
+                        {"year": "2026", "period": "M03", "value": "-", "footnotes": [{}]},
                     ],
                 },
                 {
