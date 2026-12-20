@@ -157,7 +157,10 @@ def run_world_bank_ml_experiment(
         "source_file": input_path.name,
         "target_indicator": GDP_GROWTH,
         "feature_indicators": INDICATORS,
-        "feature_lags": [1, 2, 3],
+        "feature_lag_design": {
+            "all_indicators": [1],
+            "gdp_growth_additional_lags": [2, 3],
+        },
         "country_encoding": "one-hot",
         "test_fraction": test_fraction,
         "n_estimators": n_estimators,
