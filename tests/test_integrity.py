@@ -105,3 +105,18 @@ def test_integrity_verifier_rejects_manifest_path_outside_root(tmp_path):
     )
     with pytest.raises(ValueError, match="inside root"):
         verify_integrity_manifest(tmp_path, outside)
+
+
+
+def test_integrity_verifier_detects_same_size_byte_changes(tmp_path):
+    (tmp_path / "data.csv").write_bytes(b"abcdef")
+    manifest = build_integrity_manifest(tmp_path, ["data.csv"])
+    write_integrity_manifest(manifest, tmp_path / "integrity.json")
+    (tmp_path / "data.csv").write_bytes(b"abcdeg")
+
+    result = verify_integrity_manifest(tmp_path, "integrity.json")
+
+    assert result["valid"] is False
+    assert result["issues"] == [
+        {"path": "data.csv", "issue": "sha256 mismatch"}
+    ]
