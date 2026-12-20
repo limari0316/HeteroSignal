@@ -231,8 +231,20 @@ def load_text_documents_and_signals(
     source_ids: dict[str, int] = {}
     document_count = 0
     signal_count = 0
+    schema_path = Path(__file__).resolve().parents[2] / "sql" / "schema.sql"
+    schema_sql = schema_path.read_text(encoding="utf-8")
+    schema_sql = "\n".join(
+        line for line in schema_sql.splitlines()
+        if not line.lstrip().startswith("--")
+    )
+
     try:
         with engine.begin() as connection:
+            for statement in schema_sql.split(";"):
+                sql_statement = statement.strip()
+                if sql_statement:
+                    connection.exec_driver_sql(sql_statement)
+
             for publisher in sorted(frame["source"].astype(str).unique()):
                 source_id = connection.execute(
                     text("SELECT source_id FROM data_sources WHERE source_name = :name LIMIT 1"),
