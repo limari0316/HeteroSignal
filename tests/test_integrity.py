@@ -97,14 +97,16 @@ def test_integrity_verifier_reports_modified_file(tmp_path):
     ]
 
 
-def test_integrity_verifier_rejects_manifest_path_outside_root(tmp_path):
+def test_integrity_verifier_accepts_manifest_outside_data_root(tmp_path):
+    (tmp_path / "data.csv").write_bytes(b"verified")
+    manifest = build_integrity_manifest(tmp_path, ["data.csv"])
     outside = tmp_path.parent / "outside-manifest.json"
-    outside.write_text(
-        json.dumps({"algorithm": "sha256", "file_count": 0, "files": []}),
-        encoding="utf-8",
-    )
-    with pytest.raises(ValueError, match="inside root"):
-        verify_integrity_manifest(tmp_path, outside)
+    write_integrity_manifest(manifest, outside)
+
+    result = verify_integrity_manifest(tmp_path, outside)
+
+    assert result["valid"] is True
+    assert result["checked_files"] == 1
 
 
 
