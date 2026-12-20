@@ -45,7 +45,7 @@ CREATE INDEX IF NOT EXISTS idx_observations_geography_date
 
 
 -- Unstructured source documents and auditable text-derived signal outputs.
--- Store source references and hashes; retain full text only when permitted.
+-- Store source references and hashes, and retain full text only when permitted.
 
 CREATE TABLE IF NOT EXISTS text_documents (
     document_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
