@@ -1,0 +1,68 @@
+{
+  "dataset_name": "heterosignal_international_comparison",
+  "description": "Initial 20-country annual comparison sample for economic indicators.",
+  "geographic_level": "national",
+  "country_codes_iso3": [
+    "GBR",
+    "ITA",
+    "ESP",
+    "BEL",
+    "AUT",
+    "FRA",
+    "USA",
+    "AUS",
+    "RUS",
+    "LUX",
+    "DEU",
+    "NLD",
+    "SWE",
+    "CHE",
+    "CAN",
+    "JPN",
+    "KOR",
+    "IND",
+    "BRA",
+    "SGP"
+  ],
+  "start_year": 2000,
+  "end_year": 2023,
+  "frequency": "annual",
+  "indicators": [
+    {
+      "code": "NY.GDP.MKTP.KD.ZG",
+      "name": "GDP growth (annual %)",
+      "role": "real economic growth"
+    },
+    {
+      "code": "FP.CPI.TOTL.ZG",
+      "name": "Inflation, consumer prices (annual %)",
+      "role": "price stability"
+    },
+    {
+      "code": "SL.UEM.TOTL.ZS",
+      "name": "Unemployment, total (% of total labour force)",
+      "role": "labour market"
+    },
+    {
+      "code": "SP.POP.TOTL",
+      "name": "Population, total",
+      "role": "country scale and demographic context"
+    },
+    {
+      "code": "NE.TRD.GNFS.ZS",
+      "name": "Trade (% of GDP)",
+      "role": "external economic openness"
+    },
+    {
+      "code": "BX.KLT.DINV.WD.GD.ZS",
+      "name": "Foreign direct investment, net inflows (% of GDP)",
+      "role": "investment and international capital"
+    }
+  ],
+  "notes": [
+    "This is a national-level comparison. Brussels-Capital is not represented by Belgium's national observations.",
+    "Indicator coverage and definitions can vary by country and year; missing observations must remain missing unless a documented method justifies treatment.",
+    "Review World Bank indicator metadata, source notes, units, and applicable licence or third-party restrictions before research use.",
+    "The configuration describes intended retrieval; it is not evidence that the data have already been downloaded or validated."
+  ]
+}
