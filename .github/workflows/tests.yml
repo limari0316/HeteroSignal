@@ -46,4 +46,6 @@ jobs:
         run: python -m pytest
       - name: Build processed-data integrity manifest
         run: python scripts/build_integrity_manifest.py --output /tmp/heterosignal-integrity-manifest.json
+      - name: Verify processed-data integrity manifest
+        run: python scripts/verify_integrity_manifest.py --manifest /tmp/heterosignal-integrity-manifest.json
       # Linting will be added after the initial ruleset is calibrated.
