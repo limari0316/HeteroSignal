@@ -90,3 +90,44 @@ def test_fetch_world_bank_supports_multiple_countries(tmp_path, monkeypatch) -> 
     metadata = json.loads(output.with_suffix(".metadata.json").read_text())
     assert metadata["country_codes"] == countries
     assert len(pd.read_csv(output)) == len(countries)
+
+
+def test_cli_loads_country_and_indicator_configuration(tmp_path, monkeypatch) -> None:
+    config = {
+        "country_codes_iso3": ["GBR", "SGP"],
+        "indicators": [{"code": "NY.GDP.MKTP.KD.ZG"}],
+        "start_year": 2000,
+        "end_year": 2023,
+    }
+    config_path = tmp_path / "comparison.json"
+    config_path.write_text(json.dumps(config), encoding="utf-8")
+    output = tmp_path / "comparison.csv"
+    requested = {}
+
+    def fake_download(countries, indicators, start_year, end_year):
+        requested["values"] = (countries, indicators, start_year, end_year)
+        return pd.DataFrame(
+            [{
+                "country": country,
+                "indicator": indicators[0],
+                "date": "2023-01-01",
+                "value": 2.0,
+                "unit": "%",
+                "source": "World Bank: Indicators API",
+            } for country in countries]
+        )
+
+    monkeypatch.setattr(cli, "download_world_bank_countries", fake_download)
+    monkeypatch.setattr(
+        "sys.argv",
+        ["heterosignal", "fetch-world-bank", "--config", str(config_path),
+         "--output", str(output)],
+    )
+
+    cli.main()
+
+    assert requested["values"] == (
+        ["GBR", "SGP"], ["NY.GDP.MKTP.KD.ZG"], 2000, 2023
+    )
+    metadata = json.loads(output.with_suffix(".metadata.json").read_text())
+    assert metadata["country_codes"] == ["GBR", "SGP"]
