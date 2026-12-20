@@ -14,7 +14,7 @@ module is not automatically considered scientifically validated.
 - A command-line retrieval workflow that writes a multi-country CSV extract and a UTC-timestamped JSON provenance sidecar.
 - An automated GitHub Actions workflow for retrieving the configured World Bank comparison sample and committing the extract, provenance, and coverage report.
 - A real-data coverage validator that reports missing country-years without imputing them and checks duplicate keys and configured dimensions.
-- An expanding-window evaluation script that benchmarks naive and moving-average forecasts separately for each real country-indicator series, retaining out-of-sample predictions and MAE/RMSE.
+- An expanding-window evaluation script that benchmarks naive and moving-average forecasts separately for each real country-indicator series, retaining out-of-sample predictions and MAE/RMSE; first results are documented in `docs/real_data_baseline_results.md`.
 - PostgreSQL-compatible relational schema for sources, indicators, numeric observations, text documents, and auditable text-signal results, with monthly cross-source analytical SQL examples. No live database adapter or database execution tests yet.
 - An interpretable rule-based text signal prototype with a documented keyword lexicon, auditable matched phrases, and whole-phrase matching.
 - Country-period integration of numeric indicators and text-derived signals, including document counts and explicit source-coverage indicators.
@@ -37,7 +37,7 @@ module is not automatically considered scientifically validated.
 ## Planned
 
 - Review indicator-level source notes, definitions, and applicable licensing or third-party restrictions before substantive analysis; extend metadata with source-specific publication and revision details.
-- Run and interpret the real-data rolling-origin baseline experiment; assess results by indicator and country without comparing metrics across incompatible units.
+- Extend baseline evaluation to additional forecast horizons, publication-delay-aware features, and uncertainty estimates; compare results only within compatible series.
 - Add source-specific validation, frequency reconciliation, and publication-delay metadata.
 - Implement database loading and integration tests against PostgreSQL.
 - Add licensed text ingestion, entity resolution, topic extraction, and multilingual NLP evaluation.
