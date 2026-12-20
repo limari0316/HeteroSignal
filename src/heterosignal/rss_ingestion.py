@@ -17,7 +17,7 @@ from urllib.request import Request, urlopen
 
 import pandas as pd
 
-from heterosignal.text_signals import extract_text_signals
+from heterosignal.multilingual_signals import extract_multilingual_text_signals
 
 DOCUMENT_COLUMNS = [
     "document_id",
@@ -211,6 +211,11 @@ def build_rss_signal_extract(
             ]
         )
 
-    signals = extract_text_signals(documents, text_column="text", id_column="document_id")
+    signals = extract_multilingual_text_signals(
+        documents,
+        text_column="text",
+        id_column="document_id",
+        language_column="language",
+    )
     provenance = documents.drop(columns=["text"]).copy()
     return provenance.merge(signals, on="document_id", how="inner", validate="one_to_one")
