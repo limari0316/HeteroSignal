@@ -67,3 +67,18 @@ def test_build_integrated_features_requires_geographic_keys() -> None:
 
     with pytest.raises(ValueError, match="Documents missing columns"):
         build_integrated_features(observations, documents)
+
+
+def test_synthetic_sample_files_can_be_integrated() -> None:
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    observations = pd.read_csv(root / "data/sample/economic_indicators.csv")
+    documents = pd.read_csv(root / "data/sample/economic_news_aligned_sample.csv")
+
+    result = build_integrated_features(observations, documents)
+
+    assert not result.empty
+    assert "inflation_rate" in result.columns
+    assert "inflation_pressure" in result.columns
+    assert set(result["source_coverage"]).issubset({"both", "left_only", "right_only"})
