@@ -3,7 +3,7 @@
 The optional Streamlit application has two modes:
 
 - **Official data** (default): explores the committed World Bank WDI panel,
-  recent official central-bank RSS signal records, coverage diagnostics,
+  recent official central-bank RSS signal records (including the count of documents with non-zero rule-based signals), coverage diagnostics,
   rolling-origin baseline results, and the GDP-growth ML benchmark.
 - **Synthetic demonstration**: explores the small fictional country dataset
   used for the initial integration example.
