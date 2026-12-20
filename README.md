@@ -11,17 +11,17 @@ Economic information is distributed across numerical indicators, statistical tab
 ## Implemented components
 
 - CSV ingestion, data validation, quality profiling, and standardisation.
-- A paginated World Bank Indicators API v2 connector with source attribution guidance (network access is not run in CI).
+- A paginated World Bank Indicators API v2 connector with source attribution and provenance; live retrieval runs in GitHub Actions while unit tests use mocked API responses.
 - A reproducible initial CSV pipeline.
 - An interpretable rule-based NLP prototype for economic text signals (not a trained model), with whole-phrase matching.
 - Provenance-aware RSS/Atom ingestion for official central-bank communications; the first live run retrieved 46 items from four publishers. Raw feed text is processed in memory and excluded from committed signal extracts.
-- Country-month integration of numeric indicators and text-derived signals, with explicit full-outer-join coverage.
+- Country-period integration of numeric indicators and precomputed text-derived signals, with explicit full-outer-join coverage.
 - Naive and moving-average forecasting baselines, expanding-window rolling-origin evaluation, and MAE/RMSE helpers.
 - Reproducible rolling-origin benchmark outputs for all 120 real country-indicator series; see [initial results](docs/real_data_baseline_results.md).
-- A lagged-feature Random Forest GDP-growth experiment on the real country panel, compared against naive and moving-average baselines; see [ML experiment results](docs/real_data_ml_experiment.md).
-- An experimental Random Forest regression baseline with chronological holdout evaluation (not validated on real economic data).
+- A lagged-feature Random Forest GDP-growth benchmark on real WDI data, compared against naive and moving-average baselines; the first holdout has negative R² and is explicitly treated as exploratory. See [ML experiment results](docs/real_data_ml_experiment.md).
+
 - An optional Streamlit dashboard for exploring the synthetic integrated dataset.
-- PostgreSQL schema and example analytical SQL (database runtime integration is not yet implemented).
+- PostgreSQL schema, optional idempotent WDI loader, and analytical SQL; PostgreSQL integration tests run against a service container in CI.
 - Automated tests and a GitHub Actions workflow.
 
 A command-line World Bank retrieval workflow writes a CSV extract and a UTC-stamped JSON provenance sidecar. A committed configuration defines an initial annual comparison across 20 countries and six macroeconomic indicators; an automated GitHub Actions workflow attempts retrieval and produces a coverage report. See [CLI instructions](docs/cli.md) and [implementation status](docs/implementation_status.md) for what is implemented, awaiting verification, and planned. Method details are available in [feature integration](docs/feature_integration.md), [supervised modelling](docs/modeling.md), [World Bank data access](docs/world_bank_data.md), and [official RSS ingestion](docs/rss_ingestion.md).
@@ -32,7 +32,7 @@ A command-line World Bank retrieval workflow writes a CSV extract and a UTC-stam
 2. **Data quality and integration** — validate, clean, standardise, and reconcile heterogeneous records.
 3. **Structured storage** — organise processed data in a relational database and query it with SQL.
 4. **Text analytics** — explore NLP methods for identifying entities, topics, and potentially relevant economic signals.
-5. **Feature engineering** — combine quantitative indicators with text-derived features using country-month keys (implemented prototype).
+5. **Feature engineering** — combine quantitative indicators with text-derived features using explicit country-period keys (implemented prototype).
 6. **Predictive analysis** — establish transparent statistical baselines and an experimental chronological Random Forest baseline.
 7. **Evaluation and interpretation** — assess data quality and model performance, document limitations, and communicate results.
 
@@ -54,7 +54,7 @@ python -m pip install -e ".[dashboard]"
 streamlit run app.py
 ```
 
-The dashboard uses synthetic data only. See [dashboard instructions](docs/dashboard.md).
+The dashboard defaults to official WDI and recent central-bank RSS signals, with a separate synthetic demonstration mode. The official sources currently cover different time windows and are not presented as a contemporaneous joined dataset. See [dashboard instructions](docs/dashboard.md).
 
 ## Technical direction
 
@@ -68,7 +68,7 @@ The dashboard uses synthetic data only. See [dashboard instructions](docs/dashbo
 
 ```text
 HeteroSignal/
-├── data/                 # sample data and local data instructions
+├── data/                 # synthetic samples and processed official extracts
 ├── notebooks/            # exploratory analysis and experiments
 ├── src/                  # reusable application code
 ├── tests/                # automated tests
@@ -82,7 +82,7 @@ Large raw datasets and restricted files will not be committed unless their licen
 
 ## Current status
 
-**Stage: integrated prototype with a live macroeconomic dataset.** The repository includes an initial data pipeline, rule-based text signal extraction, country-period multimodal feature integration, statistical forecasting baselines, and an experimental Random Forest regression utility. A live World Bank WDI extract contains 2,878 observations across 20 countries and six indicators for 2000–2023; provenance and coverage files are committed under `data/processed/`. The small files under `data/sample/` remain synthetic demonstration fixtures. Automated test status is tracked in [GitHub Actions](https://github.com/limari0316/HeteroSignal/actions).
+**Stage: integrated prototype with real numeric and text-source ingestion.** The repository contains 2,878 WDI observations for 20 countries and six indicators (2000–2023), 46 recent RSS signal records from four central-bank publishers, 120 country-indicator rolling-origin evaluations, and a real-data GDP-growth Random Forest benchmark. A PostgreSQL loader and dashboard are included; the model remains exploratory (negative R² on its first holdout), and the real text and numeric feeds do not yet overlap in time. Synthetic files under `data/sample/` remain demonstration fixtures. Automated test status is tracked in [GitHub Actions](https://github.com/limari0316/HeteroSignal/actions).
 
 ## Research and learning objectives
 
