@@ -15,7 +15,8 @@ module is not automatically considered scientifically validated.
 - An automated GitHub Actions workflow for retrieving the configured World Bank comparison sample and committing the extract, provenance, and coverage report.
 - A real-data coverage validator that reports missing country-years without imputing them and checks duplicate keys and configured dimensions.
 - An expanding-window evaluation script that benchmarks naive and moving-average forecasts separately for each real country-indicator series, retaining out-of-sample predictions and MAE/RMSE; first results are documented in `docs/real_data_baseline_results.md`.
-- PostgreSQL-compatible relational schema for sources, indicators, numeric observations, text documents, and auditable text-signal results, with monthly cross-source analytical SQL examples. No live database adapter or database execution tests yet.
+- PostgreSQL-compatible relational schema for sources, indicators, numeric observations, text documents, and auditable text-signal results, with analytical SQL examples.
+- Optional SQLAlchemy/psycopg PostgreSQL loader for idempotent WDI observation upserts; CI integration tests run against PostgreSQL 16. A dedicated text-document persistence adapter remains planned.
 - An interpretable rule-based text signal prototype with a documented keyword lexicon, auditable matched phrases, and whole-phrase matching.
 - RSS/Atom ingestion for four official central-bank publishers, with explicit country/region mapping, publication timestamps, stable document IDs, and a weekly GitHub Actions retrieval workflow. The first successful run captured 46 feed entries; raw text is not stored in the committed signal extract.
 - Integration of precomputed text-signal records with numeric country-period observations, so provenance-safe RSS extracts can be joined without retaining full article text.
@@ -25,7 +26,7 @@ module is not automatically considered scientifically validated.
 - A real-data GDP-growth Random Forest benchmark using lagged macro indicators, one-hot country encoding, and naive/moving-average comparators. First results are documented in `docs/real_data_ml_experiment.md`; the Random Forest improves MAE/RMSE but still has negative R-squared, so it remains exploratory.
 - Unit and integration tests for ingestion, profiling, standardisation, text signals, forecasting, feature integration, and supervised modelling.
 - A runnable synthetic integration demonstration at `examples/run_demo.py`.
-- An optional Streamlit dashboard for exploring the synthetic integrated dataset.
+- An optional Streamlit dashboard for exploring official WDI data, recent central-bank RSS signals, model metrics, and a separate synthetic demonstration mode.
 - GitHub Actions workflow configured to run pytest on pushes and pull requests.
 
 ## Verification status
@@ -33,7 +34,8 @@ module is not automatically considered scientifically validated.
 - The initial CSV pipeline test suite passed in GitHub Actions.
 - Whole-phrase NLP matching was added after CI exposed a substring collision: the word "disinflation" was also being counted as "inflation".
 - The country-period integration and supervised modelling modules have dedicated tests.
-- The expanded Python test suite passed in GitHub Actions on the latest tested revision.
+- The expanded Python test suite passed in GitHub Actions on the latest tested revision, including live PostgreSQL schema-creation and upsert integration tests.
+- The Streamlit dashboard now has separate official-data and synthetic-demonstration modes; official annual WDI and recent RSS feeds are shown separately because their periods do not overlap.
 - The official RSS workflow successfully retrieved 46 records from the ECB, Federal Reserve, Reserve Bank of Australia, and Bank of Canada feeds. The first attempt exposed a Federal Reserve 403 response; adding a descriptive User-Agent resolved it. The feed output stores derived keyword signals and provenance, not raw article text.
 - The real-data Random Forest benchmark ran successfully on 420 complete country-year rows (300 train, 120 test; 2018–2023 holdout) and was compared with two simple baselines. Its negative R-squared is documented rather than hidden.
 - A live World Bank WDI extract has been retrieved and committed: 2,878 non-null annual observations for 20 countries, six indicators, and 2000–2023. The coverage validator checked all 120 country-indicator pairs; mean coverage is 99.9%. Luxembourg's FDI series is missing 2000 and 2001; these gaps remain explicit and were not imputed. The CSV, UTC provenance JSON, and coverage report are stored under `data/processed/`.
@@ -44,7 +46,7 @@ module is not automatically considered scientifically validated.
 - Review indicator-level source notes, definitions, and applicable licensing or third-party restrictions before substantive analysis; extend metadata with source-specific publication and revision details.
 - Extend baseline evaluation to additional forecast horizons, publication-delay-aware features, and uncertainty estimates; compare results only within compatible series.
 - Add source-specific validation, frequency reconciliation, and publication-delay metadata.
-- Implement database loading and integration tests against PostgreSQL.
+- Add persistence for text documents and derived signal results, with source-level provenance and retention policies.
 - Add licensed text ingestion, entity resolution, topic extraction, and multilingual NLP evaluation.
 - Evaluate the rule-based text baseline against a manually reviewed annotation set.
 - Extend ML evaluation to multiple expanding-window folds, alternative horizons, and publication-delay-aware data vintages.
