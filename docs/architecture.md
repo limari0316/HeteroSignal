@@ -1,65 +1,66 @@
-# HeteroSignal architecture
+# Architecture and data flow
 
-## System objective
-
-HeteroSignal explores a reproducible way to integrate heterogeneous economic
-information: structured indicator observations and unstructured text. The
-current implementation is an educational prototype, not a validated
-early-warning service.
-
-## Architecture overview
+HeteroSignal is organised as a reproducible pipeline with explicit boundaries
+between source ingestion, transformation, derived features, persistence,
+evaluation, and presentation.
 
 ```mermaid
 flowchart TD
-    A[World Bank Indicators API v2] --> B[Ingestion and provenance]
-    C[CSV datasets] --> B
-    B --> D[Validation and standardisation]
-    D --> E[Numeric observations]
-    F[Licensed text source - planned] --> G[Text documents]
-    G --> H[Rule-based NLP prototype]
-    E --> I[Country-month feature integration]
-    H --> I
-    I --> J[Statistical forecasting baselines]
-    I --> K[Chronological Random Forest baseline]
-    J --> L[Evaluation and interpretation]
-    K --> L
-    I --> M[Streamlit demonstration dashboard]
-    N[PostgreSQL schema and SQL examples] -. planned runtime adapter .-> E
-    N -. planned runtime adapter .-> G
+    A[World Bank WDI API] --> B[Annual numeric ingestion]
+    C[BLS API] --> D[Monthly numeric ingestion]
+    E[Official RSS / Atom feeds] --> F[Document metadata and in-memory text]
+    F --> G[Rule-based multilingual signal extraction]
+    B --> H[Validation and provenance sidecars]
+    D --> I[Monthly feature integration]
+    G --> I
+    H --> J[Processed datasets]
+    I --> J
+    J --> K[PostgreSQL loaders]
+    J --> L[Forecast baselines and ML experiment]
+    J --> M[GraphML provenance graph]
+    J --> N[Streamlit dashboard]
+    L --> N
+    M --> N
 ```
 
-## Implemented components
+## Component responsibilities
 
-- CSV ingestion, quality profiling, and standardisation.
-- World Bank Indicators API v2 client for annual observations, including
-  pagination and normalisation to the project observation schema.
-- PostgreSQL schema for source metadata, numeric observations, text documents,
-  and auditable text-signal results.
-- Rule-based text signal extraction with matched-term outputs.
-- Country-month integration of numeric indicators and document-level text
-  signals. Full outer join semantics preserve source-only periods.
-- Naive and moving-average forecasting baselines.
-- An experimental Random Forest regression helper with chronological holdout.
-- Synthetic integration example, optional Streamlit dashboard, automated tests,
-  and GitHub Actions checks.
+| Layer | Main implementation | Responsibility |
+|---|---|---|
+| Source ingestion | `world_bank.py`, `bls.py`, `rss_ingestion.py` | Retrieve structured indicators and official feed entries |
+| Quality and standardisation | `validation.py`, `quality.py`, `transform.py` | Check schemas, profile missingness and duplicates, standardise values |
+| Text analytics | `text_signals.py`, `multilingual_signals.py` | Produce interpretable phrase-based category scores |
+| Integration | `feature_integration.py` | Aggregate to explicit geography-period keys and preserve unmatched records |
+| Persistence | `database.py`, `sql/schema.sql` | Upsert numeric observations and derived text-signal metadata |
+| Provenance | `knowledge_graph.py`, integrity tooling | Represent source lineage and verify processed-file digests |
+| Modelling | `forecasting.py`, `modeling.py` | Benchmark simple forecasts and an experimental Random Forest |
+| Presentation | `app.py` | Explore official and synthetic datasets separately |
 
-## Planned components
+## Data contracts and boundaries
 
-1. Licensed text ingestion and source-specific metadata.
-2. Live World Bank data retrieval for selected indicators and a documented
-   reproducible research dataset.
-3. PostgreSQL loading adapter and database integration tests.
-4. Entity resolution, topic extraction, and multilingual NLP evaluation.
-5. Rolling-origin validation, model comparison, uncertainty, and explainability.
-6. Dashboard support for validated real-data experiments.
+- Geography is supplied by source configuration. The pipeline does not infer a
+  country's identity from article text.
+- Annual WDI observations and monthly BLS observations retain their original
+  frequency. They are not treated as interchangeable.
+- Text-derived records keep source identifiers, URLs, timestamps, geography,
+  language, and scores. Raw RSS text is processed in memory and excluded from
+  committed extracts.
+- Missing observations remain missing. Full-outer integration exposes
+  numeric-only, text-only, and matched periods rather than filling gaps with
+  zero.
+- Graph edges describe explicit provenance and observed signal links. They do
+  not imply causality or semantic relationships.
+- Model evaluation is chronological. Current-vintage WDI data do not recreate
+  historical publication vintages, so the ML benchmark is not a real-time
+  backtest.
 
-## Data provenance and responsible use
+## Reproducibility
 
-Each source should record its publisher, URL, retrieval timestamp, licence,
-indicator/document metadata, and transformations. World Bank data are
-generally CC BY 4.0 unless indicator metadata specifies otherwise; third-party
-datasets may have additional restrictions. Do not imply World Bank endorsement.
+The repository includes configuration files, command-line scripts, workflow
+definitions, provenance sidecars, test fixtures, and a SHA-256 manifest for
+processed data. Live API workflows are separate from unit tests: mocked tests
+check connector behaviour, while workflow runs record whether a live source
+was reachable at a particular retrieval time.
 
-Synthetic records are fictional and are used only to test software behaviour.
-The current text and ML methods have not been validated for operational or
-policy use.
+See [implementation status](implementation_status.md) for the distinction
+between implemented functionality, verified runs, and research still needed.
