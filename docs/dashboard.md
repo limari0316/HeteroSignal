@@ -1,42 +1,59 @@
 # Interactive dashboard
 
-The optional Streamlit application has two modes:
+The Streamlit application provides five analytical sections:
 
-- **Official data** (default): explores the committed World Bank WDI panel,
-  recent official central-bank RSS signal records (including the count of documents with non-zero rule-based signals), coverage diagnostics,
-  rolling-origin baseline results, and the GDP-growth ML benchmark.
-- **Synthetic demonstration**: explores the small fictional country dataset
-  used for the initial integration example.
+- **Overview** — international coverage, latest country values and data pipeline summary.
+- **Economic Data** — country and indicator time series, cross-country comparisons and coverage diagnostics.
+- **Forecasting & ML** — rolling-origin baseline errors and the exploratory GDP-growth model benchmark.
+- **NLP & Signals** — multilingual rule-based signal counts and publication timeline.
+- **Knowledge Graph** — provenance graph composition and a direct GraphML link for Gephi Lite.
 
 ## Run locally
 
-Install the dashboard extra and start the application from the repository root:
+From the repository root:
 
 ```bash
-python -m pip install -e ".[dashboard]"
+python -m pip install -r requirements.txt
 streamlit run app.py
 ```
+
+## Deploy on Streamlit Community Cloud
+
+1. Sign in to Streamlit Community Cloud with the GitHub account that can access this repository.
+2. Choose **Create app** and select repository `limari0316/HeteroSignal`.
+3. Set branch to `main` and main file path to `app.py`.
+4. Deploy. Streamlit Cloud installs dependencies from the root `requirements.txt`.
+5. After the build succeeds, copy the public app URL for the project portfolio.
+
+The dashboard is prepared for deployment, but it is not considered publicly deployed until Streamlit Cloud completes the build and provides its app URL.
 
 ## Official-data interpretation
 
 The WDI observations cover 2000–2023 at annual frequency. The additional BLS
 panel provides recent monthly U.S. CPI, unemployment, and payroll series. It
 currently overlaps with Federal Reserve RSS signals in one month only. The
-dashboard displays this small matched sample and preserves all unmatched
-periods; one month is not enough to infer a relationship or train a model.
+dashboard preserves unmatched periods; one matched month is not enough to infer
+a relationship or train a model.
 
 The GDP-growth Random Forest is an exploratory benchmark. It has lower MAE
 and RMSE than the naive and moving-average baselines on one chronological
 holdout, but its R-squared is negative. It is not a validated early-warning
 score or a production forecast.
 
-## Synthetic mode
+## NLP interpretation
 
-The synthetic demonstration uses fictional countries and illustrative values.
-It is intended to show the mechanics of country-period integration only and
-must not be interpreted as real economic evidence.
+Text categories are generated using transparent multilingual keyword rules.
+They are not sentiment probabilities or outputs from a trained language model.
+A low number of matched documents may reflect limited lexicon coverage.
 
-The official-data view also displays a summary of the GraphML provenance
-graph (node and edge counts by type). The graph links data lineage and
-explicit source relationships; it is not a semantic or causal model.
+## Graph interpretation
 
+The GraphML provenance graph records explicit data-lineage relationships
+among sources, documents, geographies, indicators and observations. It is not
+a semantic or causal model. Raw article text is not stored in the graph.
+
+## Synthetic demonstration
+
+The bundled synthetic example uses fictional countries and illustrative
+values. It demonstrates the integration workflow only and must not be
+interpreted as real economic evidence.
