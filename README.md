@@ -16,6 +16,7 @@ Economic information is distributed across numerical indicators, statistical tab
 - An interpretable rule-based NLP prototype for economic text signals (not a trained model), with whole-phrase matching.
 - Provenance-aware RSS/Atom ingestion for official central-bank communications; the first live run retrieved 46 items from four publishers. Raw feed text is processed in memory and excluded from committed signal extracts.
 - An official BLS monthly U.S. macro panel (CPI, unemployment, nonfarm payrolls) integrated with central-bank RSS signals; the first run produced one matched month. See [BLS data](docs/bls_data.md) and [integration results](docs/real_data_monthly_integration.md).
+- A GraphML provenance graph connecting geographies, sources, indicators, observations, documents, and derived signal categories; see [knowledge graph design](docs/knowledge_graph.md).
 - Country-period integration of numeric indicators and precomputed text-derived signals, with explicit full-outer-join coverage.
 - Naive and moving-average forecasting baselines, expanding-window rolling-origin evaluation, and MAE/RMSE helpers.
 - Reproducible rolling-origin benchmark outputs for all 120 real country-indicator series; see [initial results](docs/real_data_baseline_results.md).
