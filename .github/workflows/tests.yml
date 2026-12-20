@@ -8,7 +8,7 @@ on:
 
 # Keep the newest branch state under test instead of queueing stale runs.
 concurrency:
-  group: heterosignal-tests-\${{ github.ref }}
+  group: heterosignal-tests-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
