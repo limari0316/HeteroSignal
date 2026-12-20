@@ -29,7 +29,7 @@ flowchart TD
 |---|---|---|
 | Source ingestion | `world_bank.py`, `bls.py`, `rss_ingestion.py` | Retrieve structured indicators and official feed entries |
 | Quality and standardisation | `validation.py`, `quality.py`, `transform.py` | Check schemas, profile missingness and duplicates, standardise values |
-| Text analytics | `text_signals.py`, `multilingual_signals.py` | Produce interpretable phrase-based category scores |
+| Text analytics | `text_signals.py`, `multilingual_signals.py`, `text_evaluation.py` | Produce interpretable phrase-based category scores and compare them with reviewed labels |
 | Integration | `feature_integration.py` | Aggregate to explicit geography-period keys and preserve unmatched records |
 | Persistence | `database.py`, `sql/schema.sql` | Upsert numeric observations and derived text-signal metadata |
 | Provenance | `knowledge_graph.py`, integrity tooling | Represent source lineage and verify processed-file digests |
