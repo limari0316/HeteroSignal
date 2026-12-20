@@ -53,3 +53,40 @@ def test_fetch_world_bank_requires_csv_output(tmp_path) -> None:
             end_year=2020,
             output=tmp_path / "data.json",
         )
+
+
+
+def test_fetch_world_bank_supports_multiple_countries(tmp_path, monkeypatch) -> None:
+    requested = {}
+
+    def fake_download(countries, indicators, start_year, end_year):
+        requested["args"] = (countries, indicators, start_year, end_year)
+        return pd.DataFrame(
+            [{
+                "country": code,
+                "indicator": "NY.GDP.MKTP.CD",
+                "date": "2020-01-01",
+                "value": 1.0,
+                "unit": "current US$",
+                "source": "World Bank: World Development Indicators",
+            } for code in countries]
+        )
+
+    monkeypatch.setattr(cli, "download_world_bank_countries", fake_download)
+    countries = ["GBR", "ITA", "ESP", "BEL", "AUT", "FRA", "USA", "AUS", "RUS", "LUX"]
+    output = tmp_path / "multi_country.csv"
+
+    cli.fetch_world_bank(
+        countries=countries,
+        indicators=["NY.GDP.MKTP.CD"],
+        start_year=2000,
+        end_year=2023,
+        output=output,
+    )
+
+    assert requested["args"] == (
+        countries, ["NY.GDP.MKTP.CD"], 2000, 2023
+    )
+    metadata = json.loads(output.with_suffix(".metadata.json").read_text())
+    assert metadata["country_codes"] == countries
+    assert len(pd.read_csv(output)) == len(countries)
