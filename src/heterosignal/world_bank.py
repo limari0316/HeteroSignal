@@ -117,7 +117,7 @@ def download_world_bank_countries(
     start_year: int,
     end_year: int,
     *,
-    timeout: int = 30,
+    timeout: int = 60,
 ) -> pd.DataFrame:
     """Download and combine the same annual indicators for several ISO3 countries."""
     if not country_codes:
