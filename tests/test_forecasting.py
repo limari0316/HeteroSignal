@@ -33,7 +33,7 @@ def test_evaluate_forecast_returns_mae_and_rmse() -> None:
         pd.Series([1.0, 6.0]),
     )
     assert metrics["mae"] == 1.5
-    assert metrics["rmse"] == pytest.approx(2 ** 0.5)
+    assert metrics["rmse"] == pytest.approx(2.5 ** 0.5)
 
 
 def test_evaluate_forecast_rejects_different_lengths() -> None:
