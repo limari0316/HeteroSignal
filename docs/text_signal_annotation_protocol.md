@@ -29,9 +29,9 @@ For each category, use:
 
 | Category | Positive evidence examples | Do not label positive merely because |
 |---|---|---|
-| `inflation_pressure` | Explicit inflation, rising consumer prices, price pressures, or inflation expectations | A release mentions interest rates or monetary policy without explicit price/inflation evidence |
-| `labour_weakness` | Explicit unemployment increases, job losses, layoffs, or weakening employment | A release mentions wages or labour-market policy without weakness evidence |
-| `economic_slowdown` | Explicit contraction, recession, slowing growth, falling output, or weakening demand | A release mentions GDP or economic growth without evidence of slowdown |
+| `inflation_pressure` | Rising or elevated consumer prices, accelerating inflation, or explicit inflationary pressure | A release merely mentions inflation, disinflation, easing prices, interest rates, or monetary policy without evidence of upward price pressure |
+| `labour_weakness` | Rising unemployment, job losses, layoffs, or explicitly weakening employment | A release mentions wages, employment growth, or labour-market policy without evidence of weakness |
+| `economic_slowdown` | Contraction, recession, slowing growth, falling output, or weakening demand | A release mentions GDP, economic growth, or recovery without evidence of a slowdown |
 
 Labels are independent: a document may be positive for multiple categories,
 one category, or none.
