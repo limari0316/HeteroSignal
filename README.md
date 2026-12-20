@@ -11,6 +11,7 @@ Economic information is distributed across numerical indicators, statistical tab
 ## Implemented components
 
 - CSV ingestion, data validation, quality profiling, and standardisation.
+- A paginated World Bank Indicators API v2 connector with source attribution guidance (network access is not run in CI).
 - A reproducible initial CSV pipeline.
 - An interpretable rule-based NLP prototype for economic text signals (not a trained model), with whole-phrase matching.
 - Country-month integration of numeric indicators and text-derived signals, with explicit full-outer-join coverage.
@@ -19,7 +20,7 @@ Economic information is distributed across numerical indicators, statistical tab
 - PostgreSQL schema and example analytical SQL (database runtime integration is not yet implemented).
 - Automated tests and a GitHub Actions workflow.
 
-See [implementation status](docs/implementation_status.md) for what is implemented, awaiting verification, and planned. Method details are available in [feature integration](docs/feature_integration.md) and [supervised modelling](docs/modeling.md).
+See [implementation status](docs/implementation_status.md) for what is implemented, awaiting verification, and planned. Method details are available in [feature integration](docs/feature_integration.md), [supervised modelling](docs/modeling.md), and [World Bank data access](docs/world_bank_data.md).
 
 ## Planned workflow
 
