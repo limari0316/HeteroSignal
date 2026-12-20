@@ -12,12 +12,14 @@ Economic information is distributed across numerical indicators, statistical tab
 
 - CSV ingestion, data validation, quality profiling, and standardisation.
 - A reproducible initial CSV pipeline.
-- An interpretable rule-based NLP prototype for economic text signals (not a trained model).
+- An interpretable rule-based NLP prototype for economic text signals (not a trained model), with whole-phrase matching.
+- Country-month integration of numeric indicators and text-derived signals, with explicit full-outer-join coverage.
 - Naive and moving-average forecasting baselines, with MAE/RMSE evaluation helpers.
+- An experimental Random Forest regression baseline with chronological holdout evaluation (not validated on real economic data).
 - PostgreSQL schema and example analytical SQL (database runtime integration is not yet implemented).
 - Automated tests and a GitHub Actions workflow.
 
-See [implementation status](docs/implementation_status.md) for what is implemented, awaiting verification, and planned.
+See [implementation status](docs/implementation_status.md) for what is implemented, awaiting verification, and planned. Method details are available in [feature integration](docs/feature_integration.md) and [supervised modelling](docs/modeling.md).
 
 ## Planned workflow
 
@@ -25,8 +27,8 @@ See [implementation status](docs/implementation_status.md) for what is implement
 2. **Data quality and integration** — validate, clean, standardise, and reconcile heterogeneous records.
 3. **Structured storage** — organise processed data in a relational database and query it with SQL.
 4. **Text analytics** — explore NLP methods for identifying entities, topics, and potentially relevant economic signals.
-5. **Feature engineering** — combine quantitative indicators with text-derived features.
-6. **Predictive analysis** — establish transparent baselines before testing suitable machine-learning and forecasting approaches.
+5. **Feature engineering** — combine quantitative indicators with text-derived features using country-month keys (implemented prototype).
+6. **Predictive analysis** — establish transparent statistical baselines and an experimental chronological Random Forest baseline.
 7. **Evaluation and interpretation** — assess data quality and model performance, document limitations, and communicate results.
 
 Planned components will be described as completed only after they have been implemented and tested.
@@ -57,7 +59,7 @@ Large raw datasets and restricted files will not be committed unless their licen
 
 ## Current status
 
-**Stage: early prototype.** The repository includes an initial data pipeline, rule-based text signal extraction, and simple forecasting baselines. The expanded test suite is being checked in GitHub Actions; see [implementation status](docs/implementation_status.md) for verification details.
+**Stage: integrated prototype.** The repository includes an initial data pipeline, rule-based text signal extraction, country-month multimodal feature integration, statistical forecasting baselines, and an experimental Random Forest regression utility. Automated test status is tracked in [GitHub Actions](https://github.com/limari0316/HeteroSignal/actions). All bundled example data is synthetic.
 
 ## Research and learning objectives
 
