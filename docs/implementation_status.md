@@ -11,6 +11,7 @@ This page distinguishes committed code from planned research work.
 - An initial CSV pipeline connecting ingestion, profiling, and standardisation.
 - A small synthetic economic-indicator CSV for demonstrations.
 - Initial PostgreSQL-compatible relational schema and example analytical SQL.
+- An interpretable, rule-based text signal prototype with a documented keyword lexicon and synthetic text sample.
 - Unit and integration test files.
 - GitHub Actions workflow configured to run pytest and Ruff on pushes and pull requests.
 
@@ -23,7 +24,7 @@ The code and workflow files have been committed, but a successful CI run has not
 - Select real, openly licensed economic data sources and record provenance.
 - Add source-specific validation and robust date/frequency handling.
 - Implement database loading and integration tests against PostgreSQL.
-- Add text ingestion and NLP entity/topic extraction.
+- Add licensed text ingestion, entity/topic extraction, and evaluate the current rule-based signal baseline.
 - Design and evaluate forecasting and early-warning baselines.
 - Add model evaluation, uncertainty analysis, and visual reporting.
 
