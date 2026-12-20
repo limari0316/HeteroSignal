@@ -30,12 +30,12 @@ module is not automatically considered scientifically validated.
 - Whole-phrase NLP matching was added after CI exposed a substring collision: the word "disinflation" was also being counted as "inflation".
 - The country-period integration and supervised modelling modules have dedicated tests.
 - The expanded Python test suite passed in GitHub Actions on the latest tested revision.
-- The first live multi-country World Bank retrieval exposed an API error (response code 120). The client has now been changed to isolate retrieval by country and indicator so the next run can identify the exact failing combination. The real extract has not yet been produced or validated.
+- A live World Bank WDI extract has been retrieved and committed: 2,878 non-null annual observations for 20 countries, six indicators, and 2000–2023. The coverage validator checked all 120 country-indicator pairs; mean coverage is 99.9%. Luxembourg's FDI series is missing 2000 and 2001; these gaps remain explicit and were not imputed. The CSV, UTC provenance JSON, and coverage report are stored under `data/processed/`.
 - Random Forest tests use generated data to verify implementation behaviour only. They do not establish economic predictive performance.
 
 ## Planned
 
-- Complete and inspect the first live 20-country extract and coverage report; review indicator-level metadata and third-party restrictions, and document gaps or definition changes before analysis.
+- Review indicator-level source notes, definitions, and applicable licensing or third-party restrictions before substantive analysis; extend metadata with source-specific publication and revision details.
 - Add source-specific validation, frequency reconciliation, and publication-delay metadata.
 - Implement database loading and integration tests against PostgreSQL.
 - Add licensed text ingestion, entity resolution, topic extraction, and multilingual NLP evaluation.
