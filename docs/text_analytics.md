@@ -2,27 +2,55 @@
 
 ## Purpose
 
-HeteroSignal needs a transparent first step for connecting unstructured text with quantitative indicators. The current `extract_text_signals` function is a small rule-based baseline.
+HeteroSignal uses transparent first-step text features to connect unstructured
+economic communications with quantitative indicators. The project includes
+both a rule-based English baseline and language-specific phrase lexicons.
 
 ## Method
 
 - Text is case-folded and whitespace is normalised.
-- Documented phrases are matched against a small, editable lexicon.
-- Each positive phrase contributes +1 and each negative phrase contributes -1 to its category.
+- Documented phrases are matched as whole phrases against editable lexicons.
+- Each positive phrase contributes +1 and each negative phrase contributes -1
+  to its category.
 - Matched phrases are returned for auditability.
+- Language is supplied explicitly by source metadata; no automatic language
+  detection is performed.
 
-Current categories are inflation pressure, labour-market weakness, and economic slowdown.
+Current categories are inflation pressure, labour-market weakness, and
+economic slowdown. Supported language codes are English, French, Spanish,
+Italian, and German.
+
+## Data
+
+The small text CSV files under `data/sample/` are synthetic demonstration
+material. Separately, the RSS pipeline retrieves official central-bank
+communications from the ECB, Federal Reserve, Reserve Bank of Australia, and
+Bank of Canada. It processes only feed titles and summaries in memory and
+stores source references plus derived signal scores under
+`data/processed/official_economic_text_signals.csv`; raw article text is not
+committed.
+
+The current live RSS feeds provide English metadata and summaries. The
+multilingual lexicons are a tested capability for future source expansion,
+not a claim that the current live dataset contains multiple languages.
 
 ## Important limitations
 
-This is not a trained NLP model, contextual language model, or validated sentiment classifier. Phrase matching can miss paraphrases, misunderstand negation, and fail across languages or domains. For example, a phrase can be mentioned hypothetically or quoted without describing current conditions.
+This is not a trained NLP model, contextual language model, or validated
+sentiment classifier. Phrase matching can miss paraphrases, misunderstand
+negation, morphology, irony, quotations, and domain-specific context. The
+lexicons have not been evaluated against a human-annotated corpus. Unsupported
+languages raise an explicit error rather than silently using the English
+lexicon.
 
-The included text CSV is synthetic demonstration material. It is not a collection of real news articles and must not be used to infer actual economic conditions.
+The initial monthly BLS/RSS integration has only one matched month. It
+demonstrates source alignment, not predictive or causal value.
 
 ## Next research steps
 
-1. Select openly licensed, attributable text data.
-2. Create a manually reviewed annotation sample.
-3. Measure precision, recall, and F1 for each category.
-4. Compare the lexicon baseline with a suitable trained NLP model.
-5. Check whether text signals add out-of-sample predictive value beyond quantitative indicators.
+1. Extend attributable text archives and language coverage.
+2. Create a manually reviewed, multilingual annotation sample.
+3. Measure precision, recall, and F1 for each category and language.
+4. Compare the lexicon baseline with suitable trained NLP models.
+5. Check whether text signals add out-of-sample predictive value beyond
+   quantitative indicators.
