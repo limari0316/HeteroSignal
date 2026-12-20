@@ -1,0 +1,207 @@
+"""Configurable RSS ingestion for official economic communications.
+
+Raw feed text is kept in memory for analysis. Downstream extracts should store
+source references and derived signals, not redistribute full article content.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import html
+import re
+import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
+from html.parser import HTMLParser
+from urllib.request import urlopen
+
+import pandas as pd
+
+from heterosignal.text_signals import extract_text_signals
+
+DOCUMENT_COLUMNS = [
+    "document_id",
+    "country",
+    "geography_level",
+    "published_at",
+    "source",
+    "source_url",
+    "title",
+    "language",
+    "text",
+]
+
+
+class _TextExtractor(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.parts: list[str] = []
+
+    def handle_data(self, data: str) -> None:
+        self.parts.append(data)
+
+
+def _plain_text(value: str) -> str:
+    parser = _TextExtractor()
+    parser.feed(html.unescape(value))
+    return re.sub(r"\s+", " ", " ".join(parser.parts)).strip()
+
+
+def _local_name(tag: str) -> str:
+    return tag.rsplit("}", 1)[-1].lower()
+
+
+def _child_text(element: ET.Element, names: set[str]) -> str:
+    for child in element.iter():
+        if child is element:
+            continue
+        if _local_name(child.tag) in names:
+            text = "".join(child.itertext()).strip()
+            if text:
+                return text
+    return ""
+
+
+def _entry_link(element: ET.Element) -> str:
+    for child in element.iter():
+        if _local_name(child.tag) == "link":
+            href = child.attrib.get("href", "").strip()
+            text = (child.text or "").strip()
+            if href:
+                return href
+            if text:
+                return text
+    return ""
+
+
+def _parse_datetime(value: str) -> str | None:
+    if not value:
+        return None
+    try:
+        parsed = parsedate_to_datetime(value)
+    except (TypeError, ValueError, OverflowError):
+        try:
+            parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        except ValueError:
+            return None
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    return parsed.astimezone(timezone.utc).isoformat()
+
+
+def _feed_entries(root: ET.Element) -> list[ET.Element]:
+    entries = [
+        element
+        for element in root.iter()
+        if _local_name(element.tag) in {"item", "entry"}
+    ]
+    return entries
+
+
+def fetch_rss_documents(
+    sources: list[dict[str, str]],
+    *,
+    max_items_per_source: int = 50,
+    timeout: int = 30,
+) -> pd.DataFrame:
+    """Fetch RSS/Atom entries with explicit geography mapping per source."""
+    if not sources:
+        raise ValueError("sources must contain at least one feed configuration")
+    if max_items_per_source < 1:
+        raise ValueError("max_items_per_source must be positive")
+    if timeout <= 0:
+        raise ValueError("timeout must be positive")
+
+    rows: list[dict[str, str]] = []
+    seen: set[str] = set()
+    required = {"source_id", "source_name", "feed_url", "country", "geography_level"}
+    for source in sources:
+        missing = required.difference(source)
+        if missing:
+            raise ValueError(f"Feed configuration is missing fields: {sorted(missing)}")
+        with urlopen(source["feed_url"], timeout=timeout) as response:
+            payload = response.read()
+        root = ET.fromstring(payload)
+
+        count = 0
+        for entry in _feed_entries(root):
+            title = _child_text(entry, {"title"})
+            link = _entry_link(entry)
+            published = _child_text(entry, {"pubdate", "published", "updated", "date"})
+            published_at = _parse_datetime(published)
+            if not title or not link or not published_at:
+                continue
+
+            guid = _child_text(entry, {"guid", "id"}) or link
+            document_id = hashlib.sha256(
+                f"{source['source_id']}|{guid}".encode("utf-8")
+            ).hexdigest()
+            if document_id in seen:
+                continue
+            seen.add(document_id)
+
+            summary = _child_text(entry, {"description", "summary", "encoded", "content"})
+            text = _plain_text(f"{title}. {summary}")
+            if not text:
+                continue
+
+            rows.append(
+                {
+                    "document_id": document_id,
+                    "country": source["country"].upper(),
+                    "geography_level": source["geography_level"],
+                    "published_at": published_at,
+                    "source": source["source_name"],
+                    "source_url": link,
+                    "title": _plain_text(title),
+                    "language": source.get("language", "en"),
+                    "text": text,
+                }
+            )
+            count += 1
+            if count >= max_items_per_source:
+                break
+
+    return pd.DataFrame(rows, columns=DOCUMENT_COLUMNS)
+
+
+def build_rss_signal_extract(
+    documents: pd.DataFrame,
+) -> pd.DataFrame:
+    """Return auditable signals plus provenance, excluding raw feed text."""
+    required = {
+        "document_id",
+        "country",
+        "geography_level",
+        "published_at",
+        "source",
+        "source_url",
+        "title",
+        "language",
+        "text",
+    }
+    missing = required.difference(documents.columns)
+    if missing:
+        raise ValueError(f"RSS documents are missing columns: {sorted(missing)}")
+    if documents.empty:
+        return pd.DataFrame(
+            columns=[
+                "document_id",
+                "country",
+                "geography_level",
+                "published_at",
+                "source",
+                "source_url",
+                "title",
+                "language",
+                "inflation_pressure",
+                "labour_weakness",
+                "economic_slowdown",
+                "matched_terms",
+                "signal_count",
+            ]
+        )
+
+    signals = extract_text_signals(documents, text_column="text", id_column="document_id")
+    provenance = documents.drop(columns=["text"]).copy()
+    return provenance.merge(signals, on="document_id", how="inner", validate="one_to_one")
