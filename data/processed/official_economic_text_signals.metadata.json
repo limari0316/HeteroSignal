@@ -1,0 +1,26 @@
+{
+  "dataset_name": "heterosignal_official_economic_text_signals",
+  "retrieved_at_utc": "2026-12-20T21:36:31.332147+00:00",
+  "configured_sources": [
+    "ecb_press",
+    "federal_reserve_press",
+    "rba_media_releases",
+    "bank_of_canada_press"
+  ],
+  "successful_sources": [
+    "ecb_press",
+    "rba_media_releases",
+    "bank_of_canada_press"
+  ],
+  "source_errors": [
+    {
+      "source_id": "federal_reserve_press",
+      "error_type": "HTTPError",
+      "message": "HTTP Error 403: Forbidden"
+    }
+  ],
+  "document_count": 26,
+  "signal_rows": 26,
+  "output_file": "official_economic_text_signals.csv",
+  "note": "Derived rule-based signals from RSS/Atom titles and summaries. Raw feed text is not stored. Review source terms and copyright conditions before redistribution or research use."
+}
