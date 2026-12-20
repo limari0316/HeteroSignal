@@ -15,6 +15,7 @@ Economic information is distributed across numerical indicators, statistical tab
 - A reproducible initial CSV pipeline.
 - An interpretable rule-based NLP prototype for economic text signals (not a trained model), with whole-phrase matching.
 - Provenance-aware RSS/Atom ingestion for official central-bank communications; the first live run retrieved 46 items from four publishers. Raw feed text is processed in memory and excluded from committed signal extracts.
+- An official BLS monthly U.S. macro panel (CPI, unemployment, nonfarm payrolls) designed to overlap with Federal Reserve RSS signals; see [BLS data and integration](docs/bls_data.md).
 - Country-period integration of numeric indicators and precomputed text-derived signals, with explicit full-outer-join coverage.
 - Naive and moving-average forecasting baselines, expanding-window rolling-origin evaluation, and MAE/RMSE helpers.
 - Reproducible rolling-origin benchmark outputs for all 120 real country-indicator series; see [initial results](docs/real_data_baseline_results.md).
