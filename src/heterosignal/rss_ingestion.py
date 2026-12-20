@@ -13,7 +13,7 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 import pandas as pd
 
@@ -119,7 +119,16 @@ def fetch_rss_documents(
         missing = required.difference(source)
         if missing:
             raise ValueError(f"Feed configuration is missing fields: {sorted(missing)}")
-        with urlopen(source["feed_url"], timeout=timeout) as response:
+        request = Request(
+            source["feed_url"],
+            headers={
+                "User-Agent": (
+                    "Mozilla/5.0 (compatible; HeteroSignal/0.1; "
+                    "+https://github.com/limari0316/HeteroSignal)"
+                )
+            },
+        )
+        with urlopen(request, timeout=timeout) as response:
             payload = response.read()
         root = ET.fromstring(payload)
 
