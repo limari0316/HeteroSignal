@@ -114,17 +114,27 @@ if mode == "Official data":
         integrated["country"] == selected_geography
     ].copy()
 
-    first, second, third, fourth = st.columns(4)
-    first.metric("Numeric observations", len(geo_observations))
-    second.metric("Official feed items", len(geo_documents))
     monthly_geo = monthly_integrated.loc[
         monthly_integrated["country"] == selected_geography
     ].copy()
-    third.metric(
+    signal_fields = [
+        "inflation_pressure",
+        "labour_weakness",
+        "economic_slowdown",
+    ]
+    nonzero_signal_documents = (
+        geo_documents[signal_fields].fillna(0).abs().sum(axis=1).gt(0).sum()
+        if not geo_documents.empty else 0
+    )
+    first, second, third, fourth, fifth = st.columns(5)
+    first.metric("Numeric observations", len(geo_observations))
+    second.metric("Official feed items", len(geo_documents))
+    third.metric("Non-zero text signals", int(nonzero_signal_documents))
+    fourth.metric(
         "Months with both sources",
         int((monthly_geo["source_coverage"] == "both").sum()),
     )
-    fourth.metric(
+    fifth.metric(
         "WDI completeness",
         f"{geo_coverage['completeness_pct'].mean():.1f}%"
         if not geo_coverage.empty else "N/A",
