@@ -7,6 +7,14 @@
 
 HeteroSignal is an educational portfolio project exploring how heterogeneous economic information can be transformed into structured, interpretable signals for monitoring and early-warning analysis.
 
+## Research focus
+
+The project is scoped around data and intelligence for heterogeneous systems:
+it combines sources with different schemas, frequencies, geographic levels,
+languages, and structures. Its main research challenge is not simply model
+training, but preserving provenance and making integration assumptions
+explicit before applying NLP or predictive methods.
+
 ## Project motivation
 
 Economic information is distributed across numerical indicators, statistical tables, reports, and news. Integrating these sources requires a reproducible workflow that preserves provenance, handles differences in structure, and connects text-derived information with quantitative data.
