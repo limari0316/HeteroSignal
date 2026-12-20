@@ -1,0 +1,83 @@
+from __future__ import annotations
+
+import pandas as pd
+import pytest
+
+from heterosignal.knowledge_graph import (
+    build_provenance_graph,
+    graph_summary,
+    write_provenance_graph,
+)
+
+
+def test_build_provenance_graph_links_numeric_and_text_provenance(tmp_path) -> None:
+    pytest.importorskip("networkx")
+    observations = pd.DataFrame(
+        [{
+            "country": "USA",
+            "indicator": "cpi_u_sa",
+            "date": "2026-11-01",
+            "value": 337.2,
+            "unit": "index",
+            "source": "U.S. Bureau of Labor Statistics",
+        }]
+    )
+    documents = pd.DataFrame(
+        [{
+            "document_id": "doc-1",
+            "country": "USA",
+            "geography_level": "country",
+            "published_at": "2026-11-12T10:00:00+00:00",
+            "source": "Federal Reserve",
+            "source_url": "https://example.org/release",
+            "title": "Inflation pressure remains elevated",
+            "language": "en",
+            "inflation_pressure": 1,
+            "labour_weakness": 0,
+            "economic_slowdown": 0,
+        }]
+    )
+
+    graph = build_provenance_graph(observations, documents)
+    summary = graph_summary(graph)
+    output = write_provenance_graph(graph, tmp_path / "provenance.graphml")
+
+    assert summary["node_type_counts"] == {
+        "document": 1,
+        "geography": 1,
+        "indicator": 1,
+        "observation": 1,
+        "signal_category": 1,
+        "source": 2,
+    }
+    assert summary["edge_count"] == 6
+    assert output.exists()
+    document_node = graph.nodes["document:doc-1"]
+    assert "text" not in document_node
+    assert graph.has_edge("document:doc-1", "signal:inflation_pressure")
+
+
+def test_build_provenance_graph_preserves_region_geography() -> None:
+    pytest.importorskip("networkx")
+    observations = pd.DataFrame(
+        columns=["country", "indicator", "date", "value", "source"]
+    )
+    documents = pd.DataFrame(
+        [{
+            "document_id": "ecb-1",
+            "country": "EMU",
+            "geography_level": "region",
+            "published_at": "2026-12-01T10:00:00+00:00",
+            "source": "European Central Bank",
+            "source_url": "https://example.org/ecb",
+            "title": "ECB communication",
+            "language": "en",
+            "inflation_pressure": 0,
+            "labour_weakness": 0,
+            "economic_slowdown": 0,
+        }]
+    )
+
+    graph = build_provenance_graph(observations, documents)
+
+    assert graph.nodes["geography:EMU"]["geography_level"] == "region"
