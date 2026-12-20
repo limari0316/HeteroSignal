@@ -19,8 +19,10 @@ The command creates:
 The command requires an internet connection. Automated tests mock the API and
 do not establish live service availability. Review each indicator's metadata,
 units, frequency, source notes, and licence or third-party restrictions before
-using the extract in analysis. The output is not committed automatically; keep
-raw extracts separate from code and record any transformation steps.
+using the extract in analysis. The repository includes an automated GitHub Actions workflow that retrieves the configured
+extract, validates country-indicator coverage, and commits the CSV, provenance sidecar,
+and coverage report under `data/processed/`. The workflow can also be started manually
+from the repository's Actions tab. Missing years are reported, not filled or imputed.
 
 
 The initial 20-country comparison set includes the United Kingdom (GBR),
