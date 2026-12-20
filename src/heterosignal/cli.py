@@ -71,7 +71,13 @@ def build_parser() -> argparse.ArgumentParser:
         "fetch-world-bank",
         help="download annual observations from the World Bank Indicators API",
     )
-    world_bank.add_argument(\n        "--countries", "--country", dest="countries", required=True,\n        help="comma-separated ISO3 codes (e.g. GBR,ITA,ESP,BEL,AUT,FRA,USA,AUS,RUS,LUX)",\n    )
+    world_bank.add_argument(
+        "--countries",
+        "--country",
+        dest="countries",
+        required=True,
+        help="comma-separated ISO3 codes (e.g. GBR,ITA,ESP,BEL,AUT,FRA,USA,AUS,RUS,LUX)",
+    )
     world_bank.add_argument(
         "--indicators",
         required=True,
