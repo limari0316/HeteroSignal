@@ -3,6 +3,8 @@ name: Refresh processed-data integrity manifest
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - "data/processed/integrity_manifest.json"
   workflow_dispatch:
 
 permissions:
@@ -10,7 +12,6 @@ permissions:
 
 jobs:
   manifest:
-    if: ${{ github.event_name == 'workflow_dispatch' || github.event.head_commit.message != 'chore: refresh processed-data integrity manifest' }}
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
