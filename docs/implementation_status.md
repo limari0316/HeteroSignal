@@ -22,6 +22,7 @@ module is not automatically considered scientifically validated.
 - Country-period integration of numeric indicators and text-derived signals, including document counts and explicit source-coverage indicators.
 - Naive and moving-average forecasting baselines with MAE/RMSE evaluation helpers, plus an expanding-window rolling-origin comparison utility.
 - An experimental Random Forest regression utility with chronological holdout evaluation and MAE/RMSE/R-squared metrics.
+- A real-data GDP-growth Random Forest benchmark using lagged macro indicators, one-hot country encoding, and naive/moving-average comparators. First results are documented in `docs/real_data_ml_experiment.md`; the Random Forest improves MAE/RMSE but still has negative R-squared, so it remains exploratory.
 - Unit and integration tests for ingestion, profiling, standardisation, text signals, forecasting, feature integration, and supervised modelling.
 - A runnable synthetic integration demonstration at `examples/run_demo.py`.
 - An optional Streamlit dashboard for exploring the synthetic integrated dataset.
@@ -34,6 +35,7 @@ module is not automatically considered scientifically validated.
 - The country-period integration and supervised modelling modules have dedicated tests.
 - The expanded Python test suite passed in GitHub Actions on the latest tested revision.
 - The official RSS workflow successfully retrieved 46 records from the ECB, Federal Reserve, Reserve Bank of Australia, and Bank of Canada feeds. The first attempt exposed a Federal Reserve 403 response; adding a descriptive User-Agent resolved it. The feed output stores derived keyword signals and provenance, not raw article text.
+- The real-data Random Forest benchmark ran successfully on 420 complete country-year rows (300 train, 120 test; 2018–2023 holdout) and was compared with two simple baselines. Its negative R-squared is documented rather than hidden.
 - A live World Bank WDI extract has been retrieved and committed: 2,878 non-null annual observations for 20 countries, six indicators, and 2000–2023. The coverage validator checked all 120 country-indicator pairs; mean coverage is 99.9%. Luxembourg's FDI series is missing 2000 and 2001; these gaps remain explicit and were not imputed. The CSV, UTC provenance JSON, and coverage report are stored under `data/processed/`.
 - Random Forest tests use generated data to verify implementation behaviour only. They do not establish economic predictive performance.
 
@@ -45,7 +47,7 @@ module is not automatically considered scientifically validated.
 - Implement database loading and integration tests against PostgreSQL.
 - Add licensed text ingestion, entity resolution, topic extraction, and multilingual NLP evaluation.
 - Evaluate the rule-based text baseline against a manually reviewed annotation set.
-- Compare forecasting and ML models with rolling-origin evaluation on licensed real-world data.
+- Extend ML evaluation to multiple expanding-window folds, alternative horizons, and publication-delay-aware data vintages.
 - Extend the dashboard to real-data workflows after source validation; add uncertainty analysis and model explainability.
 
 Synthetic sample values and documents are fictional demonstration material.
