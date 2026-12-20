@@ -48,3 +48,44 @@ Allowed status values: `observed`, `estimated`, `revised`, and `missing`.
 - Geography is represented by a code; the project will document the code system selected for each dataset.
 - The initial uniqueness constraint prevents duplicate observations from the same source for the same indicator, date, and geography.
 - Real-world datasets may require additional dimensions, such as seasonal adjustment, currency, price basis, or revision vintage. These will be added only when required by selected sources.
+
+
+## `text_documents`
+
+| Field | Meaning |
+|---|---|
+| `document_id` | Internal unique document identifier |
+| `source_id` | Foreign key to the publisher/source |
+| `external_document_key` | Stable identifier assigned by the source |
+| `geography_code` | Country or regional key supplied by the source or a documented mapping |
+| `published_at` | Publication timestamp |
+| `language_code` | Language identifier, when known |
+| `content_uri` | Link to the original document, where permitted |
+| `content_hash` | Hash used to identify a retrieved content version |
+
+The schema avoids requiring full text storage. Store source text only when
+licensing and retention terms permit it.
+
+## `text_signal_results`
+
+| Field | Meaning |
+|---|---|
+| `text_signal_id` | Internal unique result identifier |
+| `document_id` | Foreign key to the source document |
+| `signal_category` | Name of the extracted signal |
+| `signal_score` | Numeric score from the selected extraction method |
+| `matched_terms` | JSON array of matched phrases for auditability |
+| `method_name` | Extraction method identifier |
+| `method_version` | Version of the lexicon/model |
+| `extracted_at` | Extraction timestamp |
+
+## Country-month integration table (in-memory)
+
+The Python integration utility creates a country-month table with:
+- `country` and `period` as explicit join keys;
+- one column per numeric indicator, aggregated as a monthly mean;
+- one column per text signal category, aggregated as a mean across documents;
+- `document_count` to indicate text coverage;
+- `source_coverage` with `both`, `left_only`, or `right_only` values.
+
+Missing values are preserved. No imputation or geographic inference is performed.
