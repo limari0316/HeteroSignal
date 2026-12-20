@@ -175,7 +175,8 @@ def load_text_documents_and_signals(
     """Idempotently persist document metadata and derived signals.
 
     Full document text is never stored. The document URL, publisher, timestamp,
-    geography key, language, and content hash are retained for provenance.
+    geography key, and language are retained for provenance. A content hash is
+    left null unless a true content digest is supplied by a future source adapter.
     """
     try:
         from sqlalchemy import create_engine, text
