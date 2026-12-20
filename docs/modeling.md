@@ -38,3 +38,17 @@ The first lagged-feature Random Forest benchmark on the committed WDI panel is d
 2. Audit historical publication delays and data revisions; use real-time data vintages if available.
 3. Compare feature sets and country generalisation, and report uncertainty.
 4. Evaluate model stability around structural breaks and outlier years.
+
+
+## Expanding-window Random Forest evaluation utility
+
+The reusable `run_rolling_origin_random_forest` function supports multiple
+expanding-window folds. Each fold trains only on earlier dates and evaluates
+a configurable number of subsequent dates. It returns fold-level MAE, RMSE,
+and R-squared together with out-of-sample predictions. Tests verify the
+temporal ordering and fold sizes on a synthetic panel.
+
+This utility is available for future real-data experiments, but the currently
+committed real-data result above remains the single chronological holdout.
+No multi-fold real-data performance claim is made until a separately
+reproducible run produces and documents those results.
