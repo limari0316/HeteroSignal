@@ -61,7 +61,7 @@ Allowed status values: `observed`, `estimated`, `revised`, and `missing`.
 | `published_at` | Publication timestamp |
 | `language_code` | Language identifier, when known |
 | `content_uri` | Link to the original document, where permitted |
-| `content_hash` | Hash used to identify a retrieved content version |
+| `content_hash` | Optional digest of retrieved content; the current RSS adapter leaves it null because full article bytes are not fetched |
 
 The schema avoids requiring full text storage. Store source text only when
 licensing and retention terms permit it.
@@ -79,11 +79,11 @@ licensing and retention terms permit it.
 | `method_version` | Version of the lexicon/model |
 | `extracted_at` | Extraction timestamp |
 
-The schema also supports idempotent persistence of derived RSS document metadata and category scores through `load_text_documents_and_signals`. Document URLs, publisher, timestamp, geography, language, and content hashes are retained; full article text is not stored. Signal extraction method and version are recorded for auditability.
+The schema also supports idempotent persistence of derived RSS document metadata and category scores through `load_text_documents_and_signals`. Document URLs, publisher, timestamp, and language are retained; full article text is not stored. Category-specific matched phrases, extraction method, and method version are recorded for auditability.
 
-## Country-month integration table (in-memory)
+## Country-period integration table (in-memory)
 
-The Python integration utility creates a country-month table with:
+The Python integration utility creates a country-period table with monthly or annual frequency:
 - `country` and `period` as explicit join keys;
 - one column per numeric indicator, aggregated as a monthly mean;
 - one column per text signal category, aggregated as a mean across documents;
