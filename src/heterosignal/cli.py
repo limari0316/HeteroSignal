@@ -7,12 +7,13 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-from heterosignal.world_bank import download_world_bank_indicators
+from heterosignal.world_bank import download_world_bank_countries, download_world_bank_indicators
 
 
 def fetch_world_bank(
     *,
-    country: str,
+    country: str | None = None,
+    countries: list[str] | None = None,
     indicators: list[str],
     start_year: int,
     end_year: int,
@@ -24,15 +25,23 @@ def fetch_world_bank(
         raise ValueError("output path must have a .csv extension")
     destination.parent.mkdir(parents=True, exist_ok=True)
 
-    observations = download_world_bank_indicators(
-        country, indicators, start_year, end_year
-    )
+    selected_countries = [code.upper() for code in (countries or ([country] if country else []))]
+    if not selected_countries:
+        raise ValueError("provide country or countries")
+    if len(selected_countries) == 1:
+        observations = download_world_bank_indicators(
+            selected_countries[0], indicators, start_year, end_year
+        )
+    else:
+        observations = download_world_bank_countries(
+            selected_countries, indicators, start_year, end_year
+        )
     observations.to_csv(destination, index=False)
 
     metadata = {
         "source": "The World Bank Indicators API v2",
         "api_root": "https://api.worldbank.org/v2",
-        "country_code": country.upper(),
+        "country_codes": selected_countries,
         "indicator_codes": indicators,
         "start_year": start_year,
         "end_year": end_year,
@@ -62,7 +71,7 @@ def build_parser() -> argparse.ArgumentParser:
         "fetch-world-bank",
         help="download annual observations from the World Bank Indicators API",
     )
-    world_bank.add_argument("--country", required=True, help="three-letter ISO3 code")
+    world_bank.add_argument("--countries", "--country", dest="countries", required=True,\n                            help="comma-separated ISO3 codes (e.g. GBR,ITA,ESP)")
     world_bank.add_argument(
         "--indicators",
         required=True,
@@ -79,7 +88,7 @@ def main() -> None:
     if args.command == "fetch-world-bank":
         indicators = [code.strip() for code in args.indicators.split(",") if code.strip()]
         output = fetch_world_bank(
-            country=args.country,
+            countries=[code.strip() for code in args.countries.split(",") if code.strip()],
             indicators=indicators,
             start_year=args.start_year,
             end_year=args.end_year,
