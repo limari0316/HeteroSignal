@@ -1,0 +1,43 @@
+{
+  "dataset_name": "heterosignal_us_monthly_macro_panel",
+  "source": "U.S. Bureau of Labor Statistics Public Data API",
+  "api_version": "1.0",
+  "country": "USA",
+  "start_year": 2024,
+  "end_year": 2026,
+  "series": [
+    {
+      "series_id": "CUSR0000SA0",
+      "indicator": "cpi_u_sa",
+      "name": "CPI-U all items, U.S. city average, seasonally adjusted",
+      "unit": "index, 1982-84=100",
+      "description": "Monthly consumer price index level."
+    },
+    {
+      "series_id": "LNS14000000",
+      "indicator": "unemployment_rate_sa",
+      "name": "Unemployment rate, seasonally adjusted",
+      "unit": "% of civilian labour force",
+      "description": "Monthly U-3 unemployment rate."
+    },
+    {
+      "series_id": "CES0000000001",
+      "indicator": "nonfarm_employment_sa",
+      "name": "All employees, total nonfarm, seasonally adjusted",
+      "unit": "thousands of jobs",
+      "description": "Monthly total nonfarm payroll employment."
+    }
+  ],
+  "retrieved_at_utc": "2026-12-20T21:47:51.720245+00:00",
+  "row_count": 103,
+  "first_observation": "2024-01-01",
+  "last_observation": "2026-11-01",
+  "preliminary_observations": 2,
+  "output_file": "us_monthly_indicators.csv",
+  "notes": [
+    "Series are official U.S. Bureau of Labor Statistics series.",
+    "Only monthly periods M01-M12 are retained; annual-average M13 rows are excluded.",
+    "Preliminary footnotes are retained as observation status and footnote text.",
+    "BLS API v1 supports unauthenticated public retrieval with a maximum ten-year requested period."
+  ]
+}
