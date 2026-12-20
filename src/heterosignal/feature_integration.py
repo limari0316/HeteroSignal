@@ -10,8 +10,8 @@ import pandas as pd
 
 from heterosignal.text_signals import extract_text_signals
 
-OBSERVATION_COLUMNS = {"country", "indicator", "date", "value"}
-DOCUMENT_COLUMNS = {"country", "published_at", "document_id", "text"}
+OBSERVATION_COLUMNS = ("country", "indicator", "date", "value")
+DOCUMENT_COLUMNS = ("country", "published_at", "document_id", "text")
 
 
 def build_integrated_features(
@@ -26,8 +26,8 @@ def build_integrated_features(
     """
     if not isinstance(observations, pd.DataFrame) or not isinstance(documents, pd.DataFrame):
         raise TypeError("observations and documents must be pandas DataFrames")
-    missing_observations = OBSERVATION_COLUMNS - set(observations.columns)
-    missing_documents = DOCUMENT_COLUMNS - set(documents.columns)
+    missing_observations = set(OBSERVATION_COLUMNS) - set(observations.columns)
+    missing_documents = set(DOCUMENT_COLUMNS) - set(documents.columns)
     if missing_observations:
         raise ValueError(f"Observations missing columns: {sorted(missing_observations)}")
     if missing_documents:
