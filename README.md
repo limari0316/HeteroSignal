@@ -79,7 +79,7 @@ Large raw datasets and restricted files will not be committed unless their licen
 
 ## Current status
 
-**Stage: integrated prototype.** The repository includes an initial data pipeline, rule-based text signal extraction, country-month multimodal feature integration, statistical forecasting baselines, and an experimental Random Forest regression utility. Automated test status is tracked in [GitHub Actions](https://github.com/limari0316/HeteroSignal/actions). All bundled example data is synthetic.
+**Stage: integrated prototype with a live macroeconomic dataset.** The repository includes an initial data pipeline, rule-based text signal extraction, country-period multimodal feature integration, statistical forecasting baselines, and an experimental Random Forest regression utility. A live World Bank WDI extract contains 2,878 observations across 20 countries and six indicators for 2000–2023; provenance and coverage files are committed under `data/processed/`. The small files under `data/sample/` remain synthetic demonstration fixtures. Automated test status is tracked in [GitHub Actions](https://github.com/limari0316/HeteroSignal/actions).
 
 ## Research and learning objectives
 
