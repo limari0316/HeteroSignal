@@ -1,0 +1,40 @@
+# Multimodal feature integration
+
+## Purpose
+
+The integration layer combines structured economic observations with signals
+extracted from text. The current implementation uses an explicit geographic
+key and monthly time bucket; it never guesses a document's country.
+
+## Input contracts
+
+- Numeric observations: `country`, `indicator`, `date`, `value`.
+- Text documents: `country`, `published_at`, `document_id`, `text`.
+
+Both sources are reduced to a country-month grain before joining. Numeric
+observations are averaged within country, month, and indicator. Text category
+scores are averaged within country and month, and `document_count` indicates
+how many documents contributed.
+
+## Join semantics
+
+The join is a full outer join on `country` and `period`. The
+`source_coverage` column distinguishes rows found in both sources from
+numeric-only and text-only periods. Missing values are preserved as missing;
+they are not silently imputed or interpreted as zero.
+
+## Demonstration data
+
+`economic_news_aligned_sample.csv` is synthetic demonstration data using
+fictional countries. It is designed to illustrate matching keys and temporal
+aggregation only. It is not real economic news and cannot support substantive
+economic conclusions.
+
+## Limitations and safeguards
+
+- Country tagging is supplied in the input; entity resolution is not implemented.
+- Monthly aggregation discards within-month timing.
+- The keyword NLP baseline is not contextual and has not been validated.
+- A downstream predictive model must use only features available at its
+  prediction timestamp. The integration function does not itself guarantee
+  absence of target leakage.
