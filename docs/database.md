@@ -54,9 +54,11 @@ print(result)
 ```
 
 The example metadata list should include all indicators in the input extract.
-The current loader persists numeric observations; text-document and text-signal
-tables are present in the schema, but a dedicated text persistence adapter is
-still planned.
+The project also provides `load_text_documents_and_signals`, which persists
+publisher, geography, publication time, language, source URL, content hash, and
+three derived signal categories. It stores no raw article text and uses an
+idempotent key based on document, signal category, extraction method, and
+method version.
 
 ## Verification
 
@@ -64,3 +66,22 @@ The CI workflow starts a temporary PostgreSQL 16 service and runs integration
 tests for schema creation, metadata registration, and idempotent observation
 upserts. Tests can be skipped outside CI when
 `HETEROSIGNAL_TEST_DATABASE_URL` is not configured.
+
+
+## Persist derived RSS signals
+
+The repository includes a command-line wrapper for the committed derived
+signal extract. It reads the connection URL from the environment, not from
+command-line arguments:
+
+```bash
+export HETEROSIGNAL_DATABASE_URL="postgresql+psycopg://user:password@localhost:5432/heterosignal"
+python -m pip install -e ".[db]"
+python scripts/load_text_signals_to_postgres.py
+```
+
+The default input is
+`data/processed/official_economic_text_signals.csv`. Override it with
+`--input path/to/signals.csv`. The loader upserts each document and its
+category scores; changing the extraction logic should use a new method version
+so historical outputs remain distinguishable.
