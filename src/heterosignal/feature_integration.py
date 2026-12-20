@@ -72,7 +72,9 @@ def build_integrated_features(
     if has_precomputed_signals:
         document_columns.extend(PRECOMPUTED_SIGNAL_COLUMNS)
     text = documents[list(dict.fromkeys(document_columns))].copy()
-    text["published_at"] = pd.to_datetime(text["published_at"], errors="raise")
+    text["published_at"] = pd.to_datetime(
+        text["published_at"], errors="raise", utc=True
+    ).dt.tz_localize(None)
     if text[["country", "document_id"]].isna().any().any():
         raise ValueError("Document country and ID cannot be missing")
     text["period"] = text["published_at"].dt.to_period(period_code).astype(str)
