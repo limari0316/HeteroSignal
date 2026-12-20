@@ -35,3 +35,8 @@ score or a production forecast.
 The synthetic demonstration uses fictional countries and illustrative values.
 It is intended to show the mechanics of country-period integration only and
 must not be interpreted as real economic evidence.
+
+The official-data view also displays a summary of the GraphML provenance
+graph (node and edge counts by type). The graph links data lineage and
+explicit source relationships; it is not a semantic or causal model.
+
