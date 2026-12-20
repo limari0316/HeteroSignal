@@ -69,3 +69,80 @@ def write_integrity_manifest(manifest: dict, output_path: str | Path) -> Path:
         encoding="utf-8",
     )
     return destination
+
+
+
+def verify_integrity_manifest(
+    root: str | Path,
+    manifest_path: str | Path,
+) -> dict:
+    """Verify every file listed in a SHA-256 manifest against the local bytes.
+
+    The manifest must itself be inside the supplied root. Paths in the
+    manifest are checked for traversal and symlink escapes before reading.
+    """
+    base = Path(root).resolve()
+    manifest_file = Path(manifest_path)
+    if manifest_file.is_absolute():
+        try:
+            manifest_file = manifest_file.resolve().relative_to(base)
+        except ValueError as exc:
+            raise ValueError("Manifest path must be inside root") from exc
+    manifest_file = (base / manifest_file).resolve()
+    try:
+        manifest_file.relative_to(base)
+    except ValueError as exc:
+        raise ValueError("Manifest path must be inside root") from exc
+
+    payload = json.loads(manifest_file.read_text(encoding="utf-8"))
+    if payload.get("algorithm") != "sha256":
+        raise ValueError("Only sha256 integrity manifests are supported")
+    entries = payload.get("files")
+    if not isinstance(entries, list):
+        raise ValueError("Manifest files must be a list")
+    if payload.get("file_count") != len(entries):
+        raise ValueError("Manifest file_count does not match files list")
+
+    issues: list[dict[str, str]] = []
+    checked = 0
+    seen: set[str] = set()
+    for entry in entries:
+        if not isinstance(entry, dict):
+            raise ValueError("Each manifest entry must be an object")
+        relative_text = entry.get("path")
+        expected_digest = entry.get("sha256")
+        expected_size = entry.get("size_bytes")
+        if not isinstance(relative_text, str) or not relative_text:
+            raise ValueError("Each manifest entry needs a relative path")
+        relative_path = Path(relative_text)
+        if relative_path.is_absolute() or relative_text in seen:
+            raise ValueError("Manifest paths must be unique and relative")
+        seen.add(relative_text)
+        if not isinstance(expected_digest, str) or len(expected_digest) != 64:
+            raise ValueError(f"Invalid SHA-256 digest for {relative_text}")
+        if not isinstance(expected_size, int) or expected_size < 0:
+            raise ValueError(f"Invalid byte size for {relative_text}")
+
+        candidate = (base / relative_path).resolve()
+        try:
+            candidate.relative_to(base)
+        except ValueError:
+            issues.append({"path": relative_text, "issue": "path escapes root"})
+            continue
+        if not candidate.is_file():
+            issues.append({"path": relative_text, "issue": "file is missing"})
+            continue
+
+        content = candidate.read_bytes()
+        checked += 1
+        if len(content) != expected_size:
+            issues.append({"path": relative_text, "issue": "size mismatch"})
+        elif hashlib.sha256(content).hexdigest() != expected_digest:
+            issues.append({"path": relative_text, "issue": "sha256 mismatch"})
+
+    return {
+        "valid": not issues,
+        "checked_files": checked,
+        "issue_count": len(issues),
+        "issues": issues,
+    }
