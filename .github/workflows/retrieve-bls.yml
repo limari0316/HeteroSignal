@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "configs/us_monthly_bls.json"
+      - "data/processed/official_economic_text_signals.csv"
+      - "data/processed/official_economic_text_signals.metadata.json"
       - "src/heterosignal/bls.py"
       - "scripts/fetch_bls_monthly.py"
       - "scripts/build_us_monthly_integration.py"
