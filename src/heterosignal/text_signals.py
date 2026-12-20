@@ -34,6 +34,12 @@ def _normalise_text(value: object) -> str:
     return re.sub(r"\s+", " ", value.casefold()).strip()
 
 
+def _contains_phrase(text: str, phrase: str) -> bool:
+    """Match a phrase as a whole token sequence, not inside another word."""
+    tokens = re.escape(phrase).replace(r"\ ", r"\s+")
+    return re.search(rf"(?<!\w){tokens}(?!\w)", text) is not None
+
+
 def extract_text_signals(
     texts: pd.DataFrame,
     *,
@@ -70,7 +76,7 @@ def extract_text_signals(
             for polarity, weight in (("positive", 1), ("negative", -1)):
                 for phrase in polarities.get(polarity, ()):
                     phrase_normalised = _normalise_text(phrase)
-                    if phrase_normalised and phrase_normalised in normalised:
+                    if phrase_normalised and _contains_phrase(normalised, phrase_normalised):
                         score += weight
                         matched_terms.append(phrase)
             output[category] = score
