@@ -151,3 +151,184 @@ def load_wdi_observations(
         "indicator_count": len(indicator_ids),
         "observation_count": len(frame),
     }
+
+
+"""Optional PostgreSQL persistence for provenance-aware text documents and signals."""
+
+from __future__ import annotations
+
+import ast
+import json
+from typing import Any
+
+import pandas as pd
+
+
+def load_text_documents_and_signals(
+    connection_url: str,
+    documents: pd.DataFrame,
+    *,
+    method_name: str = "multilingual_rule_lexicon",
+    method_version: str = "1.0",
+    licence_note: str = (
+        "Metadata and derived signals only; review publisher terms before reuse."
+    ),
+) -> dict[str, int]:
+    """Idempotently persist document metadata and derived signals.
+
+    Full document text is never stored. The document URL, publisher, timestamp,
+    geography key, language, and content hash are retained for provenance.
+    """
+    try:
+        from sqlalchemy import create_engine, text
+    except ImportError as exc:
+        raise ImportError(
+            "PostgreSQL persistence requires optional dependencies; install heterosignal[db]."
+        ) from exc
+
+    required = {
+        "document_id", "country", "published_at", "source", "source_url",
+        "language", "matched_terms", "inflation_pressure", "labour_weakness",
+        "economic_slowdown",
+    }
+    missing = required.difference(documents.columns)
+    if missing:
+        raise ValueError(f"Text documents are missing columns: {sorted(missing)}")
+    if documents.empty:
+        raise ValueError("Text documents must contain at least one row")
+
+    frame = documents[list(required)].copy()
+    if frame["document_id"].isna().any() or frame["document_id"].duplicated().any():
+        raise ValueError("Document IDs must be present and unique")
+    if frame[["source", "published_at"]].isna().any().any():
+        raise ValueError("Source and publication timestamp cannot be missing")
+    frame["published_at"] = pd.to_datetime(
+        frame["published_at"], utc=True, errors="raise"
+    )
+    signal_columns = [
+        "inflation_pressure", "labour_weakness", "economic_slowdown"
+    ]
+    for column in signal_columns:
+        frame[column] = pd.to_numeric(frame[column], errors="raise")
+        if frame[column].isna().any():
+            raise ValueError(f"Signal column {column} contains missing values")
+
+    def parse_terms(value: Any) -> list[str]:
+        if isinstance(value, list):
+            terms = value
+        elif pd.isna(value):
+            terms = []
+        else:
+            try:
+                terms = json.loads(str(value))
+            except json.JSONDecodeError:
+                terms = ast.literal_eval(str(value))
+        if not isinstance(terms, list) or not all(isinstance(item, str) for item in terms):
+            raise ValueError("matched_terms must contain a list of strings")
+        return terms
+
+    frame["matched_terms"] = frame["matched_terms"].map(parse_terms)
+
+    engine = create_engine(connection_url)
+    source_ids: dict[str, int] = {}
+    document_count = 0
+    signal_count = 0
+    try:
+        with engine.begin() as connection:
+            for publisher in sorted(frame["source"].astype(str).unique()):
+                source_id = connection.execute(
+                    text("SELECT source_id FROM data_sources WHERE source_name = :name LIMIT 1"),
+                    {"name": publisher},
+                ).scalar_one_or_none()
+                if source_id is None:
+                    source_id = connection.execute(
+                        text(
+                            """
+                            INSERT INTO data_sources (source_name, licence, notes)
+                            VALUES (:name, :licence, :notes)
+                            RETURNING source_id
+                            """
+                        ),
+                        {
+                            "name": publisher,
+                            "licence": licence_note,
+                            "notes": "Publisher metadata; document URLs are stored per record.",
+                        },
+                    ).scalar_one()
+                source_ids[publisher] = int(source_id)
+
+            document_upsert = text(
+                """
+                INSERT INTO text_documents (
+                    source_id, external_document_key, geography_code,
+                    published_at, language_code, content_uri, content_hash
+                )
+                VALUES (
+                    :source_id, :external_key, :geography, :published_at,
+                    :language, :content_uri, :content_hash
+                )
+                ON CONFLICT (source_id, external_document_key) DO UPDATE SET
+                    geography_code = EXCLUDED.geography_code,
+                    published_at = EXCLUDED.published_at,
+                    language_code = EXCLUDED.language_code,
+                    content_uri = EXCLUDED.content_uri,
+                    content_hash = EXCLUDED.content_hash
+                RETURNING document_id
+                """
+            )
+            signal_upsert = text(
+                """
+                INSERT INTO text_signal_results (
+                    document_id, signal_category, signal_score, matched_terms,
+                    method_name, method_version
+                )
+                VALUES (
+                    :document_id, :category, :score, CAST(:matched_terms AS jsonb),
+                    :method_name, :method_version
+                )
+                ON CONFLICT (
+                    document_id, signal_category, method_name, method_version
+                ) DO UPDATE SET
+                    signal_score = EXCLUDED.signal_score,
+                    matched_terms = EXCLUDED.matched_terms,
+                    extracted_at = CURRENT_TIMESTAMP
+                """
+            )
+
+            for row in frame.itertuples(index=False):
+                publisher = str(row.source)
+                document_pk = connection.execute(
+                    document_upsert,
+                    {
+                        "source_id": source_ids[publisher],
+                        "external_key": str(row.document_id),
+                        "geography": None if pd.isna(row.country) else str(row.country),
+                        "published_at": row.published_at.to_pydatetime(),
+                        "language": None if pd.isna(row.language) else str(row.language),
+                        "content_uri": None if pd.isna(row.source_url) else str(row.source_url),
+                        "content_hash": str(row.document_id),
+                    },
+                ).scalar_one()
+                document_count += 1
+                for category in signal_columns:
+                    terms = row.matched_terms
+                    connection.execute(
+                        signal_upsert,
+                        {
+                            "document_id": int(document_pk),
+                            "category": category,
+                            "score": float(getattr(row, category)),
+                            "matched_terms": json.dumps(terms, ensure_ascii=False),
+                            "method_name": method_name,
+                            "method_version": method_version,
+                        },
+                    )
+                    signal_count += 1
+    finally:
+        engine.dispose()
+
+    return {
+        "source_count": len(source_ids),
+        "document_count": document_count,
+        "signal_count": signal_count,
+    }
