@@ -14,7 +14,7 @@ The command creates:
 
 - `international_indicators.csv`: normalised long-form observations.
 - `international_indicators.metadata.json`: API source, country codes, indicator codes,
-  requested period, retrieval timestamp (UTC), row count, and review reminder.
+  requested period, retrieval timestamp (UTC), row count, WDI source ID, and review reminder.
 
 The command requires an internet connection. Automated tests mock the API and
 do not establish live service availability. Review each indicator's metadata,
