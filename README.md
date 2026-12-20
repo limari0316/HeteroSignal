@@ -17,6 +17,7 @@ Economic information is distributed across numerical indicators, statistical tab
 - Country-month integration of numeric indicators and text-derived signals, with explicit full-outer-join coverage.
 - Naive and moving-average forecasting baselines, with MAE/RMSE evaluation helpers.
 - An experimental Random Forest regression baseline with chronological holdout evaluation (not validated on real economic data).
+- An optional Streamlit dashboard for exploring the synthetic integrated dataset.
 - PostgreSQL schema and example analytical SQL (database runtime integration is not yet implemented).
 - Automated tests and a GitHub Actions workflow.
 
@@ -33,6 +34,24 @@ See [implementation status](docs/implementation_status.md) for what is implement
 7. **Evaluation and interpretation** — assess data quality and model performance, document limitations, and communicate results.
 
 Planned components will be described as completed only after they have been implemented and tested.
+
+## Run the demonstration
+
+Run the integrated feature example from the repository root:
+
+```bash
+python -m pip install -e ".[dev]"
+python examples/run_demo.py
+```
+
+To launch the optional interactive dashboard:
+
+```bash
+python -m pip install -e ".[dashboard]"
+streamlit run app.py
+```
+
+The dashboard uses synthetic data only. See [dashboard instructions](docs/dashboard.md).
 
 ## Technical direction
 
