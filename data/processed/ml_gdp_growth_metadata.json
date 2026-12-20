@@ -1,0 +1,31 @@
+{
+  "experiment": "lagged macroeconomic features to predict annual GDP growth",
+  "source_file": "international_indicators.csv",
+  "target_indicator": "NY.GDP.MKTP.KD.ZG",
+  "feature_indicators": [
+    "NY.GDP.MKTP.KD.ZG",
+    "FP.CPI.TOTL.ZG",
+    "SL.UEM.TOTL.ZS",
+    "SP.POP.TOTL",
+    "NE.TRD.GNFS.ZS",
+    "BX.KLT.DINV.WD.GD.ZS"
+  ],
+  "feature_lags": [
+    1,
+    2,
+    3
+  ],
+  "country_encoding": "one-hot",
+  "test_fraction": 0.25,
+  "n_estimators": 200,
+  "random_state": 42,
+  "rows_before_complete_case_filter": 480,
+  "rows_excluded_for_incomplete_lags": 60,
+  "rows_used": 420,
+  "n_countries": 20,
+  "n_train": 300,
+  "n_test": 120,
+  "split_date": "2018-01-01",
+  "retrieved_at_utc": "2026-12-20T21:39:51.049892+00:00",
+  "caveat": "Exploratory single chronological holdout using revised annual WDI data. Lagged features reduce direct look-ahead leakage but do not reproduce real-time data vintages or publication delays. Compare with simple baselines; this is not a validated early-warning model."
+}
