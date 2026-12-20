@@ -1,5 +1,13 @@
 # Portfolio and technical walkthrough
 
+## Research focus
+
+The project demonstrates work with heterogeneous data structures and source
+lineage: annual and monthly numerical data, official text feeds, multilingual
+phrase lexicons, relational persistence, and graph-based provenance. It
+treats integration quality and source traceability as prerequisites for
+responsible modelling.
+
 ## One-minute project summary
 
 HeteroSignal is a data-engineering and applied-machine-learning portfolio
