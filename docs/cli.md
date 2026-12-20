@@ -1,18 +1,15 @@
 # Reproducible command-line data retrieval
 
-After installing the project, retrieve annual observations from the World Bank
-Indicators API and write both a CSV extract and a JSON provenance sidecar:
+After installing the project, retrieve the documented 20-country annual
+comparison sample from the World Bank Indicators API using the committed
+configuration:
 
 ```bash
 python -m pip install -e .
 python -m heterosignal.cli fetch-world-bank \
-  --countries GBR,ITA,ESP,BEL,AUT,FRA,USA,AUS,RUS,LUX,DEU,NLD,SWE,CHE,CAN,JPN,KOR,IND,BRA,SGP \
-  --indicators NY.GDP.MKTP.CD,FP.CPI.TOTL.ZG \
-  --start-year 2000 \
-  --end-year 2023 \
+  --config configs/international_comparison.json \
   --output data/processed/international_indicators.csv
 ```
-
 The command creates:
 
 - `international_indicators.csv`: normalised long-form observations.
