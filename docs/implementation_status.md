@@ -27,12 +27,12 @@ module is not automatically considered scientifically validated.
 - The initial CSV pipeline test suite passed in GitHub Actions.
 - Whole-phrase NLP matching was added after CI exposed a substring collision: the word "disinflation" was also being counted as "inflation".
 - The country-month integration and supervised modelling modules have been committed with dedicated tests.
-- The latest expanded test suite passed in GitHub Actions before the command-line retrieval workflow was added; the new CLI tests are now being checked by the next run. See the repository Actions page for the current run result.
+- The latest expanded test suite passed in GitHub Actions before the command-line retrieval workflow was added; the multi-country CLI extension and latest syntax correction are being checked by GitHub Actions. See the repository Actions page for the current run result.
 - The Random Forest tests use generated data to verify implementation behaviour only. They do not establish economic predictive performance.
 
 ## Planned
 
-- Run and validate the World Bank connector against selected indicators, review indicator-level metadata and third-party restrictions, and inspect the generated retrieval provenance.
+- Run and validate the World Bank connector against the 20-country comparison set and selected indicators, review indicator-level metadata and third-party restrictions, and inspect the generated retrieval provenance. The multi-country path is implemented; a live multi-country extraction has not yet been verified.
 - Add source-specific validation, frequency reconciliation, and publication-delay metadata.
 - Implement database loading and integration tests against PostgreSQL.
 - Add licensed text ingestion, entity resolution, topic extraction, and multilingual NLP evaluation.
