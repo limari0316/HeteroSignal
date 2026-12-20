@@ -155,8 +155,6 @@ def load_wdi_observations(
 
 """Optional PostgreSQL persistence for provenance-aware text documents and signals."""
 
-from __future__ import annotations
-
 import ast
 import json
 from typing import Any
