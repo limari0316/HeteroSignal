@@ -98,7 +98,7 @@ def download_world_bank_indicators(
                     "date": f"{record.get('date')}-01-01",
                     "value": float(value),
                     "unit": record.get("unit") or "",
-                    "source": f"World Bank: {source_meta.get('value') or 'Indicators API'}",
+                    "source": f"World Bank: {source_meta.get('value') or 'World Development Indicators (WDI)'}",
                 }
             )
         page += 1
