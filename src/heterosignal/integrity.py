@@ -95,6 +95,8 @@ def verify_integrity_manifest(
         raise ValueError("Manifest path must be inside root") from exc
 
     payload = json.loads(manifest_file.read_text(encoding="utf-8"))
+    if not isinstance(payload, dict):
+        raise ValueError("Manifest root must be a JSON object")
     if payload.get("algorithm") != "sha256":
         raise ValueError("Only sha256 integrity manifests are supported")
     entries = payload.get("files")
@@ -118,7 +120,11 @@ def verify_integrity_manifest(
         if relative_path.is_absolute() or relative_text in seen:
             raise ValueError("Manifest paths must be unique and relative")
         seen.add(relative_text)
-        if not isinstance(expected_digest, str) or len(expected_digest) != 64:
+        if (
+            not isinstance(expected_digest, str)
+            or len(expected_digest) != 64
+            or any(character not in "0123456789abcdef" for character in expected_digest)
+        ):
             raise ValueError(f"Invalid SHA-256 digest for {relative_text}")
         if not isinstance(expected_size, int) or expected_size < 0:
             raise ValueError(f"Invalid byte size for {relative_text}")
