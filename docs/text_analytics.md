@@ -12,7 +12,7 @@ both a rule-based English baseline and language-specific phrase lexicons.
 - Documented phrases are matched as whole phrases against editable lexicons.
 - Each positive phrase contributes +1 and each negative phrase contributes -1
   to its category.
-- Matched phrases are returned for auditability.
+- Matched phrases are returned both per category and as a document-level list for auditability.
 - Language is supplied explicitly by source metadata; no automatic language
   detection is performed.
 
