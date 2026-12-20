@@ -228,6 +228,36 @@ def load_text_documents_and_signals(
 
     frame["matched_terms"] = frame["matched_terms"].map(parse_terms)
 
+    def parse_category_terms(value: Any) -> dict[str, list[str]]:
+        if isinstance(value, dict):
+            mapping = value
+        elif pd.isna(value):
+            mapping = {}
+        else:
+            try:
+                mapping = json.loads(str(value))
+            except json.JSONDecodeError:
+                mapping = ast.literal_eval(str(value))
+        if not isinstance(mapping, dict):
+            raise ValueError("matched_terms_by_category must be a mapping")
+        parsed: dict[str, list[str]] = {}
+        for category, terms in mapping.items():
+            if not isinstance(category, str) or not isinstance(terms, list):
+                raise ValueError("Category phrase evidence must map names to lists")
+            if not all(isinstance(item, str) for item in terms):
+                raise ValueError("Category phrase evidence must contain strings")
+            parsed[category] = terms
+        return parsed
+
+    if "matched_terms_by_category" in frame.columns:
+        frame["matched_terms_by_category"] = frame["matched_terms_by_category"].map(
+            parse_category_terms
+        )
+    else:
+        # Older extracts retain document-level terms only; do not misattribute
+        # those phrases to every individual signal category.
+        frame["matched_terms_by_category"] = [{} for _ in range(len(frame))]
+
     engine = create_engine(connection_url)
     source_ids: dict[str, int] = {}
     document_count = 0
@@ -322,7 +352,7 @@ def load_text_documents_and_signals(
                 ).scalar_one()
                 document_count += 1
                 for category in signal_columns:
-                    terms = row.matched_terms
+                    terms = row.matched_terms_by_category.get(category, [])
                     connection.execute(
                         signal_upsert,
                         {
