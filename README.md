@@ -14,7 +14,7 @@ Economic information is distributed across numerical indicators, statistical tab
 - A paginated World Bank Indicators API v2 connector with source attribution guidance (network access is not run in CI).
 - A reproducible initial CSV pipeline.
 - An interpretable rule-based NLP prototype for economic text signals (not a trained model), with whole-phrase matching.
-- Provenance-aware RSS/Atom ingestion for official central-bank communications; raw feed text is processed in memory and excluded from committed signal extracts.
+- Provenance-aware RSS/Atom ingestion for official central-bank communications; the first live run retrieved 46 items from four publishers. Raw feed text is processed in memory and excluded from committed signal extracts.
 - Country-month integration of numeric indicators and text-derived signals, with explicit full-outer-join coverage.
 - Naive and moving-average forecasting baselines, expanding-window rolling-origin evaluation, and MAE/RMSE helpers.
 - Reproducible rolling-origin benchmark outputs for all 120 real country-indicator series; see [initial results](docs/real_data_baseline_results.md).
