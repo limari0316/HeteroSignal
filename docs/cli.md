@@ -15,7 +15,7 @@ python -m heterosignal.cli fetch-world-bank \
 
 The command creates:
 
-- `usa_indicators.csv`: normalised long-form observations.
+- `international_indicators.csv`: normalised long-form observations.
 - `international_indicators.metadata.json`: API source, country codes, indicator codes,
   requested period, retrieval timestamp (UTC), row count, and review reminder.
 
