@@ -1,0 +1,51 @@
+name: Retrieve official economic text signals
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "configs/official_rss_sources.json"
+      - "src/heterosignal/rss_ingestion.py"
+      - "scripts/fetch_rss_signals.py"
+      - ".github/workflows/retrieve-text-signals.yml"
+  workflow_dispatch:
+  schedule:
+    - cron: "23 6 * * 1"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: official-rss-signals
+  cancel-in-progress: true
+
+jobs:
+  retrieve-and-extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install project
+        run: python -m pip install -e .
+      - name: Retrieve official feeds and extract signals
+        run: |
+          python scripts/fetch_rss_signals.py \
+            --config configs/official_rss_sources.json \
+            --output data/processed/official_economic_text_signals.csv
+      - name: Commit derived signals and provenance
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/processed/official_economic_text_signals.csv \
+            data/processed/official_economic_text_signals.metadata.json
+          if git diff --cached --quiet; then
+            echo "No text-signal changes to commit."
+          else
+            git commit -m "Add derived official economic text signals"
+            git pull --rebase origin main
+            git push
+          fi
