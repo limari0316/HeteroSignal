@@ -17,7 +17,7 @@ module is not automatically considered scientifically validated.
 - An expanding-window evaluation script that benchmarks naive and moving-average forecasts separately for each real country-indicator series, retaining out-of-sample predictions and MAE/RMSE; first results are documented in `docs/real_data_baseline_results.md`.
 - PostgreSQL-compatible relational schema for sources, indicators, numeric observations, text documents, and auditable text-signal results, with analytical SQL examples.
 - Optional SQLAlchemy/psycopg PostgreSQL loaders for idempotent WDI observation upserts and derived text-document/signal persistence; CI integration tests run against PostgreSQL 16. Full article text is not stored.
-- An interpretable rule-based text signal prototype with a documented keyword lexicon, auditable matched phrases, and whole-phrase matching.
+- An interpretable rule-based text signal prototype with a documented keyword lexicon, auditable matched phrases, whole-phrase matching, and a tested human-annotation evaluation utility.
 - Language-specific economic phrase lexicons for English, French, Spanish, Italian, and German. Language is explicitly supplied by source metadata; unsupported languages raise an error. The current live RSS sources remain English-only.
 - RSS/Atom ingestion for four official central-bank publishers, with explicit country/region mapping, publication timestamps, stable document IDs, and a weekly GitHub Actions retrieval workflow. The first successful run captured 46 feed entries; raw text is not stored in the committed signal extract.
 - An official BLS API v1 connector for monthly U.S. CPI, unemployment, and nonfarm payroll series, plus an automated workflow that integrates these with RSS-derived signals by geography-month.
@@ -57,7 +57,7 @@ module is not automatically considered scientifically validated.
 - Add persistence for text documents and derived signal results, with source-level provenance and retention policies.
 - Extend the provenance graph with expert-reviewed entities, topic hierarchies, and multilingual concept alignment; do not infer semantic or causal edges from keyword matches.
 - Expand language coverage with expert-reviewed lexicons or evaluated multilingual models; add entity resolution, topic extraction, and human-annotated evaluation.
-- Evaluate the rule-based text baseline against a manually reviewed annotation set.
+- Complete a manually reviewed annotation set and run the implemented text-signal evaluation harness; the annotation protocol and blank template are available, but no real labels have been collected.
 - Extend ML evaluation to multiple expanding-window folds, alternative horizons, and publication-delay-aware data vintages.
 - Extend the dashboard to real-data workflows after source validation; add uncertainty analysis and model explainability.
 
