@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   manifest:
-    if: github.event_name == 'workflow_dispatch' || github.event.head_commit.message != 'chore: refresh processed-data integrity manifest'
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.head_commit.message != 'chore: refresh processed-data integrity manifest' }}
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
