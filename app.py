@@ -16,7 +16,7 @@ PROCESSED = ROOT / "data" / "processed"
 
 
 @st.cache_data
-def load_official_data() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+def load_official_data() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     observations = pd.read_csv(PROCESSED / "international_indicators.csv")
     documents = pd.read_csv(PROCESSED / "official_economic_text_signals.csv")
     coverage = pd.read_csv(PROCESSED / "coverage_report.csv")
