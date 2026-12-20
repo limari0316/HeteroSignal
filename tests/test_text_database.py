@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+from pathlib import Path
 
 import pandas as pd
 import pytest
@@ -133,3 +134,14 @@ def test_postgres_text_loader_is_idempotent_and_does_not_store_raw_text():
         assert "raw_text" not in columns
     finally:
         engine.dispose()
+
+    # Exercise the loader against the committed, real RSS extract as well.
+    real_extract = pd.read_csv(
+        Path(__file__).resolve().parents[1]
+        / "data"
+        / "processed"
+        / "official_economic_text_signals.csv"
+    )
+    real_result = load_text_documents_and_signals(DATABASE_URL, real_extract)
+    assert real_result["document_count"] == len(real_extract)
+    assert real_result["signal_count"] == len(real_extract) * 3
