@@ -23,7 +23,7 @@ their limitations.
 | NLP | Auditable phrase-based signals in five language lexicons | Transparent feature extraction and multilingual design, not trained language modelling |
 | SQL and databases | PostgreSQL schema, idempotent WDI and text-signal loaders, analytical SQL | Relational modelling, keys, constraints, upserts, and queryable provenance |
 | Knowledge representation | GraphML provenance graph | Explicit relationships among sources, observations, documents, and derived signals |
-| Machine learning | Naive and moving-average forecasts; chronological Random Forest benchmark | Baseline comparison and time-aware evaluation |
+| Machine learning | Naive and moving-average forecasts; chronological Random Forest benchmark and expanding-window evaluation utility | Baseline comparison and time-aware evaluation |
 | Software quality | Pytest, PostgreSQL service tests, GitHub Actions, SHA-256 manifests | Regression checks and reproducibility practices |
 | Communication | Streamlit dashboard and methodology documentation | Communicating data, model metrics, and caveats |
 
