@@ -15,7 +15,7 @@ module is not automatically considered scientifically validated.
 - PostgreSQL-compatible relational schema for sources, indicators, numeric observations, text documents, and auditable text-signal results, with monthly cross-source analytical SQL examples (no live database adapter or database execution tests yet).
 - An interpretable rule-based text signal prototype with a documented keyword lexicon, auditable matched phrases, and whole-phrase matching.
 - Country-month integration of numeric indicators and text-derived signals, including document counts and explicit source-coverage indicators.
-- Naive and moving-average forecasting baselines with MAE/RMSE evaluation helpers.
+- Naive and moving-average forecasting baselines with MAE/RMSE evaluation helpers, plus an expanding-window rolling-origin comparison utility.
 - An experimental Random Forest regression utility with chronological holdout evaluation and MAE/RMSE/R-squared metrics.
 - Unit and integration tests for ingestion, profiling, standardisation, text signals, forecasting, feature integration, and supervised modelling.
 - A runnable synthetic integration demonstration at `examples/run_demo.py`.
