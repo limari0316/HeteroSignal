@@ -51,7 +51,9 @@ their limitations.
 ## Research limitations to discuss openly
 
 - Current official text ingestion is a small rolling sample from four
-  institutions, not a representative news corpus.
+  institutions, not a representative news corpus. In the latest 46-item
+  extract, only one document received a non-zero phrase score, showing that
+  lexicon coverage remains limited.
 - The RSS lexicons cover five languages in code, but the currently configured
   live feeds are English-language sources.
 - The monthly numeric/text overlap is too small for meaningful predictive
