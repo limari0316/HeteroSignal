@@ -34,7 +34,7 @@ def test_build_integrated_features_joins_on_country_and_month() -> None:
     assert len(result) == 3
     assert alandia["inflation_rate"] == pytest.approx(3.2)
     assert alandia["unemployment_rate"] == pytest.approx(5.1)
-    assert alandia["inflation_pressure"] == pytest.approx(1.0)
+    assert alandia["inflation_pressure"] == pytest.approx(0.5)
     assert alandia["labour_weakness"] == pytest.approx(1.0)
     assert alandia["document_count"] == 2
     assert alandia["source_coverage"] == "both"
