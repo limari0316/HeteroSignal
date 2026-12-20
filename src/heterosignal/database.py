@@ -51,6 +51,10 @@ def load_wdi_observations(
     }
     schema_path = Path(__file__).resolve().parents[2] / "sql" / "schema.sql"
     schema_sql = schema_path.read_text(encoding="utf-8")
+    schema_sql = "\n".join(
+        line for line in schema_sql.splitlines()
+        if not line.lstrip().startswith("--")
+    )
 
     engine = create_engine(connection_url)
     try:
