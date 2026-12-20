@@ -10,11 +10,15 @@
     "NE.TRD.GNFS.ZS",
     "BX.KLT.DINV.WD.GD.ZS"
   ],
-  "feature_lags": [
-    1,
-    2,
-    3
-  ],
+  "feature_lag_design": {
+    "all_indicators": [
+      1
+    ],
+    "gdp_growth_additional_lags": [
+      2,
+      3
+    ]
+  },
   "country_encoding": "one-hot",
   "test_fraction": 0.25,
   "n_estimators": 200,
@@ -26,6 +30,6 @@
   "n_train": 300,
   "n_test": 120,
   "split_date": "2018-01-01",
-  "retrieved_at_utc": "2026-12-20T21:39:51.049892+00:00",
+  "retrieved_at_utc": "2026-12-20T21:40:27.134353+00:00",
   "caveat": "Exploratory single chronological holdout using revised annual WDI data. Lagged features reduce direct look-ahead leakage but do not reproduce real-time data vintages or publication delays. Compare with simple baselines; this is not a validated early-warning model."
 }
