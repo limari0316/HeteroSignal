@@ -275,6 +275,12 @@ def test_fetch_configured_signals_separates_risk_and_resilience(tmp_path, monkey
             "source_url": "https://example.org/resilience", "title": "Unemployment falls",
             "language": "en", "text": "The unemployment rate fell during the month.",
         },
+        {
+            "document_id": "mixed", "country": "ITA", "geography_level": "country",
+            "published_at": "2024-03-01T00:00:00+00:00", "source": "Official statistics",
+            "source_url": "https://example.org/mixed", "title": "Mixed labour indicators",
+            "language": "en", "text": "Employment fell, but the unemployment rate declined.",
+        },
     ])
     monkeypatch.setattr(
         fetch_rss_signals, "fetch_rss_documents",
@@ -285,8 +291,10 @@ def test_fetch_configured_signals_separates_risk_and_resilience(tmp_path, monkey
         config_path, tmp_path / "signals.csv"
     )
 
-    assert metadata["documents_with_signal"] == 2
-    assert metadata["documents_with_risk_signal"] == 1
-    assert metadata["documents_with_resilience_signal"] == 1
+    assert metadata["documents_with_signal"] == 3
+    assert metadata["documents_with_risk_signal"] == 2
+    assert metadata["documents_with_resilience_signal"] == 2
+    assert metadata["documents_with_mixed_evidence"] == 1
     assert metadata["category_risk_document_counts"]["inflation_pressure"] == 1
-    assert metadata["category_resilience_document_counts"]["labour_weakness"] == 1
+    assert metadata["category_risk_document_counts"]["labour_weakness"] == 1
+    assert metadata["category_resilience_document_counts"]["labour_weakness"] == 2
