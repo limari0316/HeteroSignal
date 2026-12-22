@@ -52,8 +52,7 @@ their limitations.
 7. Show the GraphML provenance graph and explain why its edges are lineage
    relationships rather than causal claims.
 8. Compare the Random Forest with naive and moving-average baselines. Be
-   explicit that the first holdout has negative R-squared and needs multi-fold
-   evaluation and publication-vintage controls.
+   explicit that the refreshed 2020–2025 holdout has negative R-squared (-0.081) despite lower MAE/RMSE than naive and moving-average baselines; it needs multi-fold evaluation and publication-vintage controls.
 9. Finish with the dashboard and automated tests.
 
 ## Research limitations to discuss openly
