@@ -30,7 +30,7 @@ stores source references plus derived signal scores under
 `data/processed/official_economic_text_signals.csv`; raw article text is not
 committed.
 
-The current 12 configured RSS feeds provide English metadata and text fields. The latest snapshot has 113 unique records, 13 documents with at least one matched phrase, seven with positive risk-direction scores, and six with negative resilience-direction scores; the last two groups can overlap. The
+The current 12 configured RSS feeds provide English metadata and text fields. The latest snapshot has 113 unique records, 13 documents with at least one matched phrase, eight with positive risk-direction scores, and six with negative resilience-direction scores; one document contains both directions. The
 multilingual lexicons are a tested capability for future source expansion,
 not a claim that the current live dataset contains multiple languages.
 
