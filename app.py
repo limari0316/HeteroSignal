@@ -210,7 +210,7 @@ elif page == "Forecasting & ML":
         fig.update_layout(height=400, xaxis_title="", yaxis_title="Error")
         st.plotly_chart(fig, use_container_width=True)
         st.dataframe(display, use_container_width=True, hide_index=True)
-        st.warning("Interpretation: the Random Forest has lower MAE/RMSE than the simple baselines in this holdout, but its negative R² indicates weak explanatory/predictive performance. This is an exploratory benchmark, not a validated early-warning model.")
+        st.warning("Interpretation: compare all models with the naive and moving-average baselines. A negative R² means performance is worse than predicting the test-set mean. This is an exploratory benchmark, not a validated early-warning model.")
         if not ml_diagnostics.empty:
             st.markdown("### Error diagnostics")
             year_diag = ml_diagnostics[ml_diagnostics.group_level == "year"].copy()
