@@ -33,7 +33,7 @@ Economic information is distributed across numerical indicators, statistical tab
 - Reproducible rolling-origin benchmark outputs for all 120 real country-indicator series using the refreshed 2000–2025 WDI extract; see [updated results](docs/real_data_baseline_results.md).
 - A lagged-feature Random Forest GDP-growth benchmark on real WDI data, compared against naive and moving-average baselines; the first holdout has negative R² and is explicitly treated as exploratory. A reusable expanding-window Random Forest evaluation utility is also included. See [ML experiment results](docs/real_data_ml_experiment.md).
 
-- An optional Streamlit dashboard for exploring the synthetic integrated dataset.
+- An optional Streamlit dashboard for exploring official WDI observations, coverage, forecasting/ML results, official text signals, and provenance-graph metadata; synthetic fixtures remain separate demonstrations.
 - PostgreSQL schema, optional idempotent WDI loader, and analytical SQL; PostgreSQL integration tests run against a service container in CI.
 - Optional idempotent PostgreSQL persistence for derived RSS text-document metadata and auditable signal scores; full article text is not stored.
 - SHA-256 integrity manifests for processed datasets, provenance sidecars, metrics, and graph exports; see [data integrity](docs/data_integrity.md).
@@ -71,7 +71,7 @@ python -m pip install -e ".[dashboard]"
 streamlit run app.py
 ```
 
-The dashboard defaults to official WDI and recent central-bank RSS signals, with a separate synthetic demonstration mode. The official sources currently cover different time windows and are not presented as a contemporaneous joined dataset. See [dashboard instructions](docs/dashboard.md).
+The dashboard defaults to official WDI and recent central-bank RSS signals, with synthetic fixtures kept separate. The WDI comparison extract currently requests 2000–2025; other official sources have different time windows and are not presented as a contemporaneous joined dataset. See [dashboard instructions](docs/dashboard.md).
 
 ## Technical direction
 
@@ -99,7 +99,7 @@ Large raw datasets and restricted files will not be committed unless their licen
 
 ## Current status
 
-**Stage: integrated prototype with real numeric and text-source ingestion.** The repository contains 2,878 WDI observations for 20 countries and six indicators (2000–2023), 46 recent RSS signal records from four central-bank publishers, 120 country-indicator rolling-origin evaluations, and a real-data GDP-growth Random Forest benchmark. A PostgreSQL loader and dashboard are included; the model remains exploratory (negative R² on its first holdout). The monthly BLS and RSS sources currently overlap for one month only, which is not enough for time-series inference. Synthetic files under `data/sample/` remain demonstration fixtures. Automated test status is tracked in [GitHub Actions](https://github.com/limari0316/HeteroSignal/actions).
+**Stage: integrated prototype with refreshed real-data ingestion.** The latest committed WDI extract contains 3,115 observations for 20 countries and six indicators over the requested 2000–2025 window. Coverage is 116/120 fully complete country-indicator series (96.7%); three series lack a 2025 observation (U.S. inflation, U.S. trade, and Japan trade), while Luxembourg FDI lacks 2000–2001. The extract was retrieved on 2026-12-22; see `data/processed/international_indicators.metadata.json` and `coverage_report.csv` for provenance and exact coverage. The refreshed GDP-growth benchmark trains on 340 rows through 2019 and tests on 120 rows from 2020–2025; Random Forest MAE/RMSE improve on simple baselines, but R² remains negative (-0.081), so the model is exploratory rather than validated. The rolling-origin baseline workflow evaluates 120 country-indicator series through 2025. The repository also contains 46 recent RSS signal records from four central-bank publishers; the monthly BLS and RSS sources currently overlap for one month only, which is insufficient for time-series inference. Synthetic files under `data/sample/` remain demonstration fixtures. Automated test status is tracked in [GitHub Actions](https://github.com/limari0316/HeteroSignal/actions).
 
 ## Research and learning objectives
 
