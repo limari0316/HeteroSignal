@@ -59,22 +59,48 @@ def fetch_configured_signals(
     signals.to_csv(output_path, index=False)
 
     signal_columns = ["inflation_pressure", "labour_weakness", "economic_slowdown"]
-    matched_documents = signals[signal_columns].fillna(0).ne(0).any(axis=1)
+    scores = signals[signal_columns].fillna(0)
+    matched_documents = signals["signal_count"].fillna(0).gt(0)
+    risk_documents = scores.gt(0).any(axis=1)
+    resilience_documents = scores.lt(0).any(axis=1)
+    mixed_documents = signals["matched_terms_by_category"].map(
+        lambda values: any(values.get(column, []) and scores.loc[values.name, column] == 0 for column in signal_columns)
+    ) if False else pd.Series(False, index=signals.index)
+    coverage_frame = signals.assign(
+        has_signal=matched_documents,
+        has_risk_signal=risk_documents,
+        has_resilience_signal=resilience_documents,
+    )
     source_coverage = (
-        signals.assign(has_signal=matched_documents)
-        .groupby("source", dropna=False)
-        .agg(documents=("document_id", "count"), documents_with_signal=("has_signal", "sum"))
+        coverage_frame.groupby("source", dropna=False)
+        .agg(
+            documents=("document_id", "count"),
+            documents_with_signal=("has_signal", "sum"),
+            documents_with_risk_signal=("has_risk_signal", "sum"),
+            documents_with_resilience_signal=("has_resilience_signal", "sum"),
+        )
         .reset_index()
     )
     source_coverage["signal_rate"] = source_coverage["documents_with_signal"] / source_coverage["documents"]
+    source_coverage["risk_signal_rate"] = source_coverage["documents_with_risk_signal"] / source_coverage["documents"]
     language_coverage = (
-        signals.assign(has_signal=matched_documents)
-        .groupby("language", dropna=False)
-        .agg(documents=("document_id", "count"), documents_with_signal=("has_signal", "sum"))
+        coverage_frame.groupby("language", dropna=False)
+        .agg(
+            documents=("document_id", "count"),
+            documents_with_signal=("has_signal", "sum"),
+            documents_with_risk_signal=("has_risk_signal", "sum"),
+            documents_with_resilience_signal=("has_resilience_signal", "sum"),
+        )
         .reset_index()
     )
     language_coverage["signal_rate"] = language_coverage["documents_with_signal"] / language_coverage["documents"]
-    category_matches = {column: int(signals[column].fillna(0).ne(0).sum()) for column in signal_columns}
+    language_coverage["risk_signal_rate"] = language_coverage["documents_with_risk_signal"] / language_coverage["documents"]
+    category_matches = {
+        column: int(signals["matched_terms_by_category"].map(lambda values: bool(values.get(column, []))).sum())
+        for column in signal_columns
+    }
+    category_risk_matches = {column: int(scores[column].gt(0).sum()) for column in signal_columns}
+    category_resilience_matches = {column: int(scores[column].lt(0).sum()) for column in signal_columns}
     metadata: dict[str, object] = {
         "dataset_name": config.get("dataset_name", "official_economic_text_signals"),
         "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -86,7 +112,12 @@ def fetch_configured_signals(
         "signal_rows": len(signals),
         "documents_with_signal": int(matched_documents.sum()),
         "document_signal_rate": float(matched_documents.mean()),
+        "documents_with_risk_signal": int(risk_documents.sum()),
+        "document_risk_signal_rate": float(risk_documents.mean()),
+        "documents_with_resilience_signal": int(resilience_documents.sum()),
         "category_document_counts": category_matches,
+        "category_risk_document_counts": category_risk_matches,
+        "category_resilience_document_counts": category_resilience_matches,
         "source_coverage": source_coverage.to_dict(orient="records"),
         "language_coverage": language_coverage.to_dict(orient="records"),
         "output_file": output_path.name,
