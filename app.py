@@ -309,7 +309,11 @@ elif page == "NLP & Signals":
         n3.metric("Risk-direction", int(risk_mask.sum()))
         n4.metric("Resilience-direction", int(resilience_mask.sum()))
         n5.metric("Languages", docs.language.nunique() if "language" in docs else "N/A")
-        st.caption("Risk-direction scores reflect deterioration phrases; resilience-direction scores reflect easing or strengthening phrases. A document can contain both. These are rule activations, not validated NLP predictions.")
+        mixed_evidence_count = int((risk_mask & resilience_mask).sum())
+        st.caption(
+            "Risk-direction evidence reflects deterioration phrases; resilience-direction evidence reflects easing or strengthening phrases. "
+            f"{mixed_evidence_count} document(s) contain both directions. These are rule activations, not validated NLP predictions."
+        )
         source_coverage = pd.DataFrame(text_metadata.get("source_coverage", []))
         if not source_coverage.empty:
             st.markdown("### Signal coverage by publisher")
