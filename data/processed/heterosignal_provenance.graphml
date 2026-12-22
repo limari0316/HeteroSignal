@@ -1,5 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="d20" for="edge" attr.name="resilience_matches" attr.type="double" />
+  <key id="d19" for="edge" attr.name="risk_matches" attr.type="double" />
   <key id="d18" for="edge" attr.name="score" attr.type="double" />
   <key id="d17" for="edge" attr.name="relationship" attr.type="string" />
   <key id="d16" for="node" attr.name="category" attr.type="string" />
@@ -54682,6 +54684,8 @@
     <edge source="document:03fb37c5099ea3dd171b389e07ad744def4e4bfd81ce41c412034286468d9ac2" target="signal:inflation_pressure">
       <data key="d17">has_signal</data>
       <data key="d18">1.0</data>
+      <data key="d19">1.0</data>
+      <data key="d20">0.0</data>
     </edge>
     <edge source="document:313c5db37504c626e35bfd0e119849f46dd9e950f23b48a5751fd3009e2f2a63" target="source:Istat — Employment and unemployment">
       <data key="d17">published_by</data>
@@ -54689,6 +54693,8 @@
     <edge source="document:313c5db37504c626e35bfd0e119849f46dd9e950f23b48a5751fd3009e2f2a63" target="signal:labour_weakness">
       <data key="d17">has_signal</data>
       <data key="d18">2.0</data>
+      <data key="d19">2.0</data>
+      <data key="d20">0.0</data>
     </edge>
     <edge source="document:1a1b823e830fda32878aed37593515a11362892a05832ec45aad509d6a235331" target="source:Istat — Employment and unemployment">
       <data key="d17">published_by</data>
@@ -54696,6 +54702,8 @@
     <edge source="document:1a1b823e830fda32878aed37593515a11362892a05832ec45aad509d6a235331" target="signal:labour_weakness">
       <data key="d17">has_signal</data>
       <data key="d18">1.0</data>
+      <data key="d19">1.0</data>
+      <data key="d20">0.0</data>
     </edge>
     <edge source="document:5d810383edea95986b5f35aa1eb0f8204f5af6063b39d6e12167ab222909d565" target="source:Istat — Employment and unemployment">
       <data key="d17">published_by</data>
@@ -54706,6 +54714,8 @@
     <edge source="document:57249f263032168217121268ce57d7bbd5e9dc05df99e8b96d1d1160c6cb055b" target="signal:labour_weakness">
       <data key="d17">has_signal</data>
       <data key="d18">-1.0</data>
+      <data key="d19">0.0</data>
+      <data key="d20">1.0</data>
     </edge>
     <edge source="document:64b3c188549a0ee5a0582b8a572965dcccfcc73f07b05fc56114190c0250d252" target="source:Istat — Employment and unemployment">
       <data key="d17">published_by</data>
@@ -54716,6 +54726,8 @@
     <edge source="document:098e4b169ddb1e307f921ad4afd59e96c38f9152f59307c371ab7d393ef773b8" target="signal:labour_weakness">
       <data key="d17">has_signal</data>
       <data key="d18">-1.0</data>
+      <data key="d19">0.0</data>
+      <data key="d20">1.0</data>
     </edge>
     <edge source="document:20a76f10fcc9d7378cbec75dcc62726a6f85f72f7bccb531306ba55dea46019b" target="source:Istat — Employment and unemployment">
       <data key="d17">published_by</data>
@@ -54723,6 +54735,8 @@
     <edge source="document:20a76f10fcc9d7378cbec75dcc62726a6f85f72f7bccb531306ba55dea46019b" target="signal:labour_weakness">
       <data key="d17">has_signal</data>
       <data key="d18">-1.0</data>
+      <data key="d19">0.0</data>
+      <data key="d20">1.0</data>
     </edge>
     <edge source="document:c6f8fcf8080f5287d62b7e1cab4b64d60bb715b66c57b7111704fba665d93310" target="source:Istat — Employment and unemployment">
       <data key="d17">published_by</data>
@@ -54730,6 +54744,8 @@
     <edge source="document:c6f8fcf8080f5287d62b7e1cab4b64d60bb715b66c57b7111704fba665d93310" target="signal:labour_weakness">
       <data key="d17">has_signal</data>
       <data key="d18">-1.0</data>
+      <data key="d19">1.0</data>
+      <data key="d20">2.0</data>
     </edge>
     <edge source="document:9afccbb28c1143721da32dab174b565586e621490f76c106dddc1a607678381d" target="source:Istat — Employment and unemployment">
       <data key="d17">published_by</data>
@@ -54737,6 +54753,8 @@
     <edge source="document:9afccbb28c1143721da32dab174b565586e621490f76c106dddc1a607678381d" target="signal:labour_weakness">
       <data key="d17">has_signal</data>
       <data key="d18">2.0</data>
+      <data key="d19">2.0</data>
+      <data key="d20">0.0</data>
     </edge>
     <edge source="document:3f7da685eb31cb3ac4f19a1ff16b71ec8d9a01ef6abc3fbc01cc9df80c529886" target="source:Istat — Employment and unemployment">
       <data key="d17">published_by</data>
@@ -54744,6 +54762,8 @@
     <edge source="document:3f7da685eb31cb3ac4f19a1ff16b71ec8d9a01ef6abc3fbc01cc9df80c529886" target="signal:labour_weakness">
       <data key="d17">has_signal</data>
       <data key="d18">-1.0</data>
+      <data key="d19">0.0</data>
+      <data key="d20">1.0</data>
     </edge>
     <edge source="document:ef42809aaf21adc831bdd8d8e4c7feb49a5d8f115ccc32ac032b27b4afa44d44" target="source:Istat — Preliminary estimate of GDP">
       <data key="d17">published_by</data>
@@ -54781,10 +54801,14 @@
     <edge source="document:31ed5b9c791dea8b1bf417926a28dbfaaa712ef6cf0e848f2163ae3be173ced6" target="signal:inflation_pressure">
       <data key="d17">has_signal</data>
       <data key="d18">3.0</data>
+      <data key="d19">3.0</data>
+      <data key="d20">0.0</data>
     </edge>
     <edge source="document:31ed5b9c791dea8b1bf417926a28dbfaaa712ef6cf0e848f2163ae3be173ced6" target="signal:economic_slowdown">
       <data key="d17">has_signal</data>
       <data key="d18">1.0</data>
+      <data key="d19">1.0</data>
+      <data key="d20">0.0</data>
     </edge>
     <edge source="document:33c09b32e0590835cf4f8cfd0bccdc35eae99124368e9a2172f1ff077c04fb8f" target="source:Istat — Italy's Economic Outlook">
       <data key="d17">published_by</data>
@@ -54792,6 +54816,8 @@
     <edge source="document:33c09b32e0590835cf4f8cfd0bccdc35eae99124368e9a2172f1ff077c04fb8f" target="signal:inflation_pressure">
       <data key="d17">has_signal</data>
       <data key="d18">2.0</data>
+      <data key="d19">2.0</data>
+      <data key="d20">0.0</data>
     </edge>
     <edge source="document:94adcf6cdb55720d660e922fb1c78d6ac5bfef3dccc8eaa941c042fe644fd347" target="source:Istat — Italy's Economic Outlook">
       <data key="d17">published_by</data>
@@ -54799,6 +54825,8 @@
     <edge source="document:94adcf6cdb55720d660e922fb1c78d6ac5bfef3dccc8eaa941c042fe644fd347" target="signal:labour_weakness">
       <data key="d17">has_signal</data>
       <data key="d18">-1.0</data>
+      <data key="d19">0.0</data>
+      <data key="d20">1.0</data>
     </edge>
     <edge source="document:667c518989919154d853b6452d99d1411cd4088f5fe94cb6c4ace6b6ec083f75" target="source:Istat — Italy's Economic Outlook">
       <data key="d17">published_by</data>
@@ -54806,6 +54834,8 @@
     <edge source="document:667c518989919154d853b6452d99d1411cd4088f5fe94cb6c4ace6b6ec083f75" target="signal:economic_slowdown">
       <data key="d17">has_signal</data>
       <data key="d18">1.0</data>
+      <data key="d19">1.0</data>
+      <data key="d20">0.0</data>
     </edge>
     <edge source="document:690637356111233cf37c3b3212f27b77a394e1d78ba78e578fc47f75105ce22b" target="source:Istat — Italy's Economic Outlook">
       <data key="d17">published_by</data>
