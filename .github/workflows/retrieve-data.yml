@@ -7,11 +7,7 @@ on:
       - "configs/international_comparison.json"
       - "src/heterosignal/world_bank.py"
       - "src/heterosignal/cli.py"
-      - "src/heterosignal/text_signals.py"
-      - "src/heterosignal/multilingual_signals.py"
-      - "src/heterosignal/rss_ingestion.py"
-      - "scripts/fetch_rss_signals.py"
-      - "configs/official_rss_sources.json"
+      - "data/processed/official_economic_text_signals.csv"
       - "scripts/validate_world_bank_extract.py"
       - "scripts/evaluate_world_bank_baselines.py"
       - "scripts/run_world_bank_ml_experiment.py"
@@ -54,11 +50,6 @@ jobs:
             --input data/processed/international_indicators.csv \
             --metrics-output data/processed/forecast_baseline_metrics.csv \
             --predictions-output data/processed/forecast_baseline_predictions.csv
-      - name: Refresh official RSS/Atom text signals
-        run: |
-          python scripts/fetch_rss_signals.py \
-            --config configs/official_rss_sources.json \
-            --output data/processed/official_economic_text_signals.csv
       - name: Run lagged-feature Random Forest benchmark
         run: |
           python scripts/run_world_bank_ml_experiment.py \
@@ -91,8 +82,6 @@ jobs:
             data/processed/ml_gdp_growth_diagnostics.csv \
             data/processed/ml_gdp_growth_temporal_validation.csv \
             data/processed/ml_gdp_growth_feature_importance.csv \
-            data/processed/official_economic_text_signals.csv \
-            data/processed/official_economic_text_signals.metadata.json \
             data/processed/heterosignal_provenance.graphml \
             data/processed/heterosignal_provenance_graph.metadata.json
           if git diff --cached --quiet; then
