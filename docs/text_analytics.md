@@ -8,7 +8,7 @@ both a rule-based English baseline and language-specific phrase lexicons.
 
 ## Method
 
-- Text is case-folded and whitespace is normalised.
+- Text is case-folded, Unicode-normalised, accent-folded, and whitespace is normalised; common hyphen and apostrophe variants are handled.
 - Documented phrases are matched as whole phrases against editable lexicons.
 - Each positive phrase contributes +1 and each negative phrase contributes -1
   to its category.
