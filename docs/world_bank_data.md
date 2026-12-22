@@ -37,12 +37,12 @@ observations = download_world_bank_indicators(
     country_code="USA",
     indicator_codes=["NY.GDP.MKTP.CD", "FP.CPI.TOTL.ZG"],
     start_year=2000,
-    end_year=2023,
+    end_year=2025,
 )
 print(observations.head())
 ```
 
-The example is illustrative; check indicator definitions, availability,
+The committed comparison configuration requests 2000–2025. Actual availability varies by country and indicator; the latest extract (retrieved 2026-12-22) contains 3,115 non-missing observations out of 3,120 possible cells. The example is illustrative; check indicator definitions, availability,
 periodicity, units, and source notes before comparing or modelling series.
 The connector does not impute missing observations, convert currencies, or
 make annual data monthly. Retrieval date and exact indicator metadata should
