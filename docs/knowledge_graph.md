@@ -48,3 +48,13 @@ The current graph captures data lineage and explicit source relationships across
 It does not yet include entity resolution, topic hierarchies, multilingual
 concept alignment, or causal/semantic edges. Those require separately
 evaluated extraction methods and should not be inferred from keyword matches.
+
+
+## Separate monthly U.S. graph
+
+The U.S. BLS monthly integration exports a second graph so it cannot overwrite the international WDI graph. Its outputs are:
+
+- `data/processed/heterosignal_us_monthly_provenance.graphml`
+- `data/processed/heterosignal_us_monthly_provenance_graph.metadata.json`
+
+The Streamlit dashboard presents the international and monthly U.S. graphs separately. The international graph remains the primary cross-country portfolio artifact.
