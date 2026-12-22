@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_official_economic_text_signals",
-  "retrieved_at_utc": "2026-12-22T22:27:50.601516+00:00",
+  "retrieved_at_utc": "2026-12-22T22:29:55.943385+00:00",
   "configured_sources": [
     "ecb_press",
     "federal_reserve_press",
@@ -43,12 +43,13 @@
       "message": "HTTP Error 403: Forbidden"
     }
   ],
-  "document_count": 119,
-  "signal_rows": 119,
-  "documents_with_signal": 12,
-  "document_signal_rate": 0.10084033613445378,
+  "document_count": 114,
+  "duplicate_documents_removed": 5,
+  "signal_rows": 114,
+  "documents_with_signal": 1,
+  "document_signal_rate": 0.008771929824561403,
   "category_document_counts": {
-    "inflation_pressure": 12,
+    "inflation_pressure": 1,
     "labour_weakness": 0,
     "economic_slowdown": 0
   },
@@ -56,8 +57,8 @@
     {
       "source": "Bank of Canada press releases",
       "documents": 10,
-      "documents_with_signal": 1,
-      "signal_rate": 0.1
+      "documents_with_signal": 0,
+      "signal_rate": 0.0
     },
     {
       "source": "European Central Bank press releases",
@@ -73,7 +74,7 @@
     },
     {
       "source": "Federal Reserve monetary policy releases",
-      "documents": 15,
+      "documents": 10,
       "documents_with_signal": 0,
       "signal_rate": 0.0
     },
@@ -86,8 +87,8 @@
     {
       "source": "Istat — Consumer prices",
       "documents": 10,
-      "documents_with_signal": 10,
-      "signal_rate": 1.0
+      "documents_with_signal": 0,
+      "signal_rate": 0.0
     },
     {
       "source": "Istat — Employment and unemployment",
@@ -129,9 +130,9 @@
   "language_coverage": [
     {
       "language": "en",
-      "documents": 119,
-      "documents_with_signal": 12,
-      "signal_rate": 0.10084033613445378
+      "documents": 114,
+      "documents_with_signal": 1,
+      "signal_rate": 0.008771929824561403
     }
   ],
   "output_file": "official_economic_text_signals.csv",
