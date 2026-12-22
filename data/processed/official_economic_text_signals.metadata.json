@@ -1,21 +1,29 @@
 {
   "dataset_name": "heterosignal_official_economic_text_signals",
-  "retrieved_at_utc": "2026-12-22T21:06:21.187094+00:00",
+  "retrieved_at_utc": "2026-12-22T21:07:40.712403+00:00",
   "configured_sources": [
     "ecb_press",
     "federal_reserve_press",
     "rba_media_releases",
-    "bank_of_canada_press"
+    "bank_of_canada_press",
+    "ecb_statistical_press",
+    "fed_monetary_policy",
+    "rba_statement_monetary_policy",
+    "rba_bulletin"
   ],
   "successful_sources": [
     "ecb_press",
     "federal_reserve_press",
     "rba_media_releases",
-    "bank_of_canada_press"
+    "bank_of_canada_press",
+    "ecb_statistical_press",
+    "fed_monetary_policy",
+    "rba_statement_monetary_policy",
+    "rba_bulletin"
   ],
   "source_errors": [],
-  "document_count": 46,
-  "signal_rows": 46,
+  "document_count": 79,
+  "signal_rows": 79,
   "output_file": "official_economic_text_signals.csv",
   "note": "Derived rule-based signals from RSS/Atom titles and summaries. Raw feed text is not stored. Review source terms and copyright conditions before redistribution or research use."
 }
