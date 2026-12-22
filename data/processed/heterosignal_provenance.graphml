@@ -25500,6 +25500,295 @@
       <data key="d14">https://www.bankofcanada.ca/2026/07/bank-canada-publishes-2027-schedule-policy-interest-rate-announcements-other-major-publications/</data>
       <data key="d15">en</data>
     </node>
+    <node id="source:European Central Bank statistical press releases">
+      <data key="d2">source</data>
+      <data key="d5">European Central Bank statistical press releases</data>
+      <data key="d6">European Central Bank statistical press releases</data>
+    </node>
+    <node id="document:0d71ef22872270b6ae720c4d8b9dc65b54cbd5bf549579409f091668a12c8164">
+      <data key="d2">document</data>
+      <data key="d5">Euro area monthly balance of payments: October 2026</data>
+      <data key="d12">0d71ef22872270b6ae720c4d8b9dc65b54cbd5bf549579409f091668a12c8164</data>
+      <data key="d13">2026-12-18T09:00:00+00:00</data>
+      <data key="d14">https://www.ecb.europa.eu//press/stats/bop/2026/html/ecb.bp261218~1f96d514d0.en.html</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:234116ba378a9ecdc69df2e57d52014ed9840ba7566caed995e373390d5049ac">
+      <data key="d2">document</data>
+      <data key="d5">Euro area bank interest rate statistics: October 2026</data>
+      <data key="d12">234116ba378a9ecdc69df2e57d52014ed9840ba7566caed995e373390d5049ac</data>
+      <data key="d13">2026-12-02T09:00:00+00:00</data>
+      <data key="d14">https://www.ecb.europa.eu//press/stats/mfi/html/ecb.mir2612~27f1addf40.en.html</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:212e6f9ee337738650fd4706d06a8ae38c8011136c29ce18f23f7af034ae1b22">
+      <data key="d2">document</data>
+      <data key="d5">Meeting of 28-29 October 2026</data>
+      <data key="d12">212e6f9ee337738650fd4706d06a8ae38c8011136c29ce18f23f7af034ae1b22</data>
+      <data key="d13">2026-11-26T12:30:00+00:00</data>
+      <data key="d14">https://www.ecb.europa.eu//press/accounts/2026/html/ecb.mg261126~ccf28c8071.en.html</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:b6aa1151684a6ba88dca8afb6583cd8f829a13800a00b83341a15577fe46ad7a">
+      <data key="d2">document</data>
+      <data key="d5">Monetary developments in the euro area: October 2026</data>
+      <data key="d12">b6aa1151684a6ba88dca8afb6583cd8f829a13800a00b83341a15577fe46ad7a</data>
+      <data key="d13">2026-11-26T09:00:00+00:00</data>
+      <data key="d14">https://www.ecb.europa.eu//press/stats/md/html/ecb.md2610~4bad1d63b5.en.html</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:be1abaf7abcf7ac20238f90d68aa26974659c8e06d5431ba9dda78f00fc6f120">
+      <data key="d2">document</data>
+      <data key="d5">Climate change indicators: November 2026</data>
+      <data key="d12">be1abaf7abcf7ac20238f90d68aa26974659c8e06d5431ba9dda78f00fc6f120</data>
+      <data key="d13">2026-11-26T09:00:00+00:00</data>
+      <data key="d14">https://www.ecb.europa.eu//press/stats/cci/html/ecb.cci261126~bd9267f05a.en.html</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:8b70f5384322e58a290e9b1c1d99761521ac54d2120d1e816dcc9ee1cbfeebb0">
+      <data key="d2">document</data>
+      <data key="d5">Euro area monthly balance of payments: September 2026</data>
+      <data key="d12">8b70f5384322e58a290e9b1c1d99761521ac54d2120d1e816dcc9ee1cbfeebb0</data>
+      <data key="d13">2026-11-19T09:00:00+00:00</data>
+      <data key="d14">https://www.ecb.europa.eu//press/stats/bop/2026/html/ecb.bp261119~9319ec6fea.en.html</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:054a7711823df360e5fd3c27e491b06892e706c10e2bcc8bc5e4551f9f027cd3">
+      <data key="d2">document</data>
+      <data key="d5">Euro area bank interest rate statistics: September 2026</data>
+      <data key="d12">054a7711823df360e5fd3c27e491b06892e706c10e2bcc8bc5e4551f9f027cd3</data>
+      <data key="d13">2026-11-02T09:00:00+00:00</data>
+      <data key="d14">https://www.ecb.europa.eu//press/stats/mfi/html/ecb.mir2611~2502265512.en.html</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:2bb16be1a1bd347b7cbdaf20a9d756d33faad508a9c836cb89fd0f2cfa8bf908">
+      <data key="d2">document</data>
+      <data key="d5">Euro area economic and financial developments by institutional sector: second quarter of 2026</data>
+      <data key="d12">2bb16be1a1bd347b7cbdaf20a9d756d33faad508a9c836cb89fd0f2cfa8bf908</data>
+      <data key="d13">2026-10-28T10:00:00+00:00</data>
+      <data key="d14">https://www.ecb.europa.eu//press/stats/ffi/html/ecb.eaefd_full2026q2~b2bd701420.en.html</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:8699753b60bc719fc4f6aabe7dc76fd8a9d93c256019255b644da9ab7b3ebf49">
+      <data key="d2">document</data>
+      <data key="d5">Monetary developments in the euro area: September 2026</data>
+      <data key="d12">8699753b60bc719fc4f6aabe7dc76fd8a9d93c256019255b644da9ab7b3ebf49</data>
+      <data key="d13">2026-10-27T09:00:00+00:00</data>
+      <data key="d14">https://www.ecb.europa.eu//press/stats/md/html/ecb.md2609~dd1bf1b2e4.en.html</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:2e09237c48cf58495bcc720ff261797f710f176173e5ae038218ca9f5059ac56">
+      <data key="d2">document</data>
+      <data key="d5">Euro area monthly balance of payments: August 2026</data>
+      <data key="d12">2e09237c48cf58495bcc720ff261797f710f176173e5ae038218ca9f5059ac56</data>
+      <data key="d13">2026-10-20T08:00:00+00:00</data>
+      <data key="d14">https://www.ecb.europa.eu//press/stats/bop/2026/html/ecb.bp261020~679813bbc5.en.html</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:f9d26ead407a3fe4cd8528acb669a4d5f443bb964ff91228e0802bda5ca876f1">
+      <data key="d2">document</data>
+      <data key="d5">Meeting of 9-10 September 2026</data>
+      <data key="d12">f9d26ead407a3fe4cd8528acb669a4d5f443bb964ff91228e0802bda5ca876f1</data>
+      <data key="d13">2026-10-08T11:30:00+00:00</data>
+      <data key="d14">https://www.ecb.europa.eu//press/accounts/2026/html/ecb.mg261008~a10153d090.en.html</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:76182e0d0ea77b4ee9227e6f0e2ba9c438c6e774a6c180857b519705b51fa8c5">
+      <data key="d2">document</data>
+      <data key="d5">Households and non-financial corporations in the euro area: second quarter of 2026</data>
+      <data key="d12">76182e0d0ea77b4ee9227e6f0e2ba9c438c6e774a6c180857b519705b51fa8c5</data>
+      <data key="d13">2026-10-02T09:00:00+00:00</data>
+      <data key="d14">https://www.ecb.europa.eu//press/stats/ffi/html/ecb.eaefd_early2026q2~444dc6a8ee.en.html</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:14cb226d68729494c7cb8281d65ec7b57c4e39b92cfb73b6916f0804a5c4942a">
+      <data key="d2">document</data>
+      <data key="d5">Euro area quarterly balance of payments and international investment position: second quarter of 2026</data>
+      <data key="d12">14cb226d68729494c7cb8281d65ec7b57c4e39b92cfb73b6916f0804a5c4942a</data>
+      <data key="d13">2026-10-02T08:00:00+00:00</data>
+      <data key="d14">https://www.ecb.europa.eu//press/stats/bop/2026/html/ecb.bq261002~5e0dd6a1f4.en.html</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:de813426a03b37b70e6c991524a73f72607c0a42faaff6867cc45a7046e8b67d">
+      <data key="d2">document</data>
+      <data key="d5">Euro area bank interest rate statistics: August 2026</data>
+      <data key="d12">de813426a03b37b70e6c991524a73f72607c0a42faaff6867cc45a7046e8b67d</data>
+      <data key="d13">2026-10-01T08:00:00+00:00</data>
+      <data key="d14">https://www.ecb.europa.eu//press/stats/mfi/html/ecb.mir2610~8e4898ad10.en.html</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:b213faf6c22e75833d084cdf115060f74d0ee15a54342d83a79b1cc3ccac52d3">
+      <data key="d2">document</data>
+      <data key="d5">Monetary developments in the euro area: August 2026</data>
+      <data key="d12">b213faf6c22e75833d084cdf115060f74d0ee15a54342d83a79b1cc3ccac52d3</data>
+      <data key="d13">2026-09-25T08:00:00+00:00</data>
+      <data key="d14">https://www.ecb.europa.eu//press/stats/md/html/ecb.md2608~406f8d243d.en.html</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="source:Federal Reserve monetary policy releases">
+      <data key="d2">source</data>
+      <data key="d5">Federal Reserve monetary policy releases</data>
+      <data key="d6">Federal Reserve monetary policy releases</data>
+    </node>
+    <node id="document:24b3bd38307e311524ec5d277ca93d5a47e17e8c16ea6136c0537a2f8bb14dc3">
+      <data key="d2">document</data>
+      <data key="d5">Federal Reserve issues FOMC statement</data>
+      <data key="d12">24b3bd38307e311524ec5d277ca93d5a47e17e8c16ea6136c0537a2f8bb14dc3</data>
+      <data key="d13">2026-12-09T19:00:00+00:00</data>
+      <data key="d14">https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:b36477dc7e4c107bf338bd50a5a57f68be010477f5c7767abb9e9fd26312c1b4">
+      <data key="d2">document</data>
+      <data key="d5">Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting</data>
+      <data key="d12">b36477dc7e4c107bf338bd50a5a57f68be010477f5c7767abb9e9fd26312c1b4</data>
+      <data key="d13">2026-12-09T19:00:00+00:00</data>
+      <data key="d14">https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:e3fc1d4b56994a23631664f95feac10fb5eae6b4cb755d672ea1d99cee28aea5">
+      <data key="d2">document</data>
+      <data key="d5">Minutes of the Board's discount rate meetings on October 19 and October 28, 2026</data>
+      <data key="d12">e3fc1d4b56994a23631664f95feac10fb5eae6b4cb755d672ea1d99cee28aea5</data>
+      <data key="d13">2026-11-24T19:00:00+00:00</data>
+      <data key="d14">https://www.federalreserve.gov/newsevents/pressreleases/monetary20261124a.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:e733907277b9f75e0f965b6fcc5c36a5fdea0c369582ac73e941301684d302b5">
+      <data key="d2">document</data>
+      <data key="d5">Minutes of the Federal Open Market Committee, October 27-28, 2026</data>
+      <data key="d12">e733907277b9f75e0f965b6fcc5c36a5fdea0c369582ac73e941301684d302b5</data>
+      <data key="d13">2026-11-18T19:00:00+00:00</data>
+      <data key="d14">https://www.federalreserve.gov/newsevents/pressreleases/monetary20261118a.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:688b84b2f027333de112aac207344b1a304364201bfb7331c01e0fa51353b646">
+      <data key="d2">document</data>
+      <data key="d5">Federal Reserve announces revised tentative schedule of Federal Open Market Committee meetings in 2027</data>
+      <data key="d12">688b84b2f027333de112aac207344b1a304364201bfb7331c01e0fa51353b646</data>
+      <data key="d13">2026-11-12T17:45:00+00:00</data>
+      <data key="d14">https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:5363b019c7f149e702739bb70a608c50c36b9d26a811312346ef190f8104fe51">
+      <data key="d2">document</data>
+      <data key="d5">Federal Reserve issues FOMC statement</data>
+      <data key="d12">5363b019c7f149e702739bb70a608c50c36b9d26a811312346ef190f8104fe51</data>
+      <data key="d13">2026-10-28T18:00:00+00:00</data>
+      <data key="d14">https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:0c078278eacdd190a6f8242bba94f2699ab94f3b39b8794fd58c4351219551bd">
+      <data key="d2">document</data>
+      <data key="d5">Minutes of the Board's discount rate meetings on August 17, September 9, and September 16, 2026</data>
+      <data key="d12">0c078278eacdd190a6f8242bba94f2699ab94f3b39b8794fd58c4351219551bd</data>
+      <data key="d13">2026-10-13T18:00:00+00:00</data>
+      <data key="d14">https://www.federalreserve.gov/newsevents/pressreleases/monetary20261013a.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:7077c8178059fe188d5940e110970b90b7c1f9553466ce87e115a48b1d5b5b84">
+      <data key="d2">document</data>
+      <data key="d5">Minutes of the Federal Open Market Committee, September 15-16, 2026</data>
+      <data key="d12">7077c8178059fe188d5940e110970b90b7c1f9553466ce87e115a48b1d5b5b84</data>
+      <data key="d13">2026-10-07T18:00:00+00:00</data>
+      <data key="d14">https://www.federalreserve.gov/newsevents/pressreleases/monetary20261007a.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:607d974e59378680ece37e9be62cfdc6300102e94c090f7eb636013dda917ffa">
+      <data key="d2">document</data>
+      <data key="d5">Federal Reserve issues FOMC statement</data>
+      <data key="d12">607d974e59378680ece37e9be62cfdc6300102e94c090f7eb636013dda917ffa</data>
+      <data key="d13">2026-09-16T18:00:00+00:00</data>
+      <data key="d14">https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:45a830a7d851869410ed9ef6d43223e5306c749e435dec1d77dde87d54fb27ef">
+      <data key="d2">document</data>
+      <data key="d5">Federal Reserve Board and Federal Open Market Committee release economic projections from the September 15-16 FOMC meeting</data>
+      <data key="d12">45a830a7d851869410ed9ef6d43223e5306c749e435dec1d77dde87d54fb27ef</data>
+      <data key="d13">2026-09-16T18:00:00+00:00</data>
+      <data key="d14">https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916b.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:ac2d0eb42a6fe8055a0ea9a9b20e41c97ac77a3cbd8482f6d3bd1442a3b1dc17">
+      <data key="d2">document</data>
+      <data key="d5">Minutes of the Board's discount rate meetings on July 20 and July 29, 2026</data>
+      <data key="d12">ac2d0eb42a6fe8055a0ea9a9b20e41c97ac77a3cbd8482f6d3bd1442a3b1dc17</data>
+      <data key="d13">2026-08-25T18:00:00+00:00</data>
+      <data key="d14">https://www.federalreserve.gov/newsevents/pressreleases/monetary20260825a.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:fc441e9eb0ee11aa853d93e8aa7bcbe588792b86a5c45b079a53a8c2cf6a89af">
+      <data key="d2">document</data>
+      <data key="d5">Minutes of the Federal Open Market Committee, July 28–29, 2026</data>
+      <data key="d12">fc441e9eb0ee11aa853d93e8aa7bcbe588792b86a5c45b079a53a8c2cf6a89af</data>
+      <data key="d13">2026-08-19T18:00:00+00:00</data>
+      <data key="d14">https://www.federalreserve.gov/newsevents/pressreleases/monetary20260819a.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:9aebc41add9e25eb4ec16f917302835679df0fba9c66872c033f91d13c1020ca">
+      <data key="d2">document</data>
+      <data key="d5">Federal Reserve issues FOMC statement</data>
+      <data key="d12">9aebc41add9e25eb4ec16f917302835679df0fba9c66872c033f91d13c1020ca</data>
+      <data key="d13">2026-07-29T18:00:00+00:00</data>
+      <data key="d14">https://www.federalreserve.gov/newsevents/pressreleases/monetary20260729a.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:8c1352681a0b98ac74c41b598f8a963310cf2545332533b56b4c7e178cc3f9b6">
+      <data key="d2">document</data>
+      <data key="d5">Minutes of the Board's discount rate meetings on June 8 and June 17, 2026</data>
+      <data key="d12">8c1352681a0b98ac74c41b598f8a963310cf2545332533b56b4c7e178cc3f9b6</data>
+      <data key="d13">2026-07-14T18:00:00+00:00</data>
+      <data key="d14">https://www.federalreserve.gov/newsevents/pressreleases/monetary20260714a.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:4adfbb539d36c594889e0d606b2b8820af7e51fd3f98499c9b222ba2a17da02a">
+      <data key="d2">document</data>
+      <data key="d5">Federal Reserve announces the leadership and objectives of its task forces to advance the conduct of monetary policy</data>
+      <data key="d12">4adfbb539d36c594889e0d606b2b8820af7e51fd3f98499c9b222ba2a17da02a</data>
+      <data key="d13">2026-07-09T19:00:00+00:00</data>
+      <data key="d14">https://www.federalreserve.gov/newsevents/pressreleases/monetary20260709a.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="source:Reserve Bank of Australia Statement on Monetary Policy">
+      <data key="d2">source</data>
+      <data key="d5">Reserve Bank of Australia Statement on Monetary Policy</data>
+      <data key="d6">Reserve Bank of Australia Statement on Monetary Policy</data>
+    </node>
+    <node id="document:fad0fa4163f946fa6234ced94a763bccdb5e28afc1dd81b296cb8ba7ff363155">
+      <data key="d2">document</data>
+      <data key="d5">Statements on Monetary Policy</data>
+      <data key="d12">fad0fa4163f946fa6234ced94a763bccdb5e28afc1dd81b296cb8ba7ff363155</data>
+      <data key="d13">2026-11-03T03:30:00+00:00</data>
+      <data key="d14">https://www.rba.gov.au/publications/smp/2026/nov/</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="source:Reserve Bank of Australia Bulletin">
+      <data key="d2">source</data>
+      <data key="d5">Reserve Bank of Australia Bulletin</data>
+      <data key="d6">Reserve Bank of Australia Bulletin</data>
+    </node>
+    <node id="document:a0b229d67b8622959d05394ee470094df79f66ca33546b0ab77daeca0b83dce8">
+      <data key="d2">document</data>
+      <data key="d5">Recent Developments in Small Business Economic and Financial Conditions</data>
+      <data key="d12">a0b229d67b8622959d05394ee470094df79f66ca33546b0ab77daeca0b83dce8</data>
+      <data key="d13">2026-11-26T00:30:00+00:00</data>
+      <data key="d14">https://www.rba.gov.au/publications/bulletin/2026/nov/recent-developments-in-small-business-economic-and-financial-conditions.html</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:03fb37c5099ea3dd171b389e07ad744def4e4bfd81ce41c412034286468d9ac2">
+      <data key="d2">document</data>
+      <data key="d5">Uncertainty About the Stars</data>
+      <data key="d12">03fb37c5099ea3dd171b389e07ad744def4e4bfd81ce41c412034286468d9ac2</data>
+      <data key="d13">2026-11-26T00:30:00+00:00</data>
+      <data key="d14">https://www.rba.gov.au/publications/bulletin/2026/nov/uncertainty-about-the-stars.html</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="signal:labour_weakness">
+      <data key="d2">signal_category</data>
+      <data key="d5">labour_weakness</data>
+      <data key="d16">labour_weakness</data>
+    </node>
     <edge source="geography:AUS" target="observation:AUS:BX.KLT.DINV.WD.GD.ZS:2000-01-01">
       <data key="d17">has_observation</data>
     </edge>
@@ -25969,6 +26258,15 @@
       <data key="d17">has_observation</data>
     </edge>
     <edge source="geography:AUS" target="document:b5ae18597e1555b880b06fb5de18a77f03deea2e7f74018f964c428583a3086a">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:AUS" target="document:fad0fa4163f946fa6234ced94a763bccdb5e28afc1dd81b296cb8ba7ff363155">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:AUS" target="document:a0b229d67b8622959d05394ee470094df79f66ca33546b0ab77daeca0b83dce8">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:AUS" target="document:03fb37c5099ea3dd171b389e07ad744def4e4bfd81ce41c412034286468d9ac2">
       <data key="d17">has_document</data>
     </edge>
     <edge source="observation:AUS:BX.KLT.DINV.WD.GD.ZS:2000-01-01" target="indicator:BX.KLT.DINV.WD.GD.ZS">
@@ -52704,6 +53002,51 @@
     <edge source="geography:USA" target="document:799b3680077ea07460afb81e84607af8965b6bcef6664ebccedb4c42cde27d2a">
       <data key="d17">has_document</data>
     </edge>
+    <edge source="geography:USA" target="document:24b3bd38307e311524ec5d277ca93d5a47e17e8c16ea6136c0537a2f8bb14dc3">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:USA" target="document:b36477dc7e4c107bf338bd50a5a57f68be010477f5c7767abb9e9fd26312c1b4">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:USA" target="document:e3fc1d4b56994a23631664f95feac10fb5eae6b4cb755d672ea1d99cee28aea5">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:USA" target="document:e733907277b9f75e0f965b6fcc5c36a5fdea0c369582ac73e941301684d302b5">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:USA" target="document:688b84b2f027333de112aac207344b1a304364201bfb7331c01e0fa51353b646">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:USA" target="document:5363b019c7f149e702739bb70a608c50c36b9d26a811312346ef190f8104fe51">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:USA" target="document:0c078278eacdd190a6f8242bba94f2699ab94f3b39b8794fd58c4351219551bd">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:USA" target="document:7077c8178059fe188d5940e110970b90b7c1f9553466ce87e115a48b1d5b5b84">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:USA" target="document:607d974e59378680ece37e9be62cfdc6300102e94c090f7eb636013dda917ffa">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:USA" target="document:45a830a7d851869410ed9ef6d43223e5306c749e435dec1d77dde87d54fb27ef">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:USA" target="document:ac2d0eb42a6fe8055a0ea9a9b20e41c97ac77a3cbd8482f6d3bd1442a3b1dc17">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:USA" target="document:fc441e9eb0ee11aa853d93e8aa7bcbe588792b86a5c45b079a53a8c2cf6a89af">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:USA" target="document:9aebc41add9e25eb4ec16f917302835679df0fba9c66872c033f91d13c1020ca">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:USA" target="document:8c1352681a0b98ac74c41b598f8a963310cf2545332533b56b4c7e178cc3f9b6">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:USA" target="document:4adfbb539d36c594889e0d606b2b8820af7e51fd3f98499c9b222ba2a17da02a">
+      <data key="d17">has_document</data>
+    </edge>
     <edge source="observation:USA:BX.KLT.DINV.WD.GD.ZS:2000-01-01" target="indicator:BX.KLT.DINV.WD.GD.ZS">
       <data key="d17">measures</data>
     </edge>
@@ -53673,6 +54016,51 @@
     <edge source="geography:EMU" target="document:c9b77dd360c4a21418dfb4ea1abbb66a06c591bb92854897891269108240375a">
       <data key="d17">has_document</data>
     </edge>
+    <edge source="geography:EMU" target="document:0d71ef22872270b6ae720c4d8b9dc65b54cbd5bf549579409f091668a12c8164">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:EMU" target="document:234116ba378a9ecdc69df2e57d52014ed9840ba7566caed995e373390d5049ac">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:EMU" target="document:212e6f9ee337738650fd4706d06a8ae38c8011136c29ce18f23f7af034ae1b22">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:EMU" target="document:b6aa1151684a6ba88dca8afb6583cd8f829a13800a00b83341a15577fe46ad7a">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:EMU" target="document:be1abaf7abcf7ac20238f90d68aa26974659c8e06d5431ba9dda78f00fc6f120">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:EMU" target="document:8b70f5384322e58a290e9b1c1d99761521ac54d2120d1e816dcc9ee1cbfeebb0">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:EMU" target="document:054a7711823df360e5fd3c27e491b06892e706c10e2bcc8bc5e4551f9f027cd3">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:EMU" target="document:2bb16be1a1bd347b7cbdaf20a9d756d33faad508a9c836cb89fd0f2cfa8bf908">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:EMU" target="document:8699753b60bc719fc4f6aabe7dc76fd8a9d93c256019255b644da9ab7b3ebf49">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:EMU" target="document:2e09237c48cf58495bcc720ff261797f710f176173e5ae038218ca9f5059ac56">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:EMU" target="document:f9d26ead407a3fe4cd8528acb669a4d5f443bb964ff91228e0802bda5ca876f1">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:EMU" target="document:76182e0d0ea77b4ee9227e6f0e2ba9c438c6e774a6c180857b519705b51fa8c5">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:EMU" target="document:14cb226d68729494c7cb8281d65ec7b57c4e39b92cfb73b6916f0804a5c4942a">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:EMU" target="document:de813426a03b37b70e6c991524a73f72607c0a42faaff6867cc45a7046e8b67d">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:EMU" target="document:b213faf6c22e75833d084cdf115060f74d0ee15a54342d83a79b1cc3ccac52d3">
+      <data key="d17">has_document</data>
+    </edge>
     <edge source="document:7d9280e919746aa035a506f66da949638661bd9e1819e5df3d02714c7fe8c738" target="source:European Central Bank press releases">
       <data key="d17">published_by</data>
     </edge>
@@ -53814,6 +54202,117 @@
     </edge>
     <edge source="document:1057572cffb312a6fbad741551d53a4a48612f68fc9a341b80ea7b91ac19ead5" target="source:Bank of Canada press releases">
       <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:0d71ef22872270b6ae720c4d8b9dc65b54cbd5bf549579409f091668a12c8164" target="source:European Central Bank statistical press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:234116ba378a9ecdc69df2e57d52014ed9840ba7566caed995e373390d5049ac" target="source:European Central Bank statistical press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:212e6f9ee337738650fd4706d06a8ae38c8011136c29ce18f23f7af034ae1b22" target="source:European Central Bank statistical press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:b6aa1151684a6ba88dca8afb6583cd8f829a13800a00b83341a15577fe46ad7a" target="source:European Central Bank statistical press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:be1abaf7abcf7ac20238f90d68aa26974659c8e06d5431ba9dda78f00fc6f120" target="source:European Central Bank statistical press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:8b70f5384322e58a290e9b1c1d99761521ac54d2120d1e816dcc9ee1cbfeebb0" target="source:European Central Bank statistical press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:054a7711823df360e5fd3c27e491b06892e706c10e2bcc8bc5e4551f9f027cd3" target="source:European Central Bank statistical press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:2bb16be1a1bd347b7cbdaf20a9d756d33faad508a9c836cb89fd0f2cfa8bf908" target="source:European Central Bank statistical press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:8699753b60bc719fc4f6aabe7dc76fd8a9d93c256019255b644da9ab7b3ebf49" target="source:European Central Bank statistical press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:2e09237c48cf58495bcc720ff261797f710f176173e5ae038218ca9f5059ac56" target="source:European Central Bank statistical press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:f9d26ead407a3fe4cd8528acb669a4d5f443bb964ff91228e0802bda5ca876f1" target="source:European Central Bank statistical press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:76182e0d0ea77b4ee9227e6f0e2ba9c438c6e774a6c180857b519705b51fa8c5" target="source:European Central Bank statistical press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:14cb226d68729494c7cb8281d65ec7b57c4e39b92cfb73b6916f0804a5c4942a" target="source:European Central Bank statistical press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:de813426a03b37b70e6c991524a73f72607c0a42faaff6867cc45a7046e8b67d" target="source:European Central Bank statistical press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:b213faf6c22e75833d084cdf115060f74d0ee15a54342d83a79b1cc3ccac52d3" target="source:European Central Bank statistical press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:24b3bd38307e311524ec5d277ca93d5a47e17e8c16ea6136c0537a2f8bb14dc3" target="source:Federal Reserve monetary policy releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:b36477dc7e4c107bf338bd50a5a57f68be010477f5c7767abb9e9fd26312c1b4" target="source:Federal Reserve monetary policy releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:e3fc1d4b56994a23631664f95feac10fb5eae6b4cb755d672ea1d99cee28aea5" target="source:Federal Reserve monetary policy releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:e733907277b9f75e0f965b6fcc5c36a5fdea0c369582ac73e941301684d302b5" target="source:Federal Reserve monetary policy releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:688b84b2f027333de112aac207344b1a304364201bfb7331c01e0fa51353b646" target="source:Federal Reserve monetary policy releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:5363b019c7f149e702739bb70a608c50c36b9d26a811312346ef190f8104fe51" target="source:Federal Reserve monetary policy releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:0c078278eacdd190a6f8242bba94f2699ab94f3b39b8794fd58c4351219551bd" target="source:Federal Reserve monetary policy releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:7077c8178059fe188d5940e110970b90b7c1f9553466ce87e115a48b1d5b5b84" target="source:Federal Reserve monetary policy releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:607d974e59378680ece37e9be62cfdc6300102e94c090f7eb636013dda917ffa" target="source:Federal Reserve monetary policy releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:45a830a7d851869410ed9ef6d43223e5306c749e435dec1d77dde87d54fb27ef" target="source:Federal Reserve monetary policy releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:ac2d0eb42a6fe8055a0ea9a9b20e41c97ac77a3cbd8482f6d3bd1442a3b1dc17" target="source:Federal Reserve monetary policy releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:fc441e9eb0ee11aa853d93e8aa7bcbe588792b86a5c45b079a53a8c2cf6a89af" target="source:Federal Reserve monetary policy releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:9aebc41add9e25eb4ec16f917302835679df0fba9c66872c033f91d13c1020ca" target="source:Federal Reserve monetary policy releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:8c1352681a0b98ac74c41b598f8a963310cf2545332533b56b4c7e178cc3f9b6" target="source:Federal Reserve monetary policy releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:4adfbb539d36c594889e0d606b2b8820af7e51fd3f98499c9b222ba2a17da02a" target="source:Federal Reserve monetary policy releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:fad0fa4163f946fa6234ced94a763bccdb5e28afc1dd81b296cb8ba7ff363155" target="source:Reserve Bank of Australia Statement on Monetary Policy">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:fad0fa4163f946fa6234ced94a763bccdb5e28afc1dd81b296cb8ba7ff363155" target="signal:inflation_pressure">
+      <data key="d17">has_signal</data>
+      <data key="d18">1.0</data>
+    </edge>
+    <edge source="document:a0b229d67b8622959d05394ee470094df79f66ca33546b0ab77daeca0b83dce8" target="source:Reserve Bank of Australia Bulletin">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:03fb37c5099ea3dd171b389e07ad744def4e4bfd81ce41c412034286468d9ac2" target="source:Reserve Bank of Australia Bulletin">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:03fb37c5099ea3dd171b389e07ad744def4e4bfd81ce41c412034286468d9ac2" target="signal:inflation_pressure">
+      <data key="d17">has_signal</data>
+      <data key="d18">2.0</data>
+    </edge>
+    <edge source="document:03fb37c5099ea3dd171b389e07ad744def4e4bfd81ce41c412034286468d9ac2" target="signal:labour_weakness">
+      <data key="d17">has_signal</data>
+      <data key="d18">1.0</data>
     </edge>
     <data key="d0">HeteroSignal provenance graph</data>
     <data key="d1">Provenance links between sources, geographies, numeric observations, official documents, and rule-based text signal categories.</data>
