@@ -44,3 +44,12 @@ The GDP-growth experiment compares Random Forest, Extra Trees, and Gradient Boos
 Random Forest permutation importance is calculated on the chronological holdout and stored in `ml_gdp_growth_feature_importance.csv`. It is used for interpretation only, not feature selection or tuning. Correlated macroeconomic indicators can share or dilute importance. Country indicators are included, and importance does not imply causality.
 
 The scheduled workflow supplies all output paths. These experiments still use revised historical WDI values and do not simulate publication-vintage availability.
+
+
+## Expanded model comparison and temporal validation
+
+The GDP-growth experiment compares Random Forest, Extra Trees, and Gradient Boosting against the naive last-year and three-year moving-average baselines on the same chronological holdout. It also runs expanding-window validation using successive three-year test blocks beginning in 2014, 2017, 2020, and 2023 where the available panel permits. Each fold trains only on earlier years. Fold-level metrics are stored in `ml_gdp_growth_temporal_validation.csv`.
+
+Random Forest permutation importance is calculated on the chronological holdout and stored in `ml_gdp_growth_feature_importance.csv`. It is used for interpretation only, not feature selection or tuning. Correlated macroeconomic indicators can share or dilute importance. Country indicators are included, and importance does not imply causality.
+
+The scheduled workflow supplies all output paths. These experiments still use revised historical WDI values and do not simulate publication-vintage availability.
