@@ -15,7 +15,7 @@ corresponding rule-based score is non-zero.
 
 ## Export
 
-The monthly data workflow builds:
+The World Bank retrieval workflow rebuilds the graph from the full international WDI panel and the official text-signal snapshot. It writes:
 
 - `data/processed/heterosignal_provenance.graphml`
 - `data/processed/heterosignal_provenance_graph.metadata.json`
@@ -25,7 +25,7 @@ Install the graph extra and run manually:
 ```bash
 python -m pip install -e ".[graph]"
 python scripts/build_knowledge_graph.py \
-  --observations data/processed/us_monthly_indicators.csv \
+  --observations data/processed/international_indicators.csv \
   --documents data/processed/official_economic_text_signals.csv \
   --graph-output data/processed/heterosignal_provenance.graphml \
   --metadata-output data/processed/heterosignal_provenance_graph.metadata.json
@@ -44,7 +44,7 @@ observation for an individual euro-area country.
 
 ## Limitations
 
-The current graph captures data lineage and explicit source relationships.
+The current graph captures data lineage and explicit source relationships across the international WDI observations and the available official text snapshot.
 It does not yet include entity resolution, topic hierarchies, multilingual
 concept alignment, or causal/semantic edges. Those require separately
 evaluated extraction methods and should not be inferred from keyword matches.
