@@ -25,12 +25,12 @@ Italian, and German.
 The small text CSV files under `data/sample/` are synthetic demonstration
 material. Separately, the RSS pipeline retrieves official central-bank
 communications from the ECB, Federal Reserve, Reserve Bank of Australia, and
-Bank of Canada. It processes only feed titles and summaries in memory and
+Bank of Canada, plus topic-specific statistical releases from Istat. It combines all available feed titles, descriptions, summaries, and content fields in memory and
 stores source references plus derived signal scores under
 `data/processed/official_economic_text_signals.csv`; raw article text is not
 committed.
 
-The current live RSS feeds provide English metadata and summaries. The
+The current 12 configured RSS feeds provide English metadata and text fields. The latest snapshot has 113 unique records, 14 documents with at least one matched phrase, eight with positive risk-direction scores, and nine with negative resilience-direction scores; the last two groups can overlap. The
 multilingual lexicons are a tested capability for future source expansion,
 not a claim that the current live dataset contains multiple languages.
 
@@ -43,7 +43,7 @@ lexicons have not been evaluated against a human-annotated corpus. Unsupported
 languages raise an explicit error rather than silently using the English
 lexicon.
 
-The initial monthly BLS/RSS integration has only one matched month. It
+The initial monthly BLS/text integration has only one matched month. It
 demonstrates source alignment, not predictive or causal value.
 
 ## Next research steps
