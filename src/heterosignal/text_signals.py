@@ -15,7 +15,6 @@ import pandas as pd
 DEFAULT_LEXICON: dict[str, dict[str, tuple[str, ...]]] = {
     "inflation_pressure": {
         "positive": (
-            "inflation",
             "price rise",
             "prices increased",
             "cost of living",
@@ -53,7 +52,6 @@ DEFAULT_LEXICON: dict[str, dict[str, tuple[str, ...]]] = {
     },
     "labour_weakness": {
         "positive": (
-            "unemployment",
             "job losses",
             "layoffs",
             "redundancies",
@@ -126,9 +124,8 @@ DEFAULT_LEXICON: dict[str, dict[str, tuple[str, ...]]] = {
             "slower pace of growth",
         ),
         "negative": (
-            "economic growth",
             "output expanded",
-            "recovery",
+            "economic recovery",
             "growth accelerated",
             "strong demand",
             "economic activity expanded",
