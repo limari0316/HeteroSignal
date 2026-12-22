@@ -37,12 +37,19 @@ def test_run_world_bank_ml_experiment_uses_lagged_features_and_baselines(tmp_pat
         tmp_path / "metrics.csv",
         tmp_path / "predictions.csv",
         tmp_path / "metadata.json",
+        tmp_path / "diagnostics.csv",
+        tmp_path / "temporal.csv",
+        tmp_path / "importance.csv",
         n_estimators=20,
     )
 
-    assert set(metrics["model"]) == {"random_forest", "naive", "moving_average"}
-    assert len(metrics) == 3
-    assert len(predictions) == 27
+    assert set(metrics["model"]) == {"random_forest", "extra_trees", "gradient_boosting", "naive", "moving_average"}
+    assert len(metrics) == 5
+    assert len(predictions) == 45
+    assert (tmp_path / "diagnostics.csv").exists()
+    assert (tmp_path / "temporal.csv").exists()
+    assert (tmp_path / "importance.csv").exists()
+    assert set(pd.read_csv(tmp_path / "temporal.csv")["model"]) == set(metrics["model"])
     assert metadata["rows_before_complete_case_filter"] == 36
     assert metadata["rows_used"] == 27
     assert metadata["n_train"] == 18
