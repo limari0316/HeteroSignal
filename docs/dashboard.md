@@ -2,10 +2,10 @@
 
 The Streamlit application provides five analytical sections:
 
-- **Overview** — international coverage, latest country values and data pipeline summary.
+- **Overview** — international coverage, latest country values and data-pipeline summary.
 - **Economic Data** — country and indicator time series, cross-country comparisons and coverage diagnostics.
-- **Forecasting & ML** — rolling-origin baseline errors and the exploratory GDP-growth model benchmark.
-- **NLP & Signals** — multilingual rule-based signal counts and publication timeline.
+- **Forecasting & ML** — a five-method GDP-growth benchmark, yearly and country error diagnostics, four expanding-window validation folds, and Random Forest permutation importance.
+- **NLP & Signals** — multilingual rule-based signal counts, publication timeline, and matched/unmatched document coverage by official publisher.
 - **Knowledge Graph** — provenance graph composition and a direct GraphML link for Gephi Lite.
 
 ## Run locally
@@ -29,34 +29,20 @@ The dashboard is prepared for deployment, but it is not considered publicly depl
 
 ## Official-data interpretation
 
-The committed WDI extract contains 3,115 observations for 20 countries and six annual indicators over the requested 2000–2025 window. 116/120 country-indicator series are complete; three series lack 2025 values (U.S. inflation, U.S. trade, and Japan trade), and Luxembourg FDI lacks 2000–2001. The dashboard reads the committed coverage report rather than assuming every series has identical availability. The additional BLS
-panel provides recent monthly U.S. CPI, unemployment, and payroll series. It
-currently overlaps with Federal Reserve RSS signals in one month only. The
-dashboard preserves unmatched periods; one matched month is not enough to infer
-a relationship or train a model.
+The committed WDI extract contains 3,115 observations for 20 countries and six annual indicators over the requested 2000–2025 window. 116/120 country-indicator series are complete; three series lack 2025 values (U.S. inflation, U.S. trade, and Japan trade), and Luxembourg FDI lacks 2000–2001. The dashboard reads the committed coverage report rather than assuming every series has identical availability. The additional BLS panel provides recent monthly U.S. CPI, unemployment, and payroll series.
 
-The dashboard also shows holdout error diagnostics by year and country, calculated from the same saved predictions. These views help identify where errors are concentrated but do not add independent validation.\n\nThe GDP-growth Random Forest is an exploratory benchmark. It has lower MAE
-and RMSE than the naive and moving-average baselines on one chronological
-holdout, but its R-squared remains negative (-0.081 on the 2020–2025 holdout). It is not a validated early-warning
-score or a production forecast.
+The latest text snapshot contains 79 records from eight RSS feeds operated by four central-bank institutions. Three documents (3.8%) have a non-zero rule-based signal. The dashboard displays unmatched documents rather than hiding them; low coverage is a limitation of the current titles/summaries and lexicon, not evidence that the other publications contain no relevant information.
 
-## NLP interpretation
+## Forecasting & ML interpretation
 
-Text categories are generated using transparent multilingual keyword rules.
-They are not sentiment probabilities or outputs from a trained language model.
-A low number of matched documents may reflect limited lexicon coverage.
+The 2020–2025 chronological holdout has Extra Trees as the best aggregate method by MAE (2.528) and RMSE (3.695), but its R² is only 0.079. Gradient Boosting has the lowest mean fold MAE (1.737) across four expanding-window three-year test periods. The winning model varies by period, and the 2020–2022 fold is materially harder than the other windows. These are exploratory comparisons using revised historical data, not a real-time backtest or validated early-warning score.
+
+Permutation importance is calculated for Random Forest on the holdout. It is descriptive, can be affected by correlated predictors, and does not establish causality. Year- and country-level error charts use the same saved holdout predictions and are not independent validation.
 
 ## Graph interpretation
 
-The GraphML provenance graph records explicit data-lineage relationships
-among sources, documents, geographies, indicators and observations. It is not
-a semantic or causal model. Raw article text is not stored in the graph.
+The latest GraphML provenance graph contains 3,232 nodes and 9,507 edges, including 79 document nodes and 3,115 numeric observations. It records explicit data-lineage relationships among sources, documents, geographies, indicators and observations. It is not a semantic or causal model. Raw article text is not stored in the graph.
 
 ## Synthetic demonstration
 
-The bundled synthetic example uses fictional countries and illustrative
-values. It demonstrates the integration workflow only and must not be
-interpreted as real economic evidence.
-
-
-The Forecasting & ML section compares Extra Trees and Gradient Boosting with simple baselines, summarizes expanding-window temporal folds, and visualizes Random Forest permutation importance. Importance is descriptive, not causal; temporal folds do not reconstruct historical data vintages.
+The bundled synthetic example uses fictional countries and illustrative values. It demonstrates the integration workflow only and must not be interpreted as real economic evidence.

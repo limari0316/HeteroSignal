@@ -2,54 +2,78 @@
 
 ## Target and features
 
-The experiment predicts current-year GDP growth (`NY.GDP.MKTP.KD.ZG`) from macroeconomic observations dated before the target year. For each country, all six WDI indicators are shifted by one annual period. GDP growth lags two and three are also included. Country is one-hot encoded.
+The experiment predicts current-year GDP growth (NY.GDP.MKTP.KD.ZG) from macroeconomic observations dated before the target year. For each country, all six WDI indicators are shifted by one annual period. GDP growth lags two and three are also included. Country is one-hot encoded.
 
-This design avoids using same-year macro indicators as predictors. Rows with missing lagged features are excluded rather than imputed. The refreshed WDI extract has two missing early Luxembourg FDI observations and three missing 2025 observations in other country-indicator series; only missing values that affect the model's lagged features are excluded from this GDP-growth experiment.
+This design avoids using same-year macro indicators as predictors. Rows with missing lagged features are excluded rather than imputed. The refreshed WDI extract contains 520 possible country-year rows; after lag construction and complete-case filtering, 460 rows remain for modelling: 340 training rows through 2019 and 120 test rows from 2020–2025.
 
-## Evaluation
+## Holdout evaluation
 
-- Random Forest regression with a fixed random seed and 200 trees.
-- Chronological holdout split by distinct year; the final 25% of dates are reserved for testing.
+Five methods are evaluated on the same chronological holdout:
+
+- Random Forest (200 trees).
+- Extra Trees (200 trees, minimum leaf size 2).
+- Gradient Boosting (100 shallow trees with Huber loss).
 - Naive baseline: previous year's GDP growth.
 - Moving-average baseline: mean of the previous three years of GDP growth.
-- All three models are evaluated on exactly the same test rows using MAE, RMSE, and R-squared.
-
-The automated data workflow writes:
-
-- `ml_gdp_growth_metrics.csv`: one metric row per model.
-- `ml_gdp_growth_predictions.csv`: country-year actuals and predictions for all three models.
-- `ml_gdp_growth_metadata.json`: feature definition, split, sample sizes, excluded rows, and caveats.\n- `ml_gdp_growth_diagnostics.csv`: year-level and country-level MAE, RMSE, and signed mean error for each model.
-
-## Latest refreshed result
-
-The 2000–2025 WDI extract contains 520 possible country-year rows (20 countries × 26 years). After lag construction and complete-case filtering, 460 rows remain for modelling: 340 training rows through 2019 and 120 test rows from 2020–2025. The first three years of each country series supply lag history rather than direct target rows.
 
 | Model | Train rows | Test rows | MAE | RMSE | R² |
 |---|---:|---:|---:|---:|---:|
+| Extra Trees | 340 | 120 | 2.528 | 3.695 | 0.079 |
+| Gradient Boosting | 340 | 120 | 2.712 | 3.824 | 0.013 |
 | Random Forest | 340 | 120 | 2.886 | 4.002 | -0.081 |
-| Naive (previous year) | 340 | 120 | 4.022 | 5.850 | -1.310 |
 | Three-year moving average | 340 | 120 | 3.379 | 4.496 | -0.365 |
+| Naive (previous year) | 340 | 120 | 4.022 | 5.850 | -1.310 |
 
-On this chronological holdout, the Random Forest has lower MAE and RMSE than both simple baselines. Its R² remains negative, however, so it still does not explain test-set variation well relative to a constant-mean predictor. The result is a modest improvement over the earlier 2018–2023 holdout, not evidence of a validated forecasting system.
+Extra Trees has the lowest aggregate MAE and RMSE on this holdout. Its R² is only 0.079, however, so the improvement is modest and does not establish a reliable forecasting model. Random Forest's R² is negative.
+
+## Expanding-window temporal validation
+
+Four successive three-year test windows are evaluated. Each model is trained only on observations dated before that window.
+
+| Fold | Training data through | Test window |
+|---|---:|---:|
+| 1 | 2013 | 2014–2016 |
+| 2 | 2016 | 2017–2019 |
+| 3 | 2019 | 2020–2022 |
+| 4 | 2022 | 2023–2025 |
+
+The table below reports the unweighted mean of the four fold-level metrics. It is an average of fold metrics, not a pooled metric across all predictions.
+
+| Model | Mean fold MAE | Mean fold RMSE |
+|---|---:|---:|
+| Gradient Boosting | 1.737 | 2.188 |
+| Random Forest | 1.855 | 2.361 |
+| Extra Trees | 1.888 | 2.462 |
+| Three-year moving average | 2.225 | 2.696 |
+| Naive (previous year) | 2.478 | 3.150 |
+
+The best model changes by period. For 2023–2025, Gradient Boosting has the lowest MAE (1.022), while in 2020–2022 all models have substantially larger errors. This variation is a reason to avoid choosing a model based only on the aggregate holdout result.
+
+## Feature importance
+
+Random Forest permutation importance is calculated on the chronological holdout. The strongest positive mean importance values are:
+
+| Feature | Mean increase in MAE | Standard deviation |
+|---|---:|---:|
+| Previous-year GDP growth | 0.273 | 0.134 |
+| Previous-year inflation | 0.208 | 0.059 |
+| GDP growth, three years earlier | 0.096 | 0.048 |
+| Previous-year population | 0.043 | 0.030 |
+| Previous-year trade (% GDP) | 0.025 | 0.020 |
+
+Permutation importance is descriptive, not causal. Correlated macroeconomic variables can share or dilute importance. Negative importance values mean that shuffling a feature did not worsen error on this particular holdout; they do not imply that the variable is economically harmful.
+
+## Reproducible outputs
+
+The automated workflow writes:
+
+- ml_gdp_growth_metrics.csv: holdout metrics for all five methods.
+- ml_gdp_growth_predictions.csv: country-year actuals and predictions.
+- ml_gdp_growth_metadata.json: feature design, split, sample sizes, model list, and caveats.
+- ml_gdp_growth_diagnostics.csv: year-level and country-level MAE, RMSE, and signed mean error.
+- ml_gdp_growth_temporal_validation.csv: fold-level expanding-window metrics.
+- ml_gdp_growth_feature_importance.csv: Random Forest permutation importance.
 
 ## Interpretation limits
 
-This is an exploratory benchmark, not a validated early-warning system. World Bank values are current-vintage historical observations; the experiment does not reconstruct the data vintages or publication delays that would have been available to a forecaster at each historical date. Year-level diagnostics show whether errors are concentrated in particular periods; country-level diagnostics reveal cross-country variation. One chronological holdout is not enough to establish robust predictive performance. The model should be compared across multiple rolling-origin folds and tested for sensitivity to indicator definitions, country composition, structural breaks, and forecast horizons before any substantive claim is made.
-
-
-## Expanded model comparison and temporal validation
-
-The GDP-growth experiment compares Random Forest, Extra Trees, and Gradient Boosting against the naive last-year and three-year moving-average baselines on the same chronological holdout. It also runs expanding-window validation using successive three-year test blocks beginning in 2014, 2017, 2020, and 2023 where the available panel permits. Each fold trains only on earlier years. Fold-level metrics are stored in `ml_gdp_growth_temporal_validation.csv`.
-
-Random Forest permutation importance is calculated on the chronological holdout and stored in `ml_gdp_growth_feature_importance.csv`. It is used for interpretation only, not feature selection or tuning. Correlated macroeconomic indicators can share or dilute importance. Country indicators are included, and importance does not imply causality.
-
-The scheduled workflow supplies all output paths. These experiments still use revised historical WDI values and do not simulate publication-vintage availability.
-
-
-## Expanded model comparison and temporal validation
-
-The GDP-growth experiment compares Random Forest, Extra Trees, and Gradient Boosting against the naive last-year and three-year moving-average baselines on the same chronological holdout. It also runs expanding-window validation using successive three-year test blocks beginning in 2014, 2017, 2020, and 2023 where the available panel permits. Each fold trains only on earlier years. Fold-level metrics are stored in `ml_gdp_growth_temporal_validation.csv`.
-
-Random Forest permutation importance is calculated on the chronological holdout and stored in `ml_gdp_growth_feature_importance.csv`. It is used for interpretation only, not feature selection or tuning. Correlated macroeconomic indicators can share or dilute importance. Country indicators are included, and importance does not imply causality.
-
-The scheduled workflow supplies all output paths. These experiments still use revised historical WDI values and do not simulate publication-vintage availability.
+This is an exploratory benchmark, not a validated early-warning system. World Bank values are current-vintage historical observations; the experiment does not reconstruct data vintages or publication delays that would have been available to a forecaster at each historical date. The four temporal windows are useful robustness checks, but they do not simulate real-time information availability. The models should be tested across alternative indicator definitions, country composition, structural breaks, and forecast horizons before substantive predictive claims are made.

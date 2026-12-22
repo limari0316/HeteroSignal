@@ -31,7 +31,7 @@ their limitations.
 | NLP | Auditable phrase-based signals in five language lexicons | Transparent feature extraction and multilingual design, not trained language modelling |
 | SQL and databases | PostgreSQL schema, idempotent WDI and text-signal loaders, analytical SQL | Relational modelling, keys, constraints, upserts, and queryable provenance |
 | Knowledge representation | GraphML provenance graph | Explicit relationships among sources, observations, documents, and derived signals |
-| Machine learning | Naive and moving-average forecasts; chronological Random Forest benchmark and expanding-window evaluation utility | Baseline comparison and time-aware evaluation |
+| Machine learning | Naive and moving-average forecasts; chronological comparison of Random Forest, Extra Trees, and Gradient Boosting against naive and moving-average baselines, plus four expanding-window folds and permutation importance | Baseline comparison and time-aware evaluation |
 | Software quality | Pytest, PostgreSQL service tests, GitHub Actions, SHA-256 manifests | Regression checks and reproducibility practices |
 | Communication | Streamlit dashboard and methodology documentation | Communicating data, model metrics, and caveats |
 
@@ -51,22 +51,22 @@ their limitations.
    document, and signal tables, including idempotent upserts.
 7. Show the GraphML provenance graph and explain why its edges are lineage
    relationships rather than causal claims.
-8. Compare the Random Forest with naive and moving-average baselines. Be
-   explicit that the refreshed 2020–2025 holdout has negative R-squared (-0.081) despite lower MAE/RMSE than naive and moving-average baselines; it needs multi-fold evaluation and publication-vintage controls.
+8. Compare all five methods on the 2020–2025 holdout: Extra Trees has the lowest MAE/RMSE (2.528/3.695) and modest R-squared (0.079). Explain that Gradient Boosting has the lowest mean fold MAE (1.737) across four expanding-window tests, but performance varies by period and the experiment is not a real-time backtest.
 9. Finish with the dashboard and automated tests.
 
 ## Research limitations to discuss openly
 
 - Current official text ingestion is a small rolling sample from four
-  institutions, not a representative news corpus. In the latest 46-item
-  extract, only one document received a non-zero phrase score, showing that
-  lexicon coverage remains limited.
+  institutions, not a representative news corpus. In the latest 79-item
+  extract, three documents received a non-zero phrase score, so coverage
+  remains limited.
 - The RSS lexicons cover five languages in code, but the currently configured
   live feeds are English-language sources.
 - The monthly numeric/text overlap is too small for meaningful predictive
   analysis.
-- The WDI ML experiment uses current-vintage historical values and one
-  chronological holdout; it is not a true real-time backtest.
+- The WDI ML experiment uses current-vintage historical values and four
+  expanding-window folds and one chronological holdout; it is not a true
+  real-time backtest because historical publication vintages are unavailable.
 - Keyword scores require human annotation and evaluation before being treated
   as reliable economic signals. The repository includes an annotation
   protocol and evaluation harness, but no human-labelled corpus yet.

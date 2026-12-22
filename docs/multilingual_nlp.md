@@ -29,7 +29,7 @@ are maintained separately for each language.
 
 ## Current RSS usage
 
-The four configured central-bank RSS sources currently provide English
+The eight configured RSS feeds from four central-bank institutions currently provide English
 metadata and summaries. The multilingual extractor is therefore a tested
 capability for future source expansion; it does not mean that the current
 live dataset contains multilingual documents.
