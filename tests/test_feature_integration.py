@@ -21,7 +21,7 @@ def test_build_integrated_features_joins_on_country_and_month() -> None:
             "published_at": ["2024-01-15", "2024-01-20", "2024-01-20"],
             "document_id": ["a1", "a2", "b1"],
             "text": [
-                "Inflation remains high.",
+                "Inflation remains elevated.",
                 "Job losses increased.",
                 "Employment growth continues.",
             ],
