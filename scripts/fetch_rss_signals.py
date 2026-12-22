@@ -63,9 +63,6 @@ def fetch_configured_signals(
     matched_documents = signals["signal_count"].fillna(0).gt(0)
     risk_documents = scores.gt(0).any(axis=1)
     resilience_documents = scores.lt(0).any(axis=1)
-    mixed_documents = signals["matched_terms_by_category"].map(
-        lambda values: any(values.get(column, []) and scores.loc[values.name, column] == 0 for column in signal_columns)
-    ) if False else pd.Series(False, index=signals.index)
     coverage_frame = signals.assign(
         has_signal=matched_documents,
         has_risk_signal=risk_documents,
