@@ -134,7 +134,7 @@ if page == "Overview":
             latest[["country", "date", "value", "unit"]].sort_values("value", ascending=False),
             use_container_width=True, hide_index=True, height=360,
         )
-    st.caption("The map uses the latest available year for each country; dates can differ where coverage is incomplete.")
+    st.caption(f"The WDI extract spans {min(years)}–{max(years)}. The map uses the latest available year for each country; dates can differ where coverage is incomplete. See the coverage report for country-indicator gaps.")
 
     st.markdown("### Data pipeline")
     p1, p2, p3 = st.columns(3)
