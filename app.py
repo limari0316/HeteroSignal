@@ -64,6 +64,8 @@ documents = read_csv("official_economic_text_signals.csv")
 coverage = read_csv("coverage_report.csv")
 ml_metrics = read_csv("ml_gdp_growth_metrics.csv")
 ml_diagnostics = read_csv("ml_gdp_growth_diagnostics.csv")
+ml_temporal = read_csv("ml_gdp_growth_temporal_validation.csv")
+ml_importance = read_csv("ml_gdp_growth_feature_importance.csv")
 forecast_metrics = read_csv("forecast_baseline_metrics.csv")
 bls = read_csv("us_monthly_indicators.csv")
 monthly = read_csv("us_monthly_integrated_features.csv")
@@ -231,6 +233,24 @@ elif page == "Forecasting & ML":
                 fig.update_layout(height=420, xaxis_title="Country", yaxis_title="MAE (percentage points)")
                 st.plotly_chart(fig, use_container_width=True)
             st.caption("Diagnostics use the same 2020–2025 holdout predictions. They describe error concentration and are not a separate validation split.")
+        if not ml_temporal.empty:
+            st.markdown("### Expanding-window temporal validation")
+            temporal_summary = ml_temporal.groupby("model", as_index=False).agg(
+                mean_fold_mae=("mae", "mean"), mean_fold_rmse=("rmse", "mean"),
+                folds=("fold", "nunique"),
+            ).sort_values("mean_fold_mae")
+            st.dataframe(temporal_summary, use_container_width=True, hide_index=True)
+            fig = px.line(ml_temporal, x="test_start_year", y="mae", color="model", markers=True, title="MAE across expanding-window test periods")
+            fig.update_layout(height=380, xaxis_title="Test period start", yaxis_title="MAE (percentage points)")
+            st.plotly_chart(fig, use_container_width=True)
+            st.caption("Each fold trains only on earlier years and tests on the following three-year block. Historical WDI revisions and publication delays are not reconstructed.")
+        if not ml_importance.empty:
+            st.markdown("### Random Forest feature importance")
+            top_features = ml_importance.head(12).sort_values("importance_mean")
+            fig = px.bar(top_features, x="importance_mean", y="feature", orientation="h", error_x="importance_std", title="Permutation importance on the chronological holdout")
+            fig.update_layout(height=460, xaxis_title="Increase in MAE when shuffled", yaxis_title="")
+            st.plotly_chart(fig, use_container_width=True)
+            st.caption("Permutation importance is descriptive and computed on the holdout; it does not establish causality or validate the model.")
 
     st.markdown("### Rolling-origin baseline results")
     if not forecast_metrics.empty:
