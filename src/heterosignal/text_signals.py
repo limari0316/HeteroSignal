@@ -48,7 +48,6 @@ DEFAULT_LEXICON: dict[str, dict[str, tuple[str, ...]]] = {
             "inflation declined",
             "inflation fell",
             "lower inflation",
-            "price stability",
             "inflation is moderating",
             "inflation has eased",
             "inflation expectations declined",
@@ -90,7 +89,6 @@ DEFAULT_LEXICON: dict[str, dict[str, tuple[str, ...]]] = {
             "job vacancies declined",
         ),
         "negative": (
-            "employment growth",
             "hiring increased",
             "job creation",
             "unemployment fell",
