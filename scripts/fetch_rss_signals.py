@@ -52,6 +52,23 @@ def fetch_configured_signals(
     output_path.parent.mkdir(parents=True, exist_ok=True)
     signals.to_csv(output_path, index=False)
 
+    signal_columns = ["inflation_pressure", "labour_weakness", "economic_slowdown"]
+    matched_documents = signals[signal_columns].fillna(0).ne(0).any(axis=1)
+    source_coverage = (
+        signals.assign(has_signal=matched_documents)
+        .groupby("source", dropna=False)
+        .agg(documents=("document_id", "count"), documents_with_signal=("has_signal", "sum"))
+        .reset_index()
+    )
+    source_coverage["signal_rate"] = source_coverage["documents_with_signal"] / source_coverage["documents"]
+    language_coverage = (
+        signals.assign(has_signal=matched_documents)
+        .groupby("language", dropna=False)
+        .agg(documents=("document_id", "count"), documents_with_signal=("has_signal", "sum"))
+        .reset_index()
+    )
+    language_coverage["signal_rate"] = language_coverage["documents_with_signal"] / language_coverage["documents"]
+    category_matches = {column: int(signals[column].fillna(0).ne(0).sum()) for column in signal_columns}
     metadata: dict[str, object] = {
         "dataset_name": config.get("dataset_name", "official_economic_text_signals"),
         "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -60,6 +77,11 @@ def fetch_configured_signals(
         "source_errors": errors,
         "document_count": len(all_documents),
         "signal_rows": len(signals),
+        "documents_with_signal": int(matched_documents.sum()),
+        "document_signal_rate": float(matched_documents.mean()),
+        "category_document_counts": category_matches,
+        "source_coverage": source_coverage.to_dict(orient="records"),
+        "language_coverage": language_coverage.to_dict(orient="records"),
         "output_file": output_path.name,
         "note": (
             "Derived rule-based signals from RSS/Atom titles and summaries. "
