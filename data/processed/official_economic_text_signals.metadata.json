@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_official_economic_text_signals",
-  "retrieved_at_utc": "2026-12-22T22:29:55.943385+00:00",
+  "retrieved_at_utc": "2026-12-22T22:31:22.179086+00:00",
   "configured_sources": [
     "ecb_press",
     "federal_reserve_press",
@@ -10,8 +10,6 @@
     "fed_monetary_policy",
     "rba_statement_monetary_policy",
     "rba_bulletin",
-    "bls_employment_situation",
-    "bls_consumer_price_index",
     "istat_employment_unemployment",
     "istat_gdp_estimate",
     "istat_economic_outlook",
@@ -31,27 +29,16 @@
     "istat_economic_outlook",
     "istat_consumer_prices"
   ],
-  "source_errors": [
-    {
-      "source_id": "bls_employment_situation",
-      "error_type": "HTTPError",
-      "message": "HTTP Error 403: Forbidden"
-    },
-    {
-      "source_id": "bls_consumer_price_index",
-      "error_type": "HTTPError",
-      "message": "HTTP Error 403: Forbidden"
-    }
-  ],
-  "document_count": 114,
+  "source_errors": [],
+  "document_count": 113,
   "duplicate_documents_removed": 5,
-  "signal_rows": 114,
-  "documents_with_signal": 1,
-  "document_signal_rate": 0.008771929824561403,
+  "signal_rows": 113,
+  "documents_with_signal": 14,
+  "document_signal_rate": 0.12389380530973451,
   "category_document_counts": {
-    "inflation_pressure": 1,
-    "labour_weakness": 0,
-    "economic_slowdown": 0
+    "inflation_pressure": 4,
+    "labour_weakness": 12,
+    "economic_slowdown": 3
   },
   "source_coverage": [
     {
@@ -62,7 +49,7 @@
     },
     {
       "source": "European Central Bank press releases",
-      "documents": 15,
+      "documents": 14,
       "documents_with_signal": 0,
       "signal_rate": 0.0
     },
@@ -93,14 +80,14 @@
     {
       "source": "Istat — Employment and unemployment",
       "documents": 10,
-      "documents_with_signal": 0,
-      "signal_rate": 0.0
+      "documents_with_signal": 8,
+      "signal_rate": 0.8
     },
     {
       "source": "Istat — Italy's Economic Outlook",
       "documents": 10,
-      "documents_with_signal": 0,
-      "signal_rate": 0.0
+      "documents_with_signal": 5,
+      "signal_rate": 0.5
     },
     {
       "source": "Istat — Preliminary estimate of GDP",
@@ -130,9 +117,9 @@
   "language_coverage": [
     {
       "language": "en",
-      "documents": 114,
-      "documents_with_signal": 1,
-      "signal_rate": 0.008771929824561403
+      "documents": 113,
+      "documents_with_signal": 14,
+      "signal_rate": 0.12389380530973451
     }
   ],
   "output_file": "official_economic_text_signals.csv",
