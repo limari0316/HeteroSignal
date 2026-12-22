@@ -59,7 +59,6 @@ def fetch_configured_signals(
     signals.to_csv(output_path, index=False)
 
     signal_columns = ["inflation_pressure", "labour_weakness", "economic_slowdown"]
-    scores = signals[signal_columns].fillna(0)
     risk_columns = [f"{column}_risk_matches" for column in signal_columns]
     resilience_columns = [f"{column}_resilience_matches" for column in signal_columns]
     risk_counts = signals[risk_columns].fillna(0)
