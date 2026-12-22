@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_official_economic_text_signals",
-  "retrieved_at_utc": "2026-12-22T22:31:22.179086+00:00",
+  "retrieved_at_utc": "2026-12-22T22:32:40.222854+00:00",
   "configured_sources": [
     "ecb_press",
     "federal_reserve_press",
@@ -33,11 +33,11 @@
   "document_count": 113,
   "duplicate_documents_removed": 5,
   "signal_rows": 113,
-  "documents_with_signal": 14,
-  "document_signal_rate": 0.12389380530973451,
+  "documents_with_signal": 13,
+  "document_signal_rate": 0.11504424778761062,
   "category_document_counts": {
-    "inflation_pressure": 4,
-    "labour_weakness": 12,
+    "inflation_pressure": 3,
+    "labour_weakness": 9,
     "economic_slowdown": 3
   },
   "source_coverage": [
@@ -86,8 +86,8 @@
     {
       "source": "Istat — Italy's Economic Outlook",
       "documents": 10,
-      "documents_with_signal": 5,
-      "signal_rate": 0.5
+      "documents_with_signal": 4,
+      "signal_rate": 0.4
     },
     {
       "source": "Istat — Preliminary estimate of GDP",
@@ -118,8 +118,8 @@
     {
       "language": "en",
       "documents": 113,
-      "documents_with_signal": 14,
-      "signal_rate": 0.12389380530973451
+      "documents_with_signal": 13,
+      "signal_rate": 0.11504424778761062
     }
   ],
   "output_file": "official_economic_text_signals.csv",
