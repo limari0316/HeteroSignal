@@ -47,14 +47,20 @@ one category, or none.
   titles and summaries, not the full article body.
 - Record a short note for borderline decisions in `annotation_notes`.
 
+## Current annotation queue
+
+`data/annotations/annotation_queue.csv` is pre-populated with all 113 records from the current official RSS snapshot. It includes each document ID, publisher, date, title, source URL, language, and the rule-based scores in separate `rule_*` columns. The three columns without the `rule_` prefix are intentionally blank for human labels. Keep the rule columns unchanged. This queue is a snapshot: regenerate it from the latest processed CSV before starting a new annotation round if the feed data changes.
+
+To prepare the evaluation file, copy the queue to `data/annotations/reviewed_annotations.csv`, fill the three human-label columns with `0` or `1`, and add an annotator identifier. Exclude rows that cannot be judged under the protocol rather than guessing.
+
 ## Recommended review process
 
-1. Select a sample across all configured publishers and available dates.
+1. Review the current queue across all configured publishers and publication dates.
 2. Have two annotators independently label the same documents.
 3. Compare disagreements by category and resolve them through discussion or
    a third reviewer.
-4. Save one adjudicated row per document in a copy of
-   `annotation_template.csv`.
+4. Save the reviewed and adjudicated rows in
+   `data/annotations/reviewed_annotations.csv`.
 5. Preserve the source file version, annotation date, annotator identifiers,
    and any exclusions in a separate study log.
 6. Run the evaluation command and report the number of labelled documents,
