@@ -57,3 +57,6 @@ a semantic or causal model. Raw article text is not stored in the graph.
 The bundled synthetic example uses fictional countries and illustrative
 values. It demonstrates the integration workflow only and must not be
 interpreted as real economic evidence.
+
+
+The Forecasting & ML section compares Extra Trees and Gradient Boosting with simple baselines, summarizes expanding-window temporal folds, and visualizes Random Forest permutation importance. Importance is descriptive, not causal; temporal folds do not reconstruct historical data vintages.
