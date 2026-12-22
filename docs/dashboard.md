@@ -46,3 +46,6 @@ The latest GraphML provenance graph contains 3,232 nodes and 9,507 edges, includ
 ## Synthetic demonstration
 
 The bundled synthetic example uses fictional countries and illustrative values. It demonstrates the integration workflow only and must not be interpreted as real economic evidence.
+
+
+The NLP & Signals page reports document coverage and matched signals, with source- and language-level coverage tables sourced from `official_economic_text_signals.metadata.json`. These are descriptive rule-activation diagnostics, not model accuracy metrics. A low match rate is not automatically a failure: conservative rules should avoid assigning risk based on neutral topic mentions.
