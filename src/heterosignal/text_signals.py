@@ -183,12 +183,12 @@ def extract_text_signals(
 ) -> pd.DataFrame:
     """Extract auditable keyword signals from a table of text documents.
 
-    Each category receives +1 for each positive phrase found and -1 for each
-    negative phrase found. When a matched phrase contains a shorter matched
-    phrase from the same category, only the longer phrase is counted. This
-    prevents broad terms such as "inflation" from cancelling a specific phrase
-    such as "inflation has eased".
-    The original document is not modified and no sentiment model is implied.
+    Each category retains its net score and separate counts/phrase lists for
+    positive risk-direction and negative resilience-direction evidence. Mixed
+    evidence is therefore not lost when the net score is zero. When a matched
+    phrase contains a shorter matched phrase from the same category, only the
+    longer phrase is counted. The original document is not modified and no
+    sentiment model is implied.
     """
     if not isinstance(texts, pd.DataFrame):
         raise TypeError("texts must be a pandas DataFrame")
