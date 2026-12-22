@@ -48,6 +48,12 @@ def fetch_configured_signals(
             "No RSS/Atom entries were retrieved; inspect feed availability and configuration."
         )
 
+    # Topic-specific feeds can publish the same release. Keep one record per
+    # canonical source URL so duplicate syndication does not inflate coverage.
+    document_count_before_deduplication = len(all_documents)
+    all_documents = all_documents.drop_duplicates(subset=["source_url"], keep="first").reset_index(drop=True)
+    duplicate_documents_removed = document_count_before_deduplication - len(all_documents)
+
     signals = build_rss_signal_extract(all_documents)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     signals.to_csv(output_path, index=False)
@@ -76,6 +82,7 @@ def fetch_configured_signals(
         "successful_sources": successful_sources,
         "source_errors": errors,
         "document_count": len(all_documents),
+        "duplicate_documents_removed": duplicate_documents_removed,
         "signal_rows": len(signals),
         "documents_with_signal": int(matched_documents.sum()),
         "document_signal_rate": float(matched_documents.mean()),
