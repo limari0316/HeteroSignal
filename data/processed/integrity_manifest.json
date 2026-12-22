@@ -1,7 +1,7 @@
 {
   "algorithm": "sha256",
-  "generated_at_utc": "2026-12-22T21:03:47.591872Z",
-  "file_count": 17,
+  "generated_at_utc": "2026-12-22T21:06:19.005829Z",
+  "file_count": 19,
   "files": [
     {
       "path": "data/processed/coverage_report.csv",
@@ -26,7 +26,7 @@
     {
       "path": "data/processed/heterosignal_provenance_graph.metadata.json",
       "size_bytes": 682,
-      "sha256": "932ba5d2e1f4c3d3a521283b014695d10be3e040ed63f4c56c5b4e52661ab0e9"
+      "sha256": "119318a808cc501fb19fe5970f3a4d0b1f923d36fadecf6a600b8953aab42982"
     },
     {
       "path": "data/processed/international_indicators.csv",
@@ -36,27 +36,37 @@
     {
       "path": "data/processed/international_indicators.metadata.json",
       "size_bytes": 1906,
-      "sha256": "a8a36165c007427f8569579de5027bd374663ae31e3920061c62e681b9736102"
+      "sha256": "63dbb05f1c6fdaf88e02cbcc4be323bfd1f3467c78c9954a2509900ae3332bcb"
     },
     {
       "path": "data/processed/ml_gdp_growth_diagnostics.csv",
-      "size_bytes": 6426,
-      "sha256": "a7d62f4fe281749ba6de361688a87e4d082596786473a30ca4cbb720a429010c"
+      "size_bytes": 10853,
+      "sha256": "efdc7b82b3cbb9975ed4da91879ece591bb600c4c4f493bb0993678957c57286"
+    },
+    {
+      "path": "data/processed/ml_gdp_growth_feature_importance.csv",
+      "size_bytes": 1660,
+      "sha256": "16541cba35f695a3efc86a5b2ff45a349f884bc9fd8d4d1b9ceda071f05b86b8"
     },
     {
       "path": "data/processed/ml_gdp_growth_metadata.json",
-      "size_bytes": 1103,
-      "sha256": "b12078ad1fd7df28863f42b0ff05d3586aaf5e481893b704a3402aaef54a5789"
+      "size_bytes": 1353,
+      "sha256": "2ae201b2e3bb22b186d3f1ce6f59951a9adab2fbc91648dc39fefc4fabc8bf2e"
     },
     {
       "path": "data/processed/ml_gdp_growth_metrics.csv",
-      "size_bytes": 408,
-      "sha256": "61bbdb850ea8a279ce64a66ca3cba5d672323daa9c47f1e5cf56595458edff58"
+      "size_bytes": 633,
+      "sha256": "6322a6cc1a9d2dd43cdcecf6a31a6cc19477b7593db975fe35c0534a46ed8ccb"
     },
     {
       "path": "data/processed/ml_gdp_growth_predictions.csv",
-      "size_bytes": 22391,
-      "sha256": "027bd52df8f2ec437959e083281b08103a6eda9e7382e325827ed45ef98e4f3c"
+      "size_bytes": 38193,
+      "sha256": "a7146e013f0e24f3a5ffdfd98758a0e3470acb701673a018597b814548214102"
+    },
+    {
+      "path": "data/processed/ml_gdp_growth_temporal_validation.csv",
+      "size_bytes": 1887,
+      "sha256": "c5f9f548a8349639cd89286e257e8d8165e55846651736ed179c5dc20f8357f8"
     },
     {
       "path": "data/processed/official_economic_text_signals.csv",
