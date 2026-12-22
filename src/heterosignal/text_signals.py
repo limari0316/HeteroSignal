@@ -109,7 +109,8 @@ DEFAULT_LEXICON: dict[str, dict[str, tuple[str, ...]]] = {
     "economic_slowdown": {
         "positive": (
             "recession",
-            "contraction",
+            "economic contraction",
+            "economic activity contracted",
             "output fell",
             "economic slowdown",
             "slowing growth",
