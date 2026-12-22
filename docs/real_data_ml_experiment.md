@@ -18,11 +18,11 @@ The automated data workflow writes:
 
 - `ml_gdp_growth_metrics.csv`: one metric row per model.
 - `ml_gdp_growth_predictions.csv`: country-year actuals and predictions for all three models.
-- `ml_gdp_growth_metadata.json`: feature definition, split, sample sizes, excluded rows, and caveats.
+- `ml_gdp_growth_metadata.json`: feature definition, split, sample sizes, excluded rows, and caveats.\n- `ml_gdp_growth_diagnostics.csv`: year-level and country-level MAE, RMSE, and signed mean error for each model.
 
 ## Latest refreshed result
 
-The 2000–2025 WDI extract produced 460 country-year rows before lag construction. The first three years are reserved for lag features; after complete-case filtering, the model used 460 rows in total: 340 training rows through 2019 and 120 test rows from 2020–2025.
+The 2000–2025 WDI extract contains 520 possible country-year rows (20 countries × 26 years). After lag construction and complete-case filtering, 460 rows remain for modelling: 340 training rows through 2019 and 120 test rows from 2020–2025. The first three years of each country series supply lag history rather than direct target rows.
 
 | Model | Train rows | Test rows | MAE | RMSE | R² |
 |---|---:|---:|---:|---:|---:|
@@ -34,4 +34,4 @@ On this chronological holdout, the Random Forest has lower MAE and RMSE than bot
 
 ## Interpretation limits
 
-This is an exploratory benchmark, not a validated early-warning system. World Bank values are current-vintage historical observations; the experiment does not reconstruct the data vintages or publication delays that would have been available to a forecaster at each historical date. One chronological holdout is not enough to establish robust predictive performance. The model should be compared across multiple rolling-origin folds and tested for sensitivity to indicator definitions, country composition, structural breaks, and forecast horizons before any substantive claim is made.
+This is an exploratory benchmark, not a validated early-warning system. World Bank values are current-vintage historical observations; the experiment does not reconstruct the data vintages or publication delays that would have been available to a forecaster at each historical date. Year-level diagnostics show whether errors are concentrated in particular periods; country-level diagnostics reveal cross-country variation. One chronological holdout is not enough to establish robust predictive performance. The model should be compared across multiple rolling-origin folds and tested for sensitivity to indicator definitions, country composition, structural breaks, and forecast horizons before any substantive claim is made.
