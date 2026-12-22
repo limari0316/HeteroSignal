@@ -60,9 +60,13 @@ def fetch_configured_signals(
 
     signal_columns = ["inflation_pressure", "labour_weakness", "economic_slowdown"]
     scores = signals[signal_columns].fillna(0)
+    risk_columns = [f"{column}_risk_matches" for column in signal_columns]
+    resilience_columns = [f"{column}_resilience_matches" for column in signal_columns]
+    risk_counts = signals[risk_columns].fillna(0)
+    resilience_counts = signals[resilience_columns].fillna(0)
     matched_documents = signals["signal_count"].fillna(0).gt(0)
-    risk_documents = scores.gt(0).any(axis=1)
-    resilience_documents = scores.lt(0).any(axis=1)
+    risk_documents = risk_counts.gt(0).any(axis=1)
+    resilience_documents = resilience_counts.gt(0).any(axis=1)
     coverage_frame = signals.assign(
         has_signal=matched_documents,
         has_risk_signal=risk_documents,
@@ -96,8 +100,14 @@ def fetch_configured_signals(
         column: int(signals["matched_terms_by_category"].map(lambda values: bool(values.get(column, []))).sum())
         for column in signal_columns
     }
-    category_risk_matches = {column: int(scores[column].gt(0).sum()) for column in signal_columns}
-    category_resilience_matches = {column: int(scores[column].lt(0).sum()) for column in signal_columns}
+    category_risk_matches = {
+        column: int(risk_counts[f"{column}_risk_matches"].gt(0).sum())
+        for column in signal_columns
+    }
+    category_resilience_matches = {
+        column: int(resilience_counts[f"{column}_resilience_matches"].gt(0).sum())
+        for column in signal_columns
+    }
     metadata: dict[str, object] = {
         "dataset_name": config.get("dataset_name", "official_economic_text_signals"),
         "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -112,6 +122,7 @@ def fetch_configured_signals(
         "documents_with_risk_signal": int(risk_documents.sum()),
         "document_risk_signal_rate": float(risk_documents.mean()),
         "documents_with_resilience_signal": int(resilience_documents.sum()),
+        "documents_with_mixed_evidence": int((risk_documents & resilience_documents).sum()),
         "category_document_counts": category_matches,
         "category_risk_document_counts": category_risk_matches,
         "category_resilience_document_counts": category_resilience_matches,
