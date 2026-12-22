@@ -11,7 +11,9 @@ both a rule-based English baseline and language-specific phrase lexicons.
 - Text is case-folded, Unicode-normalised, accent-folded, and whitespace is normalised; common hyphen and apostrophe variants are handled.
 - Documented phrases are matched as whole phrases against editable lexicons.
 - Each positive phrase contributes +1 and each negative phrase contributes -1
-  to its category.
+  to its category. The extractor also preserves positive and negative phrase
+  lists and counts separately, so mixed evidence is not lost when the net
+  category score is zero.
 - Matched phrases are returned both per category and as a document-level list for auditability.
 - Language is supplied explicitly by source metadata; no automatic language
   detection is performed.
