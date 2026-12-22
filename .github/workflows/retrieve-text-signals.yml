@@ -38,21 +38,12 @@ jobs:
           python scripts/fetch_rss_signals.py \
             --config configs/official_rss_sources.json \
             --output data/processed/official_economic_text_signals.csv
-      - name: Rebuild integrated international provenance graph
-        run: |
-          python scripts/build_knowledge_graph.py \
-            --observations data/processed/international_indicators.csv \
-            --documents data/processed/official_economic_text_signals.csv \
-            --graph-output data/processed/heterosignal_provenance.graphml \
-            --metadata-output data/processed/heterosignal_provenance_graph.metadata.json
       - name: Commit derived signals and provenance
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f data/processed/official_economic_text_signals.csv \
-            data/processed/official_economic_text_signals.metadata.json \
-            data/processed/heterosignal_provenance.graphml \
-            data/processed/heterosignal_provenance_graph.metadata.json
+            data/processed/official_economic_text_signals.metadata.json
           if git diff --cached --quiet; then
             echo "No text-signal changes to commit."
           else
