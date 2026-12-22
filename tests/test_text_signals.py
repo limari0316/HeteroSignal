@@ -75,7 +75,7 @@ def test_specific_phrases_override_nested_generic_terms() -> None:
 def test_neutral_macro_topic_mentions_do_not_create_risk_signals() -> None:
     documents = pd.DataFrame({
         "document_id": ["neutral"],
-        "text": ["The report discusses inflation, unemployment and economic growth."],
+        "text": ["The report discusses inflation, unemployment, economic growth, consumer prices, inflation expectations, employment growth and price stability."],
     })
     result = extract_text_signals(documents).iloc[0]
     assert result["inflation_pressure"] == 0
