@@ -102,7 +102,7 @@ def test_build_rss_signal_extract_keeps_provenance_but_not_raw_text() -> None:
             "source_url": "https://example.org/release",
             "title": "Inflation pressure rises",
             "language": "en",
-            "text": "Inflation and job losses increased.",
+            "text": "Inflationary pressure and job losses increased.",
         }]
     )
 
