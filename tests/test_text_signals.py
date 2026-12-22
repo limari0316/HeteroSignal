@@ -82,3 +82,21 @@ def test_neutral_macro_topic_mentions_do_not_create_risk_signals() -> None:
     assert result["labour_weakness"] == 0
     assert result["economic_slowdown"] == 0
     assert result["signal_count"] == 0
+
+
+def test_neutral_consumer_price_topic_does_not_create_inflation_risk() -> None:
+    documents = pd.DataFrame({
+        "document_id": ["neutral", "rising", "falling"],
+        "text": [
+            "The report discusses consumer prices and inflation expectations.",
+            "Consumer prices rose during the month.",
+            "Consumer prices declined during the month.",
+        ],
+    })
+
+    result = extract_text_signals(documents).set_index("document_id")
+
+    assert result.loc["neutral", "inflation_pressure"] == 0
+    assert result.loc["neutral", "signal_count"] == 0
+    assert result.loc["rising", "inflation_pressure"] == 1
+    assert result.loc["falling", "inflation_pressure"] == -1
