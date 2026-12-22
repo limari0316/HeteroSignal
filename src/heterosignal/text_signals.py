@@ -8,6 +8,7 @@ or operational use.
 from __future__ import annotations
 
 import re
+import unicodedata
 from collections.abc import Mapping
 
 import pandas as pd
@@ -146,7 +147,15 @@ DEFAULT_LEXICON: dict[str, dict[str, tuple[str, ...]]] = {
 def _normalise_text(value: object) -> str:
     if not isinstance(value, str):
         raise TypeError("text values must be strings")
-    return re.sub(r"\s+", " ", value.casefold()).strip()
+    normalised = unicodedata.normalize("NFKC", value).casefold()
+    normalised = normalised.replace("’", "'").replace("‘", "'")
+    normalised = normalised.replace("–", " ").replace("—", " ").replace("-", " ")
+    normalised = unicodedata.normalize("NFKD", normalised)
+    normalised = "".join(
+        character for character in normalised
+        if not unicodedata.combining(character)
+    )
+    return re.sub(r"\s+", " ", normalised).strip()
 
 
 def _contains_phrase(text: str, phrase: str) -> bool:
