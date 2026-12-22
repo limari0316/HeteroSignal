@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_official_economic_text_signals",
-  "retrieved_at_utc": "2026-12-22T22:12:44.668232+00:00",
+  "retrieved_at_utc": "2026-12-22T22:27:50.601516+00:00",
   "configured_sources": [
     "ecb_press",
     "federal_reserve_press",
@@ -9,7 +9,13 @@
     "ecb_statistical_press",
     "fed_monetary_policy",
     "rba_statement_monetary_policy",
-    "rba_bulletin"
+    "rba_bulletin",
+    "bls_employment_situation",
+    "bls_consumer_price_index",
+    "istat_employment_unemployment",
+    "istat_gdp_estimate",
+    "istat_economic_outlook",
+    "istat_consumer_prices"
   ],
   "successful_sources": [
     "ecb_press",
@@ -19,15 +25,30 @@
     "ecb_statistical_press",
     "fed_monetary_policy",
     "rba_statement_monetary_policy",
-    "rba_bulletin"
+    "rba_bulletin",
+    "istat_employment_unemployment",
+    "istat_gdp_estimate",
+    "istat_economic_outlook",
+    "istat_consumer_prices"
   ],
-  "source_errors": [],
-  "document_count": 79,
-  "signal_rows": 79,
-  "documents_with_signal": 2,
-  "document_signal_rate": 0.02531645569620253,
+  "source_errors": [
+    {
+      "source_id": "bls_employment_situation",
+      "error_type": "HTTPError",
+      "message": "HTTP Error 403: Forbidden"
+    },
+    {
+      "source_id": "bls_consumer_price_index",
+      "error_type": "HTTPError",
+      "message": "HTTP Error 403: Forbidden"
+    }
+  ],
+  "document_count": 119,
+  "signal_rows": 119,
+  "documents_with_signal": 12,
+  "document_signal_rate": 0.10084033613445378,
   "category_document_counts": {
-    "inflation_pressure": 2,
+    "inflation_pressure": 12,
     "labour_weakness": 0,
     "economic_slowdown": 0
   },
@@ -63,6 +84,30 @@
       "signal_rate": 0.0
     },
     {
+      "source": "Istat — Consumer prices",
+      "documents": 10,
+      "documents_with_signal": 10,
+      "signal_rate": 1.0
+    },
+    {
+      "source": "Istat — Employment and unemployment",
+      "documents": 10,
+      "documents_with_signal": 0,
+      "signal_rate": 0.0
+    },
+    {
+      "source": "Istat — Italy's Economic Outlook",
+      "documents": 10,
+      "documents_with_signal": 0,
+      "signal_rate": 0.0
+    },
+    {
+      "source": "Istat — Preliminary estimate of GDP",
+      "documents": 10,
+      "documents_with_signal": 0,
+      "signal_rate": 0.0
+    },
+    {
       "source": "Reserve Bank of Australia Bulletin",
       "documents": 2,
       "documents_with_signal": 1,
@@ -84,9 +129,9 @@
   "language_coverage": [
     {
       "language": "en",
-      "documents": 79,
-      "documents_with_signal": 2,
-      "signal_rate": 0.02531645569620253
+      "documents": 119,
+      "documents_with_signal": 12,
+      "signal_rate": 0.10084033613445378
     }
   ],
   "output_file": "official_economic_text_signals.csv",
