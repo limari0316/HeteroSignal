@@ -74,3 +74,8 @@ economically unimportant; it indicates that the small phrase lexicon has
 limited coverage of the available titles and summaries. The result motivates
 manual annotation and lexicon review rather than post-hoc widening of terms
 without evaluation.
+
+
+The scheduled World Bank retrieval workflow also refreshes this feed snapshot before building the integrated graph. The multilingual rule-based matcher includes more specific English expressions commonly used in central-bank communications. Nested generic phrases are suppressed when a longer phrase in the same category matches, reducing double-counting and polarity cancellation.
+
+The NLP dashboard reports document-level coverage by publisher. Feed items with no matched terms remain in the dataset and graph as documents with provenance; they are not discarded or interpreted as proof that no macroeconomic risk exists.
