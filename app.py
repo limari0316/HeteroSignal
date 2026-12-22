@@ -70,6 +70,7 @@ forecast_metrics = read_csv("forecast_baseline_metrics.csv")
 bls = read_csv("us_monthly_indicators.csv")
 monthly = read_csv("us_monthly_integrated_features.csv")
 graph = read_json("heterosignal_provenance_graph.metadata.json")
+text_metadata = read_json("official_economic_text_signals.metadata.json")
 
 if observations.empty:
     st.error("The official WDI dataset could not be loaded. Check the repository data files.")
@@ -285,6 +286,28 @@ elif page == "NLP & Signals":
         n1.metric("Documents", len(docs))
         n2.metric("Documents with ≥1 matched signal", int((docs.signal_total > 0).sum()))
         n3.metric("Languages represented", docs.language.nunique() if "language" in docs else "N/A")
+        st.caption("Signal rules are directional and deliberately conservative: neutral mentions of macroeconomic topics do not count as risk signals.")
+        source_coverage = pd.DataFrame(text_metadata.get("source_coverage", []))
+        if not source_coverage.empty:
+            st.markdown("### Signal coverage by publisher")
+            source_coverage["signal_rate_pct"] = source_coverage["signal_rate"] * 100
+            source_coverage = source_coverage.sort_values(["signal_rate", "documents"], ascending=[False, False])
+            st.dataframe(
+                source_coverage[["source", "documents", "documents_with_signal", "signal_rate_pct"]].rename(
+                    columns={"signal_rate_pct": "Signal rate (%)"}
+                ),
+                use_container_width=True, hide_index=True,
+            )
+        language_coverage = pd.DataFrame(text_metadata.get("language_coverage", []))
+        if not language_coverage.empty:
+            st.markdown("### Signal coverage by language")
+            language_coverage["signal_rate_pct"] = language_coverage["signal_rate"] * 100
+            st.dataframe(
+                language_coverage[["language", "documents", "documents_with_signal", "signal_rate_pct"]].rename(
+                    columns={"signal_rate_pct": "Signal rate (%)"}
+                ),
+                use_container_width=True, hide_index=True,
+            )
         signal_summary = pd.DataFrame({
             "signal": [SIGNALS[col] for col in signal_cols],
             "matches": docs[signal_cols].sum().to_numpy(),
