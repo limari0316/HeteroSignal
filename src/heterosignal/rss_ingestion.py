@@ -62,6 +62,20 @@ def _child_text(element: ET.Element, names: set[str]) -> str:
     return ""
 
 
+def _child_texts(element: ET.Element, names: set[str]) -> list[str]:
+    """Return all non-empty text fields matching the requested XML names."""
+    values: list[str] = []
+    seen: set[str] = set()
+    for child in element.iter():
+        if child is element or _local_name(child.tag) not in names:
+            continue
+        value = _plain_text("".join(child.itertext()))
+        if value and value not in seen:
+            values.append(value)
+            seen.add(value)
+    return values
+
+
 def _entry_link(element: ET.Element) -> str:
     for child in element.iter():
         if _local_name(child.tag) == "link":
@@ -149,8 +163,8 @@ def fetch_rss_documents(
                 continue
             seen.add(document_id)
 
-            summary = _child_text(entry, {"description", "summary", "encoded", "content"})
-            text = _plain_text(f"{title}. {summary}")
+            summaries = _child_texts(entry, {"description", "summary", "encoded", "content"})
+            text = _plain_text(". ".join([title, *summaries]))
             if not text:
                 continue
 
