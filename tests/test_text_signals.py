@@ -12,7 +12,7 @@ def test_extract_text_signals_detects_documented_phrases() -> None:
             "document_id": ["doc-1", "doc-2"],
             "text": [
                 "Inflationary pressures and job losses increased.",
-                "Disinflation accompanied economic growth.",
+                "Disinflation accompanied resilient growth.",
             ],
         }
     )
