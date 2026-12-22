@@ -206,13 +206,19 @@ def extract_text_signals(
             "document_id": record[id_column],
             "matched_terms": [],
             "matched_terms_by_category": {},
+            "positive_terms_by_category": {},
+            "negative_terms_by_category": {},
         }
         matched_terms: list[str] = []
         matched_terms_by_category: dict[str, list[str]] = {}
+        positive_terms_by_category: dict[str, list[str]] = {}
+        negative_terms_by_category: dict[str, list[str]] = {}
 
         for category, polarities in rules.items():
             score = 0
             category_terms: list[str] = []
+            positive_category_terms: list[str] = []
+            negative_category_terms: list[str] = []
             candidates: list[tuple[str, int, str]] = []
             for polarity, weight in (("positive", 1), ("negative", -1)):
                 for phrase in polarities.get(polarity, ()):
@@ -230,12 +236,24 @@ def extract_text_signals(
                 score += weight
                 matched_terms.append(phrase)
                 category_terms.append(phrase)
+                if weight > 0:
+                    positive_category_terms.append(phrase)
+                else:
+                    negative_category_terms.append(phrase)
             output[category] = score
+            output[f"{category}_risk_matches"] = len(positive_category_terms)
+            output[f"{category}_resilience_matches"] = len(negative_category_terms)
             matched_terms_by_category[category] = category_terms
+            positive_terms_by_category[category] = positive_category_terms
+            negative_terms_by_category[category] = negative_category_terms
 
         output["matched_terms"] = matched_terms
         output["matched_terms_by_category"] = matched_terms_by_category
+        output["positive_terms_by_category"] = positive_terms_by_category
+        output["negative_terms_by_category"] = negative_terms_by_category
         output["signal_count"] = len(matched_terms)
+        output["positive_signal_count"] = sum(len(terms) for terms in positive_terms_by_category.values())
+        output["negative_signal_count"] = sum(len(terms) for terms in negative_terms_by_category.values())
         rows.append(output)
 
     return pd.DataFrame(rows)
