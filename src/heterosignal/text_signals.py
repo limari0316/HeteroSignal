@@ -26,6 +26,13 @@ DEFAULT_LEXICON: dict[str, dict[str, tuple[str, ...]]] = {
             "inflationary pressure",
             "inflation expectations",
             "inflation remains elevated",
+            "inflation remains above target",
+            "inflationary pressures",
+            "price pressures remain elevated",
+            "upside risks to inflation",
+            "inflation accelerated",
+            "inflation picked up",
+            "prices continue to rise",
         ),
         "negative": (
             "disinflation",
@@ -37,6 +44,11 @@ DEFAULT_LEXICON: dict[str, dict[str, tuple[str, ...]]] = {
             "lower inflation",
             "price stability",
             "inflation is moderating",
+            "inflation has eased",
+            "inflation returned to target",
+            "inflation is expected to return to target",
+            "inflation pressures have eased",
+            "price pressures have moderated",
         ),
     },
     "labour_weakness": {
@@ -53,6 +65,19 @@ DEFAULT_LEXICON: dict[str, dict[str, tuple[str, ...]]] = {
             "job cuts",
             "labour market has weakened",
             "labor market has weakened",
+            "labour market conditions have softened",
+            "labor market conditions have softened",
+            "labour market has softened",
+            "labor market has softened",
+            "labour market is cooling",
+            "labor market is cooling",
+            "unemployment rate rose",
+            "unemployment rate increased",
+            "employment growth slowed",
+            "slower employment growth",
+            "labour demand weakened",
+            "labor demand weakened",
+            "job vacancies declined",
         ),
         "negative": (
             "employment growth",
@@ -64,6 +89,13 @@ DEFAULT_LEXICON: dict[str, dict[str, tuple[str, ...]]] = {
             "strong labour market",
             "strong labor market",
             "labour market remains resilient",
+            "labor market remains resilient",
+            "unemployment rate declined",
+            "unemployment rate fell",
+            "employment growth remained strong",
+            "labour demand remains robust",
+            "labor demand remains robust",
+            "employment growth accelerated",
         ),
     },
     "economic_slowdown": {
@@ -80,6 +112,18 @@ DEFAULT_LEXICON: dict[str, dict[str, tuple[str, ...]]] = {
             "industrial production fell",
             "downside risks to growth",
             "economic activity has slowed",
+            "economic activity slowed",
+            "economic growth slowed",
+            "growth has moderated",
+            "growth moderated",
+            "downside risks to growth",
+            "weakening demand",
+            "demand weakened",
+            "output contracted",
+            "gdp contracted",
+            "gdp declined",
+            "economic outlook weakened",
+            "slower pace of growth",
         ),
         "negative": (
             "economic growth",
@@ -90,6 +134,13 @@ DEFAULT_LEXICON: dict[str, dict[str, tuple[str, ...]]] = {
             "economic activity expanded",
             "economic activity strengthened",
             "resilient growth",
+            "economic growth accelerated",
+            "economic activity strengthened",
+            "growth remained resilient",
+            "demand strengthened",
+            "gdp expanded",
+            "upside risks to growth",
+            "economic outlook improved",
         ),
     },
 }
@@ -117,7 +168,10 @@ def extract_text_signals(
     """Extract auditable keyword signals from a table of text documents.
 
     Each category receives +1 for each positive phrase found and -1 for each
-    negative phrase found. A phrase is counted at most once per document.
+    negative phrase found. When a matched phrase contains a shorter matched
+    phrase from the same category, only the longer phrase is counted. This
+    prevents broad terms such as "inflation" from cancelling a specific phrase
+    such as "inflation has eased".
     The original document is not modified and no sentiment model is implied.
     """
     if not isinstance(texts, pd.DataFrame):
@@ -143,13 +197,23 @@ def extract_text_signals(
         for category, polarities in rules.items():
             score = 0
             category_terms: list[str] = []
+            candidates: list[tuple[str, int, str]] = []
             for polarity, weight in (("positive", 1), ("negative", -1)):
                 for phrase in polarities.get(polarity, ()):
                     phrase_normalised = _normalise_text(phrase)
                     if phrase_normalised and _contains_phrase(normalised, phrase_normalised):
-                        score += weight
-                        matched_terms.append(phrase)
-                        category_terms.append(phrase)
+                        candidates.append((phrase, weight, phrase_normalised))
+            for phrase, weight, phrase_normalised in candidates:
+                nested_in_longer_match = any(
+                    len(other_normalised) > len(phrase_normalised)
+                    and _contains_phrase(other_normalised, phrase_normalised)
+                    for _, _, other_normalised in candidates
+                )
+                if nested_in_longer_match:
+                    continue
+                score += weight
+                matched_terms.append(phrase)
+                category_terms.append(phrase)
             output[category] = score
             matched_terms_by_category[category] = category_terms
 
