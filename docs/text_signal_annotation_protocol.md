@@ -73,7 +73,7 @@ before adjudication if two annotators are used.
 
 ## Run evaluation
 
-After filling the template with reviewed labels:
+After filling the blind annotation queue with reviewed labels:
 
 ```bash
 python scripts/evaluate_text_signals.py \
@@ -88,7 +88,7 @@ labels rather than silently dropping them.
 
 ## Current status
 
-The protocol, template, evaluation function, CLI, and synthetic unit tests are
+The protocol, blank template, prefilled blind annotation queue, evaluation function, CLI, and synthetic unit tests are
 implemented. The repository does not yet contain human-labelled records, so
 real-world NLP performance remains unevaluated.
 
