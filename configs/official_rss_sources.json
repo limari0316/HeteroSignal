@@ -33,12 +33,45 @@
       "country": "CAN",
       "geography_level": "country",
       "language": "en"
+    },
+    {
+      "source_id": "ecb_statistical_press",
+      "source_name": "European Central Bank statistical press releases",
+      "feed_url": "https://www.ecb.europa.eu/rss/statpress.html",
+      "country": "EMU",
+      "geography_level": "region",
+      "language": "en"
+    },
+    {
+      "source_id": "fed_monetary_policy",
+      "source_name": "Federal Reserve monetary policy releases",
+      "feed_url": "https://www.federalreserve.gov/feeds/press_monetary.xml",
+      "country": "USA",
+      "geography_level": "country",
+      "language": "en"
+    },
+    {
+      "source_id": "rba_statement_monetary_policy",
+      "source_name": "Reserve Bank of Australia Statement on Monetary Policy",
+      "feed_url": "https://www.rba.gov.au/rss/rss-cb-smp.xml",
+      "country": "AUS",
+      "geography_level": "country",
+      "language": "en"
+    },
+    {
+      "source_id": "rba_bulletin",
+      "source_name": "Reserve Bank of Australia Bulletin",
+      "feed_url": "https://www.rba.gov.au/rss/rss-cb-bulletin.xml",
+      "country": "AUS",
+      "geography_level": "country",
+      "language": "en"
     }
   ],
   "notes": [
     "Geography is assigned from the official publisher's scope, not inferred from article text.",
     "EMU denotes the euro area and is a region, not a sovereign country.",
     "Only RSS/Atom titles and summaries are processed. Raw feed text is not written to the processed output.",
-    "Feed items are rolling recent-publication windows, not complete historical archives."
+    "Feed items are rolling recent-publication windows, not complete historical archives.",
+    "Targeted statistical, monetary-policy, and economic research feeds supplement broad press-release feeds; publisher geography remains explicit."
   ]
 }
