@@ -25447,11 +25447,6 @@
       <data key="d14">https://www.bankofcanada.ca/2026/11/joint-statement-of-the-government-of-canada-and-the-bank-of-canada-on-the-renewal-of-the-monetary-policy-framework-2026/</data>
       <data key="d15">en</data>
     </node>
-    <node id="signal:inflation_pressure">
-      <data key="d2">signal_category</data>
-      <data key="d5">inflation_pressure</data>
-      <data key="d16">inflation_pressure</data>
-    </node>
     <node id="document:33a0e488adef7301ae6670f46ad2aab12c23b6391b8855c20d9764165280ce7f">
       <data key="d2">document</data>
       <data key="d5">Bank of Canada raises the policy rate by 25 basis points to 2½%</data>
@@ -25630,46 +25625,6 @@
       <data key="d5">Federal Reserve monetary policy releases</data>
       <data key="d6">Federal Reserve monetary policy releases</data>
     </node>
-    <node id="document:24b3bd38307e311524ec5d277ca93d5a47e17e8c16ea6136c0537a2f8bb14dc3">
-      <data key="d2">document</data>
-      <data key="d5">Federal Reserve issues FOMC statement</data>
-      <data key="d12">24b3bd38307e311524ec5d277ca93d5a47e17e8c16ea6136c0537a2f8bb14dc3</data>
-      <data key="d13">2026-12-09T19:00:00+00:00</data>
-      <data key="d14">https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm</data>
-      <data key="d15">en</data>
-    </node>
-    <node id="document:b36477dc7e4c107bf338bd50a5a57f68be010477f5c7767abb9e9fd26312c1b4">
-      <data key="d2">document</data>
-      <data key="d5">Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting</data>
-      <data key="d12">b36477dc7e4c107bf338bd50a5a57f68be010477f5c7767abb9e9fd26312c1b4</data>
-      <data key="d13">2026-12-09T19:00:00+00:00</data>
-      <data key="d14">https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm</data>
-      <data key="d15">en</data>
-    </node>
-    <node id="document:e3fc1d4b56994a23631664f95feac10fb5eae6b4cb755d672ea1d99cee28aea5">
-      <data key="d2">document</data>
-      <data key="d5">Minutes of the Board's discount rate meetings on October 19 and October 28, 2026</data>
-      <data key="d12">e3fc1d4b56994a23631664f95feac10fb5eae6b4cb755d672ea1d99cee28aea5</data>
-      <data key="d13">2026-11-24T19:00:00+00:00</data>
-      <data key="d14">https://www.federalreserve.gov/newsevents/pressreleases/monetary20261124a.htm</data>
-      <data key="d15">en</data>
-    </node>
-    <node id="document:e733907277b9f75e0f965b6fcc5c36a5fdea0c369582ac73e941301684d302b5">
-      <data key="d2">document</data>
-      <data key="d5">Minutes of the Federal Open Market Committee, October 27-28, 2026</data>
-      <data key="d12">e733907277b9f75e0f965b6fcc5c36a5fdea0c369582ac73e941301684d302b5</data>
-      <data key="d13">2026-11-18T19:00:00+00:00</data>
-      <data key="d14">https://www.federalreserve.gov/newsevents/pressreleases/monetary20261118a.htm</data>
-      <data key="d15">en</data>
-    </node>
-    <node id="document:688b84b2f027333de112aac207344b1a304364201bfb7331c01e0fa51353b646">
-      <data key="d2">document</data>
-      <data key="d5">Federal Reserve announces revised tentative schedule of Federal Open Market Committee meetings in 2027</data>
-      <data key="d12">688b84b2f027333de112aac207344b1a304364201bfb7331c01e0fa51353b646</data>
-      <data key="d13">2026-11-12T17:45:00+00:00</data>
-      <data key="d14">https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm</data>
-      <data key="d15">en</data>
-    </node>
     <node id="document:5363b019c7f149e702739bb70a608c50c36b9d26a811312346ef190f8104fe51">
       <data key="d2">document</data>
       <data key="d5">Federal Reserve issues FOMC statement</data>
@@ -25783,6 +25738,11 @@
       <data key="d13">2026-11-26T00:30:00+00:00</data>
       <data key="d14">https://www.rba.gov.au/publications/bulletin/2026/nov/uncertainty-about-the-stars.html</data>
       <data key="d15">en</data>
+    </node>
+    <node id="signal:inflation_pressure">
+      <data key="d2">signal_category</data>
+      <data key="d5">inflation_pressure</data>
+      <data key="d16">inflation_pressure</data>
     </node>
     <node id="source:Istat — Employment and unemployment">
       <data key="d2">source</data>
@@ -53457,21 +53417,6 @@
     <edge source="geography:USA" target="document:799b3680077ea07460afb81e84607af8965b6bcef6664ebccedb4c42cde27d2a">
       <data key="d17">has_document</data>
     </edge>
-    <edge source="geography:USA" target="document:24b3bd38307e311524ec5d277ca93d5a47e17e8c16ea6136c0537a2f8bb14dc3">
-      <data key="d17">has_document</data>
-    </edge>
-    <edge source="geography:USA" target="document:b36477dc7e4c107bf338bd50a5a57f68be010477f5c7767abb9e9fd26312c1b4">
-      <data key="d17">has_document</data>
-    </edge>
-    <edge source="geography:USA" target="document:e3fc1d4b56994a23631664f95feac10fb5eae6b4cb755d672ea1d99cee28aea5">
-      <data key="d17">has_document</data>
-    </edge>
-    <edge source="geography:USA" target="document:e733907277b9f75e0f965b6fcc5c36a5fdea0c369582ac73e941301684d302b5">
-      <data key="d17">has_document</data>
-    </edge>
-    <edge source="geography:USA" target="document:688b84b2f027333de112aac207344b1a304364201bfb7331c01e0fa51353b646">
-      <data key="d17">has_document</data>
-    </edge>
     <edge source="geography:USA" target="document:5363b019c7f149e702739bb70a608c50c36b9d26a811312346ef190f8104fe51">
       <data key="d17">has_document</data>
     </edge>
@@ -54636,10 +54581,6 @@
     <edge source="document:7c1ed3ddf18a567413129dab9d0301a919c29ac98cedab2caa5dafc31d502930" target="source:Bank of Canada press releases">
       <data key="d17">published_by</data>
     </edge>
-    <edge source="document:7c1ed3ddf18a567413129dab9d0301a919c29ac98cedab2caa5dafc31d502930" target="signal:inflation_pressure">
-      <data key="d17">has_signal</data>
-      <data key="d18">1.0</data>
-    </edge>
     <edge source="document:33a0e488adef7301ae6670f46ad2aab12c23b6391b8855c20d9764165280ce7f" target="source:Bank of Canada press releases">
       <data key="d17">published_by</data>
     </edge>
@@ -54701,21 +54642,6 @@
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:b213faf6c22e75833d084cdf115060f74d0ee15a54342d83a79b1cc3ccac52d3" target="source:European Central Bank statistical press releases">
-      <data key="d17">published_by</data>
-    </edge>
-    <edge source="document:24b3bd38307e311524ec5d277ca93d5a47e17e8c16ea6136c0537a2f8bb14dc3" target="source:Federal Reserve monetary policy releases">
-      <data key="d17">published_by</data>
-    </edge>
-    <edge source="document:b36477dc7e4c107bf338bd50a5a57f68be010477f5c7767abb9e9fd26312c1b4" target="source:Federal Reserve monetary policy releases">
-      <data key="d17">published_by</data>
-    </edge>
-    <edge source="document:e3fc1d4b56994a23631664f95feac10fb5eae6b4cb755d672ea1d99cee28aea5" target="source:Federal Reserve monetary policy releases">
-      <data key="d17">published_by</data>
-    </edge>
-    <edge source="document:e733907277b9f75e0f965b6fcc5c36a5fdea0c369582ac73e941301684d302b5" target="source:Federal Reserve monetary policy releases">
-      <data key="d17">published_by</data>
-    </edge>
-    <edge source="document:688b84b2f027333de112aac207344b1a304364201bfb7331c01e0fa51353b646" target="source:Federal Reserve monetary policy releases">
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:5363b019c7f149e702739bb70a608c50c36b9d26a811312346ef190f8104fe51" target="source:Federal Reserve monetary policy releases">
@@ -54854,72 +54780,32 @@
     <edge source="document:f168bf42632c46861ea3b2fecc01eee6148637bc632fda28ecb897db8419a5cd" target="source:Istat — Consumer prices">
       <data key="d17">published_by</data>
     </edge>
-    <edge source="document:f168bf42632c46861ea3b2fecc01eee6148637bc632fda28ecb897db8419a5cd" target="signal:inflation_pressure">
-      <data key="d17">has_signal</data>
-      <data key="d18">1.0</data>
-    </edge>
     <edge source="document:335436fcbba09196f498192ae14747721d99327aab7a10448b4e9bbd9ff2b12f" target="source:Istat — Consumer prices">
       <data key="d17">published_by</data>
-    </edge>
-    <edge source="document:335436fcbba09196f498192ae14747721d99327aab7a10448b4e9bbd9ff2b12f" target="signal:inflation_pressure">
-      <data key="d17">has_signal</data>
-      <data key="d18">1.0</data>
     </edge>
     <edge source="document:3ed420b09686d5c7e2ee8c8c29cab13d9daa851bab95dd7f933a661099b0b828" target="source:Istat — Consumer prices">
       <data key="d17">published_by</data>
     </edge>
-    <edge source="document:3ed420b09686d5c7e2ee8c8c29cab13d9daa851bab95dd7f933a661099b0b828" target="signal:inflation_pressure">
-      <data key="d17">has_signal</data>
-      <data key="d18">1.0</data>
-    </edge>
     <edge source="document:84aa8e7482546469addfbf976b47c2f085c6d0935be7ec10969f39c3828cd3a4" target="source:Istat — Consumer prices">
       <data key="d17">published_by</data>
-    </edge>
-    <edge source="document:84aa8e7482546469addfbf976b47c2f085c6d0935be7ec10969f39c3828cd3a4" target="signal:inflation_pressure">
-      <data key="d17">has_signal</data>
-      <data key="d18">1.0</data>
     </edge>
     <edge source="document:318fe978a6f52e9d45f262570359e747d813a5996938811daf5adad4965ba228" target="source:Istat — Consumer prices">
       <data key="d17">published_by</data>
     </edge>
-    <edge source="document:318fe978a6f52e9d45f262570359e747d813a5996938811daf5adad4965ba228" target="signal:inflation_pressure">
-      <data key="d17">has_signal</data>
-      <data key="d18">1.0</data>
-    </edge>
     <edge source="document:468b4f381361eeff3b4fa3a6f7f0694713809e6f2265c50e07a9838eb56e9d75" target="source:Istat — Consumer prices">
       <data key="d17">published_by</data>
-    </edge>
-    <edge source="document:468b4f381361eeff3b4fa3a6f7f0694713809e6f2265c50e07a9838eb56e9d75" target="signal:inflation_pressure">
-      <data key="d17">has_signal</data>
-      <data key="d18">1.0</data>
     </edge>
     <edge source="document:c5d53cd8c35222f2b6ac3f906de09f9628e3fa912755e619658f82d1f3cc8c22" target="source:Istat — Consumer prices">
       <data key="d17">published_by</data>
     </edge>
-    <edge source="document:c5d53cd8c35222f2b6ac3f906de09f9628e3fa912755e619658f82d1f3cc8c22" target="signal:inflation_pressure">
-      <data key="d17">has_signal</data>
-      <data key="d18">1.0</data>
-    </edge>
     <edge source="document:84d10dcbeaec838689c22ba43ae9b2ea90568dcd345367eca3293d3aaba1fa2e" target="source:Istat — Consumer prices">
       <data key="d17">published_by</data>
-    </edge>
-    <edge source="document:84d10dcbeaec838689c22ba43ae9b2ea90568dcd345367eca3293d3aaba1fa2e" target="signal:inflation_pressure">
-      <data key="d17">has_signal</data>
-      <data key="d18">1.0</data>
     </edge>
     <edge source="document:c773ad21f4196ecb7588d14642b1d0017caf79b3d047e7b0587609a179604371" target="source:Istat — Consumer prices">
       <data key="d17">published_by</data>
     </edge>
-    <edge source="document:c773ad21f4196ecb7588d14642b1d0017caf79b3d047e7b0587609a179604371" target="signal:inflation_pressure">
-      <data key="d17">has_signal</data>
-      <data key="d18">1.0</data>
-    </edge>
     <edge source="document:879dea17c98c4fe4857fabc26844dfd306974b657320651a76d4f8709857b243" target="source:Istat — Consumer prices">
       <data key="d17">published_by</data>
-    </edge>
-    <edge source="document:879dea17c98c4fe4857fabc26844dfd306974b657320651a76d4f8709857b243" target="signal:inflation_pressure">
-      <data key="d17">has_signal</data>
-      <data key="d18">1.0</data>
     </edge>
     <data key="d0">HeteroSignal provenance graph</data>
     <data key="d1">Provenance links between sources, geographies, numeric observations, official documents, and rule-based text signal categories.</data>
