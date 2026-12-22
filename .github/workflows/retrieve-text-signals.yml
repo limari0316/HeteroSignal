@@ -1,4 +1,5 @@
 name: Retrieve official economic text signals
+# Rebuild the official snapshot and downstream international graph after NLP rule updates.
 
 on:
   push:
