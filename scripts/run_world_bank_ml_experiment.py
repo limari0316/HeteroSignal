@@ -29,6 +29,7 @@ def run_world_bank_ml_experiment(
     metrics_output: Path,
     predictions_output: Path,
     metadata_output: Path,
+    diagnostics_output: Path,
     *,
     test_fraction: float = 0.25,
     n_estimators: int = 200,
@@ -152,6 +153,28 @@ def run_world_bank_ml_experiment(
     metrics.to_csv(metrics_output, index=False)
     predictions.to_csv(predictions_output, index=False)
 
+    diagnostic_rows = []
+    for group_level, group_column in (("year", "date"), ("country", "country")):
+        grouped = predictions.copy()
+        grouped["group"] = (
+            pd.to_datetime(grouped[group_column]).dt.year.astype(str)
+            if group_level == "year"
+            else grouped[group_column].astype(str)
+        )
+        for (group, model_name), part in grouped.groupby(["group", "model"], sort=True):
+            errors = part["predicted_gdp_growth"].astype(float) - part["actual_gdp_growth"].astype(float)
+            diagnostic_rows.append({
+                "group_level": group_level,
+                "group": group,
+                "model": model_name,
+                "n": len(part),
+                "mae": float(errors.abs().mean()),
+                "rmse": float((errors.pow(2).mean()) ** 0.5),
+                "mean_error": float(errors.mean()),
+            })
+    diagnostics_output.parent.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame(diagnostic_rows).to_csv(diagnostics_output, index=False)
+
     metadata: dict[str, object] = {
         "experiment": "lagged macroeconomic features to predict annual GDP growth",
         "source_file": input_path.name,
@@ -195,6 +218,7 @@ def main() -> None:
     parser.add_argument("--metrics-output", type=Path, required=True)
     parser.add_argument("--predictions-output", type=Path, required=True)
     parser.add_argument("--metadata-output", type=Path, required=True)
+    parser.add_argument("--diagnostics-output", type=Path, required=True)
     parser.add_argument("--test-fraction", type=float, default=0.25)
     parser.add_argument("--n-estimators", type=int, default=200)
     args = parser.parse_args()
@@ -204,6 +228,7 @@ def main() -> None:
         args.metrics_output,
         args.predictions_output,
         args.metadata_output,
+        args.diagnostics_output,
         test_fraction=args.test_fraction,
         n_estimators=args.n_estimators,
     )
