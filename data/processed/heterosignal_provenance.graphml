@@ -54784,7 +54784,7 @@
     </edge>
     <edge source="document:31ed5b9c791dea8b1bf417926a28dbfaaa712ef6cf0e848f2163ae3be173ced6" target="signal:economic_slowdown">
       <data key="d17">has_signal</data>
-      <data key="d18">2.0</data>
+      <data key="d18">1.0</data>
     </edge>
     <edge source="document:33c09b32e0590835cf4f8cfd0bccdc35eae99124368e9a2172f1ff077c04fb8f" target="source:Istat — Italy's Economic Outlook">
       <data key="d17">published_by</data>
@@ -54799,10 +54799,6 @@
     <edge source="document:94adcf6cdb55720d660e922fb1c78d6ac5bfef3dccc8eaa941c042fe644fd347" target="signal:labour_weakness">
       <data key="d17">has_signal</data>
       <data key="d18">-1.0</data>
-    </edge>
-    <edge source="document:94adcf6cdb55720d660e922fb1c78d6ac5bfef3dccc8eaa941c042fe644fd347" target="signal:economic_slowdown">
-      <data key="d17">has_signal</data>
-      <data key="d18">1.0</data>
     </edge>
     <edge source="document:667c518989919154d853b6452d99d1411cd4088f5fe94cb6c4ace6b6ec083f75" target="source:Istat — Italy's Economic Outlook">
       <data key="d17">published_by</data>
