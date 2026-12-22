@@ -164,4 +164,8 @@ def test_fetch_configured_signals_saves_only_derived_output(tmp_path, monkeypatc
     assert "text" not in pd.read_csv(output).columns
     assert metadata["successful_sources"] == ["fed"]
     assert metadata["document_count"] == 1
+    assert metadata["documents_with_signal"] == 1
+    assert metadata["document_signal_rate"] == 1.0
+    assert metadata["category_document_counts"]["labour_weakness"] == 1
+    assert metadata["source_coverage"][0]["documents"] == 1
 
