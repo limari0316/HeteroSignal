@@ -56,7 +56,9 @@ jobs:
             --metrics-output data/processed/ml_gdp_growth_metrics.csv \
             --predictions-output data/processed/ml_gdp_growth_predictions.csv \
             --metadata-output data/processed/ml_gdp_growth_metadata.json \
-            --diagnostics-output data/processed/ml_gdp_growth_diagnostics.csv
+            --diagnostics-output data/processed/ml_gdp_growth_diagnostics.csv \
+            --temporal-output data/processed/ml_gdp_growth_temporal_validation.csv \
+            --importance-output data/processed/ml_gdp_growth_feature_importance.csv
       - name: Build integrated international provenance graph
         run: |
           python scripts/build_knowledge_graph.py \
@@ -77,6 +79,8 @@ jobs:
             data/processed/ml_gdp_growth_predictions.csv \
             data/processed/ml_gdp_growth_metadata.json \
             data/processed/ml_gdp_growth_diagnostics.csv \
+            data/processed/ml_gdp_growth_temporal_validation.csv \
+            data/processed/ml_gdp_growth_feature_importance.csv \
             data/processed/heterosignal_provenance.graphml \
             data/processed/heterosignal_provenance_graph.metadata.json
           if git diff --cached --quiet; then
