@@ -30,7 +30,7 @@ Economic information is distributed across numerical indicators, statistical tab
 - A GraphML provenance graph connecting geographies, sources, indicators, observations, documents, and derived signal categories; see [knowledge graph design](docs/knowledge_graph.md).
 - Country-period integration of numeric indicators and precomputed text-derived signals, with explicit full-outer-join coverage.
 - Naive and moving-average forecasting baselines, expanding-window rolling-origin evaluation, and MAE/RMSE helpers.
-- Reproducible rolling-origin benchmark outputs for all 120 real country-indicator series; see [initial results](docs/real_data_baseline_results.md).
+- Reproducible rolling-origin benchmark outputs for all 120 real country-indicator series using the refreshed 2000–2025 WDI extract; see [updated results](docs/real_data_baseline_results.md).
 - A lagged-feature Random Forest GDP-growth benchmark on real WDI data, compared against naive and moving-average baselines; the first holdout has negative R² and is explicitly treated as exploratory. A reusable expanding-window Random Forest evaluation utility is also included. See [ML experiment results](docs/real_data_ml_experiment.md).
 
 - An optional Streamlit dashboard for exploring the synthetic integrated dataset.
