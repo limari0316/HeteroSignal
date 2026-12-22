@@ -11,7 +11,7 @@ def test_extract_text_signals_detects_documented_phrases() -> None:
         {
             "document_id": ["doc-1", "doc-2"],
             "text": [
-                "Inflation and job losses increased.",
+                "Inflationary pressures and job losses increased.",
                 "Disinflation accompanied economic growth.",
             ],
         }
@@ -23,7 +23,7 @@ def test_extract_text_signals_detects_documented_phrases() -> None:
     assert result.loc["doc-1", "labour_weakness"] == 1
     assert result.loc["doc-2", "inflation_pressure"] == -1
     assert result.loc["doc-2", "economic_slowdown"] == -1
-    assert result.loc["doc-1", "matched_terms_by_category"]["inflation_pressure"] == ["inflation"]
+    assert result.loc["doc-1", "matched_terms_by_category"]["inflation_pressure"] == ["inflationary pressures"]
     assert result.loc["doc-1", "matched_terms_by_category"]["labour_weakness"] == ["job losses"]
 
 
@@ -70,3 +70,15 @@ def test_specific_phrases_override_nested_generic_terms() -> None:
     assert result.loc["easing", "inflation_pressure"] == -1
     assert result.loc["easing", "labour_weakness"] == -1
     assert result.loc["easing", "economic_slowdown"] == -1
+
+
+def test_neutral_macro_topic_mentions_do_not_create_risk_signals() -> None:
+    documents = pd.DataFrame({
+        "document_id": ["neutral"],
+        "text": ["The report discusses inflation, unemployment and economic growth."],
+    })
+    result = extract_text_signals(documents).iloc[0]
+    assert result["inflation_pressure"] == 0
+    assert result["labour_weakness"] == 0
+    assert result["economic_slowdown"] == 0
+    assert result["signal_count"] == 0
