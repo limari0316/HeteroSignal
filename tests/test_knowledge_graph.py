@@ -81,3 +81,23 @@ def test_build_provenance_graph_preserves_region_geography() -> None:
     graph = build_provenance_graph(observations, documents)
 
     assert graph.nodes["geography:EMU"]["geography_level"] == "region"
+
+
+def test_build_provenance_graph_keeps_mixed_direction_signal_edge() -> None:
+    pytest.importorskip("networkx")
+    observations = pd.DataFrame(columns=["country", "indicator", "date", "value", "source"])
+    documents = pd.DataFrame([{
+        "document_id": "mixed-1", "country": "ITA", "geography_level": "country",
+        "published_at": "2026-03-01T10:00:00+00:00", "source": "Istat",
+        "source_url": "https://example.org/mixed", "title": "Mixed labour indicators",
+        "language": "en", "inflation_pressure": 0, "labour_weakness": 0,
+        "economic_slowdown": 0, "labour_weakness_risk_matches": 1,
+        "labour_weakness_resilience_matches": 1,
+    }])
+
+    graph = build_provenance_graph(observations, documents)
+
+    edge = graph.edges["document:mixed-1", "signal:labour_weakness"]
+    assert edge["score"] == 0
+    assert edge["risk_matches"] == 1
+    assert edge["resilience_matches"] == 1
