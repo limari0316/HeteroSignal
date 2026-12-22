@@ -235,8 +235,19 @@ def build_rss_signal_extract(
                 "inflation_pressure",
                 "labour_weakness",
                 "economic_slowdown",
+                "inflation_pressure_risk_matches",
+                "inflation_pressure_resilience_matches",
+                "labour_weakness_risk_matches",
+                "labour_weakness_resilience_matches",
+                "economic_slowdown_risk_matches",
+                "economic_slowdown_resilience_matches",
                 "matched_terms",
+                "matched_terms_by_category",
+                "positive_terms_by_category",
+                "negative_terms_by_category",
                 "signal_count",
+                "positive_signal_count",
+                "negative_signal_count",
             ]
         )
 
