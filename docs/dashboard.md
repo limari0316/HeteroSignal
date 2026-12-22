@@ -29,7 +29,7 @@ The dashboard is prepared for deployment, but it is not considered publicly depl
 
 ## Official-data interpretation
 
-The WDI observations cover 2000–2023 at annual frequency. The additional BLS
+The committed WDI extract contains 3,115 observations for 20 countries and six annual indicators over the requested 2000–2025 window. 116/120 country-indicator series are complete; three series lack 2025 values (U.S. inflation, U.S. trade, and Japan trade), and Luxembourg FDI lacks 2000–2001. The dashboard reads the committed coverage report rather than assuming every series has identical availability. The additional BLS
 panel provides recent monthly U.S. CPI, unemployment, and payroll series. It
 currently overlaps with Federal Reserve RSS signals in one month only. The
 dashboard preserves unmatched periods; one matched month is not enough to infer
@@ -37,7 +37,7 @@ a relationship or train a model.
 
 The GDP-growth Random Forest is an exploratory benchmark. It has lower MAE
 and RMSE than the naive and moving-average baselines on one chronological
-holdout, but its R-squared is negative. It is not a validated early-warning
+holdout, but its R-squared remains negative (-0.081 on the 2020–2025 holdout). It is not a validated early-warning
 score or a production forecast.
 
 ## NLP interpretation
