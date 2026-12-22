@@ -63,6 +63,7 @@ observations = read_csv("international_indicators.csv")
 documents = read_csv("official_economic_text_signals.csv")
 coverage = read_csv("coverage_report.csv")
 ml_metrics = read_csv("ml_gdp_growth_metrics.csv")
+ml_diagnostics = read_csv("ml_gdp_growth_diagnostics.csv")
 forecast_metrics = read_csv("forecast_baseline_metrics.csv")
 bls = read_csv("us_monthly_indicators.csv")
 monthly = read_csv("us_monthly_integrated_features.csv")
@@ -208,6 +209,28 @@ elif page == "Forecasting & ML":
         st.plotly_chart(fig, use_container_width=True)
         st.dataframe(display, use_container_width=True, hide_index=True)
         st.warning("Interpretation: the Random Forest has lower MAE/RMSE than the simple baselines in this holdout, but its negative R² indicates weak explanatory/predictive performance. This is an exploratory benchmark, not a validated early-warning model.")
+        if not ml_diagnostics.empty:
+            st.markdown("### Error diagnostics")
+            year_diag = ml_diagnostics[ml_diagnostics.group_level == "year"].copy()
+            if not year_diag.empty:
+                fig = px.line(
+                    year_diag, x="group", y="mae", color="model", markers=True,
+                    title="GDP-growth MAE by test year",
+                )
+                fig.update_layout(height=360, xaxis_title="Test year", yaxis_title="MAE (percentage points)")
+                st.plotly_chart(fig, use_container_width=True)
+            country_diag = ml_diagnostics[
+                (ml_diagnostics.group_level == "country")
+                & (ml_diagnostics.model == "random_forest")
+            ].sort_values("mae", ascending=False)
+            if not country_diag.empty:
+                fig = px.bar(
+                    country_diag, x="group", y="mae",
+                    title="Random Forest MAE by country",
+                )
+                fig.update_layout(height=420, xaxis_title="Country", yaxis_title="MAE (percentage points)")
+                st.plotly_chart(fig, use_container_width=True)
+            st.caption("Diagnostics use the same 2020–2025 holdout predictions. They describe error concentration and are not a separate validation split.")
 
     st.markdown("### Rolling-origin baseline results")
     if not forecast_metrics.empty:
