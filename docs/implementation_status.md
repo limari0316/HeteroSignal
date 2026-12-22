@@ -11,9 +11,9 @@ module is not automatically considered scientifically validated.
 - An initial CSV pipeline connecting ingestion, profiling, and standardisation.
 - Synthetic numeric and country-tagged text samples using fictional countries.
 - A paginated World Bank Indicators API v2 client that normalises annual observations to the project schema. API response tests use mocked fixtures.
-- A command-line retrieval workflow that writes a multi-country CSV extract and a UTC-timestamped JSON provenance sidecar.
+- A command-line retrieval workflow that writes a multi-country CSV extract and a UTC-timestamped JSON provenance sidecar; the current committed configuration requests 2000–2025 for 20 countries and six WDI indicators.
 - An automated GitHub Actions workflow for retrieving the configured World Bank comparison sample and committing the extract, provenance, and coverage report.
-- A real-data coverage validator that reports missing country-years without imputing them and checks duplicate keys and configured dimensions.
+- A real-data coverage validator that reports missing country-years without imputing them and checks duplicate keys and configured dimensions. The 2026-12-22 extract contains 3,115 observations (99.84% of possible cells), with 116/120 fully complete country-indicator series and three missing 2025 values.
 - An expanding-window evaluation script that benchmarks naive and moving-average forecasts separately for each real country-indicator series, retaining out-of-sample predictions and MAE/RMSE; first results are documented in `docs/real_data_baseline_results.md`.
 - PostgreSQL-compatible relational schema for sources, indicators, numeric observations, text documents, and auditable text-signal results, with analytical SQL examples.
 - Optional SQLAlchemy/psycopg PostgreSQL loaders for idempotent WDI observation upserts and derived text-document/signal persistence; CI integration tests run against PostgreSQL 16. Full article text is not stored.
