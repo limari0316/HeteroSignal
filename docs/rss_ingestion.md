@@ -2,7 +2,7 @@
 
 ## Sources
 
-The configuration combines eight existing central-bank feeds with six topic-specific statistical feeds (14 feeds in total). The added feeds are designed to increase the share of releases about labour markets, prices, GDP, and the economic outlook:
+The configuration combines eight existing central-bank feeds with four topic-specific statistical feeds from Istat (12 feeds in total). The added feeds are designed to increase the share of releases about labour markets, prices, GDP, and the economic outlook:
 
 - European Central Bank press releases: https://www.ecb.europa.eu/rss/press.html
 - European Central Bank statistical press releases: https://www.ecb.europa.eu/rss/statpress.html
@@ -12,8 +12,6 @@ The configuration combines eight existing central-bank feeds with six topic-spec
 - Reserve Bank of Australia Statement on Monetary Policy: https://www.rba.gov.au/rss/rss-cb-smp.xml
 - Reserve Bank of Australia Bulletin: https://www.rba.gov.au/rss/rss-cb-bulletin.xml
 - Bank of Canada press releases: https://www.bankofcanada.ca/content_type/press-releases/feed/
-- U.S. BLS Employment Situation: https://www.bls.gov/feed/empsit.rss
-- U.S. BLS Consumer Price Index: https://www.bls.gov/feed/cpi.rss
 - Istat employment and unemployment: https://www.istat.it/en/tag/employment-and-unemployment/?feed=rss2
 - Istat preliminary GDP estimate: https://www.istat.it/en/tag/gdp-estimate/?feed=rss2
 - Istat economic outlook: https://www.istat.it/en/tag/economic-outlook/?feed=rss2
@@ -47,7 +45,7 @@ The command also writes a JSON metadata sidecar with retrieval time, source succ
 
 ## Latest snapshot and limitations
 
-The previously committed snapshot contained 79 records from the original eight feeds, with two documents (2.5%) receiving a non-zero rule-based signal score. That historical snapshot must not be presented as the result of the expanded 14-feed configuration. The next scheduled retrieval will establish the new coverage baseline. The dashboard shows matched and unmatched documents by publisher. A low match rate is not evidence that the remaining releases are economically irrelevant; it may reflect the scope of RSS titles/summaries and the current lexicon.
+The previously committed snapshot contained 79 records from the original eight feeds, with two documents (2.5%) receiving a non-zero rule-based signal score. That historical snapshot must not be presented as the result of the expanded 14-feed configuration. A first expanded retrieval found 119 records from 12 successful feeds; two attempted BLS feeds returned HTTP 403 and have been removed from the automated source configuration. The first expanded result also exposed a false-positive lexicon rule for the neutral phrase “consumer prices”; that rule has since been removed, and the next retrieval will establish a corrected baseline. The dashboard shows matched and unmatched documents by publisher. A low match rate is not evidence that the remaining releases are economically irrelevant; it may reflect the scope of RSS titles/summaries and the current lexicon.
 
 Only titles and RSS summaries are analysed; full articles are not fetched. The currently configured live feeds are English-language sources, including the English-language Istat feed endpoints. The reusable lexicon module contains English, French, Spanish, Italian, and German phrase sets, but those language variants have not been evaluated on a representative multilingual corpus. The method remains rule-based and does not reliably understand context, negation, or paraphrases.
 
