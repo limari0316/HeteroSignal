@@ -5,7 +5,7 @@ The Streamlit application provides five analytical sections:
 - **Overview** — international coverage, latest country values and data-pipeline summary.
 - **Economic Data** — country and indicator time series, cross-country comparisons and coverage diagnostics.
 - **Forecasting & ML** — a five-method GDP-growth benchmark, yearly and country error diagnostics, four expanding-window validation folds, and Random Forest permutation importance.
-- **NLP & Signals** — multilingual rule-based signal counts, publication timeline, and matched/unmatched document coverage by official publisher.
+- **NLP & Signals** — rule-based signal counts, publication timeline, and matched/unmatched document coverage by official publisher and language. The lexicons support five languages, although the current 79-document snapshot is English-only.
 - **Knowledge Graph** — provenance graph composition and a direct GraphML link for Gephi Lite.
 
 ## Run locally
@@ -31,7 +31,7 @@ The dashboard is prepared for deployment, but it is not considered publicly depl
 
 The committed WDI extract contains 3,115 observations for 20 countries and six annual indicators over the requested 2000–2025 window. 116/120 country-indicator series are complete; three series lack 2025 values (U.S. inflation, U.S. trade, and Japan trade), and Luxembourg FDI lacks 2000–2001. The dashboard reads the committed coverage report rather than assuming every series has identical availability. The additional BLS panel provides recent monthly U.S. CPI, unemployment, and payroll series.
 
-The latest text snapshot contains 79 records from eight RSS feeds operated by four central-bank institutions. Three documents (3.8%) have a non-zero rule-based signal. The dashboard displays unmatched documents rather than hiding them; low coverage is a limitation of the current titles/summaries and lexicon, not evidence that the other publications contain no relevant information.
+The latest text snapshot contains 79 records from eight RSS feeds operated by four central-bank institutions. Two documents (2.5%) have a non-zero directional rule-based signal. Both are classified as inflation-pressure mentions; no labour-weakness or economic-slowdown documents were detected. These are rule activations, not measured NLP precision or recall. The dashboard displays unmatched documents rather than hiding them; low coverage is a limitation of the current titles/summaries and lexicon, not evidence that the other publications contain no relevant information.
 
 ## Forecasting & ML interpretation
 
@@ -41,7 +41,7 @@ Permutation importance is calculated for Random Forest on the holdout. It is des
 
 ## Graph interpretation
 
-The latest GraphML provenance graph contains 3,232 nodes and 9,507 edges, including 79 document nodes and 3,115 numeric observations. It records explicit data-lineage relationships among sources, documents, geographies, indicators and observations. It is not a semantic or causal model. Raw article text is not stored in the graph.
+The international GraphML provenance graph contains 3,231 nodes and 9,505 edges, including 79 document nodes and 3,115 numeric observations. A separate U.S. monthly BLS graph contains 199 nodes and 469 edges. The dashboard displays both graphs independently; the BLS workflow cannot overwrite the international graph. It records explicit data-lineage relationships among sources, documents, geographies, indicators and observations. It is not a semantic or causal model. Raw article text is not stored in the graph.
 
 ## Synthetic demonstration
 
