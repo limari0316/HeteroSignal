@@ -1,6 +1,6 @@
 {
   "algorithm": "sha256",
-  "generated_at_utc": "2026-12-22T22:43:57.914682Z",
+  "generated_at_utc": "2026-12-22T22:44:28.482552Z",
   "file_count": 21,
   "files": [
     {
@@ -20,23 +20,23 @@
     },
     {
       "path": "data/processed/heterosignal_provenance.graphml",
-      "size_bytes": 2604956,
-      "sha256": "a1b91957ce4298257574af9de9aba3d5f081a186b2b52593eb3a0597468137ff"
+      "size_bytes": 2606034,
+      "sha256": "789e0fd63014823f4c3fdfb6e4ae4c109c25a6d7744ad47f48dbe53d74114c35"
     },
     {
       "path": "data/processed/heterosignal_provenance_graph.metadata.json",
       "size_bytes": 687,
-      "sha256": "215ebb018c9984f73a8053e85ddb437f09d371a33365ef8ed587d0d226b1f8b9"
+      "sha256": "9a1600f5c610d9fd5a247a598b3e7af96bcb11fd6325956d2852203b51b9a68d"
     },
     {
       "path": "data/processed/heterosignal_us_monthly_provenance.graphml",
-      "size_bytes": 161285,
-      "sha256": "8c07ddf5959dbf19f22d144c6f4f22993c185e0c85b8bd5e85808d922cf0c9a2"
+      "size_bytes": 196029,
+      "sha256": "4545c78ea221924c43f0a36f944c606f8e230a418f53f7e8dae74bac7b06bf7e"
     },
     {
       "path": "data/processed/heterosignal_us_monthly_provenance_graph.metadata.json",
-      "size_bytes": 683,
-      "sha256": "40d831ff070e02eb5cd0da996547b88de01e7a19eeec273c8b44778e5caf2d4c"
+      "size_bytes": 688,
+      "sha256": "14284db194d5c4b9ce05c9fa7c1dbe3f4c2cb84b49851b3cd168bcf41141afb5"
     },
     {
       "path": "data/processed/international_indicators.csv",
@@ -96,17 +96,17 @@
     {
       "path": "data/processed/us_monthly_indicators.metadata.json",
       "size_bytes": 1564,
-      "sha256": "1ff1a24459fceb86bcad946de4c1648278bbceb93ea19acb6815681b317dd973"
+      "sha256": "9a8102ed64e97fa06a864a1cdab0f43a46d7c392f2717d3c8950a5c94f894ef9"
     },
     {
       "path": "data/processed/us_monthly_integrated_features.csv",
-      "size_bytes": 2341,
-      "sha256": "8dea893c51cfab05c1ec500da5d97f1462f32a7b6649b7aedc015fdf3a5af6c7"
+      "size_bytes": 3386,
+      "sha256": "024c946f9c442c093cdf5b097f031650b31dc6c4056ff37fce95118c379f78b3"
     },
     {
       "path": "data/processed/us_monthly_integrated_features.metadata.json",
-      "size_bytes": 790,
-      "sha256": "ed2b14694700aac3c8c9a1257100fd1855d8f6128b9533686b18d7764b2c3c2d"
+      "size_bytes": 802,
+      "sha256": "6d797e3408465d8e6f3ad83c7008bf455958a7ae95c854be9ac5c0978fa9127c"
     }
   ]
 }
