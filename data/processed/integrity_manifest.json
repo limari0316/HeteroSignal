@@ -1,6 +1,6 @@
 {
   "algorithm": "sha256",
-  "generated_at_utc": "2026-12-22T22:10:47.925726Z",
+  "generated_at_utc": "2026-12-22T22:11:29.787323Z",
   "file_count": 19,
   "files": [
     {
@@ -20,13 +20,13 @@
     },
     {
       "path": "data/processed/heterosignal_provenance.graphml",
-      "size_bytes": 2571470,
-      "sha256": "de496be79cae774846061ba1e060038856266e26a791694456ae0150f2ed7f55"
+      "size_bytes": 161285,
+      "sha256": "8c07ddf5959dbf19f22d144c6f4f22993c185e0c85b8bd5e85808d922cf0c9a2"
     },
     {
       "path": "data/processed/heterosignal_provenance_graph.metadata.json",
-      "size_bytes": 682,
-      "sha256": "ed3e3ffc109f7ac1e7f2edbb96d96dcddf07cff3c2d9093468ccc80e5d632ca7"
+      "size_bytes": 672,
+      "sha256": "70f817e13420f4152696ad413e56a7eede497b35cdb8aada2bfcd4f1f8d3584b"
     },
     {
       "path": "data/processed/international_indicators.csv",
@@ -86,17 +86,17 @@
     {
       "path": "data/processed/us_monthly_indicators.metadata.json",
       "size_bytes": 1564,
-      "sha256": "78d2e606cf9740904c61a9c824a233c417e562f746beb89e94d2f48e198e6be9"
+      "sha256": "68a6974e98502517ec2bd1f578aaf09407456f700026701a2f40ce1bf721b8b5"
     },
     {
       "path": "data/processed/us_monthly_integrated_features.csv",
-      "size_bytes": 2129,
-      "sha256": "4a861d7925d6d0f744151eb1075c9d281aa09871d413ddfd87cdfc8ca27a44b4"
+      "size_bytes": 2341,
+      "sha256": "8dea893c51cfab05c1ec500da5d97f1462f32a7b6649b7aedc015fdf3a5af6c7"
     },
     {
       "path": "data/processed/us_monthly_integrated_features.metadata.json",
-      "size_bytes": 789,
-      "sha256": "d472682804c23f99151d0d8ca58b7abb7e146ddcd61b6428a0ed4e344156b36b"
+      "size_bytes": 790,
+      "sha256": "8e3411f068261a390db05c9ca6fd6d93976625abfa3e22f13b9e034a629a66b3"
     }
   ]
 }
