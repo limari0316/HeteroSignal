@@ -25112,6 +25112,30 @@
       <data key="d5">European Central Bank press releases</data>
       <data key="d6">European Central Bank press releases</data>
     </node>
+    <node id="document:7d9280e919746aa035a506f66da949638661bd9e1819e5df3d02714c7fe8c738">
+      <data key="d2">document</data>
+      <data key="d5">ECB updates macroprudential policy strategy for banking sector focusing on build-up of releasable capital buffers</data>
+      <data key="d12">7d9280e919746aa035a506f66da949638661bd9e1819e5df3d02714c7fe8c738</data>
+      <data key="d13">2026-12-21T11:00:00+00:00</data>
+      <data key="d14">https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221_1~3342f1c4a1.en.html</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:6eba922a4d8bde2d0c84a003b7615d0e912eeb39f4e1aea0241e2896ac8f459f">
+      <data key="d2">document</data>
+      <data key="d5">Eurosystem position paper outlines concrete proposals related to upcoming reform of EU prudential framework</data>
+      <data key="d12">6eba922a4d8bde2d0c84a003b7615d0e912eeb39f4e1aea0241e2896ac8f459f</data>
+      <data key="d13">2026-12-21T11:00:00+00:00</data>
+      <data key="d14">https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221~54ea4b183b.en.html</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:c4f49cef2d6a1e0617e6fb7414aba72d0c9bc51f38854d9aa87a38f89c3e745c">
+      <data key="d2">document</data>
+      <data key="d5">Philip R. Lane: The December 2026 monetary policy decision</data>
+      <data key="d12">c4f49cef2d6a1e0617e6fb7414aba72d0c9bc51f38854d9aa87a38f89c3e745c</data>
+      <data key="d13">2026-12-21T00:00:00+00:00</data>
+      <data key="d14">https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261221~52c73f342b.en.pdf</data>
+      <data key="d15">en</data>
+    </node>
     <node id="document:fdc9727896f8083bd0a39196ff30861c4d03f14a48ba7992519f23fe9e9008ab">
       <data key="d2">document</data>
       <data key="d5">Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates)</data>
@@ -25208,34 +25232,18 @@
       <data key="d14">https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261202_2~0eb24b6429.en.html</data>
       <data key="d15">en</data>
     </node>
-    <node id="document:bdad47ec81d13510f7e41aff7cc6d77d87f3b1a0de0485ef8a3bc5d7bba41ec9">
-      <data key="d2">document</data>
-      <data key="d5">Philip R. Lane: Interview with Die Zeit</data>
-      <data key="d12">bdad47ec81d13510f7e41aff7cc6d77d87f3b1a0de0485ef8a3bc5d7bba41ec9</data>
-      <data key="d13">2026-12-02T16:00:00+00:00</data>
-      <data key="d14">https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261202~515cd68caf.en.html</data>
-      <data key="d15">en</data>
-    </node>
-    <node id="document:57980f3c18e3ea87e2b5428f5061fcc921e8de00ba1881ca8677217bcf769e1f">
-      <data key="d2">document</data>
-      <data key="d5">Philip R. Lane: The euro yield curve: 2026 versus 2019</data>
-      <data key="d12">57980f3c18e3ea87e2b5428f5061fcc921e8de00ba1881ca8677217bcf769e1f</data>
-      <data key="d13">2026-12-02T15:00:00+00:00</data>
-      <data key="d14">https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261202_1~29936d0754.en.html</data>
-      <data key="d15">en</data>
-    </node>
-    <node id="document:3f08cd0c76a1130a7c7da57af57ce5b996410e6cd8b8705682121e055b9f263d">
-      <data key="d2">document</data>
-      <data key="d5">ECB publishes new digital euro progress report</data>
-      <data key="d12">3f08cd0c76a1130a7c7da57af57ce5b996410e6cd8b8705682121e055b9f263d</data>
-      <data key="d13">2026-12-02T09:00:00+00:00</data>
-      <data key="d14">https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261202~8d3afd2a05.en.html</data>
-      <data key="d15">en</data>
-    </node>
     <node id="source:Federal Reserve press releases">
       <data key="d2">source</data>
       <data key="d5">Federal Reserve press releases</data>
       <data key="d6">Federal Reserve press releases</data>
+    </node>
+    <node id="document:d8eb23ec51675ca5d705c62ca53336642b91961b58080f3cf8471f976a0f6dcc">
+      <data key="d2">document</data>
+      <data key="d5">Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect</data>
+      <data key="d12">d8eb23ec51675ca5d705c62ca53336642b91961b58080f3cf8471f976a0f6dcc</data>
+      <data key="d13">2026-12-21T21:00:00+00:00</data>
+      <data key="d14">https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm</data>
+      <data key="d15">en</data>
     </node>
     <node id="document:ff4d0f88dce223aa8f2431ca4509cb2d8036a3b23accc0159d425f47ef34aa0c">
       <data key="d2">document</data>
@@ -25309,20 +25317,20 @@
       <data key="d14">https://www.federalreserve.gov/newsevents/pressreleases/other20261201a.htm</data>
       <data key="d15">en</data>
     </node>
-    <node id="document:6cdb5f1055267982e8ad185476dfa359ed24917248dc7841b406ed728417bb96">
-      <data key="d2">document</data>
-      <data key="d5">Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions</data>
-      <data key="d12">6cdb5f1055267982e8ad185476dfa359ed24917248dc7841b406ed728417bb96</data>
-      <data key="d13">2026-11-25T20:00:00+00:00</data>
-      <data key="d14">https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125b.htm</data>
-      <data key="d15">en</data>
-    </node>
     <node id="document:eba1e55a7facdfe73aa90ea84daaba5d8fcc830f9d3cf9e7a886e02522bc14de">
       <data key="d2">document</data>
       <data key="d5">Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans</data>
       <data key="d12">eba1e55a7facdfe73aa90ea84daaba5d8fcc830f9d3cf9e7a886e02522bc14de</data>
       <data key="d13">2026-11-25T20:00:00+00:00</data>
       <data key="d14">https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125a.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:6cdb5f1055267982e8ad185476dfa359ed24917248dc7841b406ed728417bb96">
+      <data key="d2">document</data>
+      <data key="d5">Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions</data>
+      <data key="d12">6cdb5f1055267982e8ad185476dfa359ed24917248dc7841b406ed728417bb96</data>
+      <data key="d13">2026-11-25T20:00:00+00:00</data>
+      <data key="d14">https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125b.htm</data>
       <data key="d15">en</data>
     </node>
     <node id="document:37de68c58749b3fd8fde5548a29514e3efe47f88c6dc152deca71624c6beb55d">
@@ -25387,14 +25395,6 @@
       <data key="d12">799b3680077ea07460afb81e84607af8965b6bcef6664ebccedb4c42cde27d2a</data>
       <data key="d13">2026-11-12T17:45:00+00:00</data>
       <data key="d14">https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm</data>
-      <data key="d15">en</data>
-    </node>
-    <node id="document:cda3c0e257a36d61063ea8b78b1d0d9cb75e9d41de1926d83e16a1f13e5c06dc">
-      <data key="d2">document</data>
-      <data key="d5">Federal Reserve Board issues enforcement action with former employee of United Community Bank</data>
-      <data key="d12">cda3c0e257a36d61063ea8b78b1d0d9cb75e9d41de1926d83e16a1f13e5c06dc</data>
-      <data key="d13">2026-11-12T16:00:00+00:00</data>
-      <data key="d14">https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261112a.htm</data>
       <data key="d15">en</data>
     </node>
     <node id="source:Reserve Bank of Australia media releases">
@@ -52644,6 +52644,9 @@
     <edge source="geography:USA" target="observation:USA:SP.POP.TOTL:2025-01-01">
       <data key="d17">has_observation</data>
     </edge>
+    <edge source="geography:USA" target="document:d8eb23ec51675ca5d705c62ca53336642b91961b58080f3cf8471f976a0f6dcc">
+      <data key="d17">has_document</data>
+    </edge>
     <edge source="geography:USA" target="document:ff4d0f88dce223aa8f2431ca4509cb2d8036a3b23accc0159d425f47ef34aa0c">
       <data key="d17">has_document</data>
     </edge>
@@ -52671,10 +52674,10 @@
     <edge source="geography:USA" target="document:8db017bf62400659731c8dafc23054b4500cff62f759e5199b71059a882ee9ef">
       <data key="d17">has_document</data>
     </edge>
-    <edge source="geography:USA" target="document:6cdb5f1055267982e8ad185476dfa359ed24917248dc7841b406ed728417bb96">
+    <edge source="geography:USA" target="document:eba1e55a7facdfe73aa90ea84daaba5d8fcc830f9d3cf9e7a886e02522bc14de">
       <data key="d17">has_document</data>
     </edge>
-    <edge source="geography:USA" target="document:eba1e55a7facdfe73aa90ea84daaba5d8fcc830f9d3cf9e7a886e02522bc14de">
+    <edge source="geography:USA" target="document:6cdb5f1055267982e8ad185476dfa359ed24917248dc7841b406ed728417bb96">
       <data key="d17">has_document</data>
     </edge>
     <edge source="geography:USA" target="document:37de68c58749b3fd8fde5548a29514e3efe47f88c6dc152deca71624c6beb55d">
@@ -52699,9 +52702,6 @@
       <data key="d17">has_document</data>
     </edge>
     <edge source="geography:USA" target="document:799b3680077ea07460afb81e84607af8965b6bcef6664ebccedb4c42cde27d2a">
-      <data key="d17">has_document</data>
-    </edge>
-    <edge source="geography:USA" target="document:cda3c0e257a36d61063ea8b78b1d0d9cb75e9d41de1926d83e16a1f13e5c06dc">
       <data key="d17">has_document</data>
     </edge>
     <edge source="observation:USA:BX.KLT.DINV.WD.GD.ZS:2000-01-01" target="indicator:BX.KLT.DINV.WD.GD.ZS">
@@ -53628,6 +53628,15 @@
     <edge source="observation:USA:SP.POP.TOTL:2025-01-01" target="source:World Bank: World Development Indicators (WDI)">
       <data key="d17">provided_by</data>
     </edge>
+    <edge source="geography:EMU" target="document:7d9280e919746aa035a506f66da949638661bd9e1819e5df3d02714c7fe8c738">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:EMU" target="document:6eba922a4d8bde2d0c84a003b7615d0e912eeb39f4e1aea0241e2896ac8f459f">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:EMU" target="document:c4f49cef2d6a1e0617e6fb7414aba72d0c9bc51f38854d9aa87a38f89c3e745c">
+      <data key="d17">has_document</data>
+    </edge>
     <edge source="geography:EMU" target="document:fdc9727896f8083bd0a39196ff30861c4d03f14a48ba7992519f23fe9e9008ab">
       <data key="d17">has_document</data>
     </edge>
@@ -53664,14 +53673,14 @@
     <edge source="geography:EMU" target="document:c9b77dd360c4a21418dfb4ea1abbb66a06c591bb92854897891269108240375a">
       <data key="d17">has_document</data>
     </edge>
-    <edge source="geography:EMU" target="document:bdad47ec81d13510f7e41aff7cc6d77d87f3b1a0de0485ef8a3bc5d7bba41ec9">
-      <data key="d17">has_document</data>
+    <edge source="document:7d9280e919746aa035a506f66da949638661bd9e1819e5df3d02714c7fe8c738" target="source:European Central Bank press releases">
+      <data key="d17">published_by</data>
     </edge>
-    <edge source="geography:EMU" target="document:57980f3c18e3ea87e2b5428f5061fcc921e8de00ba1881ca8677217bcf769e1f">
-      <data key="d17">has_document</data>
+    <edge source="document:6eba922a4d8bde2d0c84a003b7615d0e912eeb39f4e1aea0241e2896ac8f459f" target="source:European Central Bank press releases">
+      <data key="d17">published_by</data>
     </edge>
-    <edge source="geography:EMU" target="document:3f08cd0c76a1130a7c7da57af57ce5b996410e6cd8b8705682121e055b9f263d">
-      <data key="d17">has_document</data>
+    <edge source="document:c4f49cef2d6a1e0617e6fb7414aba72d0c9bc51f38854d9aa87a38f89c3e745c" target="source:European Central Bank press releases">
+      <data key="d17">published_by</data>
     </edge>
     <edge source="document:fdc9727896f8083bd0a39196ff30861c4d03f14a48ba7992519f23fe9e9008ab" target="source:European Central Bank press releases">
       <data key="d17">published_by</data>
@@ -53709,13 +53718,7 @@
     <edge source="document:c9b77dd360c4a21418dfb4ea1abbb66a06c591bb92854897891269108240375a" target="source:European Central Bank press releases">
       <data key="d17">published_by</data>
     </edge>
-    <edge source="document:bdad47ec81d13510f7e41aff7cc6d77d87f3b1a0de0485ef8a3bc5d7bba41ec9" target="source:European Central Bank press releases">
-      <data key="d17">published_by</data>
-    </edge>
-    <edge source="document:57980f3c18e3ea87e2b5428f5061fcc921e8de00ba1881ca8677217bcf769e1f" target="source:European Central Bank press releases">
-      <data key="d17">published_by</data>
-    </edge>
-    <edge source="document:3f08cd0c76a1130a7c7da57af57ce5b996410e6cd8b8705682121e055b9f263d" target="source:European Central Bank press releases">
+    <edge source="document:d8eb23ec51675ca5d705c62ca53336642b91961b58080f3cf8471f976a0f6dcc" target="source:Federal Reserve press releases">
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:ff4d0f88dce223aa8f2431ca4509cb2d8036a3b23accc0159d425f47ef34aa0c" target="source:Federal Reserve press releases">
@@ -53745,10 +53748,10 @@
     <edge source="document:8db017bf62400659731c8dafc23054b4500cff62f759e5199b71059a882ee9ef" target="source:Federal Reserve press releases">
       <data key="d17">published_by</data>
     </edge>
-    <edge source="document:6cdb5f1055267982e8ad185476dfa359ed24917248dc7841b406ed728417bb96" target="source:Federal Reserve press releases">
+    <edge source="document:eba1e55a7facdfe73aa90ea84daaba5d8fcc830f9d3cf9e7a886e02522bc14de" target="source:Federal Reserve press releases">
       <data key="d17">published_by</data>
     </edge>
-    <edge source="document:eba1e55a7facdfe73aa90ea84daaba5d8fcc830f9d3cf9e7a886e02522bc14de" target="source:Federal Reserve press releases">
+    <edge source="document:6cdb5f1055267982e8ad185476dfa359ed24917248dc7841b406ed728417bb96" target="source:Federal Reserve press releases">
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:37de68c58749b3fd8fde5548a29514e3efe47f88c6dc152deca71624c6beb55d" target="source:Federal Reserve press releases">
@@ -53773,9 +53776,6 @@
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:799b3680077ea07460afb81e84607af8965b6bcef6664ebccedb4c42cde27d2a" target="source:Federal Reserve press releases">
-      <data key="d17">published_by</data>
-    </edge>
-    <edge source="document:cda3c0e257a36d61063ea8b78b1d0d9cb75e9d41de1926d83e16a1f13e5c06dc" target="source:Federal Reserve press releases">
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:b5ae18597e1555b880b06fb5de18a77f03deea2e7f74018f964c428583a3086a" target="source:Reserve Bank of Australia media releases">

@@ -73,7 +73,7 @@
   ],
   "start_year": 2000,
   "end_year": 2025,
-  "retrieved_at_utc": "2026-12-22T21:03:55.320633+00:00",
+  "retrieved_at_utc": "2026-12-22T21:07:36.595253+00:00",
   "row_count": 3115,
   "output_file": "international_indicators.csv",
   "note": "Review indicator metadata, source notes, units, frequency, and applicable licence or third-party restrictions before analysis."
