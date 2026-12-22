@@ -105,6 +105,13 @@ def run_world_bank_ml_experiment(
     actual = test[target].astype(float).reset_index(drop=True)
 
     random_forest_prediction = experiment.predictions.reset_index(drop=True)
+    train_frame = ordered.loc[experiment.train_index]
+    extra_trees = ExtraTreesRegressor(n_estimators=n_estimators, min_samples_leaf=2, random_state=42, n_jobs=1)
+    gradient_boosting = GradientBoostingRegressor(n_estimators=100, learning_rate=0.03, max_depth=2, loss="huber", random_state=42)
+    extra_trees.fit(train_frame[feature_columns], train_frame[target])
+    gradient_boosting.fit(train_frame[feature_columns], train_frame[target])
+    extra_trees_prediction = pd.Series(extra_trees.predict(test[feature_columns]))
+    gradient_boosting_prediction = pd.Series(gradient_boosting.predict(test[feature_columns]))
     naive_prediction = test[f"lag1_{GDP_GROWTH}"].astype(float).reset_index(drop=True)
     moving_average_prediction = test[
         [f"lag1_{GDP_GROWTH}", f"lag2_{GDP_GROWTH}", f"lag3_{GDP_GROWTH}"]
@@ -114,6 +121,8 @@ def run_world_bank_ml_experiment(
     metrics_rows = []
     predictions_by_model = {
         "random_forest": random_forest_prediction,
+        "extra_trees": extra_trees_prediction,
+        "gradient_boosting": gradient_boosting_prediction,
         "naive": naive_prediction,
         "moving_average": moving_average_prediction,
     }
