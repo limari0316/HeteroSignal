@@ -9,6 +9,8 @@ from pathlib import Path
 
 import pandas as pd
 from sklearn.metrics import r2_score
+from sklearn.ensemble import ExtraTreesRegressor, GradientBoostingRegressor, RandomForestRegressor
+from sklearn.inspection import permutation_importance
 
 from heterosignal.forecasting import evaluate_forecast
 from heterosignal.modeling import run_random_forest_experiment
