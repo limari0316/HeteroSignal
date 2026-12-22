@@ -13,7 +13,7 @@ def test_extract_multilingual_text_signals_uses_explicit_language_lexicons() -> 
             {"document_id": "fr", "language": "fr-FR", "text": "La hausse des prix reste forte."},
             {"document_id": "es", "language": "es", "text": "Aumento del desempleo."},
             {"document_id": "de", "language": "de-DE", "text": "Der Inflationsdruck bleibt hoch."},
-            {"document_id": "en", "language": "en-GB", "text": "Inflation and job losses increased."},
+            {"document_id": "en", "language": "en-GB", "text": "Inflationary pressure and job losses increased."},
         ]
     )
 
@@ -40,3 +40,15 @@ def test_extract_multilingual_text_signals_requires_language_metadata() -> None:
     documents = pd.DataFrame([{"document_id": "x", "text": "Inflation increased."}])
     with pytest.raises(ValueError, match="language"):
         extract_multilingual_text_signals(documents)
+
+
+def test_neutral_macro_mentions_do_not_trigger_multilingual_risk_flags() -> None:
+    documents = pd.DataFrame([
+        {"document_id": "fr-neutral", "language": "fr", "text": "Le rapport traite de l’inflation, du chômage et de la croissance économique."},
+        {"document_id": "es-neutral", "language": "es", "text": "El informe trata sobre inflación, desempleo y crecimiento económico."},
+        {"document_id": "it-neutral", "language": "it", "text": "Il rapporto tratta inflazione, disoccupazione e crescita economica."},
+        {"document_id": "de-neutral", "language": "de", "text": "Der Bericht behandelt Inflation, Arbeitslosigkeit und Wirtschaftswachstum."},
+    ])
+    result = extract_multilingual_text_signals(documents)
+    signal_columns = ["inflation_pressure", "labour_weakness", "economic_slowdown"]
+    assert (result[signal_columns] == 0).all().all()
