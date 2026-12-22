@@ -29,7 +29,7 @@ are maintained separately for each language.
 
 ## Current RSS usage
 
-The eight configured RSS feeds from four central-bank institutions currently provide English
+The configured RSS sources combine central-bank communications with topic-specific releases from the U.S. Bureau of Labor Statistics and the Italian national statistics institute (Istat). The current configured feed endpoints provide English
 metadata and summaries. The multilingual extractor is therefore a tested
 capability for future source expansion; it does not mean that the current
 live dataset contains multilingual documents.
