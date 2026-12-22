@@ -49,7 +49,7 @@ one category, or none.
 
 ## Current annotation queue
 
-`data/annotations/annotation_queue.csv` is pre-populated with all 113 records from the current official RSS snapshot. It includes each document ID, publisher, date, title, source URL, language, and the rule-based scores in separate `rule_*` columns. The three columns without the `rule_` prefix are intentionally blank for human labels. Keep the rule columns unchanged. This queue is a snapshot: regenerate it from the latest processed CSV before starting a new annotation round if the feed data changes.
+`data/annotations/annotation_queue.csv` is pre-populated with all 113 records from the current official RSS snapshot. It includes each document ID, geography, publisher, date, title, source URL, and language. The three category columns are intentionally blank for human labels. Rule-based predictions are deliberately omitted from the queue to reduce annotator bias; they remain in the processed prediction CSV and are joined by `document_id` during evaluation. This queue is a snapshot: regenerate it from the latest processed CSV before starting a new annotation round if the feed data changes.
 
 To prepare the evaluation file, copy the queue to `data/annotations/reviewed_annotations.csv`, fill the three human-label columns with `0` or `1`, and add an annotator identifier. Exclude rows that cannot be judged under the protocol rather than guessing.
 
