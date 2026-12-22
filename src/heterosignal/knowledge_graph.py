@@ -125,8 +125,10 @@ def build_provenance_graph(
 
         for category in SIGNAL_COLUMNS:
             score = float(getattr(row, category))
-            risk_matches = float(getattr(row, f"{category}_risk_matches", max(score, 0)))
-            resilience_matches = float(getattr(row, f"{category}_resilience_matches", max(-score, 0)))
+            risk_value = getattr(row, f"{category}_risk_matches", None)
+            resilience_value = getattr(row, f"{category}_resilience_matches", None)
+            risk_matches = float(risk_value) if pd.notna(risk_value) else max(score, 0)
+            resilience_matches = float(resilience_value) if pd.notna(resilience_value) else max(-score, 0)
             if score == 0 and risk_matches == 0 and resilience_matches == 0:
                 continue
             signal_node = f"signal:{category}"
