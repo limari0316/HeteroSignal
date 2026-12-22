@@ -15,21 +15,21 @@ DEFAULT_MULTILINGUAL_LEXICONS: dict[str, dict[str, dict[str, tuple[str, ...]]]] 
     "en": DEFAULT_LEXICON,
     "fr": {
         "inflation_pressure": {
-            "positive": ("hausse des prix", "pression inflationniste", "prix à la consommation", "augmentation des prix", "pression sur les prix"),
+            "positive": ("hausse des prix", "pression inflationniste", "augmentation des prix", "pression sur les prix"),
             "negative": ("désinflation", "recul de l'inflation", "inflation en baisse", "stabilité des prix"),
         },
         "labour_weakness": {
-            "positive": ("hausse du chômage", "pertes d'emplois", "licenciements", "marché du travail fragile", "taux de chômage"),
+            "positive": ("hausse du chômage", "pertes d'emplois", "licenciements", "marché du travail fragile", "hausse du chômage"),
             "negative": ("création d'emplois", "emploi en hausse", "baisse du chômage"),
         },
         "economic_slowdown": {
             "positive": ("ralentissement économique", "contraction économique", "baisse de la production", "faiblesse de la demande", "croissance ralentit"),
-            "negative": ("reprise économique", "croissance économique", "expansion de la production"),
+            "negative": ("reprise économique", "expansion de la production"),
         },
     },
     "es": {
         "inflation_pressure": {
-            "positive": ("presión inflacionaria", "aumento de los precios", "precios al consumidor", "presiones sobre los precios"),
+            "positive": ("presión inflacionaria", "aumento de los precios", "presiones sobre los precios"),
             "negative": ("desinflación", "descenso de la inflación", "estabilidad de precios"),
         },
         "labour_weakness": {
@@ -38,12 +38,12 @@ DEFAULT_MULTILINGUAL_LEXICONS: dict[str, dict[str, dict[str, tuple[str, ...]]]] 
         },
         "economic_slowdown": {
             "positive": ("desaceleración económica", "contracción económica", "caída de la producción", "debilidad de la demanda"),
-            "negative": ("recuperación económica", "crecimiento económico", "expansión de la producción"),
+            "negative": ("recuperación económica", "expansión de la producción"),
         },
     },
     "it": {
         "inflation_pressure": {
-            "positive": ("pressioni inflazionistiche", "aumento dei prezzi", "prezzi al consumo", "pressioni sui prezzi"),
+            "positive": ("pressioni inflazionistiche", "aumento dei prezzi", "pressioni sui prezzi"),
             "negative": ("disinflazione", "calo dell'inflazione", "stabilità dei prezzi"),
         },
         "labour_weakness": {
@@ -52,12 +52,12 @@ DEFAULT_MULTILINGUAL_LEXICONS: dict[str, dict[str, dict[str, tuple[str, ...]]]] 
         },
         "economic_slowdown": {
             "positive": ("rallentamento economico", "contrazione economica", "calo della produzione", "debolezza della domanda"),
-            "negative": ("ripresa economica", "crescita economica", "espansione della produzione"),
+            "negative": ("ripresa economica", "espansione della produzione"),
         },
     },
     "de": {
         "inflation_pressure": {
-            "positive": ("inflationsdruck", "anstieg der preise", "verbraucherpreise", "preisdruck"),
+            "positive": ("inflationsdruck", "anstieg der preise", "preisdruck"),
             "negative": ("disinflation", "rückgang der inflation", "preisstabilität"),
         },
         "labour_weakness": {
@@ -66,7 +66,7 @@ DEFAULT_MULTILINGUAL_LEXICONS: dict[str, dict[str, dict[str, tuple[str, ...]]]] 
         },
         "economic_slowdown": {
             "positive": ("wirtschaftsabschwung", "wirtschaftliche kontraktion", "rückgang der produktion", "schwache nachfrage"),
-            "negative": ("wirtschaftliche erholung", "wirtschaftswachstum", "anstieg der produktion"),
+            "negative": ("wirtschaftliche erholung", "anstieg der produktion"),
         },
     },
 }
