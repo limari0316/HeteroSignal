@@ -112,6 +112,12 @@ if page == "Overview":
     b.metric("WDI observations", f"{total_obs:,}")
     c.metric("Official feed items", f"{doc_count:,}")
     d.metric("Graph structure", f"{graph.get('node_count', '—')} nodes · {graph.get('edge_count', '—')} edges")
+    st.caption(
+        f"WDI annual window: {min(years)}–{latest_year} · "
+        f"{observations['country'].nunique()} countries · "
+        f"{observations['indicator'].nunique()} indicators · "
+        "latest year varies by country and indicator where observations are unavailable."
+    )
 
     st.markdown("### International economic coverage")
     overview_indicator = st.selectbox(
