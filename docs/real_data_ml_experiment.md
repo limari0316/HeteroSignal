@@ -42,23 +42,22 @@ must be compared across multiple rolling-origin folds and tested for
 sensitivity to indicator definitions, country composition, and structural
 breaks before any substantive claim is made.
 
-## First committed result
+## Updated result (WDI 2000–2025)
 
-The automated run used 420 complete country-year rows across 20 countries.
-The first three years are reserved for lag construction; 60 initial rows are
-therefore excluded. The chronological holdout trained on 300 rows through
-2017 and tested on 120 rows from 2018–2023.
+The automated run used 460 complete country-year rows across 20 countries
+after lag construction, with 340 training rows and 120 chronological test
+rows. The training period ends in 2019; the test period covers 2020–2025.
+The latest metrics are:
 
 | Model | MAE | RMSE | R² |
 |---|---:|---:|---:|
-| Random Forest | 2.668 | 3.914 | -0.084 |
-| Naive (previous year) | 4.004 | 5.835 | -1.410 |
-| Three-year moving average | 3.237 | 4.449 | -0.401 |
+| Random Forest | 2.886 | 4.002 | -0.081 |
+| Naive (previous year) | 4.022 | 5.850 | -1.310 |
+| Three-year moving average | 3.379 | 4.496 | -0.365 |
 
-On this single holdout, the Random Forest has lower MAE and RMSE than both
-simple baselines. However, its R² is still negative, indicating that the
-model does not explain the test-set variation well relative to a constant
-mean predictor. This is a useful first benchmark, not evidence of strong
-predictive performance. More time-based folds, alternative horizons, and
-real-time data-vintage controls are required.
-
+On this holdout, Random Forest has lower MAE and RMSE than both simple
+baselines, but its R² remains negative. The result is an exploratory
+benchmark, not evidence of a validated early-warning model. The expanded
+holdout includes the pandemic-era shock and subsequent recovery years, so
+results should be interpreted with particular care. More rolling-origin
+folds, alternative horizons, and real-time data-vintage controls are needed.
