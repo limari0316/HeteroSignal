@@ -100,3 +100,18 @@ def test_neutral_consumer_price_topic_does_not_create_inflation_risk() -> None:
     assert result.loc["neutral", "signal_count"] == 0
     assert result.loc["rising", "inflation_pressure"] == 1
     assert result.loc["falling", "inflation_pressure"] == -1
+
+
+def test_generic_monetary_policy_contraction_is_not_economic_slowdown() -> None:
+    documents = pd.DataFrame({
+        "document_id": ["neutral-policy", "economic"],
+        "text": [
+            "The central bank discussed contractionary monetary policy.",
+            "The economy entered an economic contraction.",
+        ],
+    })
+
+    result = extract_text_signals(documents).set_index("document_id")
+
+    assert result.loc["neutral-policy", "economic_slowdown"] == 0
+    assert result.loc["economic", "economic_slowdown"] == 1
