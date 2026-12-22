@@ -26,8 +26,10 @@ jobs:
   retrieve-and-extract:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
+      - name: Check out latest main branch
         uses: actions/checkout@v4
+        with:
+          ref: main
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
