@@ -31,7 +31,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install project
-        run: python -m pip install -e .
+        run: python -m pip install -e ".[graph]"
       - name: Retrieve official World Bank observations
         run: |
           python -m heterosignal.cli fetch-world-bank \
@@ -55,7 +55,15 @@ jobs:
             --input data/processed/international_indicators.csv \
             --metrics-output data/processed/ml_gdp_growth_metrics.csv \
             --predictions-output data/processed/ml_gdp_growth_predictions.csv \
-            --metadata-output data/processed/ml_gdp_growth_metadata.json
+            --metadata-output data/processed/ml_gdp_growth_metadata.json \
+            --diagnostics-output data/processed/ml_gdp_growth_diagnostics.csv
+      - name: Build integrated international provenance graph
+        run: |
+          python scripts/build_knowledge_graph.py \
+            --observations data/processed/international_indicators.csv \
+            --documents data/processed/official_economic_text_signals.csv \
+            --graph-output data/processed/heterosignal_provenance.graphml \
+            --metadata-output data/processed/heterosignal_provenance_graph.metadata.json
       - name: Commit retrieved data and provenance
         run: |
           git config user.name "github-actions[bot]"
@@ -67,7 +75,10 @@ jobs:
             data/processed/forecast_baseline_predictions.csv \
             data/processed/ml_gdp_growth_metrics.csv \
             data/processed/ml_gdp_growth_predictions.csv \
-            data/processed/ml_gdp_growth_metadata.json
+            data/processed/ml_gdp_growth_metadata.json \
+            data/processed/ml_gdp_growth_diagnostics.csv \
+            data/processed/heterosignal_provenance.graphml \
+            data/processed/heterosignal_provenance_graph.metadata.json
           if git diff --cached --quiet; then
             echo "No data changes to commit."
           else
