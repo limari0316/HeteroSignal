@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_provenance_graph",
-  "retrieved_at_utc": "2026-12-22T20:47:30.898764+00:00",
+  "retrieved_at_utc": "2026-12-22T21:04:10.242409+00:00",
   "numeric_source_file": "international_indicators.csv",
   "text_source_file": "official_economic_text_signals.csv",
   "graph_file": "heterosignal_provenance.graphml",

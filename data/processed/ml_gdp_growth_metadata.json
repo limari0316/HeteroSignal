@@ -22,6 +22,15 @@
   "country_encoding": "one-hot",
   "test_fraction": 0.25,
   "n_estimators": 200,
+  "candidate_models": [
+    "random_forest",
+    "extra_trees",
+    "gradient_boosting",
+    "naive",
+    "moving_average"
+  ],
+  "temporal_validation_folds": 4,
+  "permutation_importance": "Random Forest chronological holdout; interpretation only",
   "random_state": 42,
   "rows_before_complete_case_filter": 520,
   "rows_excluded_for_incomplete_lags": 60,
@@ -30,6 +39,6 @@
   "n_train": 340,
   "n_test": 120,
   "split_date": "2020-01-01",
-  "retrieved_at_utc": "2026-12-22T20:47:30.321649+00:00",
+  "retrieved_at_utc": "2026-12-22T21:04:09.519469+00:00",
   "caveat": "Exploratory single chronological holdout using revised annual WDI data. Lagged features reduce direct look-ahead leakage but do not reproduce real-time data vintages or publication delays. Compare with simple baselines; this is not a validated early-warning model."
 }
