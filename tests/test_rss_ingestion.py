@@ -41,6 +41,22 @@ ATOM_XML = b"""<?xml version="1.0"?>
 """
 
 
+RSS_RICH_XML = b"""<?xml version="1.0"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <item>
+      <title>Economic conditions update</title>
+      <link>https://example.org/releases/rich</link>
+      <guid>release-rich</guid>
+      <pubDate>Mon, 01 Jan 2024 12:00:00 GMT</pubDate>
+      <description><![CDATA[Short summary for the release.]]></description>
+      <content:encoded><![CDATA[<p>Consumer prices rose and the labour market weakened.</p>]]></content:encoded>
+    </item>
+  </channel>
+</rss>
+"""
+
+
 def test_fetch_rss_documents_parses_rss_and_deduplicates(monkeypatch) -> None:
     calls = []
 
@@ -209,3 +225,23 @@ def test_fetch_configured_signals_deduplicates_same_source_url(tmp_path, monkeyp
     assert len(signals) == 1
     assert metadata["document_count"] == 1
     assert metadata["duplicate_documents_removed"] == 1
+
+
+def test_fetch_rss_documents_combines_summary_and_content_fields(monkeypatch) -> None:
+    monkeypatch.setattr(
+        rss_ingestion, "urlopen", lambda url, timeout: BytesIO(RSS_RICH_XML)
+    )
+    documents = rss_ingestion.fetch_rss_documents([{
+        "source_id": "stats",
+        "source_name": "Official statistics office",
+        "feed_url": "https://example.org/rich.xml",
+        "country": "ITA",
+        "geography_level": "country",
+        "language": "en",
+    }])
+
+    assert len(documents) == 1
+    assert documents.iloc[0]["text"] == (
+        "Economic conditions update. Short summary for the release. "
+        "Consumer prices rose and the labour market weakened."
+    )
