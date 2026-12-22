@@ -1,6 +1,6 @@
 {
   "algorithm": "sha256",
-  "generated_at_utc": "2026-12-22T21:07:38.812012Z",
+  "generated_at_utc": "2026-12-22T21:08:13.400299Z",
   "file_count": 19,
   "files": [
     {
@@ -20,13 +20,13 @@
     },
     {
       "path": "data/processed/heterosignal_provenance.graphml",
-      "size_bytes": 2540172,
-      "sha256": "7cbda915a991c774fa312f3388f048056246f3a4a6332d6e0d85fa996844e114"
+      "size_bytes": 2540438,
+      "sha256": "b58c7db5f44b40e00aec4fe3f6c6b116654b8547da31d33470766a631b08750b"
     },
     {
       "path": "data/processed/heterosignal_provenance_graph.metadata.json",
       "size_bytes": 682,
-      "sha256": "119318a808cc501fb19fe5970f3a4d0b1f923d36fadecf6a600b8953aab42982"
+      "sha256": "0d7513a3e39816422a9d48f542640b3b5acf82aa001792637c3a782fe35ef46a"
     },
     {
       "path": "data/processed/international_indicators.csv",
@@ -36,7 +36,7 @@
     {
       "path": "data/processed/international_indicators.metadata.json",
       "size_bytes": 1906,
-      "sha256": "63dbb05f1c6fdaf88e02cbcc4be323bfd1f3467c78c9954a2509900ae3332bcb"
+      "sha256": "5eda15d6464807d0a64d009254a870b31817cecbb62f2821658f96270a51ae6b"
     },
     {
       "path": "data/processed/ml_gdp_growth_diagnostics.csv",
@@ -51,7 +51,7 @@
     {
       "path": "data/processed/ml_gdp_growth_metadata.json",
       "size_bytes": 1353,
-      "sha256": "2ae201b2e3bb22b186d3f1ce6f59951a9adab2fbc91648dc39fefc4fabc8bf2e"
+      "sha256": "325ddd038773ba5d92b3812fb9d96e40ad92d4770ab5e14760401ac13fe08bcc"
     },
     {
       "path": "data/processed/ml_gdp_growth_metrics.csv",
@@ -70,13 +70,13 @@
     },
     {
       "path": "data/processed/official_economic_text_signals.csv",
-      "size_bytes": 18776,
-      "sha256": "4e963b12a97236de54df17330a1119f2017b3b2dc4f5d37f3cc8b4b783bdaf95"
+      "size_bytes": 31583,
+      "sha256": "6173bffba60baf7f799a5e9e7a6ff89ba25dc7523597c54a1c531c5585880ad4"
     },
     {
       "path": "data/processed/official_economic_text_signals.metadata.json",
-      "size_bytes": 698,
-      "sha256": "8b03437cbf5281795826a1d923451b82a2d9c45b95f0844078342666f4328bc3"
+      "size_bytes": 924,
+      "sha256": "79228cacdfc24db1e1739f024c88c74fcaf1d765a945acd7b327b77b634aa606"
     },
     {
       "path": "data/processed/us_monthly_indicators.csv",
