@@ -35,7 +35,7 @@ currently overlaps with Federal Reserve RSS signals in one month only. The
 dashboard preserves unmatched periods; one matched month is not enough to infer
 a relationship or train a model.
 
-The GDP-growth Random Forest is an exploratory benchmark. It has lower MAE
+The dashboard also shows holdout error diagnostics by year and country, calculated from the same saved predictions. These views help identify where errors are concentrated but do not add independent validation.\n\nThe GDP-growth Random Forest is an exploratory benchmark. It has lower MAE
 and RMSE than the naive and moving-average baselines on one chronological
 holdout, but its R-squared remains negative (-0.081 on the 2020–2025 holdout). It is not a validated early-warning
 score or a production forecast.
