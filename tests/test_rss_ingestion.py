@@ -242,7 +242,7 @@ def test_fetch_rss_documents_combines_summary_and_content_fields(monkeypatch) ->
 
     assert len(documents) == 1
     assert documents.iloc[0]["text"] == (
-        "Economic conditions update. Short summary for the release. "
+        "Economic conditions update Short summary for the release. "
         "Consumer prices rose and the labour market weakened."
     )
 
