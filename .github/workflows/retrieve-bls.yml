@@ -52,8 +52,8 @@ jobs:
           python scripts/build_knowledge_graph.py \
             --observations data/processed/us_monthly_indicators.csv \
             --documents data/processed/official_economic_text_signals.csv \
-            --graph-output data/processed/heterosignal_provenance.graphml \
-            --metadata-output data/processed/heterosignal_provenance_graph.metadata.json
+            --graph-output data/processed/heterosignal_us_monthly_provenance.graphml \
+            --metadata-output data/processed/heterosignal_us_monthly_provenance_graph.metadata.json
       - name: Commit monthly observations, integration, and provenance
         run: |
           git config user.name "github-actions[bot]"
@@ -62,8 +62,8 @@ jobs:
             data/processed/us_monthly_indicators.metadata.json \
             data/processed/us_monthly_integrated_features.csv \
             data/processed/us_monthly_integrated_features.metadata.json \
-            data/processed/heterosignal_provenance.graphml \
-            data/processed/heterosignal_provenance_graph.metadata.json
+            data/processed/heterosignal_us_monthly_provenance.graphml \
+            data/processed/heterosignal_us_monthly_provenance_graph.metadata.json
           if git diff --cached --quiet; then
             echo "No monthly data changes to commit."
           else
