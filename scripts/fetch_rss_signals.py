@@ -119,7 +119,7 @@ def fetch_configured_signals(
         "language_coverage": language_coverage.to_dict(orient="records"),
         "output_file": output_path.name,
         "note": (
-            "Derived rule-based signals from RSS/Atom titles and summaries. "
+            "Derived rule-based signals from RSS/Atom titles and available text fields. "
             "Raw feed text is not stored. Review source terms and copyright "
             "conditions before redistribution or research use."
         ),
