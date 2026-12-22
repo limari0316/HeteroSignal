@@ -169,3 +169,43 @@ def test_fetch_configured_signals_saves_only_derived_output(tmp_path, monkeypatc
     assert metadata["category_document_counts"]["labour_weakness"] == 1
     assert metadata["source_coverage"][0]["documents"] == 1
 
+
+
+def test_fetch_configured_signals_deduplicates_same_source_url(tmp_path, monkeypatch) -> None:
+    from scripts import fetch_rss_signals
+
+    config_path = tmp_path / "sources.json"
+    config_path.write_text(
+        __import__("json").dumps({
+            "dataset_name": "demo",
+            "max_items_per_source": 5,
+            "sources": [
+                {"source_id": "feed-a", "source_name": "Feed A", "feed_url": "https://example.org/a", "country": "USA", "geography_level": "country", "language": "en"},
+                {"source_id": "feed-b", "source_name": "Feed B", "feed_url": "https://example.org/b", "country": "USA", "geography_level": "country", "language": "en"},
+            ],
+        }),
+        encoding="utf-8",
+    )
+    base = {
+        "country": "USA", "geography_level": "country",
+        "published_at": "2024-01-01T00:00:00+00:00",
+        "source_url": "https://example.org/shared-release",
+        "title": "Inflationary pressure rises", "language": "en",
+        "text": "Inflationary pressure rises.",
+    }
+    frames = iter([
+        pd.DataFrame([{**base, "document_id": "doc-a", "source": "Feed A"}]),
+        pd.DataFrame([{**base, "document_id": "doc-b", "source": "Feed B"}]),
+    ])
+    monkeypatch.setattr(
+        fetch_rss_signals, "fetch_rss_documents",
+        lambda sources, max_items_per_source: next(frames),
+    )
+
+    signals, metadata = fetch_rss_signals.fetch_configured_signals(
+        config_path, tmp_path / "signals.csv"
+    )
+
+    assert len(signals) == 1
+    assert metadata["document_count"] == 1
+    assert metadata["duplicate_documents_removed"] == 1
