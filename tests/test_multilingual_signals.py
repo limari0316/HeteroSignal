@@ -52,3 +52,17 @@ def test_neutral_macro_mentions_do_not_trigger_multilingual_risk_flags() -> None
     result = extract_multilingual_text_signals(documents)
     signal_columns = ["inflation_pressure", "labour_weakness", "economic_slowdown"]
     assert (result[signal_columns] == 0).all().all()
+
+
+def test_multilingual_matching_normalizes_accents_and_punctuation() -> None:
+    documents = pd.DataFrame([
+        {"document_id": "fr-accent", "language": "fr", "text": "Le recul de l’inflation est confirmé."},
+        {"document_id": "fr-decomposed", "language": "fr", "text": "La de\u0301sinflation se poursuit."},
+        {"document_id": "en-hyphen", "language": "en", "text": "Labour-market conditions have softened."},
+    ])
+
+    result = extract_multilingual_text_signals(documents).set_index("document_id")
+
+    assert result.loc["fr-accent", "inflation_pressure"] == -1
+    assert result.loc["fr-decomposed", "inflation_pressure"] == -1
+    assert result.loc["en-hyphen", "labour_weakness"] == 1
