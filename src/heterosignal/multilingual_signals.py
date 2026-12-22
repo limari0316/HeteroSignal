@@ -15,7 +15,7 @@ DEFAULT_MULTILINGUAL_LEXICONS: dict[str, dict[str, dict[str, tuple[str, ...]]]] 
     "en": DEFAULT_LEXICON,
     "fr": {
         "inflation_pressure": {
-            "positive": ("hausse des prix", "pression inflationniste", "prix à la consommation", "augmentation des prix", "inflation"),
+            "positive": ("hausse des prix", "pression inflationniste", "prix à la consommation", "augmentation des prix", "pression sur les prix"),
             "negative": ("désinflation", "recul de l'inflation", "inflation en baisse", "stabilité des prix"),
         },
         "labour_weakness": {
@@ -29,7 +29,7 @@ DEFAULT_MULTILINGUAL_LEXICONS: dict[str, dict[str, dict[str, tuple[str, ...]]]] 
     },
     "es": {
         "inflation_pressure": {
-            "positive": ("presión inflacionaria", "aumento de los precios", "precios al consumidor", "inflación"),
+            "positive": ("presión inflacionaria", "aumento de los precios", "precios al consumidor", "presiones sobre los precios"),
             "negative": ("desinflación", "descenso de la inflación", "estabilidad de precios"),
         },
         "labour_weakness": {
@@ -43,7 +43,7 @@ DEFAULT_MULTILINGUAL_LEXICONS: dict[str, dict[str, dict[str, tuple[str, ...]]]] 
     },
     "it": {
         "inflation_pressure": {
-            "positive": ("pressioni inflazionistiche", "aumento dei prezzi", "prezzi al consumo", "inflazione"),
+            "positive": ("pressioni inflazionistiche", "aumento dei prezzi", "prezzi al consumo", "pressioni sui prezzi"),
             "negative": ("disinflazione", "calo dell'inflazione", "stabilità dei prezzi"),
         },
         "labour_weakness": {
@@ -57,7 +57,7 @@ DEFAULT_MULTILINGUAL_LEXICONS: dict[str, dict[str, dict[str, tuple[str, ...]]]] 
     },
     "de": {
         "inflation_pressure": {
-            "positive": ("inflationsdruck", "anstieg der preise", "verbraucherpreise", "inflation"),
+            "positive": ("inflationsdruck", "anstieg der preise", "verbraucherpreise", "preisdruck"),
             "negative": ("disinflation", "rückgang der inflation", "preisstabilität"),
         },
         "labour_weakness": {
