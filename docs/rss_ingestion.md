@@ -2,7 +2,7 @@
 
 ## Sources
 
-The configuration uses eight feeds from four central-bank institutions:
+The configuration combines eight existing central-bank feeds with six topic-specific statistical feeds (14 feeds in total). The added feeds are designed to increase the share of releases about labour markets, prices, GDP, and the economic outlook:
 
 - European Central Bank press releases: https://www.ecb.europa.eu/rss/press.html
 - European Central Bank statistical press releases: https://www.ecb.europa.eu/rss/statpress.html
@@ -12,6 +12,12 @@ The configuration uses eight feeds from four central-bank institutions:
 - Reserve Bank of Australia Statement on Monetary Policy: https://www.rba.gov.au/rss/rss-cb-smp.xml
 - Reserve Bank of Australia Bulletin: https://www.rba.gov.au/rss/rss-cb-bulletin.xml
 - Bank of Canada press releases: https://www.bankofcanada.ca/content_type/press-releases/feed/
+- U.S. BLS Employment Situation: https://www.bls.gov/feed/empsit.rss
+- U.S. BLS Consumer Price Index: https://www.bls.gov/feed/cpi.rss
+- Istat employment and unemployment: https://www.istat.it/en/tag/employment-and-unemployment/?feed=rss2
+- Istat preliminary GDP estimate: https://www.istat.it/en/tag/gdp-estimate/?feed=rss2
+- Istat economic outlook: https://www.istat.it/en/tag/economic-outlook/?feed=rss2
+- Istat consumer prices: https://www.istat.it/en/tag/consumer-prices/?feed=rss2
 
 The feeds are rolling publication windows, not complete historical archives. Check each publisher's current terms and attribution requirements before redistributing content.
 
@@ -30,7 +36,7 @@ python scripts/fetch_rss_signals.py \
   --output data/processed/official_economic_text_signals.csv
 ```
 
-The command also writes a JSON metadata sidecar with retrieval time, source successes/errors, and record counts. A feed that is temporarily unavailable does not prevent other configured feeds from being processed; the failure is recorded in metadata.
+The command also writes a JSON metadata sidecar with retrieval time, source successes/errors, record counts, and the number of duplicate source URLs removed. Topic feeds can syndicate the same release; exact duplicate URLs are reduced to one record. A feed that is temporarily unavailable does not prevent other configured feeds from being processed; the failure is recorded in metadata.
 
 ## Geographic interpretation
 
@@ -41,9 +47,9 @@ The command also writes a JSON metadata sidecar with retrieval time, source succ
 
 ## Latest snapshot and limitations
 
-The latest successful snapshot contains 79 records from all eight configured feeds, with no source errors. Three documents (3.8%) have a non-zero rule-based signal score. The dashboard shows matched and unmatched documents by publisher. A low match rate is not evidence that the remaining releases are economically irrelevant; it reflects the limited scope of RSS titles/summaries and the current lexicon.
+The previously committed snapshot contained 79 records from the original eight feeds, with two documents (2.5%) receiving a non-zero rule-based signal score. That historical snapshot must not be presented as the result of the expanded 14-feed configuration. The next scheduled retrieval will establish the new coverage baseline. The dashboard shows matched and unmatched documents by publisher. A low match rate is not evidence that the remaining releases are economically irrelevant; it may reflect the scope of RSS titles/summaries and the current lexicon.
 
-Only titles and RSS summaries are analysed; full articles are not fetched. The configured live feeds are English-language sources. The reusable lexicon module contains English, French, Spanish, Italian, and German phrase sets, but those language variants have not been evaluated on a representative multilingual corpus. The method remains rule-based and does not reliably understand context, negation, or paraphrases.
+Only titles and RSS summaries are analysed; full articles are not fetched. The currently configured live feeds are English-language sources, including the English-language Istat feed endpoints. The reusable lexicon module contains English, French, Spanish, Italian, and German phrase sets, but those language variants have not been evaluated on a representative multilingual corpus. The method remains rule-based and does not reliably understand context, negation, or paraphrases.
 
 Central-bank communications are not a representative sample of all economic news and may reflect institutional messaging rather than the whole economy. The derived scores are exploratory features, not validated sentiment measures or early-warning signals. Feed items with no matched terms remain in the dataset and graph as provenance records; they are not discarded or interpreted as proof that no macroeconomic risk exists.
 
