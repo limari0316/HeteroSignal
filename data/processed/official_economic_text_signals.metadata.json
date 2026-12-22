@@ -25,5 +25,70 @@
   "document_count": 79,
   "signal_rows": 79,
   "output_file": "official_economic_text_signals.csv",
-  "note": "Derived rule-based signals from RSS/Atom titles and summaries. Raw feed text is not stored. Review source terms and copyright conditions before redistribution or research use."
+  "note": "Derived rule-based signals from RSS/Atom titles and summaries. Raw feed text is not stored. Review source terms and copyright conditions before redistribution or research use.",
+  "documents_with_signal": 2,
+  "document_signal_rate": 0.02531645569620253,
+  "category_document_counts": {
+    "inflation_pressure": 2,
+    "labour_weakness": 0,
+    "economic_slowdown": 0
+  },
+  "source_coverage": [
+    {
+      "source": "European Central Bank press releases",
+      "documents": 15,
+      "documents_with_signal": 0,
+      "signal_rate": 0
+    },
+    {
+      "source": "Federal Reserve press releases",
+      "documents": 20,
+      "documents_with_signal": 0,
+      "signal_rate": 0
+    },
+    {
+      "source": "Reserve Bank of Australia media releases",
+      "documents": 1,
+      "documents_with_signal": 0,
+      "signal_rate": 0
+    },
+    {
+      "source": "Bank of Canada press releases",
+      "documents": 10,
+      "documents_with_signal": 1,
+      "signal_rate": 0.1
+    },
+    {
+      "source": "European Central Bank statistical press releases",
+      "documents": 15,
+      "documents_with_signal": 0,
+      "signal_rate": 0
+    },
+    {
+      "source": "Federal Reserve monetary policy releases",
+      "documents": 15,
+      "documents_with_signal": 0,
+      "signal_rate": 0
+    },
+    {
+      "source": "Reserve Bank of Australia Statement on Monetary Policy",
+      "documents": 1,
+      "documents_with_signal": 0,
+      "signal_rate": 0
+    },
+    {
+      "source": "Reserve Bank of Australia Bulletin",
+      "documents": 2,
+      "documents_with_signal": 1,
+      "signal_rate": 0.5
+    }
+  ],
+  "language_coverage": [
+    {
+      "language": "en",
+      "documents": 79,
+      "documents_with_signal": 2,
+      "signal_rate": 0.02531645569620253
+    }
+  ]
 }
