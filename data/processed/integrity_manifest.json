@@ -1,7 +1,7 @@
 {
   "algorithm": "sha256",
-  "generated_at_utc": "2026-12-22T22:11:29.787323Z",
-  "file_count": 19,
+  "generated_at_utc": "2026-12-22T22:12:01.990625Z",
+  "file_count": 21,
   "files": [
     {
       "path": "data/processed/coverage_report.csv",
@@ -27,6 +27,16 @@
       "path": "data/processed/heterosignal_provenance_graph.metadata.json",
       "size_bytes": 672,
       "sha256": "70f817e13420f4152696ad413e56a7eede497b35cdb8aada2bfcd4f1f8d3584b"
+    },
+    {
+      "path": "data/processed/heterosignal_us_monthly_provenance.graphml",
+      "size_bytes": 161285,
+      "sha256": "8c07ddf5959dbf19f22d144c6f4f22993c185e0c85b8bd5e85808d922cf0c9a2"
+    },
+    {
+      "path": "data/processed/heterosignal_us_monthly_provenance_graph.metadata.json",
+      "size_bytes": 683,
+      "sha256": "40d831ff070e02eb5cd0da996547b88de01e7a19eeec273c8b44778e5caf2d4c"
     },
     {
       "path": "data/processed/international_indicators.csv",
@@ -86,7 +96,7 @@
     {
       "path": "data/processed/us_monthly_indicators.metadata.json",
       "size_bytes": 1564,
-      "sha256": "68a6974e98502517ec2bd1f578aaf09407456f700026701a2f40ce1bf721b8b5"
+      "sha256": "1ff1a24459fceb86bcad946de4c1648278bbceb93ea19acb6815681b317dd973"
     },
     {
       "path": "data/processed/us_monthly_integrated_features.csv",
@@ -96,7 +106,7 @@
     {
       "path": "data/processed/us_monthly_integrated_features.metadata.json",
       "size_bytes": 790,
-      "sha256": "8e3411f068261a390db05c9ca6fd6d93976625abfa3e22f13b9e034a629a66b3"
+      "sha256": "ed2b14694700aac3c8c9a1257100fd1855d8f6128b9533686b18d7764b2c3c2d"
     }
   ]
 }
