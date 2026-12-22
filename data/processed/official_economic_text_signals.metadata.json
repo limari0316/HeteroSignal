@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_official_economic_text_signals",
-  "retrieved_at_utc": "2026-12-22T22:32:40.222854+00:00",
+  "retrieved_at_utc": "2026-12-22T22:34:36.957591+00:00",
   "configured_sources": [
     "ecb_press",
     "federal_reserve_press",
@@ -35,83 +35,132 @@
   "signal_rows": 113,
   "documents_with_signal": 13,
   "document_signal_rate": 0.11504424778761062,
+  "documents_with_risk_signal": 8,
+  "document_risk_signal_rate": 0.07079646017699115,
+  "documents_with_resilience_signal": 6,
   "category_document_counts": {
     "inflation_pressure": 3,
     "labour_weakness": 9,
     "economic_slowdown": 3
+  },
+  "category_risk_document_counts": {
+    "inflation_pressure": 3,
+    "labour_weakness": 3,
+    "economic_slowdown": 3
+  },
+  "category_resilience_document_counts": {
+    "inflation_pressure": 0,
+    "labour_weakness": 6,
+    "economic_slowdown": 0
   },
   "source_coverage": [
     {
       "source": "Bank of Canada press releases",
       "documents": 10,
       "documents_with_signal": 0,
-      "signal_rate": 0.0
+      "documents_with_risk_signal": 0,
+      "documents_with_resilience_signal": 0,
+      "signal_rate": 0.0,
+      "risk_signal_rate": 0.0
     },
     {
       "source": "European Central Bank press releases",
       "documents": 14,
       "documents_with_signal": 0,
-      "signal_rate": 0.0
+      "documents_with_risk_signal": 0,
+      "documents_with_resilience_signal": 0,
+      "signal_rate": 0.0,
+      "risk_signal_rate": 0.0
     },
     {
       "source": "European Central Bank statistical press releases",
       "documents": 15,
       "documents_with_signal": 0,
-      "signal_rate": 0.0
+      "documents_with_risk_signal": 0,
+      "documents_with_resilience_signal": 0,
+      "signal_rate": 0.0,
+      "risk_signal_rate": 0.0
     },
     {
       "source": "Federal Reserve monetary policy releases",
       "documents": 10,
       "documents_with_signal": 0,
-      "signal_rate": 0.0
+      "documents_with_risk_signal": 0,
+      "documents_with_resilience_signal": 0,
+      "signal_rate": 0.0,
+      "risk_signal_rate": 0.0
     },
     {
       "source": "Federal Reserve press releases",
       "documents": 20,
       "documents_with_signal": 0,
-      "signal_rate": 0.0
+      "documents_with_risk_signal": 0,
+      "documents_with_resilience_signal": 0,
+      "signal_rate": 0.0,
+      "risk_signal_rate": 0.0
     },
     {
       "source": "Istat — Consumer prices",
       "documents": 10,
       "documents_with_signal": 0,
-      "signal_rate": 0.0
+      "documents_with_risk_signal": 0,
+      "documents_with_resilience_signal": 0,
+      "signal_rate": 0.0,
+      "risk_signal_rate": 0.0
     },
     {
       "source": "Istat — Employment and unemployment",
       "documents": 10,
       "documents_with_signal": 8,
-      "signal_rate": 0.8
+      "documents_with_risk_signal": 3,
+      "documents_with_resilience_signal": 5,
+      "signal_rate": 0.8,
+      "risk_signal_rate": 0.3
     },
     {
       "source": "Istat — Italy's Economic Outlook",
       "documents": 10,
       "documents_with_signal": 4,
-      "signal_rate": 0.4
+      "documents_with_risk_signal": 4,
+      "documents_with_resilience_signal": 1,
+      "signal_rate": 0.4,
+      "risk_signal_rate": 0.4
     },
     {
       "source": "Istat — Preliminary estimate of GDP",
       "documents": 10,
       "documents_with_signal": 0,
-      "signal_rate": 0.0
+      "documents_with_risk_signal": 0,
+      "documents_with_resilience_signal": 0,
+      "signal_rate": 0.0,
+      "risk_signal_rate": 0.0
     },
     {
       "source": "Reserve Bank of Australia Bulletin",
       "documents": 2,
       "documents_with_signal": 1,
-      "signal_rate": 0.5
+      "documents_with_risk_signal": 1,
+      "documents_with_resilience_signal": 0,
+      "signal_rate": 0.5,
+      "risk_signal_rate": 0.5
     },
     {
       "source": "Reserve Bank of Australia Statement on Monetary Policy",
       "documents": 1,
       "documents_with_signal": 0,
-      "signal_rate": 0.0
+      "documents_with_risk_signal": 0,
+      "documents_with_resilience_signal": 0,
+      "signal_rate": 0.0,
+      "risk_signal_rate": 0.0
     },
     {
       "source": "Reserve Bank of Australia media releases",
       "documents": 1,
       "documents_with_signal": 0,
-      "signal_rate": 0.0
+      "documents_with_risk_signal": 0,
+      "documents_with_resilience_signal": 0,
+      "signal_rate": 0.0,
+      "risk_signal_rate": 0.0
     }
   ],
   "language_coverage": [
@@ -119,9 +168,12 @@
       "language": "en",
       "documents": 113,
       "documents_with_signal": 13,
-      "signal_rate": 0.11504424778761062
+      "documents_with_risk_signal": 8,
+      "documents_with_resilience_signal": 6,
+      "signal_rate": 0.11504424778761062,
+      "risk_signal_rate": 0.07079646017699115
     }
   ],
   "output_file": "official_economic_text_signals.csv",
-  "note": "Derived rule-based signals from RSS/Atom titles and summaries. Raw feed text is not stored. Review source terms and copyright conditions before redistribution or research use."
+  "note": "Derived rule-based signals from RSS/Atom titles and available text fields. Raw feed text is not stored. Review source terms and copyright conditions before redistribution or research use."
 }
