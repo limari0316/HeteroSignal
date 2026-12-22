@@ -67,22 +67,6 @@
       "language": "en"
     },
     {
-      "source_id": "bls_employment_situation",
-      "source_name": "U.S. Bureau of Labor Statistics — Employment Situation",
-      "feed_url": "https://www.bls.gov/feed/empsit.rss",
-      "country": "USA",
-      "geography_level": "country",
-      "language": "en"
-    },
-    {
-      "source_id": "bls_consumer_price_index",
-      "source_name": "U.S. Bureau of Labor Statistics — Consumer Price Index",
-      "feed_url": "https://www.bls.gov/feed/cpi.rss",
-      "country": "USA",
-      "geography_level": "country",
-      "language": "en"
-    },
-    {
       "source_id": "istat_employment_unemployment",
       "source_name": "Istat — Employment and unemployment",
       "feed_url": "https://www.istat.it/en/tag/employment-and-unemployment/?feed=rss2",
@@ -120,7 +104,8 @@
     "EMU denotes the euro area and is a region, not a sovereign country.",
     "Only RSS/Atom titles and summaries are processed. Raw feed text is not written to the processed output.",
     "Feed items are rolling recent-publication windows, not complete historical archives.",
-    "Sources include broad central-bank communications and topic-specific official statistical releases for labour markets, prices, GDP, and economic outlook.",
-    "Some releases may appear in more than one topic feed; exact source URLs are deduplicated during retrieval."
+    "Sources include central-bank communications and topic-specific official statistical releases from Istat for labour markets, prices, GDP, and economic outlook.",
+    "Some Istat releases may appear in more than one topic feed; exact duplicate source URLs are deduplicated during retrieval.",
+    "U.S. BLS topic feeds returned HTTP 403 from the GitHub Actions runner in the latest retrieval attempt and are excluded from the automated RSS configuration; the separate BLS monthly numeric-data pipeline remains active."
   ]
 }
