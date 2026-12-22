@@ -23,7 +23,7 @@ The feeds are rolling publication windows, not complete historical archives. Che
 
 The RSS connector supports RSS 2.0 and Atom feeds. Each source configuration explicitly supplies its geographic scope, source name, language, and feed URL. The connector does not infer geography from article wording.
 
-The signal extractor applies the transparent rule-based economic lexicon to each feed item's title and summary. The processed output retains document identifiers, publisher, source URL, title, publication timestamp, language, geographic scope, matched phrases, and signal scores. It does not write raw feed text to the processed CSV.
+The signal extractor combines the title with all distinct available RSS/Atom description, summary, and content fields before applying the transparent rule-based economic lexicon. Some feeds expose more text than a short description; the connector now uses those additional fields rather than stopping at the first one. The processed output retains document identifiers, publisher, source URL, title, publication timestamp, language, geographic scope, matched phrases, and signal scores. It does not write raw feed text to the processed CSV.
 
 Run manually:
 
