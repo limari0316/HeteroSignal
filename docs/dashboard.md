@@ -5,7 +5,7 @@ The Streamlit application provides five analytical sections:
 - **Overview** — international coverage, latest country values and data-pipeline summary.
 - **Economic Data** — country and indicator time series, cross-country comparisons and coverage diagnostics.
 - **Forecasting & ML** — a five-method GDP-growth benchmark, yearly and country error diagnostics, four expanding-window validation folds, and Random Forest permutation importance.
-- **NLP & Signals** — rule-based signal counts, publication timeline, and matched/unmatched document coverage by official publisher and language. The lexicons support five languages, although the current 79-document snapshot is English-only.
+- **NLP & Signals** — rule-based signal counts, publication timeline, and matched/unmatched document coverage by official publisher and language. The lexicons support five languages, although the current 113-document snapshot is English-only.
 - **Knowledge Graph** — provenance graph composition and a direct GraphML link for Gephi Lite.
 
 ## Run locally
@@ -41,7 +41,7 @@ Permutation importance is calculated for Random Forest on the holdout. It is des
 
 ## Graph interpretation
 
-The international GraphML provenance graph contains 3,231 nodes and 9,505 edges, including 79 document nodes and 3,115 numeric observations. A separate U.S. monthly BLS graph contains 199 nodes and 469 edges. The dashboard displays both graphs independently; the BLS workflow cannot overwrite the international graph. It records explicit data-lineage relationships among sources, documents, geographies, indicators and observations. It is not a semantic or causal model. Raw article text is not stored in the graph.
+The international GraphML provenance graph contains 3,271 nodes and 9,585 edges, including 113 document nodes and 3,115 numeric observations. A separate U.S. monthly BLS graph contains 199 nodes and 469 edges. The dashboard displays both graphs independently; the BLS workflow cannot overwrite the international graph. It records explicit data-lineage relationships among sources, documents, geographies, indicators and observations. It is not a semantic or causal model. Raw article text is not stored in the graph.
 
 ## Synthetic demonstration
 
