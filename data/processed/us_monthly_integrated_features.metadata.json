@@ -1,11 +1,11 @@
 {
   "dataset_name": "heterosignal_us_monthly_multisource_integration",
-  "retrieved_at_utc": "2026-12-21T08:00:35.772370+00:00",
+  "retrieved_at_utc": "2026-12-22T22:11:05.301255+00:00",
   "numeric_source_file": "us_monthly_indicators.csv",
   "text_source_file": "official_economic_text_signals.csv",
   "numeric_observation_rows": 103,
-  "text_document_rows": 46,
-  "integrated_rows": 43,
+  "text_document_rows": 79,
+  "integrated_rows": 47,
   "geographies": [
     "AUS",
     "CAN",
@@ -15,10 +15,10 @@
   "first_period": "2024-01",
   "last_period": "2026-12",
   "source_coverage_counts": {
-    "left_only": 34,
-    "right_only": 8,
-    "both": 1
+    "left_only": 30,
+    "right_only": 12,
+    "both": 5
   },
-  "both_source_rows": 1,
+  "both_source_rows": 5,
   "note": "Monthly BLS observations are available for USA. RSS documents include USA and additional publisher geographies. Full outer join preserves unmatched periods and geographies; no missing values are imputed."
 }
