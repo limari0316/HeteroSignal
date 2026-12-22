@@ -10,8 +10,7 @@ The project exports a GraphML provenance graph that links:
 
 The graph is a **provenance and relationship graph**, not a semantic knowledge
 graph of people, organisations, events, or causal claims. It does not infer
-relationships from article content. Signal edges are created only when the
-corresponding rule-based score is non-zero.
+relationships from article content. Signal edges are created when at least one risk-direction or resilience-direction phrase is matched. Each edge stores the net score plus separate risk and resilience match counts, so mixed evidence is retained even when the net score is zero.
 
 ## Export
 
