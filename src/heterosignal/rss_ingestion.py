@@ -76,6 +76,21 @@ def _child_texts(element: ET.Element, names: set[str]) -> list[str]:
     return values
 
 
+def _join_text_fields(parts: list[str]) -> str:
+    """Join title/summary fields without duplicate punctuation or word collisions."""
+    combined = ""
+    for part in parts:
+        value = part.strip()
+        if not value:
+            continue
+        if not combined:
+            combined = value
+        else:
+            separator = " " if combined.endswith((".", "!", "?", ";", ":")) else ". "
+            combined += separator + value
+    return combined
+
+
 def _entry_link(element: ET.Element) -> str:
     for child in element.iter():
         if _local_name(child.tag) == "link":
@@ -164,7 +179,7 @@ def fetch_rss_documents(
             seen.add(document_id)
 
             summaries = _child_texts(entry, {"description", "summary", "encoded", "content"})
-            text = _plain_text(" ".join([title, *summaries]))
+            text = _plain_text(_join_text_fields([title, *summaries]))
             if not text:
                 continue
 
