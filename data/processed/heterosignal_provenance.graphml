@@ -25784,11 +25784,6 @@
       <data key="d14">https://www.rba.gov.au/publications/bulletin/2026/nov/uncertainty-about-the-stars.html</data>
       <data key="d15">en</data>
     </node>
-    <node id="signal:labour_weakness">
-      <data key="d2">signal_category</data>
-      <data key="d5">labour_weakness</data>
-      <data key="d16">labour_weakness</data>
-    </node>
     <edge source="geography:AUS" target="observation:AUS:BX.KLT.DINV.WD.GD.ZS:2000-01-01">
       <data key="d17">has_observation</data>
     </edge>
@@ -54183,7 +54178,7 @@
     </edge>
     <edge source="document:7c1ed3ddf18a567413129dab9d0301a919c29ac98cedab2caa5dafc31d502930" target="signal:inflation_pressure">
       <data key="d17">has_signal</data>
-      <data key="d18">2.0</data>
+      <data key="d18">1.0</data>
     </edge>
     <edge source="document:33a0e488adef7301ae6670f46ad2aab12c23b6391b8855c20d9764165280ce7f" target="source:Bank of Canada press releases">
       <data key="d17">published_by</data>
@@ -54296,10 +54291,6 @@
     <edge source="document:fad0fa4163f946fa6234ced94a763bccdb5e28afc1dd81b296cb8ba7ff363155" target="source:Reserve Bank of Australia Statement on Monetary Policy">
       <data key="d17">published_by</data>
     </edge>
-    <edge source="document:fad0fa4163f946fa6234ced94a763bccdb5e28afc1dd81b296cb8ba7ff363155" target="signal:inflation_pressure">
-      <data key="d17">has_signal</data>
-      <data key="d18">1.0</data>
-    </edge>
     <edge source="document:a0b229d67b8622959d05394ee470094df79f66ca33546b0ab77daeca0b83dce8" target="source:Reserve Bank of Australia Bulletin">
       <data key="d17">published_by</data>
     </edge>
@@ -54307,10 +54298,6 @@
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:03fb37c5099ea3dd171b389e07ad744def4e4bfd81ce41c412034286468d9ac2" target="signal:inflation_pressure">
-      <data key="d17">has_signal</data>
-      <data key="d18">2.0</data>
-    </edge>
-    <edge source="document:03fb37c5099ea3dd171b389e07ad744def4e4bfd81ce41c412034286468d9ac2" target="signal:labour_weakness">
       <data key="d17">has_signal</data>
       <data key="d18">1.0</data>
     </edge>
