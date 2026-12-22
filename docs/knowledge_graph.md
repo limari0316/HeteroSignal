@@ -50,6 +50,10 @@ concept alignment, or causal/semantic edges. Those require separately
 evaluated extraction methods and should not be inferred from keyword matches.
 
 
+## Latest international export
+
+The latest committed graph contains 3,271 nodes and 9,585 edges: 113 document nodes, 3,115 numeric observation nodes, 21 geography nodes (20 countries plus the euro-area region), six indicator nodes, three signal-category nodes, and 13 source nodes. It contains 14 `has_signal` edges because a document can be linked to more than one signal category. The separate monthly U.S. graph remains independent.
+
 ## Separate monthly U.S. graph
 
 The U.S. BLS monthly integration exports a second graph so it cannot overwrite the international WDI graph. Its outputs are:
