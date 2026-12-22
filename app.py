@@ -287,8 +287,22 @@ elif page == "NLP & Signals":
             docs["signal_total"] = pd.to_numeric(docs["signal_count"], errors="coerce").fillna(0)
         else:
             docs["signal_total"] = scores.abs().sum(axis=1)
-        risk_mask = scores.gt(0).any(axis=1)
-        resilience_mask = scores.lt(0).any(axis=1)
+        risk_counts_by_signal = pd.DataFrame({
+            column: pd.to_numeric(
+                docs.get(f"{column}_risk_matches", scores[column].clip(lower=0)),
+                errors="coerce",
+            ).fillna(0)
+            for column in signal_cols
+        }, index=docs.index)
+        resilience_counts_by_signal = pd.DataFrame({
+            column: pd.to_numeric(
+                docs.get(f"{column}_resilience_matches", scores[column].clip(upper=0).abs()),
+                errors="coerce",
+            ).fillna(0)
+            for column in signal_cols
+        }, index=docs.index)
+        risk_mask = risk_counts_by_signal.gt(0).any(axis=1)
+        resilience_mask = resilience_counts_by_signal.gt(0).any(axis=1)
         n1, n2, n3, n4, n5 = st.columns(5)
         n1.metric("Documents", len(docs))
         n2.metric("With matched phrases", int(docs.signal_total.gt(0).sum()))
@@ -341,8 +355,8 @@ elif page == "NLP & Signals":
             )
         signal_summary = pd.DataFrame({
             "signal": [SIGNALS[col] for col in signal_cols],
-            "Risk-direction documents": [int(scores[col].gt(0).sum()) for col in signal_cols],
-            "Resilience-direction documents": [int(scores[col].lt(0).sum()) for col in signal_cols],
+            "Risk-direction documents": [int(risk_counts_by_signal[col].gt(0).sum()) for col in signal_cols],
+            "Resilience-direction documents": [int(resilience_counts_by_signal[col].gt(0).sum()) for col in signal_cols],
         })
         fig = px.bar(
             signal_summary, x="signal",
@@ -351,13 +365,18 @@ elif page == "NLP & Signals":
         )
         fig.update_layout(height=350, xaxis_title="", yaxis_title="Documents")
         st.plotly_chart(fig, use_container_width=True)
-        dated_scores = docs.dropna(subset=["published_at"]).set_index("published_at")[signal_cols]
-        if not dated_scores.empty:
-            risk_timeline = dated_scores.gt(0).resample("W").sum().reset_index().melt(
+        dated_risk = risk_counts_by_signal.loc[docs["published_at"].notna()].set_index(
+            docs.loc[docs["published_at"].notna(), "published_at"]
+        )
+        dated_resilience = resilience_counts_by_signal.loc[docs["published_at"].notna()].set_index(
+            docs.loc[docs["published_at"].notna(), "published_at"]
+        )
+        if not dated_risk.empty:
+            risk_timeline = dated_risk.gt(0).resample("W").sum().reset_index().melt(
                 id_vars="published_at", var_name="signal", value_name="documents"
             )
             risk_timeline["direction"] = "Risk"
-            resilience_timeline = dated_scores.lt(0).resample("W").sum().reset_index().melt(
+            resilience_timeline = dated_resilience.gt(0).resample("W").sum().reset_index().melt(
                 id_vars="published_at", var_name="signal", value_name="documents"
             )
             resilience_timeline["direction"] = "Resilience"
@@ -375,9 +394,17 @@ elif page == "NLP & Signals":
             format_func=lambda x: "All documents" if x == "All documents" else SIGNALS[x],
         )
         filtered = docs if chosen_signal == "All documents" else docs[
-            docs[chosen_signal].fillna(0) > 0
+            risk_counts_by_signal[chosen_signal].gt(0)
         ]
-        columns = [c for c in ["published_at", "country", "source", "title", "language", *signal_cols, "source_url"] if c in filtered]
+        evidence_columns = [
+            f"{column}_{direction}_matches"
+            for column in signal_cols
+            for direction in ("risk", "resilience")
+        ]
+        columns = [c for c in [
+            "published_at", "country", "source", "title", "language",
+            *signal_cols, *evidence_columns, "source_url"
+        ] if c in filtered]
         st.dataframe(filtered[columns].sort_values("published_at", ascending=False), use_container_width=True, hide_index=True)
         if "source" in docs.columns:
             source_plot = docs.assign(
