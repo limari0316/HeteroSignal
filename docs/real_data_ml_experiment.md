@@ -35,3 +35,12 @@ On this chronological holdout, the Random Forest has lower MAE and RMSE than bot
 ## Interpretation limits
 
 This is an exploratory benchmark, not a validated early-warning system. World Bank values are current-vintage historical observations; the experiment does not reconstruct the data vintages or publication delays that would have been available to a forecaster at each historical date. Year-level diagnostics show whether errors are concentrated in particular periods; country-level diagnostics reveal cross-country variation. One chronological holdout is not enough to establish robust predictive performance. The model should be compared across multiple rolling-origin folds and tested for sensitivity to indicator definitions, country composition, structural breaks, and forecast horizons before any substantive claim is made.
+
+
+## Expanded model comparison and temporal validation
+
+The GDP-growth experiment compares Random Forest, Extra Trees, and Gradient Boosting against the naive last-year and three-year moving-average baselines on the same chronological holdout. It also runs expanding-window validation using successive three-year test blocks beginning in 2014, 2017, 2020, and 2023 where the available panel permits. Each fold trains only on earlier years. Fold-level metrics are stored in `ml_gdp_growth_temporal_validation.csv`.
+
+Random Forest permutation importance is calculated on the chronological holdout and stored in `ml_gdp_growth_feature_importance.csv`. It is used for interpretation only, not feature selection or tuning. Correlated macroeconomic indicators can share or dilute importance. Country indicators are included, and importance does not imply causality.
+
+The scheduled workflow supplies all output paths. These experiments still use revised historical WDI values and do not simulate publication-vintage availability.
