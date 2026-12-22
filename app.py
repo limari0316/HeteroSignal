@@ -366,9 +366,11 @@ elif page == "Knowledge Graph":
             fig = px.bar(edge_types, x="Count", y="Relationship", orientation="h", title="Relationship types")
             fig.update_layout(height=360, xaxis_title="Edges", yaxis_title="")
             st.plotly_chart(fig, use_container_width=True)
-        st.markdown("#### GraphML file")
-        st.link_button("Open GraphML in Gephi Lite", "https://lite.gephi.org/?file=https%3A%2F%2Fraw.githubusercontent.com%2Flimari0316%2FHeteroSignal%2Fmain%2Fdata%2Fprocessed%2Fheterosignal_provenance.graphml")
-        st.caption("This graph records explicit data provenance relationships among sources, documents, geographies, indicators and observations. It is not a causal or semantic graph.")
+        st.markdown("#### International WDI GraphML file")
+        st.link_button("Open international GraphML in Gephi Lite", "https://lite.gephi.org/?file=https%3A%2F%2Fraw.githubusercontent.com%2Flimari0316%2FHeteroSignal%2Fmain%2Fdata%2Fprocessed%2Fheterosignal_provenance.graphml")
+        st.caption("This graph connects the international World Bank panel with official text documents. It records provenance, not causal or semantic relationships.")
+    else:
+        st.warning("International graph metadata is unavailable.")
 
     st.markdown("### U.S. monthly BLS + official text graph")
     if monthly_graph:
@@ -380,8 +382,6 @@ elif page == "Knowledge Graph":
         st.caption("This is a separate, smaller graph for the U.S. monthly integration experiment; it does not replace the international WDI graph above.")
     else:
         st.info("The separate U.S. monthly provenance graph will appear after the next BLS workflow run.")
-    else:
-        st.warning("Graph metadata is unavailable.")
 
 st.divider()
 st.caption("HeteroSignal · Research prototype · Data sources and methodological limitations are documented in the GitHub repository.")
