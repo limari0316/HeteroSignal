@@ -85,3 +85,8 @@ labels rather than silently dropping them.
 The protocol, template, evaluation function, CLI, and synthetic unit tests are
 implemented. The repository does not yet contain human-labelled records, so
 real-world NLP performance remains unevaluated.
+
+The rule-based lexicons are intentionally directional and conservative. Generic mentions such as “inflation”, “unemployment”, or “economic growth” are not sufficient by themselves to trigger a risk flag. A match should identify an explicit pressure, deterioration, easing, or recovery phrase. This reduces obvious topic-mention false positives but may lower recall; the resulting coverage rate must be reported rather than optimized in isolation.
+
+The RSS retrieval metadata now records document-level signal coverage, category counts, and coverage by publisher and language. These diagnostics describe rule activation, not precision or recall. Human-labelled evaluation remains necessary before making performance claims.
+
