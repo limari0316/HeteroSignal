@@ -70,6 +70,7 @@ forecast_metrics = read_csv("forecast_baseline_metrics.csv")
 bls = read_csv("us_monthly_indicators.csv")
 monthly = read_csv("us_monthly_integrated_features.csv")
 graph = read_json("heterosignal_provenance_graph.metadata.json")
+monthly_graph = read_json("heterosignal_us_monthly_provenance_graph.metadata.json")
 text_metadata = read_json("official_economic_text_signals.metadata.json")
 
 if observations.empty:
@@ -368,6 +369,17 @@ elif page == "Knowledge Graph":
         st.markdown("#### GraphML file")
         st.link_button("Open GraphML in Gephi Lite", "https://lite.gephi.org/?file=https%3A%2F%2Fraw.githubusercontent.com%2Flimari0316%2FHeteroSignal%2Fmain%2Fdata%2Fprocessed%2Fheterosignal_provenance.graphml")
         st.caption("This graph records explicit data provenance relationships among sources, documents, geographies, indicators and observations. It is not a causal or semantic graph.")
+
+    st.markdown("### U.S. monthly BLS + official text graph")
+    if monthly_graph:
+        a, b, c = st.columns(3)
+        a.metric("Nodes", monthly_graph.get("node_count", "—"))
+        b.metric("Edges", monthly_graph.get("edge_count", "—"))
+        c.metric("Numeric source", "U.S. BLS monthly")
+        st.link_button("Open monthly GraphML in Gephi Lite", "https://lite.gephi.org/?file=https%3A%2F%2Fraw.githubusercontent.com%2Flimari0316%2FHeteroSignal%2Fmain%2Fdata%2Fprocessed%2Fheterosignal_us_monthly_provenance.graphml")
+        st.caption("This is a separate, smaller graph for the U.S. monthly integration experiment; it does not replace the international WDI graph above.")
+    else:
+        st.info("The separate U.S. monthly provenance graph will appear after the next BLS workflow run.")
     else:
         st.warning("Graph metadata is unavailable.")
 
