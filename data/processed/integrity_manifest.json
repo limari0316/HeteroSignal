@@ -1,6 +1,6 @@
 {
   "algorithm": "sha256",
-  "generated_at_utc": "2026-12-22T21:10:47.916168Z",
+  "generated_at_utc": "2026-12-22T21:14:04.208520Z",
   "file_count": 19,
   "files": [
     {
@@ -26,7 +26,7 @@
     {
       "path": "data/processed/heterosignal_provenance_graph.metadata.json",
       "size_bytes": 682,
-      "sha256": "378a50187a7bdc6a452e8697baf40d2859edfb9a281dbf9af7a41f8096417c87"
+      "sha256": "676d7b1dd2402eaa876ba2c4dd96292f0062407a913e268afea0764543118ffd"
     },
     {
       "path": "data/processed/international_indicators.csv",
@@ -36,7 +36,7 @@
     {
       "path": "data/processed/international_indicators.metadata.json",
       "size_bytes": 1906,
-      "sha256": "5eda15d6464807d0a64d009254a870b31817cecbb62f2821658f96270a51ae6b"
+      "sha256": "ef6d2b2b716bc423a771574cbd3aad43a7b13a61edb9db896cc2bd473c51f816"
     },
     {
       "path": "data/processed/ml_gdp_growth_diagnostics.csv",
@@ -51,7 +51,7 @@
     {
       "path": "data/processed/ml_gdp_growth_metadata.json",
       "size_bytes": 1353,
-      "sha256": "325ddd038773ba5d92b3812fb9d96e40ad92d4770ab5e14760401ac13fe08bcc"
+      "sha256": "237d67f247c8122ca1a3474637cbeaebe7090b5c20157913c2f9c0fe7fba30fb"
     },
     {
       "path": "data/processed/ml_gdp_growth_metrics.csv",
@@ -76,7 +76,7 @@
     {
       "path": "data/processed/official_economic_text_signals.metadata.json",
       "size_bytes": 924,
-      "sha256": "a0709d1a217086d4d91c5259ca4529e641975d2507be58d4d83876d6e158d964"
+      "sha256": "e08f45f8ea0cb0dd68c2c73cf644da1fade706db84a9238cd68b514f05bc70ac"
     },
     {
       "path": "data/processed/us_monthly_indicators.csv",
