@@ -3426,8 +3426,8 @@
     <edge source="document:c6f8fcf8080f5287d62b7e1cab4b64d60bb715b66c57b7111704fba665d93310" target="signal:labour_weakness">
       <data key="d17">has_signal</data>
       <data key="d18">-1.0</data>
-      <data key="d19">0.0</data>
-      <data key="d20">1.0</data>
+      <data key="d19">1.0</data>
+      <data key="d20">2.0</data>
     </edge>
     <edge source="document:9afccbb28c1143721da32dab174b565586e621490f76c106dddc1a607678381d" target="source:Istat — Employment and unemployment">
       <data key="d17">published_by</data>
