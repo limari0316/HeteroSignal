@@ -115,3 +115,18 @@ def test_generic_monetary_policy_contraction_is_not_economic_slowdown() -> None:
 
     assert result.loc["neutral-policy", "economic_slowdown"] == 0
     assert result.loc["economic", "economic_slowdown"] == 1
+
+
+def test_text_signals_preserve_both_directions_when_net_score_cancels() -> None:
+    documents = pd.DataFrame({
+        "document_id": ["mixed"],
+        "text": ["Employment fell, but the unemployment rate declined."],
+    })
+
+    result = extract_text_signals(documents).iloc[0]
+
+    assert result["labour_weakness"] == 0
+    assert result["labour_weakness_risk_matches"] == 1
+    assert result["labour_weakness_resilience_matches"] == 1
+    assert result["positive_terms_by_category"]["labour_weakness"] == ["employment fell"]
+    assert result["negative_terms_by_category"]["labour_weakness"] == ["unemployment rate declined"]
