@@ -302,6 +302,27 @@ elif page == "NLP & Signals":
         filtered = docs if chosen_signal == "All documents" else docs[docs[chosen_signal].fillna(0) > 0]
         columns = [c for c in ["published_at", "country", "source", "title", "language", *signal_cols, "source_url"] if c in filtered]
         st.dataframe(filtered[columns].sort_values("published_at", ascending=False), use_container_width=True, hide_index=True)
+        if "source" in docs.columns:
+            source_coverage = docs.assign(
+                has_signal=docs[signal_cols].fillna(0).abs().sum(axis=1).gt(0)
+            ).groupby("source", as_index=False).agg(
+                documents=("document_id", "count"),
+                matched_documents=("has_signal", "sum"),
+            )
+            source_coverage["unmatched_documents"] = (
+                source_coverage["documents"] - source_coverage["matched_documents"]
+            )
+            source_coverage = source_coverage.melt(
+                id_vars=["source", "documents"],
+                value_vars=["matched_documents", "unmatched_documents"],
+                var_name="match_status", value_name="count",
+            )
+            fig = px.bar(
+                source_coverage, x="source", y="count", color="match_status",
+                barmode="stack", title="Text-signal coverage by official publisher",
+            )
+            fig.update_layout(height=390, xaxis_title="", yaxis_title="Documents")
+            st.plotly_chart(fig, use_container_width=True)
         st.caption(f"Current snapshot: {nonzero_docs} of {doc_count} documents contain at least one non-zero rule-based signal. Low matches may reflect limited lexicon coverage.")
 
 elif page == "Knowledge Graph":
