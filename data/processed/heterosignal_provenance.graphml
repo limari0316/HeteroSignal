@@ -25152,14 +25152,6 @@
       <data key="d14">https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261218~93a5f27344.en.html</data>
       <data key="d15">en</data>
     </node>
-    <node id="document:198eec4369dead97cb536a0d2b8ea67c84ef3d75579b3b15b630f04f35c0f61b">
-      <data key="d2">document</data>
-      <data key="d5">nan</data>
-      <data key="d12">198eec4369dead97cb536a0d2b8ea67c84ef3d75579b3b15b630f04f35c0f61b</data>
-      <data key="d13">2026-12-17T14:00:00+00:00</data>
-      <data key="d14">https://www.ecb.europa.eu//press/press_conference/monetary-policy-statement/2026/html/ecb.is261217~6ec8abb070.en.html</data>
-      <data key="d15">en</data>
-    </node>
     <node id="document:09953e8cab1102381b5263f29b0f48b0d45fbf93390ef9c763fdfc56e60897fb">
       <data key="d2">document</data>
       <data key="d5">Monetary policy decisions</data>
@@ -25757,6 +25749,11 @@
       <data key="d14">https://www.istat.it/en/press-release/employment-and-unemployment-provisional-data-october-2026/</data>
       <data key="d15">en</data>
     </node>
+    <node id="signal:labour_weakness">
+      <data key="d2">signal_category</data>
+      <data key="d5">labour_weakness</data>
+      <data key="d16">labour_weakness</data>
+    </node>
     <node id="document:1a1b823e830fda32878aed37593515a11362892a05832ec45aad509d6a235331">
       <data key="d2">document</data>
       <data key="d5">Employment and unemployment (provisional data) – September 2026</data>
@@ -25926,6 +25923,11 @@
       <data key="d13">2026-11-11T10:00:15+00:00</data>
       <data key="d14">https://www.istat.it/en/press-release/note-on-the-performance-and-outlook-of-the-italian-economy-years-2026-2027-2/</data>
       <data key="d15">en</data>
+    </node>
+    <node id="signal:economic_slowdown">
+      <data key="d2">signal_category</data>
+      <data key="d5">economic_slowdown</data>
+      <data key="d16">economic_slowdown</data>
     </node>
     <node id="document:33c09b32e0590835cf4f8cfd0bccdc35eae99124368e9a2172f1ff077c04fb8f">
       <data key="d2">document</data>
@@ -54386,9 +54388,6 @@
     <edge source="geography:EMU" target="document:cbbd4b443acd2888393763168d2a97139efba997a24993a944c8e0c53cfbe16e">
       <data key="d17">has_document</data>
     </edge>
-    <edge source="geography:EMU" target="document:198eec4369dead97cb536a0d2b8ea67c84ef3d75579b3b15b630f04f35c0f61b">
-      <data key="d17">has_document</data>
-    </edge>
     <edge source="geography:EMU" target="document:09953e8cab1102381b5263f29b0f48b0d45fbf93390ef9c763fdfc56e60897fb">
       <data key="d17">has_document</data>
     </edge>
@@ -54474,9 +54473,6 @@
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:cbbd4b443acd2888393763168d2a97139efba997a24993a944c8e0c53cfbe16e" target="source:European Central Bank press releases">
-      <data key="d17">published_by</data>
-    </edge>
-    <edge source="document:198eec4369dead97cb536a0d2b8ea67c84ef3d75579b3b15b630f04f35c0f61b" target="source:European Central Bank press releases">
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:09953e8cab1102381b5263f29b0f48b0d45fbf93390ef9c763fdfc56e60897fb" target="source:European Central Bank press releases">
@@ -54690,8 +54686,16 @@
     <edge source="document:313c5db37504c626e35bfd0e119849f46dd9e950f23b48a5751fd3009e2f2a63" target="source:Istat — Employment and unemployment">
       <data key="d17">published_by</data>
     </edge>
+    <edge source="document:313c5db37504c626e35bfd0e119849f46dd9e950f23b48a5751fd3009e2f2a63" target="signal:labour_weakness">
+      <data key="d17">has_signal</data>
+      <data key="d18">2.0</data>
+    </edge>
     <edge source="document:1a1b823e830fda32878aed37593515a11362892a05832ec45aad509d6a235331" target="source:Istat — Employment and unemployment">
       <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:1a1b823e830fda32878aed37593515a11362892a05832ec45aad509d6a235331" target="signal:labour_weakness">
+      <data key="d17">has_signal</data>
+      <data key="d18">1.0</data>
     </edge>
     <edge source="document:5d810383edea95986b5f35aa1eb0f8204f5af6063b39d6e12167ab222909d565" target="source:Istat — Employment and unemployment">
       <data key="d17">published_by</data>
@@ -54699,23 +54703,47 @@
     <edge source="document:57249f263032168217121268ce57d7bbd5e9dc05df99e8b96d1d1160c6cb055b" target="source:Istat — Employment and unemployment">
       <data key="d17">published_by</data>
     </edge>
+    <edge source="document:57249f263032168217121268ce57d7bbd5e9dc05df99e8b96d1d1160c6cb055b" target="signal:labour_weakness">
+      <data key="d17">has_signal</data>
+      <data key="d18">-1.0</data>
+    </edge>
     <edge source="document:64b3c188549a0ee5a0582b8a572965dcccfcc73f07b05fc56114190c0250d252" target="source:Istat — Employment and unemployment">
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:098e4b169ddb1e307f921ad4afd59e96c38f9152f59307c371ab7d393ef773b8" target="source:Istat — Employment and unemployment">
       <data key="d17">published_by</data>
     </edge>
+    <edge source="document:098e4b169ddb1e307f921ad4afd59e96c38f9152f59307c371ab7d393ef773b8" target="signal:labour_weakness">
+      <data key="d17">has_signal</data>
+      <data key="d18">-1.0</data>
+    </edge>
     <edge source="document:20a76f10fcc9d7378cbec75dcc62726a6f85f72f7bccb531306ba55dea46019b" target="source:Istat — Employment and unemployment">
       <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:20a76f10fcc9d7378cbec75dcc62726a6f85f72f7bccb531306ba55dea46019b" target="signal:labour_weakness">
+      <data key="d17">has_signal</data>
+      <data key="d18">-1.0</data>
     </edge>
     <edge source="document:c6f8fcf8080f5287d62b7e1cab4b64d60bb715b66c57b7111704fba665d93310" target="source:Istat — Employment and unemployment">
       <data key="d17">published_by</data>
     </edge>
+    <edge source="document:c6f8fcf8080f5287d62b7e1cab4b64d60bb715b66c57b7111704fba665d93310" target="signal:labour_weakness">
+      <data key="d17">has_signal</data>
+      <data key="d18">-1.0</data>
+    </edge>
     <edge source="document:9afccbb28c1143721da32dab174b565586e621490f76c106dddc1a607678381d" target="source:Istat — Employment and unemployment">
       <data key="d17">published_by</data>
     </edge>
+    <edge source="document:9afccbb28c1143721da32dab174b565586e621490f76c106dddc1a607678381d" target="signal:labour_weakness">
+      <data key="d17">has_signal</data>
+      <data key="d18">2.0</data>
+    </edge>
     <edge source="document:3f7da685eb31cb3ac4f19a1ff16b71ec8d9a01ef6abc3fbc01cc9df80c529886" target="source:Istat — Employment and unemployment">
       <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:3f7da685eb31cb3ac4f19a1ff16b71ec8d9a01ef6abc3fbc01cc9df80c529886" target="signal:labour_weakness">
+      <data key="d17">has_signal</data>
+      <data key="d18">-1.0</data>
     </edge>
     <edge source="document:ef42809aaf21adc831bdd8d8e4c7feb49a5d8f115ccc32ac032b27b4afa44d44" target="source:Istat — Preliminary estimate of GDP">
       <data key="d17">published_by</data>
@@ -54750,14 +54778,38 @@
     <edge source="document:31ed5b9c791dea8b1bf417926a28dbfaaa712ef6cf0e848f2163ae3be173ced6" target="source:Istat — Italy's Economic Outlook">
       <data key="d17">published_by</data>
     </edge>
+    <edge source="document:31ed5b9c791dea8b1bf417926a28dbfaaa712ef6cf0e848f2163ae3be173ced6" target="signal:inflation_pressure">
+      <data key="d17">has_signal</data>
+      <data key="d18">3.0</data>
+    </edge>
+    <edge source="document:31ed5b9c791dea8b1bf417926a28dbfaaa712ef6cf0e848f2163ae3be173ced6" target="signal:economic_slowdown">
+      <data key="d17">has_signal</data>
+      <data key="d18">2.0</data>
+    </edge>
     <edge source="document:33c09b32e0590835cf4f8cfd0bccdc35eae99124368e9a2172f1ff077c04fb8f" target="source:Istat — Italy's Economic Outlook">
       <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:33c09b32e0590835cf4f8cfd0bccdc35eae99124368e9a2172f1ff077c04fb8f" target="signal:inflation_pressure">
+      <data key="d17">has_signal</data>
+      <data key="d18">2.0</data>
     </edge>
     <edge source="document:94adcf6cdb55720d660e922fb1c78d6ac5bfef3dccc8eaa941c042fe644fd347" target="source:Istat — Italy's Economic Outlook">
       <data key="d17">published_by</data>
     </edge>
+    <edge source="document:94adcf6cdb55720d660e922fb1c78d6ac5bfef3dccc8eaa941c042fe644fd347" target="signal:labour_weakness">
+      <data key="d17">has_signal</data>
+      <data key="d18">-1.0</data>
+    </edge>
+    <edge source="document:94adcf6cdb55720d660e922fb1c78d6ac5bfef3dccc8eaa941c042fe644fd347" target="signal:economic_slowdown">
+      <data key="d17">has_signal</data>
+      <data key="d18">1.0</data>
+    </edge>
     <edge source="document:667c518989919154d853b6452d99d1411cd4088f5fe94cb6c4ace6b6ec083f75" target="source:Istat — Italy's Economic Outlook">
       <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:667c518989919154d853b6452d99d1411cd4088f5fe94cb6c4ace6b6ec083f75" target="signal:economic_slowdown">
+      <data key="d17">has_signal</data>
+      <data key="d18">1.0</data>
     </edge>
     <edge source="document:690637356111233cf37c3b3212f27b77a394e1d78ba78e578fc47f75105ce22b" target="source:Istat — Italy's Economic Outlook">
       <data key="d17">published_by</data>
