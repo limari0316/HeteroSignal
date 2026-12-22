@@ -125,7 +125,9 @@ def build_provenance_graph(
 
         for category in SIGNAL_COLUMNS:
             score = float(getattr(row, category))
-            if score == 0:
+            risk_matches = float(getattr(row, f"{category}_risk_matches", max(score, 0)))
+            resilience_matches = float(getattr(row, f"{category}_resilience_matches", max(-score, 0)))
+            if score == 0 and risk_matches == 0 and resilience_matches == 0:
                 continue
             signal_node = f"signal:{category}"
             graph.add_node(
@@ -139,6 +141,8 @@ def build_provenance_graph(
                 signal_node,
                 relationship="has_signal",
                 score=score,
+                risk_matches=risk_matches,
+                resilience_matches=resilience_matches,
             )
 
     return graph
