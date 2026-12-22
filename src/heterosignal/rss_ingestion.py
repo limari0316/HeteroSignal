@@ -164,7 +164,7 @@ def fetch_rss_documents(
             seen.add(document_id)
 
             summaries = _child_texts(entry, {"description", "summary", "encoded", "content"})
-            text = _plain_text(". ".join([title, *summaries]))
+            text = _plain_text(" ".join([title, *summaries]))
             if not text:
                 continue
 
