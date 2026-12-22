@@ -18,8 +18,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: world-bank-retrieval
-  cancel-in-progress: true
+  group: heterosignal-data-refresh
+  cancel-in-progress: false
 
 jobs:
   retrieve-and-validate:
