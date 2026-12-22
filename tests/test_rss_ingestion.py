@@ -245,3 +245,48 @@ def test_fetch_rss_documents_combines_summary_and_content_fields(monkeypatch) ->
         "Economic conditions update. Short summary for the release. "
         "Consumer prices rose and the labour market weakened."
     )
+
+
+def test_fetch_configured_signals_separates_risk_and_resilience(tmp_path, monkeypatch) -> None:
+    from scripts import fetch_rss_signals
+
+    config_path = tmp_path / "sources.json"
+    config_path.write_text(
+        __import__("json").dumps({
+            "dataset_name": "demo",
+            "sources": [{
+                "source_id": "stats", "source_name": "Official statistics",
+                "feed_url": "https://example.org/feed.xml", "country": "ITA",
+                "geography_level": "country", "language": "en",
+            }],
+        }),
+        encoding="utf-8",
+    )
+    documents = pd.DataFrame([
+        {
+            "document_id": "risk", "country": "ITA", "geography_level": "country",
+            "published_at": "2024-01-01T00:00:00+00:00", "source": "Official statistics",
+            "source_url": "https://example.org/risk", "title": "Prices rise",
+            "language": "en", "text": "Consumer prices rose during the month.",
+        },
+        {
+            "document_id": "resilience", "country": "ITA", "geography_level": "country",
+            "published_at": "2024-02-01T00:00:00+00:00", "source": "Official statistics",
+            "source_url": "https://example.org/resilience", "title": "Unemployment falls",
+            "language": "en", "text": "The unemployment rate fell during the month.",
+        },
+    ])
+    monkeypatch.setattr(
+        fetch_rss_signals, "fetch_rss_documents",
+        lambda sources, max_items_per_source: documents,
+    )
+
+    _, metadata = fetch_rss_signals.fetch_configured_signals(
+        config_path, tmp_path / "signals.csv"
+    )
+
+    assert metadata["documents_with_signal"] == 2
+    assert metadata["documents_with_risk_signal"] == 1
+    assert metadata["documents_with_resilience_signal"] == 1
+    assert metadata["category_risk_document_counts"]["inflation_pressure"] == 1
+    assert metadata["category_resilience_document_counts"]["labour_weakness"] == 1
