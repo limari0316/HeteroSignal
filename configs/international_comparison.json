@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_international_comparison",
-  "description": "Initial 20-country annual comparison sample for economic indicators.",
+  "description": "20-country annual comparison sample for economic indicators, with a requested observation window of 2000-2025.",
   "geographic_level": "national",
   "country_codes_iso3": [
     "GBR",
@@ -25,7 +25,7 @@
     "SGP"
   ],
   "start_year": 2000,
-  "end_year": 2023,
+  "end_year": 2025,
   "frequency": "annual",
   "indicators": [
     {
@@ -67,8 +67,9 @@
   ],
   "notes": [
     "This is a national-level comparison. Brussels-Capital is not represented by Belgium's national observations.",
+    "The requested observation window is 2000-2025; actual latest year varies by country and indicator because WDI releases are asynchronous.",
     "Indicator coverage and definitions can vary by country and year; missing observations must remain missing unless a documented method justifies treatment.",
     "Review World Bank indicator metadata, source notes, units, and applicable licence or third-party restrictions before research use.",
-    "The configuration describes intended retrieval; it is not evidence that the data have already been downloaded or validated."
+    "The configuration describes intended retrieval; it is not evidence that every country-indicator pair has observations through 2025."
   ]
 }
