@@ -47,3 +47,26 @@ def test_extract_text_signals_rejects_non_string_text() -> None:
 
     with pytest.raises(TypeError, match="must be strings"):
         extract_text_signals(documents)
+
+def test_specific_phrases_override_nested_generic_terms() -> None:
+    documents = pd.DataFrame(
+        {
+            "document_id": ["pressure", "easing"],
+            "text": [
+                "Inflation remains elevated. Labour market conditions have softened, and economic activity has slowed.",
+                "Inflation has eased. The unemployment rate declined as economic growth accelerated.",
+            ],
+        }
+    )
+
+    result = extract_text_signals(documents).set_index("document_id")
+
+    assert result.loc["pressure", "inflation_pressure"] == 1
+    assert result.loc["pressure", "labour_weakness"] == 1
+    assert result.loc["pressure", "economic_slowdown"] == 1
+    assert result.loc["pressure", "matched_terms_by_category"]["inflation_pressure"] == [
+        "inflation remains elevated"
+    ]
+    assert result.loc["easing", "inflation_pressure"] == -1
+    assert result.loc["easing", "labour_weakness"] == -1
+    assert result.loc["easing", "economic_slowdown"] == -1
