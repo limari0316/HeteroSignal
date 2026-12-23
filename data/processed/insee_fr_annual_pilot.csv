@@ -1,0 +1,132 @@
+year,country_code,indicator,annual_value,unit,observations,aggregation
+1999,FRA,hicp_index_mean,61.74916666666667,index (2025=100),12,mean of 12 monthly all-items HICP index values
+2000,FRA,hicp_index_mean,62.86833333333334,index (2025=100),12,mean of 12 monthly all-items HICP index values
+2000,FRA,hicp_inflation_from_annual_mean_index,1.81244011390167,%,24,percentage change in annual mean HICP index versus previous year
+2000,FRA,hicp_inflation_yoy_mean,1.8,%,12,mean of 12 monthly year-on-year HICP rates
+2000,FRA,real_gdp_growth_annual,4.141,%,1,direct annual real GDP volume growth rate
+2000,FRA,unemployment_rate,8.549999999999999,%,4,mean of four quarterly seasonally adjusted rates
+2001,FRA,hicp_index_mean,63.989166666666655,index (2025=100),12,mean of 12 monthly all-items HICP index values
+2001,FRA,hicp_inflation_from_annual_mean_index,1.7828265422443534,%,24,percentage change in annual mean HICP index versus previous year
+2001,FRA,hicp_inflation_yoy_mean,1.7833333333333334,%,12,mean of 12 monthly year-on-year HICP rates
+2001,FRA,real_gdp_growth_annual,1.899,%,1,direct annual real GDP volume growth rate
+2001,FRA,unemployment_rate,7.75,%,4,mean of four quarterly seasonally adjusted rates
+2002,FRA,hicp_index_mean,65.23083333333334,index (2025=100),12,mean of 12 monthly all-items HICP index values
+2002,FRA,hicp_inflation_from_annual_mean_index,1.9404326253142035,%,24,percentage change in annual mean HICP index versus previous year
+2002,FRA,hicp_inflation_yoy_mean,1.9333333333333336,%,12,mean of 12 monthly year-on-year HICP rates
+2002,FRA,real_gdp_growth_annual,1.068,%,1,direct annual real GDP volume growth rate
+2002,FRA,unemployment_rate,7.9,%,4,mean of four quarterly seasonally adjusted rates
+2003,FRA,hicp_index_mean,66.64416666666666,index (2025=100),12,mean of 12 monthly all-items HICP index values
+2003,FRA,hicp_inflation_from_annual_mean_index,2.166664537475871,%,24,percentage change in annual mean HICP index versus previous year
+2003,FRA,hicp_inflation_yoy_mean,2.175,%,12,mean of 12 monthly year-on-year HICP rates
+2003,FRA,real_gdp_growth_annual,0.968,%,1,direct annual real GDP volume growth rate
+2003,FRA,unemployment_rate,8.524999999999999,%,4,mean of four quarterly seasonally adjusted rates
+2004,FRA,hicp_index_mean,68.20416666666667,index (2025=100),12,mean of 12 monthly all-items HICP index values
+2004,FRA,hicp_inflation_from_annual_mean_index,2.3407900166306117,%,24,percentage change in annual mean HICP index versus previous year
+2004,FRA,hicp_inflation_yoy_mean,2.3333333333333335,%,12,mean of 12 monthly year-on-year HICP rates
+2004,FRA,real_gdp_growth_annual,2.868,%,1,direct annual real GDP volume growth rate
+2004,FRA,unemployment_rate,8.875,%,4,mean of four quarterly seasonally adjusted rates
+2005,FRA,hicp_index_mean,69.49083333333334,index (2025=100),12,mean of 12 monthly all-items HICP index values
+2005,FRA,hicp_inflation_from_annual_mean_index,1.8864927607062265,%,24,percentage change in annual mean HICP index versus previous year
+2005,FRA,hicp_inflation_yoy_mean,1.9000000000000001,%,12,mean of 12 monthly year-on-year HICP rates
+2005,FRA,real_gdp_growth_annual,1.889,%,1,direct annual real GDP volume growth rate
+2005,FRA,unemployment_rate,8.875,%,4,mean of four quarterly seasonally adjusted rates
+2006,FRA,hicp_index_mean,70.80416666666666,index (2025=100),12,mean of 12 monthly all-items HICP index values
+2006,FRA,hicp_inflation_from_annual_mean_index,1.889937521735452,%,24,percentage change in annual mean HICP index versus previous year
+2006,FRA,hicp_inflation_yoy_mean,1.8833333333333335,%,12,mean of 12 monthly year-on-year HICP rates
+2006,FRA,real_gdp_growth_annual,2.714,%,1,direct annual real GDP volume growth rate
+2006,FRA,unemployment_rate,8.875,%,4,mean of four quarterly seasonally adjusted rates
+2007,FRA,hicp_index_mean,71.94000000000001,index (2025=100),12,mean of 12 monthly all-items HICP index values
+2007,FRA,hicp_inflation_from_annual_mean_index,1.6041899605720333,%,24,percentage change in annual mean HICP index versus previous year
+2007,FRA,hicp_inflation_yoy_mean,1.5999999999999999,%,12,mean of 12 monthly year-on-year HICP rates
+2007,FRA,real_gdp_growth_annual,2.53,%,1,direct annual real GDP volume growth rate
+2007,FRA,unemployment_rate,8.025,%,4,mean of four quarterly seasonally adjusted rates
+2008,FRA,hicp_index_mean,74.21249999999999,index (2025=100),12,mean of 12 monthly all-items HICP index values
+2008,FRA,hicp_inflation_from_annual_mean_index,3.1588824020016393,%,24,percentage change in annual mean HICP index versus previous year
+2008,FRA,hicp_inflation_yoy_mean,3.1666666666666665,%,12,mean of 12 monthly year-on-year HICP rates
+2008,FRA,real_gdp_growth_annual,0.38,%,1,direct annual real GDP volume growth rate
+2008,FRA,unemployment_rate,7.425,%,4,mean of four quarterly seasonally adjusted rates
+2009,FRA,hicp_index_mean,74.29,index (2025=100),12,mean of 12 monthly all-items HICP index values
+2009,FRA,hicp_inflation_from_annual_mean_index,0.1044298467239635,%,24,percentage change in annual mean HICP index versus previous year
+2009,FRA,hicp_inflation_yoy_mean,0.10833333333333335,%,12,mean of 12 monthly year-on-year HICP rates
+2009,FRA,real_gdp_growth_annual,-2.825,%,1,direct annual real GDP volume growth rate
+2009,FRA,unemployment_rate,9.149999999999999,%,4,mean of four quarterly seasonally adjusted rates
+2010,FRA,hicp_index_mean,75.58,index (2025=100),12,mean of 12 monthly all-items HICP index values
+2010,FRA,hicp_inflation_from_annual_mean_index,1.7364382824067714,%,24,percentage change in annual mean HICP index versus previous year
+2010,FRA,hicp_inflation_yoy_mean,1.7333333333333334,%,12,mean of 12 monthly year-on-year HICP rates
+2010,FRA,real_gdp_growth_annual,2.0,%,1,direct annual real GDP volume growth rate
+2010,FRA,unemployment_rate,9.3,%,4,mean of four quarterly seasonally adjusted rates
+2011,FRA,hicp_index_mean,77.3125,index (2025=100),12,mean of 12 monthly all-items HICP index values
+2011,FRA,hicp_inflation_from_annual_mean_index,2.292273088118546,%,24,percentage change in annual mean HICP index versus previous year
+2011,FRA,hicp_inflation_yoy_mean,2.2916666666666665,%,12,mean of 12 monthly year-on-year HICP rates
+2011,FRA,real_gdp_growth_annual,2.438,%,1,direct annual real GDP volume growth rate
+2011,FRA,unemployment_rate,9.2,%,4,mean of four quarterly seasonally adjusted rates
+2012,FRA,hicp_index_mean,79.02833333333332,index (2025=100),12,mean of 12 monthly all-items HICP index values
+2012,FRA,hicp_inflation_from_annual_mean_index,2.2193478846672,%,24,percentage change in annual mean HICP index versus previous year
+2012,FRA,hicp_inflation_yoy_mean,2.225,%,12,mean of 12 monthly year-on-year HICP rates
+2012,FRA,real_gdp_growth_annual,0.184,%,1,direct annual real GDP volume growth rate
+2012,FRA,unemployment_rate,9.8,%,4,mean of four quarterly seasonally adjusted rates
+2013,FRA,hicp_index_mean,79.81,index (2025=100),12,mean of 12 monthly all-items HICP index values
+2013,FRA,hicp_inflation_from_annual_mean_index,0.9890967374570403,%,24,percentage change in annual mean HICP index versus previous year
+2013,FRA,hicp_inflation_yoy_mean,0.9833333333333334,%,12,mean of 12 monthly year-on-year HICP rates
+2013,FRA,real_gdp_growth_annual,0.782,%,1,direct annual real GDP volume growth rate
+2013,FRA,unemployment_rate,10.325,%,4,mean of four quarterly seasonally adjusted rates
+2014,FRA,hicp_index_mean,80.29833333333332,index (2025=100),12,mean of 12 monthly all-items HICP index values
+2014,FRA,hicp_inflation_from_annual_mean_index,0.6118698575783954,%,24,percentage change in annual mean HICP index versus previous year
+2014,FRA,hicp_inflation_yoy_mean,0.6166666666666666,%,12,mean of 12 monthly year-on-year HICP rates
+2014,FRA,real_gdp_growth_annual,0.998,%,1,direct annual real GDP volume growth rate
+2014,FRA,unemployment_rate,10.3,%,4,mean of four quarterly seasonally adjusted rates
+2015,FRA,hicp_index_mean,80.36583333333333,index (2025=100),12,mean of 12 monthly all-items HICP index values
+2015,FRA,hicp_inflation_from_annual_mean_index,0.08406152057951477,%,24,percentage change in annual mean HICP index versus previous year
+2015,FRA,hicp_inflation_yoy_mean,0.075,%,12,mean of 12 monthly year-on-year HICP rates
+2015,FRA,real_gdp_growth_annual,1.067,%,1,direct annual real GDP volume growth rate
+2015,FRA,unemployment_rate,10.375,%,4,mean of four quarterly seasonally adjusted rates
+2016,FRA,hicp_index_mean,80.61166666666666,index (2025=100),12,mean of 12 monthly all-items HICP index values
+2016,FRA,hicp_inflation_from_annual_mean_index,0.30589284418129914,%,24,percentage change in annual mean HICP index versus previous year
+2016,FRA,hicp_inflation_yoy_mean,0.30833333333333335,%,12,mean of 12 monthly year-on-year HICP rates
+2016,FRA,real_gdp_growth_annual,0.86,%,1,direct annual real GDP volume growth rate
+2016,FRA,unemployment_rate,10.075,%,4,mean of four quarterly seasonally adjusted rates
+2017,FRA,hicp_index_mean,81.54833333333333,index (2025=100),12,mean of 12 monthly all-items HICP index values
+2017,FRA,hicp_inflation_from_annual_mean_index,1.1619492629272088,%,24,percentage change in annual mean HICP index versus previous year
+2017,FRA,hicp_inflation_yoy_mean,1.1666666666666665,%,12,mean of 12 monthly year-on-year HICP rates
+2017,FRA,real_gdp_growth_annual,2.084,%,1,direct annual real GDP volume growth rate
+2017,FRA,unemployment_rate,9.45,%,4,mean of four quarterly seasonally adjusted rates
+2018,FRA,hicp_index_mean,83.25999999999999,index (2025=100),12,mean of 12 monthly all-items HICP index values
+2018,FRA,hicp_inflation_from_annual_mean_index,2.098959717141158,%,24,percentage change in annual mean HICP index versus previous year
+2018,FRA,hicp_inflation_yoy_mean,2.0999999999999996,%,12,mean of 12 monthly year-on-year HICP rates
+2018,FRA,real_gdp_growth_annual,1.646,%,1,direct annual real GDP volume growth rate
+2018,FRA,unemployment_rate,9.05,%,4,mean of four quarterly seasonally adjusted rates
+2019,FRA,hicp_index_mean,84.34166666666665,index (2025=100),12,mean of 12 monthly all-items HICP index values
+2019,FRA,hicp_inflation_from_annual_mean_index,1.2991432460565333,%,24,percentage change in annual mean HICP index versus previous year
+2019,FRA,hicp_inflation_yoy_mean,1.2916666666666667,%,12,mean of 12 monthly year-on-year HICP rates
+2019,FRA,real_gdp_growth_annual,2.027,%,1,direct annual real GDP volume growth rate
+2019,FRA,unemployment_rate,8.475000000000001,%,4,mean of four quarterly seasonally adjusted rates
+2020,FRA,hicp_index_mean,84.78333333333333,index (2025=100),12,mean of 12 monthly all-items HICP index values
+2020,FRA,hicp_inflation_from_annual_mean_index,0.5236636695978847,%,24,percentage change in annual mean HICP index versus previous year
+2020,FRA,hicp_inflation_yoy_mean,0.5333333333333333,%,12,mean of 12 monthly year-on-year HICP rates
+2020,FRA,real_gdp_growth_annual,-7.441,%,1,direct annual real GDP volume growth rate
+2020,FRA,unemployment_rate,8.05,%,4,mean of four quarterly seasonally adjusted rates
+2021,FRA,hicp_index_mean,86.53666666666665,index (2025=100),12,mean of 12 monthly all-items HICP index values
+2021,FRA,hicp_inflation_from_annual_mean_index,2.0680165126793604,%,24,percentage change in annual mean HICP index versus previous year
+2021,FRA,hicp_inflation_yoy_mean,2.0749999999999997,%,12,mean of 12 monthly year-on-year HICP rates
+2021,FRA,real_gdp_growth_annual,6.882,%,1,direct annual real GDP volume growth rate
+2021,FRA,unemployment_rate,7.9,%,4,mean of four quarterly seasonally adjusted rates
+2022,FRA,hicp_index_mean,91.64833333333333,index (2025=100),12,mean of 12 monthly all-items HICP index values
+2022,FRA,hicp_inflation_from_annual_mean_index,5.90693732907055,%,24,percentage change in annual mean HICP index versus previous year
+2022,FRA,hicp_inflation_yoy_mean,5.900000000000001,%,12,mean of 12 monthly year-on-year HICP rates
+2022,FRA,real_gdp_growth_annual,2.717,%,1,direct annual real GDP volume growth rate
+2022,FRA,unemployment_rate,7.325,%,4,mean of four quarterly seasonally adjusted rates
+2023,FRA,hicp_index_mean,96.83833333333335,index (2025=100),12,mean of 12 monthly all-items HICP index values
+2023,FRA,hicp_inflation_from_annual_mean_index,5.662950771972608,%,24,percentage change in annual mean HICP index versus previous year
+2023,FRA,hicp_inflation_yoy_mean,5.683333333333334,%,12,mean of 12 monthly year-on-year HICP rates
+2023,FRA,real_gdp_growth_annual,1.633,%,1,direct annual real GDP volume growth rate
+2023,FRA,unemployment_rate,7.375,%,4,mean of four quarterly seasonally adjusted rates
+2024,FRA,hicp_index_mean,99.08166666666666,index (2025=100),12,mean of 12 monthly all-items HICP index values
+2024,FRA,hicp_inflation_from_annual_mean_index,2.3165757361925943,%,24,percentage change in annual mean HICP index versus previous year
+2024,FRA,hicp_inflation_yoy_mean,2.3249999999999997,%,12,mean of 12 monthly year-on-year HICP rates
+2024,FRA,real_gdp_growth_annual,1.504,%,1,direct annual real GDP volume growth rate
+2024,FRA,unemployment_rate,7.425000000000001,%,4,mean of four quarterly seasonally adjusted rates
+2025,FRA,hicp_index_mean,99.99916666666667,index (2025=100),12,mean of 12 monthly all-items HICP index values
+2025,FRA,hicp_inflation_from_annual_mean_index,0.9260038015778349,%,24,percentage change in annual mean HICP index versus previous year
+2025,FRA,hicp_inflation_yoy_mean,0.9250000000000002,%,12,mean of 12 monthly year-on-year HICP rates
+2025,FRA,real_gdp_growth_annual,0.805,%,1,direct annual real GDP volume growth rate
+2025,FRA,unemployment_rate,7.725,%,4,mean of four quarterly seasonally adjusted rates

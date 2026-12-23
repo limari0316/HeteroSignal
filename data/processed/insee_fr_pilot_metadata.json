@@ -1,0 +1,95 @@
+{
+  "dataset_name": "heterosignal_insee_france_pilot",
+  "generated_at_utc": "2026-12-23T17:17:27.880554+00:00",
+  "coverage_target": "2000-2025",
+  "status": "official_series_extracted_not_yet_merged_to_canonical_panel",
+  "provider": "INSEE BDM",
+  "provider_standard": "SDMX 2.1",
+  "sources": [
+    {
+      "idbank": "011818543",
+      "url": "https://bdm.insee.fr/series/sdmx/data/SERIES_BDM/011818543?startPeriod=2000&endPeriod=2025",
+      "http_status": 200,
+      "frequency": "quarterly",
+      "title_en": "ILO unemployment rate - Total - France - SA data",
+      "title_fr": "Taux de chômage au sens du BIT - Ensemble - France entière - Données CVS",
+      "last_update": "2026-11-10",
+      "observations": 104,
+      "first_period": "2000-Q1",
+      "last_period": "2025-Q4",
+      "missing_values": 0,
+      "indicator": "unemployment_rate"
+    },
+    {
+      "idbank": "011794844",
+      "url": "https://bdm.insee.fr/series/sdmx/data/SERIES_BDM/011794844?startPeriod=2000&endPeriod=2025",
+      "http_status": 200,
+      "frequency": "quarterly",
+      "title_en": "Quarterly accounts (base 2020) - Evolution of the total Gross Domestic Product - Volumes chained at previous year prices - SA-WDA series",
+      "title_fr": "Comptes trimestriels (base 2020) - Évolution du Produit intérieur brut total - Volume aux prix de l'année précédente chaînés - Série CVS-CJO",
+      "last_update": "2026-11-27",
+      "observations": 104,
+      "first_period": "2000-Q1",
+      "last_period": "2025-Q4",
+      "missing_values": 0,
+      "indicator": "real_gdp_growth_quarterly"
+    },
+    {
+      "idbank": "011779995",
+      "url": "https://bdm.insee.fr/series/sdmx/data/SERIES_BDM/011779995?startPeriod=2000&endPeriod=2025",
+      "http_status": 200,
+      "frequency": "annual",
+      "title_en": "Annual national accounts base 2020 - Gross domestic product - Change in volume - Chained base year price (unbalanced)",
+      "title_fr": "Comptes nationaux annuels base 2020 - Produit intérieur brut - Evolution en volume - Prix chaîné année de base (non équilibré)",
+      "last_update": "2026-05-29",
+      "observations": 26,
+      "first_period": "2000",
+      "last_period": "2025",
+      "missing_values": 0,
+      "indicator": "real_gdp_growth_annual"
+    },
+    {
+      "idbank": "011812231",
+      "url": "https://bdm.insee.fr/series/sdmx/data/SERIES_BDM/011812231?startPeriod=1999-01&endPeriod=2025",
+      "http_status": 200,
+      "frequency": "monthly",
+      "title_en": "HICP - Reference year 2025=100 - All households - France - COICOP classification: 00 - Total",
+      "title_fr": "Indice des prix à la consommation harmonisé - Base 2025 - Ensemble des ménages - France - Nomenclature Coicop : 00 - Ensemble",
+      "last_update": "2026-12-11",
+      "observations": 324,
+      "first_period": "1999-01",
+      "last_period": "2025-12",
+      "missing_values": 0,
+      "indicator": "hicp_index"
+    },
+    {
+      "idbank": "011812232",
+      "url": "https://bdm.insee.fr/series/sdmx/data/SERIES_BDM/011812232?startPeriod=2000-01&endPeriod=2025",
+      "http_status": 200,
+      "frequency": "monthly",
+      "title_en": "HICP - Reference year 2025=100 - Year-on-year change - All households - France - COICOP classification: 00 - Total",
+      "title_fr": "Indice des prix à la consommation harmonisé - Base 2025 - Glissement annuel - Ensemble des ménages - France - Nomenclature Coicop : 00 - Ensemble",
+      "last_update": "2026-12-11",
+      "observations": 312,
+      "first_period": "2000-01",
+      "last_period": "2025-12",
+      "missing_values": 0,
+      "indicator": "hicp_inflation_yoy"
+    }
+  ],
+  "annual_indicators": [
+    "hicp_index_mean",
+    "hicp_inflation_from_annual_mean_index",
+    "hicp_inflation_yoy_mean",
+    "real_gdp_growth_annual",
+    "unemployment_rate"
+  ],
+  "annual_rows": 131,
+  "limitations": [
+    "Quarterly unemployment is annualised as the mean of four seasonally adjusted quarterly rates.",
+    "Quarterly GDP growth and annual GDP growth are kept as separate series.",
+    "HICP index and monthly year-on-year inflation rate are retained separately.",
+    "Only complete years are annualised for monthly and quarterly aggregates.",
+    "This France pilot is not yet merged into the canonical HeteroSignal panel."
+  ]
+}
