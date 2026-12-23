@@ -1,0 +1,48 @@
+name: Inspect STATEC Luxembourg SDMX structures
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/inspect_statec_sdmx.py"
+      - "src/heterosignal/sdmx.py"
+      - ".github/workflows/inspect-statec-sdmx.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: heterosignal-statec-schema-inspection
+  cancel-in-progress: false
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install project
+        run: python -m pip install -e .
+      - name: Inspect STATEC LUSTAT structures
+        run: |
+          python scripts/inspect_statec_sdmx.py \
+            --output data/processed/statec_luxembourg_schema_probe.json
+      - name: Commit STATEC schema metadata
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/processed/statec_luxembourg_schema_probe.json
+          if git diff --cached --quiet; then
+            echo "No STATEC schema metadata changes."
+          else
+            git commit -m "Inspect STATEC Luxembourg SDMX dataflow structures"
+            git pull --rebase origin main
+            git push
+          fi
