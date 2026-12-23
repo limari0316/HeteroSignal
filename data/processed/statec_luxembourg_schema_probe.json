@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_statec_luxembourg_schema_probe",
-  "generated_at_utc": "2026-12-23T17:42:01.603107+00:00",
+  "generated_at_utc": "2026-12-23T17:44:37.751424+00:00",
   "status": "sdmx_structure_and_series_key_inspection_only",
   "provider": "STATEC LUSTAT",
   "provider_standard": "SDMX REST",
@@ -1622,17 +1622,35 @@
               "series_attributes": {},
               "observation_count": 312,
               "first_observations": [
-                {},
-                {},
-                {}
+                {
+                  "TIME_PERIOD": "2000-01",
+                  "OBS_VALUE": "1"
+                },
+                {
+                  "TIME_PERIOD": "2000-02",
+                  "OBS_VALUE": "1"
+                },
+                {
+                  "TIME_PERIOD": "2000-03",
+                  "OBS_VALUE": "1"
+                }
               ],
               "last_observations": [
-                {},
-                {},
-                {}
+                {
+                  "TIME_PERIOD": "2025-10",
+                  "OBS_VALUE": "1"
+                },
+                {
+                  "TIME_PERIOD": "2025-11",
+                  "OBS_VALUE": "1"
+                },
+                {
+                  "TIME_PERIOD": "2025-12",
+                  "OBS_VALUE": "1"
+                }
               ],
-              "first_period": null,
-              "last_period": null
+              "first_period": "2000-01",
+              "last_period": "2025-12"
             }
           ]
         }
@@ -30354,17 +30372,35 @@
               "series_attributes": {},
               "observation_count": 312,
               "first_observations": [
-                {},
-                {},
-                {}
+                {
+                  "TIME_PERIOD": "2000-01",
+                  "OBS_VALUE": "2"
+                },
+                {
+                  "TIME_PERIOD": "2000-02",
+                  "OBS_VALUE": "2"
+                },
+                {
+                  "TIME_PERIOD": "2000-03",
+                  "OBS_VALUE": "2"
+                }
               ],
               "last_observations": [
-                {},
-                {},
-                {}
+                {
+                  "TIME_PERIOD": "2025-10",
+                  "OBS_VALUE": "2"
+                },
+                {
+                  "TIME_PERIOD": "2025-11",
+                  "OBS_VALUE": "2"
+                },
+                {
+                  "TIME_PERIOD": "2025-12",
+                  "OBS_VALUE": "2"
+                }
               ],
-              "first_period": null,
-              "last_period": null
+              "first_period": "2000-01",
+              "last_period": "2025-12"
             }
           ]
         }
@@ -32288,17 +32324,35 @@
               "series_attributes": {},
               "observation_count": 26,
               "first_observations": [
-                {},
-                {},
-                {}
+                {
+                  "TIME_PERIOD": "2000",
+                  "OBS_VALUE": "1"
+                },
+                {
+                  "TIME_PERIOD": "2001",
+                  "OBS_VALUE": "1"
+                },
+                {
+                  "TIME_PERIOD": "2002",
+                  "OBS_VALUE": "1"
+                }
               ],
               "last_observations": [
-                {},
-                {},
-                {}
+                {
+                  "TIME_PERIOD": "2023",
+                  "OBS_VALUE": "1"
+                },
+                {
+                  "TIME_PERIOD": "2024",
+                  "OBS_VALUE": "1"
+                },
+                {
+                  "TIME_PERIOD": "2025",
+                  "OBS_VALUE": "1"
+                }
               ],
-              "first_period": null,
-              "last_period": null
+              "first_period": "2000",
+              "last_period": "2025"
             }
           ]
         }
@@ -34217,7 +34271,50 @@
         ],
         "truncated": false
       },
-      "observation_probe": []
+      "observation_probe": [
+        {
+          "key": "A.L24",
+          "url": "https://lustat.statec.lu/rest/data/LU1,DF_E2102/A.L24?startPeriod=2000&endPeriod=2025&detail=full",
+          "http_status": 200,
+          "content_type": "application/xml; version=2.1; charset=utf-8",
+          "series": [
+            {
+              "series_attributes": {},
+              "observation_count": 26,
+              "first_observations": [
+                {
+                  "TIME_PERIOD": "2000",
+                  "OBS_VALUE": "1"
+                },
+                {
+                  "TIME_PERIOD": "2001",
+                  "OBS_VALUE": "1"
+                },
+                {
+                  "TIME_PERIOD": "2002",
+                  "OBS_VALUE": "1"
+                }
+              ],
+              "last_observations": [
+                {
+                  "TIME_PERIOD": "2023",
+                  "OBS_VALUE": "1"
+                },
+                {
+                  "TIME_PERIOD": "2024",
+                  "OBS_VALUE": "1"
+                },
+                {
+                  "TIME_PERIOD": "2025",
+                  "OBS_VALUE": "1"
+                }
+              ],
+              "first_period": "2000",
+              "last_period": "2025"
+            }
+          ]
+        }
+      ]
     }
   ],
   "limitations": [
