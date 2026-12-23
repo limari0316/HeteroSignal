@@ -33,6 +33,23 @@ For every candidate, record the exact endpoint and test it before activation:
 5. Assign a status such as `verified_rss`, `verified_api`, `verified_page`, `blocked`, or `unavailable`. Do not add a candidate to the production RSS config unless the endpoint is an actual compatible feed.
 6. Where no feed exists, use a dedicated API or publication-page adapter. Do not force non-RSS sources through the RSS parser.
 
+## Documentation-backed national endpoints discovered
+
+The detailed machine-readable inventory is in `data/source_registry/documented_endpoints.csv`. This pass identified documented API or feed access for:
+
+- United Kingdom: ONS REST API (beta; open, no API key stated).
+- Spain: INE JSON API (covers INEbase; query route selection remains).
+- Australia: ABS SDMX REST API (beta; XML/JSON/CSV).
+- Sweden: Statistics Sweden open-data API (free; documented rate and table-size limits).
+- Canada: four exact Atom feeds (economic accounts, labour, international trade, prices) plus the Web Data Service API.
+- Germany: Destatis GENESIS REST/JSON API (POST; credentials/token required).
+- South Korea: KOSIS Open API (JSON/SDMX/XML/XLS; registration required).
+- Japan: e-Stat API v3.0 (XML/JSON/CSV; registration and application ID required).
+- Singapore: SingStat Developer API (JSON/CSV table endpoints).
+- Austria: machine-readable open-data portal; the separate STATcube API requires a subscription.
+
+These are documentation-verified interfaces, not successful HeteroSignal runtime tests. The Canada Atom feeds have been added to the production RSS configuration so the scheduled GitHub Actions retrieval can test actual runner access. The API interfaces remain outside the RSS config and need dedicated adapters.
+
 ## Verified technical starting points
 
 - Bank of Canada documents RSS feeds for announcements, news, press releases, publications, and research: https://www.bankofcanada.ca/rss-feeds/
@@ -50,3 +67,11 @@ For every candidate, record the exact endpoint and test it before activation:
 5. Only after endpoint validation, increase the active source configuration and rerun ingestion/CI.
 
 The current RSS connector supports RSS 2.0 and Atom. It does not yet implement a generic adapter framework for SDMX, JSON-stat, or arbitrary publication pages.
+
+## Current endpoint-discovery status (2026-12-23)
+
+- 9 national organizations have documentation-backed API interfaces recorded.
+- 1 national organization (Statistics Canada) has exact official Atom feed URLs recorded and those feeds have been added to the RSS configuration for a live runner test.
+- Statistics Austria's open-data portal is documented, but its API route still needs adapter-specific selection. The subscription-gated STATcube API is not treated as a free endpoint.
+- 0 of the newly documented API interfaces have yet been tested end-to-end by the HeteroSignal ingestion code.
+- The 4 newly configured Statistics Canada feeds are individually error-isolated by the RSS retrieval script; inspect `official_economic_text_signals.metadata.json` after the workflow completes to see which feeds succeeded.
