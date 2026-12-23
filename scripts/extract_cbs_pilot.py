@@ -95,7 +95,7 @@ def extract_table(client: SDMXClient, name: str, spec: dict) -> tuple[pd.DataFra
     frame["Perioden"] = frame["Perioden"].astype(str).str.strip()
     # CBS includes annual summary keys such as YYYYJJ00 alongside monthly keys.
     # This pilot intentionally retains monthly observations only.
-    monthly_key = frame["Perioden"].str.fullmatch(r"\\d{4}MM\\d{2}")
+    monthly_key = frame["Perioden"].str.fullmatch(r"\d{4}MM\d{2}")
     frame = frame[
         monthly_key
         & (frame["Perioden"] >= spec["start"])
