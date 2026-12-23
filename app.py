@@ -707,6 +707,43 @@ elif page == "News & Signals":
             },
         )
 
+        st.markdown("### Risk-direction documents — review queue")
+        risk_evidence = docs.loc[docs["has_risk_match"]].copy()
+        if not risk_evidence.empty:
+            risk_evidence["Risk categories"] = risk_evidence.apply(
+                lambda row: ", ".join(
+                    SIGNALS[col] for col in signal_cols
+                    if row[f"{col}_risk_matches"] > 0
+                ),
+                axis=1,
+            )
+            evidence_columns = [
+                c for c in [
+                    "published_at", "country", "source", "title",
+                    "Risk categories", "matched_terms",
+                ] if c in risk_evidence.columns
+            ]
+            st.caption(
+                f"{len(risk_evidence)} documents contain at least one risk-direction phrase. "
+                "This review queue is independent of the filters above."
+            )
+            st.dataframe(
+                risk_evidence[evidence_columns].rename(columns={
+                    "published_at": "Published",
+                    "country": "Geography",
+                    "source": "Publisher",
+                    "title": "Publication title",
+                    "matched_terms": "Matched phrases",
+                }),
+                use_container_width=True,
+                hide_index=True,
+                column_config={
+                    "Published": st.column_config.DatetimeColumn(format="YYYY-MM-DD"),
+                },
+            )
+        else:
+            st.info("No risk-direction phrase matches are present in this data snapshot.")
+
         st.markdown("### What kinds of phrases were matched?")
         category_rows = []
         for col in signal_cols:
