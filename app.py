@@ -397,77 +397,193 @@ elif page == "Country Explorer":
 
 elif page == "Forecasting & Model Evaluation":
     st.subheader("Forecasting & Model Evaluation")
-    st.markdown("### GDP-growth model benchmark")
+    st.write(
+        "This section evaluates whether historical macroeconomic information helps estimate "
+        "annual GDP growth. It compares simple reference methods with tree-based machine-learning "
+        "models and tests performance on later time periods."
+    )
+    st.info(
+        "**Target:** annual GDP growth (percentage points). "
+        "**Main evaluation:** chronological holdout covering 2020–2025; "
+        "training data end in 2019. The holdout contains 120 country-year observations. "
+        "A separate expanding-window exercise checks performance across earlier periods."
+    )
+    st.caption(
+        "These are retrospective experiments on historical WDI data. They do not reconstruct "
+        "what information was available to forecasters in real time, and they are not crisis alerts."
+    )
+
+    st.markdown("### 1. Chronological holdout benchmark")
     if not ml_metrics.empty:
         display = ml_metrics.copy()
         display["model"] = display["model"].str.replace("_", " ").str.title()
-        m1, m2, m3 = st.columns(3)
-        rf = ml_metrics.loc[ml_metrics.model == "random_forest"]
-        if not rf.empty:
-            m1.metric("Random Forest MAE", f"{rf.mae.iloc[0]:.3f}")
-            m2.metric("Random Forest RMSE", f"{rf.rmse.iloc[0]:.3f}")
-            m3.metric("Random Forest R²", f"{rf.r2.iloc[0]:.3f}")
-        fig = px.bar(display, x="model", y=["mae", "rmse"], barmode="group", title="Holdout error comparison (lower is better)")
-        fig.update_layout(height=400, xaxis_title="", yaxis_title="Error")
+        display = display.sort_values("mae", ascending=True)
+        best = display.iloc[0]
+        m1, m2, m3, m4 = st.columns(4)
+        m1.metric("Lowest holdout MAE", f"{best.mae:.3f}", help=f"Method: {best.model}")
+        m2.metric("Corresponding RMSE", f"{best.rmse:.3f}")
+        m3.metric("Corresponding R²", f"{best.r2:.3f}")
+        m4.metric("Test observations", f"{int(display.n_test.max()):,}")
+        st.caption(
+            f"Best by holdout MAE in this snapshot: **{best.model}**. "
+            f"Training observations per method: {int(display.n_train.max()):,}; "
+            f"test period: {display.test_start_date.min()[:4]}–{display.test_end_date.max()[:4]}."
+        )
+        metric_plot = display.melt(
+            id_vars=["model"], value_vars=["mae", "rmse"],
+            var_name="metric", value_name="error",
+        )
+        metric_plot["metric"] = metric_plot["metric"].map({"mae": "MAE", "rmse": "RMSE"})
+        fig = px.bar(
+            metric_plot, x="model", y="error", color="metric", barmode="group",
+            category_orders={"model": display["model"].tolist()},
+            title="Holdout error by method · lower is better",
+        )
+        fig.update_layout(height=390, xaxis_title="", yaxis_title="Error (GDP-growth percentage points)")
         st.plotly_chart(fig, use_container_width=True)
-        st.dataframe(display, use_container_width=True, hide_index=True)
-        st.warning("Interpretation: compare all models with the naive and moving-average baselines. A negative R² means performance is worse than predicting the test-set mean. This is an exploratory benchmark, not a validated early-warning model.")
+        st.dataframe(
+            display[["model", "n_train", "n_test", "train_end_date", "test_start_date",
+                     "test_end_date", "mae", "rmse", "r2"]].rename(columns={
+                "model": "Method", "n_train": "Training rows", "n_test": "Test rows",
+                "train_end_date": "Training ends", "test_start_date": "Test starts",
+                "test_end_date": "Test ends", "mae": "MAE", "rmse": "RMSE", "r2": "R²",
+            }),
+            use_container_width=True, hide_index=True,
+            column_config={
+                "MAE": st.column_config.NumberColumn(format="%.3f"),
+                "RMSE": st.column_config.NumberColumn(format="%.3f"),
+                "R²": st.column_config.NumberColumn(format="%.3f"),
+            },
+        )
+        st.caption(
+            "**How to read this table:** MAE is the average absolute error; RMSE penalizes larger errors more; "
+            "R² compares the model with a test-set mean reference (negative values indicate worse performance "
+            "than that reference). MAE and RMSE are measured in GDP-growth percentage points."
+        )
+        st.warning(
+            "The best holdout R² is modest. A positive R² does not by itself establish reliable forecasting, "
+            "and these results are not a validated early-warning system."
+        )
+
+        if not ml_temporal.empty:
+            st.markdown("### 2. Expanding-window temporal validation")
+            st.write(
+                "Each fold trains on earlier years and evaluates the following three-year block. "
+                "This checks whether the ranking of methods persists across different historical periods."
+            )
+            temporal_summary = ml_temporal.groupby("model", as_index=False).agg(
+                mean_fold_mae=("mae", "mean"), mean_fold_rmse=("rmse", "mean"),
+                folds=("fold", "nunique"), test_observations=("n_test", "sum"),
+            ).sort_values("mean_fold_mae")
+            temporal_summary["model"] = temporal_summary["model"].str.replace("_", " ").str.title()
+            st.dataframe(
+                temporal_summary.rename(columns={
+                    "model": "Method", "mean_fold_mae": "Mean fold MAE",
+                    "mean_fold_rmse": "Mean fold RMSE", "folds": "Folds",
+                    "test_observations": "Test observations",
+                }),
+                use_container_width=True, hide_index=True,
+                column_config={
+                    "Mean fold MAE": st.column_config.NumberColumn(format="%.3f"),
+                    "Mean fold RMSE": st.column_config.NumberColumn(format="%.3f"),
+                },
+            )
+            temporal_plot = ml_temporal.copy()
+            temporal_plot["model"] = temporal_plot["model"].str.replace("_", " ").str.title()
+            temporal_plot["test_period"] = (
+                temporal_plot["test_start_year"].astype(int).astype(str)
+                + "–" + temporal_plot["test_end_year"].astype(int).astype(str)
+            )
+            fig = px.line(
+                temporal_plot, x="test_period", y="mae", color="model", markers=True,
+                title="MAE across expanding-window test periods",
+            )
+            fig.update_layout(height=390, xaxis_title="Three-year test period",
+                              yaxis_title="MAE (GDP-growth percentage points)")
+            st.plotly_chart(fig, use_container_width=True)
+            st.caption(
+                "The best method can change between folds. Fold averages are a separate evaluation "
+                "from the final 2020–2025 holdout and should not be mixed into one score."
+            )
+
         if not ml_diagnostics.empty:
-            st.markdown("### Error diagnostics")
+            st.markdown("### 3. Where do holdout errors occur?")
             year_diag = ml_diagnostics[ml_diagnostics.group_level == "year"].copy()
             if not year_diag.empty:
-                fig = px.line(
-                    year_diag, x="group", y="mae", color="model", markers=True,
-                    title="GDP-growth MAE by test year",
-                )
-                fig.update_layout(height=360, xaxis_title="Test year", yaxis_title="MAE (percentage points)")
+                year_diag["model"] = year_diag["model"].str.replace("_", " ").str.title()
+                fig = px.line(year_diag, x="group", y="mae", color="model", markers=True,
+                              title="MAE by holdout year")
+                fig.update_layout(height=350, xaxis_title="Test year",
+                                  yaxis_title="MAE (GDP-growth percentage points)")
                 st.plotly_chart(fig, use_container_width=True)
             country_diag = ml_diagnostics[
                 (ml_diagnostics.group_level == "country")
-                & (ml_diagnostics.model == "random_forest")
+                & (ml_diagnostics.model == "extra_trees")
             ].sort_values("mae", ascending=False)
+            if country_diag.empty:
+                country_diag = ml_diagnostics[
+                    (ml_diagnostics.group_level == "country")
+                    & (ml_diagnostics.model == "random_forest")
+                ].sort_values("mae", ascending=False)
             if not country_diag.empty:
                 fig = px.bar(
                     country_diag, x="group", y="mae",
-                    title="Random Forest MAE by country",
+                    title=f"{country_diag.model.iloc[0].replace('_', ' ').title()} MAE by country",
                 )
-                fig.update_layout(height=420, xaxis_title="Country", yaxis_title="MAE (percentage points)")
+                fig.update_layout(height=400, xaxis_title="Country",
+                                  yaxis_title="MAE (GDP-growth percentage points)")
                 st.plotly_chart(fig, use_container_width=True)
-            st.caption("Diagnostics use the same 2020–2025 holdout predictions. They describe error concentration and are not a separate validation split.")
-        if not ml_temporal.empty:
-            st.markdown("### Expanding-window temporal validation")
-            temporal_summary = ml_temporal.groupby("model", as_index=False).agg(
-                mean_fold_mae=("mae", "mean"), mean_fold_rmse=("rmse", "mean"),
-                folds=("fold", "nunique"),
-            ).sort_values("mean_fold_mae")
-            st.dataframe(temporal_summary, use_container_width=True, hide_index=True)
-            fig = px.line(ml_temporal, x="test_start_year", y="mae", color="model", markers=True, title="MAE across expanding-window test periods")
-            fig.update_layout(height=380, xaxis_title="Test period start", yaxis_title="MAE (percentage points)")
-            st.plotly_chart(fig, use_container_width=True)
-            st.caption("Each fold trains only on earlier years and tests on the following three-year block. Historical WDI revisions and publication delays are not reconstructed.")
-        if not ml_importance.empty:
-            st.markdown("### Random Forest feature importance")
-            top_features = ml_importance.head(12).sort_values("importance_mean")
-            fig = px.bar(top_features, x="importance_mean", y="feature", orientation="h", error_x="importance_std", title="Permutation importance on the chronological holdout")
-            fig.update_layout(height=460, xaxis_title="Increase in MAE when shuffled", yaxis_title="")
-            st.plotly_chart(fig, use_container_width=True)
-            st.caption("Permutation importance is descriptive and computed on the holdout; it does not establish causality or validate the model.")
+            st.caption(
+                "These charts break down the same holdout predictions shown above; they are diagnostics, "
+                "not additional independent test sets."
+            )
 
-    st.markdown("### Rolling-origin baseline results")
+        if not ml_importance.empty:
+            st.markdown("### 4. Which inputs matter to the Random Forest?")
+            top_features = ml_importance.head(12).sort_values("importance_mean")
+            fig = px.bar(top_features, x="importance_mean", y="feature", orientation="h",
+                         error_x="importance_std",
+                         title="Permutation importance on the chronological holdout")
+            fig.update_layout(height=440, xaxis_title="Increase in MAE when shuffled", yaxis_title="")
+            st.plotly_chart(fig, use_container_width=True)
+            st.caption(
+                "Permutation importance measures how much holdout error changes when one input is shuffled. "
+                "Correlated inputs can share or distort importance; this is not a causal explanation."
+            )
+    else:
+        st.warning("The saved GDP-growth model benchmark is unavailable in this data snapshot.")
+
+    st.markdown("### 5. Rolling-origin baselines for other indicators")
+    st.write(
+        "A separate experiment evaluates simple forecasting rules across country–indicator series. "
+        "Use it to inspect naive and moving-average methods; these results are not the same experiment "
+        "as the GDP-growth machine-learning benchmark above."
+    )
     if not forecast_metrics.empty:
         f1, f2, f3 = st.columns(3)
-        f1.metric("Country-indicator combinations", forecast_metrics.groupby(["country", "indicator"]).ngroups)
+        f1.metric("Country–indicator pairs", forecast_metrics.groupby(["country", "indicator"]).ngroups)
         f2.metric("Forecasts evaluated", int(forecast_metrics.n_forecasts.sum()))
-        f3.metric("Methods", forecast_metrics.model.nunique())
+        f3.metric("Baseline methods", forecast_metrics.model.nunique())
         fc_country = st.selectbox("Forecast country", sorted(forecast_metrics.country.unique()))
-        fc_indicator = st.selectbox("Forecast indicator", sorted(forecast_metrics.indicator.unique()), format_func=lambda x: INDICATORS.get(x, x))
-        fc = forecast_metrics[(forecast_metrics.country == fc_country) & (forecast_metrics.indicator == fc_indicator)]
+        fc_indicator = st.selectbox(
+            "Forecast indicator", sorted(forecast_metrics.indicator.unique()),
+            format_func=lambda x: INDICATORS.get(x, x),
+        )
+        fc = forecast_metrics[
+            (forecast_metrics.country == fc_country)
+            & (forecast_metrics.indicator == fc_indicator)
+        ].copy()
         if not fc.empty:
-            fig = px.bar(fc, x="model", y=["mae", "rmse"], barmode="group", title=f"Forecast errors · {fc_country} · {INDICATORS.get(fc_indicator, fc_indicator)}")
-            fig.update_layout(height=380, xaxis_title="", yaxis_title="Error")
+            fig = px.bar(
+                fc, x="model", y=["mae", "rmse"], barmode="group",
+                title=f"Rolling-origin errors · {fc_country} · {INDICATORS.get(fc_indicator, fc_indicator)}",
+            )
+            fig.update_layout(height=360, xaxis_title="", yaxis_title="Forecast error (indicator units)")
             st.plotly_chart(fig, use_container_width=True)
             st.dataframe(fc, use_container_width=True, hide_index=True)
-    st.caption("Forecast metrics summarize back-tested baseline errors. The dashboard does not present future values as if they were observed.")
+    else:
+        st.info("Rolling-origin baseline metrics are not available in this data snapshot.")
+    st.caption("All displayed forecasts are historical back-tests. No future value is presented as an observed fact.")
 
 elif page == "News & Signals":
     st.subheader("News & Economic Signals")
