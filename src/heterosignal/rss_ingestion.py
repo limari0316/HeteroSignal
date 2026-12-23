@@ -100,6 +100,12 @@ def _entry_link(element: ET.Element) -> str:
                 return href
             if text:
                 return text
+
+    # RSS 1.0 / RDF items may identify their canonical URL on the item
+    # itself rather than in a child <link> element.
+    for attribute, value in element.attrib.items():
+        if _local_name(attribute) in {"about", "resource", "href"} and value.strip():
+            return value.strip()
     return ""
 
 
