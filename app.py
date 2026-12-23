@@ -814,37 +814,116 @@ elif page == "News & Signals":
 
 elif page == "Data & Knowledge Graph":
     st.subheader("Data & Knowledge Graph")
+    st.write(
+        "Trace how an economic observation or an official publication is connected "
+        "to its geography, indicator and original source. The graph describes data lineage, not causality."
+    )
+
     if graph:
-        a, b, c = st.columns(3)
-        a.metric("Nodes", graph.get("node_count", "—"))
-        b.metric("Edges", graph.get("edge_count", "—"))
-        c.metric("Raw article text stored", "No" if not graph.get("raw_text_stored", False) else "Yes")
-        node_types = pd.DataFrame({"Node type": list(graph.get("node_type_counts", {}).keys()), "Count": list(graph.get("node_type_counts", {}).values())})
-        edge_types = pd.DataFrame({"Relationship": list(graph.get("edge_type_counts", {}).keys()), "Count": list(graph.get("edge_type_counts", {}).values())})
+        retrieved = graph.get("retrieved_at_utc", "Not recorded")
+        node_count = int(graph.get("node_count", 0))
+        edge_count = int(graph.get("edge_count", 0))
+        node_counts = graph.get("node_type_counts", {})
+        edge_counts = graph.get("edge_type_counts", {})
+
+        st.markdown("### International provenance graph")
+        k1, k2, k3, k4 = st.columns(4)
+        k1.metric("Nodes", f"{node_count:,}")
+        k2.metric("Relationships", f"{edge_count:,}")
+        k3.metric("Numeric observations", f"{node_counts.get('observation', 0):,}")
+        k4.metric("Official documents", f"{node_counts.get('document', 0):,}")
+        st.caption(f"Snapshot generated: {retrieved}. Raw article text stored in the graph: {'yes' if graph.get('raw_text_stored', False) else 'no'}.")
+
+        st.markdown("### What is inside the graph?")
         left, right = st.columns(2)
+        node_frame = pd.DataFrame(
+            [{"Node type": key.replace("_", " ").title(), "Count": value}
+             for key, value in node_counts.items()]
+        ).sort_values("Count", ascending=True)
+        edge_frame = pd.DataFrame(
+            [{"Relationship": key.replace("_", " ").title(), "Count": value}
+             for key, value in edge_counts.items()]
+        ).sort_values("Count", ascending=True)
+
         with left:
-            fig = px.pie(node_types, names="Node type", values="Count", hole=.48, title="Node composition")
+            st.markdown("**Node composition**")
+            fig = px.bar(node_frame, x="Count", y="Node type", orientation="h")
+            fig.update_layout(height=330, xaxis_title="Nodes", yaxis_title="")
             st.plotly_chart(fig, use_container_width=True)
         with right:
-            fig = px.bar(edge_types, x="Count", y="Relationship", orientation="h", title="Relationship types")
-            fig.update_layout(height=360, xaxis_title="Edges", yaxis_title="")
+            st.markdown("**Relationship composition**")
+            fig = px.bar(edge_frame, x="Count", y="Relationship", orientation="h")
+            fig.update_layout(height=330, xaxis_title="Relationships", yaxis_title="")
             st.plotly_chart(fig, use_container_width=True)
-        st.markdown("#### International WDI GraphML file")
-        st.link_button("Open international GraphML in Gephi Lite", "https://lite.gephi.org/?file=https%3A%2F%2Fraw.githubusercontent.com%2Flimari0316%2FHeteroSignal%2Fmain%2Fdata%2Fprocessed%2Fheterosignal_provenance.graphml")
-        st.caption("This graph connects the international World Bank panel with official text documents. It records provenance, not causal or semantic relationships.")
+
+        st.markdown("### How provenance is connected")
+        st.markdown(
+            """
+            1. **Geography → observation / document** — identifies the country or region associated with a record.
+            2. **Observation → indicator** — records what the numeric value measures.
+            3. **Observation → source** — records which dataset supplied the value.
+            4. **Document → source** — records the publisher of an official publication.
+            5. **Document → signal category** — appears only when a rule-based phrase match was recorded.
+            """
+        )
+        st.info(
+            "These edges document origin and classification. They do not mean that one country, "
+            "indicator, publication or signal caused another."
+        )
+
+        with st.expander("Inspect node and relationship counts"):
+            st.dataframe(node_frame.sort_values("Count", ascending=False), use_container_width=True, hide_index=True)
+            st.dataframe(edge_frame.sort_values("Count", ascending=False), use_container_width=True, hide_index=True)
+
+        st.link_button(
+            "Open international GraphML in Gephi Lite",
+            "https://lite.gephi.org/?file=https%3A%2F%2Fraw.githubusercontent.com%2Flimari0316%2FHeteroSignal%2Fmain%2Fdata%2Fprocessed%2Fheterosignal_provenance.graphml",
+        )
+        st.caption("GraphML can also be downloaded from the repository and opened in Gephi or another GraphML-compatible tool.")
     else:
         st.warning("International graph metadata is unavailable.")
 
-    st.markdown("### U.S. monthly BLS + official text graph")
+    st.markdown("### Separate U.S. monthly integration graph")
     if monthly_graph:
-        a, b, c = st.columns(3)
-        a.metric("Nodes", monthly_graph.get("node_count", "—"))
-        b.metric("Edges", monthly_graph.get("edge_count", "—"))
-        c.metric("Numeric source", "U.S. BLS monthly")
-        st.link_button("Open monthly GraphML in Gephi Lite", "https://lite.gephi.org/?file=https%3A%2F%2Fraw.githubusercontent.com%2Flimari0316%2FHeteroSignal%2Fmain%2Fdata%2Fprocessed%2Fheterosignal_us_monthly_provenance.graphml")
-        st.caption("This is a separate, smaller graph for the U.S. monthly integration experiment; it does not replace the international WDI graph above.")
+        monthly_nodes = monthly_graph.get("node_type_counts", {})
+        monthly_edges = monthly_graph.get("edge_type_counts", {})
+        m1, m2, m3, m4 = st.columns(4)
+        m1.metric("Nodes", f"{monthly_graph.get('node_count', 0):,}")
+        m2.metric("Relationships", f"{monthly_graph.get('edge_count', 0):,}")
+        m3.metric("Monthly observations", f"{monthly_nodes.get('observation', 0):,}")
+        m4.metric("Documents", f"{monthly_nodes.get('document', 0):,}")
+        st.caption(
+            f"Snapshot generated: {monthly_graph.get('retrieved_at_utc', 'Not recorded')}. "
+            "This is a separate U.S. BLS monthly experiment; it does not replace or merge into the international graph."
+        )
+        st.link_button(
+            "Open U.S. monthly GraphML in Gephi Lite",
+            "https://lite.gephi.org/?file=https%3A%2F%2Fraw.githubusercontent.com%2Flimari0316%2FHeteroSignal%2Fmain%2Fdata%2Fprocessed%2Fheterosignal_us_monthly_provenance.graphml",
+        )
+        with st.expander("U.S. graph composition"):
+            st.write("**Nodes**")
+            st.dataframe(
+                pd.DataFrame([{"Node type": k.replace("_", " ").title(), "Count": v} for k, v in monthly_nodes.items()]).sort_values("Count", ascending=False),
+                use_container_width=True, hide_index=True,
+            )
+            st.write("**Relationships**")
+            st.dataframe(
+                pd.DataFrame([{"Relationship": k.replace("_", " ").title(), "Count": v} for k, v in monthly_edges.items()]).sort_values("Count", ascending=False),
+                use_container_width=True, hide_index=True,
+            )
     else:
-        st.info("The separate U.S. monthly provenance graph will appear after the next BLS workflow run.")
+        st.info("The separate U.S. monthly provenance graph is not available in this snapshot.")
+
+    st.markdown("### Scope and limitations")
+    st.markdown(
+        """
+        - The international graph links the committed World Bank annual panel and the current official-publication snapshot.
+        - The U.S. monthly graph is a separate integration experiment using BLS observations.
+        - The graph stores metadata and derived signal matches, not full article text.
+        - A document-to-signal edge records a phrase-rule match; it is not a verified event, risk probability or forecast.
+        - The graph currently represents explicit provenance links only; it is not a causal model or a fully connected economic network.
+        """
+    )
 
 st.divider()
 st.caption("HeteroSignal · Research prototype · Data sources and methodological limitations are documented in the GitHub repository.")
