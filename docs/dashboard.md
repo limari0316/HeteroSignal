@@ -7,7 +7,7 @@ The Country Explorer lets users select a country and analysis period, review lat
 - **Overview** — international coverage, latest country values and data-pipeline summary.
 - **Country Explorer** — country profiles with latest values for all six indicators, historical trends, peer comparisons, and country-specific coverage diagnostics.
 - **Forecasting & Model Evaluation** — target and chronological split explanation, five-method GDP-growth holdout benchmark, expanding-window validation, year/country error diagnostics, Random Forest permutation importance, and a separate rolling-origin baseline explorer.
-- **News & Signals** — rule-based signal counts, publication timeline, and matched/unmatched document coverage by official publisher and language. The lexicons support five languages, although the current 113-document snapshot is English-only.
+- **News & Signals** — searchable and filterable official-publication register, directional phrase-match diagnostics, publication activity, publisher/language coverage, and feed errors. The current snapshot is English-only.
 - **Data & Knowledge Graph** — provenance graph composition and a direct GraphML link for Gephi Lite.
 
 ## Run locally
@@ -33,7 +33,7 @@ The dashboard is prepared for deployment, but it is not considered publicly depl
 
 The committed WDI extract contains 3,115 observations for 20 countries and six annual indicators over the requested 2000–2025 window. 116/120 country-indicator series are complete; three series lack 2025 values (U.S. inflation, U.S. trade, and Japan trade), and Luxembourg FDI lacks 2000–2001. The dashboard reads the committed coverage report rather than assuming every series has identical availability. The additional BLS panel provides recent monthly U.S. CPI, unemployment, and payroll series.
 
-The current text snapshot contains 113 unique records from 12 official RSS/Atom feeds operated by four central-bank institutions and Istat. Five duplicate source URLs were removed and all 12 feeds succeeded. Thirteen documents (11.5%) contain at least one matched phrase; eight have a positive risk-direction score (7.1%) and six have a negative resilience-direction score (5.3%). One document contains both directions and is counted in both groups. Category matches include inflation pressure, labour-market weakness, and economic slowdown. These are rule activations, not measured NLP precision or recall. The connector combines available feed titles, descriptions, summaries, and content fields in memory; raw text is not stored. The dashboard displays unmatched documents rather than hiding them.
+The latest committed text snapshot contains 284 records from 15 successful official feeds out of 19 configured feeds. Four Istat feeds timed out in that run. Four documents (1.4%) contain at least one rule match; all four are risk-direction matches and none are resilience-direction matches. The matches fall under inflation pressure and labour weakness; no economic-slowdown phrase matches were recorded. All 284 records are English-language, so the configured multilingual lexicons have not yet produced a multilingual dataset. These counts describe the current snapshot only and are not NLP precision, recall, or country-risk estimates. The application exposes filters for geography, publisher, language, evidence direction, signal category, and title search; it also displays unmatched records and feed errors. The collector stores publication metadata and matched-term evidence, not full article text.
 
 ## Forecasting & ML interpretation
 
