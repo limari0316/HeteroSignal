@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_cbs_netherlands_pilot",
-  "generated_at_utc": "2026-12-23T21:27:15.589098+00:00",
+  "generated_at_utc": "2026-12-23T21:27:51.455590+00:00",
   "coverage_target": "2000-2025",
   "status": "official_source_extracted_and_committed_not_merged_to_canonical_wdi_panel",
   "aggregation_policy": {
