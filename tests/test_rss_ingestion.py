@@ -298,3 +298,40 @@ def test_fetch_configured_signals_separates_risk_and_resilience(tmp_path, monkey
     assert metadata["category_risk_document_counts"]["inflation_pressure"] == 1
     assert metadata["category_risk_document_counts"]["labour_weakness"] == 1
     assert metadata["category_resilience_document_counts"]["labour_weakness"] == 2
+
+
+
+def test_fetch_configured_signals_distinguishes_empty_feed_from_error(tmp_path, monkeypatch) -> None:
+    from scripts import fetch_rss_signals
+
+    config_path = tmp_path / "sources.json"
+    sources = [
+        {"source_id": "empty", "source_name": "Empty feed", "feed_url": "https://example.org/empty", "country": "ITA", "geography_level": "country", "language": "en"},
+        {"source_id": "active", "source_name": "Active feed", "feed_url": "https://example.org/active", "country": "USA", "geography_level": "country", "language": "en"},
+    ]
+    config_path.write_text(
+        __import__("json").dumps({"dataset_name": "demo", "sources": sources}),
+        encoding="utf-8",
+    )
+    active_documents = pd.DataFrame([{
+        "document_id": "doc-1", "country": "USA", "geography_level": "country",
+        "published_at": "2024-01-01T00:00:00+00:00", "source": "Active feed",
+        "source_url": "https://example.org/release", "title": "Inflation pressure",
+        "language": "en", "text": "Inflation pressure increased.",
+    }])
+    frames = iter([pd.DataFrame(columns=active_documents.columns), active_documents])
+    monkeypatch.setattr(
+        fetch_rss_signals, "fetch_rss_documents",
+        lambda sources, max_items_per_source: next(frames),
+    )
+
+    _, metadata = fetch_rss_signals.fetch_configured_signals(
+        config_path, tmp_path / "signals.csv"
+    )
+
+    assert metadata["successful_sources"] == ["active"]
+    assert metadata["empty_sources"] == ["empty"]
+    assert metadata["source_results"] == [
+        {"source_id": "empty", "status": "success_empty", "documents": 0},
+        {"source_id": "active", "status": "success_with_records", "documents": 1},
+    ]
