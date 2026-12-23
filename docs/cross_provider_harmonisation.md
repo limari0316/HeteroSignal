@@ -53,6 +53,7 @@ A descriptive overlap check was performed against the existing WDI annual panel.
 | France | Annual mean quarterly SA unemployment | 2000–2025 (26) | 0.183 |
 | France | Mean monthly HICP year-on-year inflation | 2000–2025 (26) | 0.205 |
 | France | HICP inflation from annual mean index | 2000–2025 (26) | 0.204 |
+| Netherlands | Direct annual GDP volume growth | 2000–2025 (26) | 0.023 |
 | Netherlands | Annual mean monthly SA unemployment | 2003–2025 (23) | 0.929 |
 | Netherlands | HICP inflation from annual mean index | 2001–2025 (25) | 0.320 |
 | Netherlands | CPI inflation from annual mean index | 2011–2025 (15) | 0.000 |
