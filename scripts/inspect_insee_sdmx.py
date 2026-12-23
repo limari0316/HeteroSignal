@@ -28,9 +28,6 @@ SERIES_FILTERS = {
     "CHOMAGE-TRIM-NATIONAL": {"INDICATEUR": "CTTXC"},
     "CNT-2020-PIB-EQB-RF": {
         "INDICATEUR": "CNT-EQUILIBRE_PIB",
-        "SECT-INST": "S1",
-        "OPERATION": "B1GQ",
-        "CNA_PRODUIT": "D-CNT",
     },
     "IPCH-2015": {"INDICATEUR": "IPCH", "COICOP2016": "00"},
     "IPCH-2025": {"INDICATEUR": "IPCH", "COICOP2018": "00"},
@@ -153,10 +150,21 @@ def inspect_structure(client: SDMXClient, flow_id: str, indicator: str) -> dict[
         key = ".".join(key_parts)
         series_url = f"{BASE}/data/{flow_id}/{key}?detail=nodata"
         try:
-            series_root, series_response = client.fetch_xml(
-                series_url,
-                accept="application/vnd.sdmx.structurespecificdata+xml;version=2.1, application/xml",
-            )
+            series_error: Exception | None = None
+            for attempt in range(3):
+                try:
+                    series_root, series_response = client.fetch_xml(
+                        series_url,
+                        accept="application/vnd.sdmx.structurespecificdata+xml;version=2.1, application/xml",
+                    )
+                    series_error = None
+                    break
+                except (OSError, urllib.error.URLError) as exc:
+                    series_error = exc
+                    if attempt < 2:
+                        time.sleep(5 * (attempt + 1))
+            if series_error is not None:
+                raise series_error
             series = [
                 dict(element.attrib)
                 for element in series_root.iter()
