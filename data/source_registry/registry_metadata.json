@@ -1,6 +1,6 @@
 {
   "registry_name": "HeteroSignal official economic source registry",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "created_date": "2026-12-23",
   "target_scope": "100 national organizations across the 20 country panel; regional institutions are tracked separately",
   "organization_count": 100,
@@ -99,6 +99,61 @@
       "organization": "Statistics Austria",
       "url": "https://www.statistik.at/services/tools/datenzugang/opendata",
       "evidence": "Official page documents machine-readable free open-data portal; STATcube API is separately subscription-gated."
+    },
+    {
+      "organization": "INSEE",
+      "url": "https://www.insee.fr/fr/information/8184146",
+      "evidence": "Official API catalogue confirms Melodi (full statistical catalogue), BDM SDMX 2.1 and metadata APIs; API Melodi is free without subscription at 30 requests/min."
+    },
+    {
+      "organization": "INSEE BDM",
+      "url": "https://www.insee.fr/fr/information/2862759",
+      "evidence": "Official documentation confirms free REST SDMX 2.1 access to time series."
+    },
+    {
+      "organization": "Statistics Netherlands",
+      "url": "https://www.cbs.nl/en-gb/our-services/open-data/statline-as-open-data",
+      "evidence": "Official CBS docs confirm all StatLine datasets via OData and catalog, standard API, and bulk feed services."
+    },
+    {
+      "organization": "De Nederlandsche Bank",
+      "url": "https://www.dnb.nl/en/rss/",
+      "evidence": "Official RSS directory covers press releases, speeches, publications and newsletters; separate statistics API requires My DNB registration."
+    },
+    {
+      "organization": "National Bank of Belgium",
+      "url": "https://www.nbb.be/en/statistics/contact-and-more-information/nbbstat-data-explorer",
+      "evidence": "Official NBB.Stat docs describe API for developers and SDMX output in JSON, CSV and XML."
+    },
+    {
+      "organization": "Statbel",
+      "url": "https://statbel.fgov.be/en/open-data",
+      "evidence": "Official open-data portal provides standardized reusable datasets and DCAT metadata; do not infer a general API from this page."
+    },
+    {
+      "organization": "STATEC Luxembourg",
+      "url": "https://data.public.lu/en/datasets/api-de-la-base-de-donnees-lustat/",
+      "evidence": "Luxembourg Open Data portal documents exact LUSTAT REST API base, SDMX standard, example dataflow query and CC0 license."
+    },
+    {
+      "organization": "Central Bank of Luxembourg",
+      "url": "https://www.bcl.lu/en/support/rss/index.html",
+      "evidence": "Official RSS directory exists; exact individual feed URLs require extraction."
+    },
+    {
+      "organization": "Bank of Russia",
+      "url": "https://www.cbr.ru/eng/development/RSS/",
+      "evidence": "Official RSS directory lists exact English press, news and events feed URLs (RSS v2.0)."
+    },
+    {
+      "organization": "Bank of Russia statistics",
+      "url": "https://www.cbr.ru/statistics/data-service/",
+      "evidence": "Official data-service page documents API access to statistical time series."
+    },
+    {
+      "organization": "Rosstat",
+      "url": "https://rosstat.gov.ru/opendata/",
+      "evidence": "Official open-data catalogue lists more than 1,600 datasets and downloadable CSV register; reuse requires source attribution."
     }
   ],
   "last_reviewed_date": "2026-12-23",
@@ -107,6 +162,8 @@
     "national_organizations_with_exact_feed_urls_listed": 1,
     "documented_regional_providers": 2,
     "runtime_tested_by_heterosignal": 0,
-    "note": "Documentation-backed endpoint discovery is not equivalent to a successful live ingestion test. No newly discovered endpoint has been added to the production RSS config in this pass."
+    "note": "Documentation-backed discovery for France, Belgium, Netherlands, Luxembourg and Russia. Endpoints are not runtime-tested unless explicitly noted. Bank of Russia exact English RSS URLs are candidates for activation; BCL/DNB RSS pages need feed-link extraction.",
+    "additional_documented_national_organizations": 9,
+    "additional_exact_rss_urls_discovered": 4
   }
 }
