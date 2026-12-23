@@ -42,7 +42,9 @@ The GDP-growth benchmark uses a chronological 2020–2025 holdout, with 340 trai
 From the repository root:
 
 ```bash
-python -m pip install -e ".[dev,dashboard]"
+python -m pip install -r requirements.txt
+# Optional: install development tools for tests and linting
+python -m pip install -e ".[dev]"
 streamlit run app.py
 ```
 
