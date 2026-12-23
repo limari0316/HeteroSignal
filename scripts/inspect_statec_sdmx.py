@@ -165,7 +165,7 @@ def inspect_flow(client: SDMXClient, flow_id: str, proposed: str) -> dict[str, A
         target_keys = {
             "DF_B3019": ["C11.M"],
             "DF_E2103": ["r25.A"],
-            "DF_E2102": [],
+            "DF_E2102": ["A.L24"],
             "DSD_ECOICOP_PRIX@DF_E5400": ["IND.IPCH.M.CP00.2015._Z"],
         }.get(flow_id, [])
         observations = []
@@ -185,11 +185,24 @@ def inspect_flow(client: SDMXClient, flow_id: str, proposed: str) -> dict[str, A
                     if local(series_element.tag) != "Series":
                         continue
                     series_attrs = dict(series_element.attrib)
-                    obs_rows = [
-                        dict(child.attrib)
-                        for child in series_element.iter()
-                        if local(child.tag) == "Obs"
-                    ]
+                    obs_rows = []
+                    for obs_element in series_element.iter():
+                        if local(obs_element.tag) != "Obs":
+                            continue
+                        row = dict(obs_element.attrib)
+                        for value_element in obs_element.iter():
+                            tag = local(value_element.tag)
+                            value = value_element.attrib.get("value")
+                            if value is not None:
+                                if tag in {"ObsDimension", "Time"}:
+                                    row["TIME_PERIOD"] = value
+                                elif tag in {"ObsValue", "Value"}:
+                                    row["OBS_VALUE"] = value
+                                elif tag in {"Attributes", "Attribute"}:
+                                    attribute_id = value_element.attrib.get("id")
+                                    if attribute_id:
+                                        row[attribute_id] = value
+                        obs_rows.append(row)
                     series_rows.append({
                         "series_attributes": series_attrs,
                         "observation_count": len(obs_rows),
