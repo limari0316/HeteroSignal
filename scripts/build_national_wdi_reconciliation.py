@@ -29,22 +29,23 @@ def compare_series(
 ) -> pd.DataFrame:
     """Join one national annual measure to the matching WDI country-years."""
     n = national.loc[:, ["year", national_value_col]].copy()
+    n = n.rename(columns={national_value_col: "national_value"})
     n["year"] = pd.to_numeric(n["year"], errors="raise").astype(int)
-    n[national_value_col] = pd.to_numeric(n[national_value_col], errors="coerce")
-    n = n.dropna(subset=[national_value_col])
+    n["national_value"] = pd.to_numeric(n["national_value"], errors="coerce")
+    n = n.dropna(subset=["national_value"])
     if n["year"].duplicated().any():
         raise ValueError(f"{country}/{national_indicator}: duplicate national years")
     w = wdi.loc[
         (wdi["country"] == country) & (wdi["indicator"] == wdi_indicator),
         ["year", "value"],
     ].copy()
+    w = w.rename(columns={"value": "wdi_value"})
     w["year"] = pd.to_numeric(w["year"], errors="raise").astype(int)
-    w["value"] = pd.to_numeric(w["value"], errors="coerce")
-    w = w.dropna(subset=["value"])
+    w["wdi_value"] = pd.to_numeric(w["wdi_value"], errors="coerce")
+    w = w.dropna(subset=["wdi_value"])
     if w["year"].duplicated().any():
         raise ValueError(f"{country}/{wdi_indicator}: duplicate WDI years")
     merged = n.merge(w, on="year", how="inner", validate="one_to_one")
-    merged = merged.rename(columns={national_value_col: "national_value", "value": "wdi_value"})
     merged["country"] = country
     merged["concept"] = concept
     merged["national_indicator"] = national_indicator
