@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_statec_luxembourg_schema_probe",
-  "generated_at_utc": "2026-12-23T17:40:22.732099+00:00",
+  "generated_at_utc": "2026-12-23T17:42:01.603107+00:00",
   "status": "sdmx_structure_and_series_key_inspection_only",
   "provider": "STATEC LUSTAT",
   "provider_standard": "SDMX REST",
@@ -30372,7 +30372,7 @@
     },
     {
       "dataflow_id": "DF_E2103",
-      "proposed_indicator": "real_gdp_growth_candidate",
+      "proposed_indicator": "real_gdp_growth_contribution_candidate",
       "structure_url": "https://lustat.statec.lu/rest/dataflow/LU1/DF_E2103/?references=all",
       "http_status": 200,
       "root_element": "Structure",
@@ -32303,6 +32303,1921 @@
           ]
         }
       ]
+    },
+    {
+      "dataflow_id": "DF_E2102",
+      "proposed_indicator": "real_gdp_growth_rate_candidate",
+      "structure_url": "https://lustat.statec.lu/rest/dataflow/LU1/DF_E2102/?references=all",
+      "http_status": 200,
+      "root_element": "Structure",
+      "components": [
+        {
+          "component_type": "Dimension",
+          "id": "FREQ",
+          "position": "1",
+          "codelist_id": "CL_FREQ"
+        },
+        {
+          "component_type": "Dimension",
+          "id": "LABELS",
+          "position": "2",
+          "codelist_id": "CL_E2102_LABELS"
+        },
+        {
+          "component_type": "TimeDimension",
+          "id": "TIME_PERIOD",
+          "position": "3",
+          "codelist_id": null
+        },
+        {
+          "component_type": "Attribute",
+          "id": "OBS_STATUS",
+          "position": null,
+          "codelist_id": "CL_OBS_STATUS"
+        },
+        {
+          "component_type": "Attribute",
+          "id": "DECIMALS",
+          "position": null,
+          "codelist_id": "CL_DECIMALS"
+        },
+        {
+          "component_type": "Attribute",
+          "id": "NOTE_YEARS_2",
+          "position": null,
+          "codelist_id": null
+        },
+        {
+          "component_type": "Attribute",
+          "id": "NOTE_YEARS_1",
+          "position": null,
+          "codelist_id": null
+        },
+        {
+          "component_type": "Attribute",
+          "id": "NOTE_LABELS_2",
+          "position": null,
+          "codelist_id": "CL_E2102_NOTE_LABEL"
+        },
+        {
+          "component_type": "Attribute",
+          "id": "NOTE_LABELS_1",
+          "position": null,
+          "codelist_id": "CL_E2102_NOTE_LABEL"
+        }
+      ],
+      "codelists": [
+        {
+          "id": "CL_B1104_NOTE_MUNICIPALITY",
+          "code_count": 14,
+          "codes_preview": [
+            {
+              "id": "SL01",
+              "names": [
+                {
+                  "lang": "fr",
+                  "name": "Pour les années 1981, 1991, 2001 et 2011: date du recensement général de la population. Pour les autres années: situation au 1er janvier. Rupture de séries: à partir de 1981, Source STATEC, à partir de 2017, Source STATEC et CTIE."
+                },
+                {
+                  "lang": "en",
+                  "name": "Situation as of 1st January. Except for 1981, 1991, 2001, 2011: date of general population census. Break in series: as from 1981, Source STATEC, as from 2017, source STATEC and CTIE."
+                }
+              ]
+            },
+            {
+              "id": "SL02",
+              "names": [
+                {
+                  "lang": "fr",
+                  "name": "Pour les années 1981, 1991, 2001 et 2011: date du recensement général de la population. Pour les autres années: situation au 1er janvier. Rupture de séries: à partir de 1981, Source STATEC, à partir de 2017, Source STATEC et CTIE."
+                },
+                {
+                  "lang": "en",
+                  "name": "Situation as of 1st January. Except for 1981, 1991, 2001, 2011: date of general population census. Break in series: as from 1981, Source STATEC, as from 2017, source STATEC and CTIE."
+                }
+              ]
+            },
+            {
+              "id": "SL03",
+              "names": [
+                {
+                  "lang": "fr",
+                  "name": "Pour les années 1981, 1991, 2001 et 2011: date du recensement général de la population. Pour les autres années: situation au 1er janvier. Rupture de séries: à partir de 1981, Source STATEC, à partir de 2017, Source STATEC et CTIE."
+                },
+                {
+                  "lang": "en",
+                  "name": "Situation as of 1st January. Except for 1981, 1991, 2001, 2011: date of general population census. Break in series: as from 1981, Source STATEC, as from 2017, source STATEC and CTIE."
+                }
+              ]
+            },
+            {
+              "id": "SL04",
+              "names": [
+                {
+                  "lang": "fr",
+                  "name": "Pour les années 1981, 1991, 2001 et 2011: date du recensement général de la population. Pour les autres années: situation au 1er janvier. Rupture de séries: à partir de 1981, Source STATEC, à partir de 2017, Source STATEC et CTIE."
+                },
+                {
+                  "lang": "en",
+                  "name": "Situation as of 1st January. Except for 1981, 1991, 2001, 2011: date of general population census. Break in series: as from 1981, Source STATEC, as from 2017, source STATEC and CTIE."
+                }
+              ]
+            },
+            {
+              "id": "SL05",
+              "names": [
+                {
+                  "lang": "fr",
+                  "name": "Pour les années 1981, 1991, 2001 et 2011: date du recensement général de la population. Pour les autres années: situation au 1er janvier. Rupture de séries: à partir de 1981, Source STATEC, à partir de 2017, Source STATEC et CTIE."
+                },
+                {
+                  "lang": "en",
+                  "name": "Situation as of 1st January. Except for 1981, 1991, 2001, 2011: date of general population census. Break in series: as from 1981, Source STATEC, as from 2017, source STATEC and CTIE."
+                }
+              ]
+            },
+            {
+              "id": "SL06",
+              "names": [
+                {
+                  "lang": "fr",
+                  "name": "Pour les années 1981, 1991, 2001 et 2011: date du recensement général de la population. Pour les autres années: situation au 1er janvier. Rupture de séries: à partir de 1981, Source STATEC, à partir de 2017, Source STATEC et CTIE."
+                },
+                {
+                  "lang": "en",
+                  "name": "Situation as of 1st January. Except for 1981, 1991, 2001, 2011: date of general population census. Break in series: as from 1981, Source STATEC, as from 2017, source STATEC and CTIE."
+                }
+              ]
+            },
+            {
+              "id": "SL07",
+              "names": [
+                {
+                  "lang": "fr",
+                  "name": "Pour les années 1981, 1991, 2001 et 2011: date du recensement général de la population. Pour les autres années: situation au 1er janvier. Rupture de séries: à partir de 1981, Source STATEC, à partir de 2017, Source STATEC et CTIE."
+                },
+                {
+                  "lang": "en",
+                  "name": "Situation as of 1st January. Except for 1981, 1991, 2001, 2011: date of general population census. Break in series: as from 1981, Source STATEC, as from 2017, source STATEC and CTIE."
+                }
+              ]
+            },
+            {
+              "id": "SL08",
+              "names": [
+                {
+                  "lang": "fr",
+                  "name": "Pour les années 1981, 1991, 2001 et 2011: date du recensement général de la population. Pour les autres années: situation au 1er janvier. Rupture de séries: à partir de 1981, Source STATEC, à partir de 2017, Source STATEC et CTIE."
+                },
+                {
+                  "lang": "en",
+                  "name": "Situation as of 1st January. Except for 1981, 1991, 2001, 2011: date of general population census. Break in series: as from 1981, Source STATEC, as from 2017, source STATEC and CTIE."
+                }
+              ]
+            },
+            {
+              "id": "SL09",
+              "names": [
+                {
+                  "lang": "fr",
+                  "name": "Pour les années 1981, 1991, 2001 et 2011: date du recensement général de la population. Pour les autres années: situation au 1er janvier. Rupture de séries: à partir de 1981, Source STATEC, à partir de 2017, Source STATEC et CTIE."
+                },
+                {
+                  "lang": "en",
+                  "name": "Situation as of 1st January. Except for 1981, 1991, 2001, 2011: date of general population census. Break in series: as from 1981, Source STATEC, as from 2017, source STATEC and CTIE."
+                }
+              ]
+            },
+            {
+              "id": "SL10",
+              "names": [
+                {
+                  "lang": "fr",
+                  "name": "Pour les années 1981, 1991, 2001 et 2011: date du recensement général de la population. Pour les autres années: situation au 1er janvier. Rupture de séries: à partir de 1981, Source STATEC, à partir de 2017, Source STATEC et CTIE."
+                },
+                {
+                  "lang": "en",
+                  "name": "Situation as of 1st January. Except for 1981, 1991, 2001, 2011: date of general population census. Break in series: as from 1981, Source STATEC, as from 2017, source STATEC and CTIE."
+                }
+              ]
+            }
+          ],
+          "matched_codes": [],
+          "matched_codes_truncated": false
+        },
+        {
+          "id": "CL_CANTON_COMMUNE",
+          "code_count": 117,
+          "codes_preview": [
+            {
+              "id": "T",
+              "names": [
+                {
+                  "lang": "en",
+                  "name": "Total"
+                },
+                {
+                  "lang": "fr",
+                  "name": "Total"
+                }
+              ]
+            },
+            {
+              "id": "C01",
+              "names": [
+                {
+                  "lang": "en",
+                  "name": "Capellen"
+                },
+                {
+                  "lang": "fr",
+                  "name": "Capellen"
+                }
+              ]
+            },
+            {
+              "id": "C02",
+              "names": [
+                {
+                  "lang": "en",
+                  "name": "Esch"
+                },
+                {
+                  "lang": "fr",
+                  "name": "Esch"
+                }
+              ]
+            },
+            {
+              "id": "C03",
+              "names": [
+                {
+                  "lang": "en",
+                  "name": "Luxembourg"
+                },
+                {
+                  "lang": "fr",
+                  "name": "Luxembourg"
+                }
+              ]
+            },
+            {
+              "id": "C04",
+              "names": [
+                {
+                  "lang": "en",
+                  "name": "Mersch"
+                },
+                {
+                  "lang": "fr",
+                  "name": "Mersch"
+                }
+              ]
+            },
+            {
+              "id": "C05",
+              "names": [
+                {
+                  "lang": "en",
+                  "name": "Clervaux"
+                },
+                {
+                  "lang": "fr",
+                  "name": "Clervaux"
+                }
+              ]
+            },
+            {
+              "id": "C06",
+              "names": [
+                {
+                  "lang": "en",
+                  "name": "Diekirch"
+                },
+                {
+                  "lang": "fr",
+                  "name": "Diekirch"
+                }
+              ]
+            },
+            {
+              "id": "C07",
+              "names": [
+                {
+                  "lang": "en",
+                  "name": "Redange"
+                },
+                {
+                  "lang": "fr",
+                  "name": "Redange"
+                }
+              ]
+            },
+            {
+              "id": "C08",
+              "names": [
+                {
+                  "lang": "en",
+                  "name": "Wiltz"
+                },
+                {
+                  "lang": "fr",
+                  "name": "Wiltz"
+                }
+              ]
+            },
+            {
+              "id": "C09",
+              "names": [
+                {
+                  "lang": "en",
+                  "name": "Vianden"
+                },
+                {
+                  "lang": "fr",
+                  "name": "Vianden"
+                }
+              ]
+            }
+          ],
+          "matched_codes": [
+            {
+              "id": "T",
+              "names": [
+                {
+                  "lang": "en",
+                  "name": "Total"
+                },
+                {
+                  "lang": "fr",
+                  "name": "Total"
+                }
+              ]
+            },
+            {
+              "id": "C03",
+              "names": [
+                {
+                  "lang": "en",
+                  "name": "Luxembourg"
+                },
+                {
+                  "lang": "fr",
+                  "name": "Luxembourg"
+                }
+              ]
+            },
+            {
+              "id": "0304",
+              "names": [
+                {
+                  "lang": "en",
+                  "name": "Luxembourg"
+                },
+                {
+                  "lang": "fr",
+                  "name": "Luxembourg"
+                }
+              ]
+            }
+          ],
+          "matched_codes_truncated": false
+        },
+        {
+          "id": "CL_E2102_LABELS",
+          "code_count": 24,
+          "codes_preview": [
+            {
+              "id": "L01",
+              "names": [
+                {
+                  "lang": "fr",
+                  "name": "Approche Production"
+                },
+                {
+                  "lang": "en",
+                  "name": "Production Approach"
+                }
+              ]
+            },
+            {
+              "id": "r02",
+              "names": [
+                {
+                  "lang": "fr",
+                  "name": "1.Production de biens et services (aux prix de base) (P1)"
+                },
+                {
+                  "lang": "en",
+                  "name": "1.Output (P1)"
+                }
+              ]
+            },
+            {
+              "id": "r03",
+              "names": [
+                {
+                  "lang": "fr",
+                  "name": "2.Consommation intermediaire (aux prix d'acquisition) (P2)"
+                },
+                {
+                  "lang": "en",
+                  "name": "2.Intermediate consumption (P2)"
+                }
+              ]
+            },
+            {
+              "id": "r04",
+              "names": [
+                {
+                  "lang": "fr",
+                  "name": "3.Valeur ajoutée brute (aux prix de base) (1-2) (B1G)"
+                },
+                {
+                  "lang": "en",
+                  "name": "3.Gross value added, excluding FISIM (B1G)"
+                }
+              ]
+            },
+            {
+              "id": "r05",
+              "names": [
+                {
+                  "lang": "fr",
+                  "name": "4.Impôts sur les produits (D21)"
+                },
+                {
+                  "lang": "en",
+                  "name": "4.Taxes on products (D21)"
+                }
+              ]
+            },
+            {
+              "id": "r06",
+              "names": [
+                {
+                  "lang": "fr",
+                  "name": "5.Subventions sur les produits (D31)"
+                },
+                {
+                  "lang": "en",
+                  "name": "5.Subsidies on products (D31)"
+                }
+              ]
+            },
+            {
+              "id": "L07",
+              "names": [
+                {
+                  "lang": "fr",
+                  "name": "Approche Dépense"
+                },
+                {
+                  "lang": "en",
+                  "name": "Expenditure Approach"
+                }
+              ]
+            },
+            {
+              "id": "r08",
+              "names": [
+                {
+                  "lang": "fr",
+                  "name": "6.Dépense de consommation finale (7+8+9) (P3)"
+                },
+                {
+                  "lang": "en",
+                  "name": "6.Final consumption expenditure (P3)"
+                }
+              ]
+            },
+            {
+              "id": "r09",
+              "names": [
+                {
+                  "lang": "fr",
+                  "name": "7.DCF des ménages (P3)"
+                },
+                {
+                  "lang": "en",
+                  "name": "7.F. C. E., individual Households (P3)"
+                }
+              ]
+            },
+            {
+              "id": "r10",
+              "names": [
+                {
+                  "lang": "fr",
+                  "name": "8.DCF des ISBLSM (P3)"
+                },
+                {
+                  "lang": "en",
+                  "name": "8.F. C. E., individual NPISH (P3)"
+                }
+              ]
+            }
+          ],
+          "matched_codes": [
+            {
+              "id": "L24",
+              "names": [
+                {
+                  "lang": "fr",
+                  "name": "22.Produit intérieur brut (3+4-5 = 6+12+16-19) (B1*G)"
+                },
+                {
+                  "lang": "en",
+                  "name": "22.Gross domestic product at market prices (B1*G)"
+                }
+              ]
+            }
+          ],
+          "matched_codes_truncated": false
+        },
+        {
+          "id": "CL_E2102_NOTE_LABEL",
+          "code_count": 17,
+          "codes_preview": [
+            {
+              "id": "r21",
+              "names": [
+                {
+                  "lang": "fr",
+                  "name": "Définitions: Importations de biens et de services (P.7) Biens Services FAB/CAF"
+                },
+                {
+                  "lang": "en",
+                  "name": "Définitions: Importations de biens et de services (P.7) Biens Services FAB/CAF"
+                }
+              ]
+            },
+            {
+              "id": "r18",
+              "names": [
+                {
+                  "lang": "fr",
+                  "name": "Définitions: Exportations de biens et de services (P.6) Biens Services"
+                },
+                {
+                  "lang": "en",
+                  "name": "Définitions: Exportations de biens et de services (P.6) Biens Services"
+                }
+              ]
+            },
+            {
+              "id": "L24",
+              "names": [
+                {
+                  "lang": "fr",
+                  "name": "Définitions: PIB (produit intérieur brut) Prix du marché"
+                },
+                {
+                  "lang": "en",
+                  "name": "Définitions: PIB (produit intérieur brut) Prix du marché"
+                }
+              ]
+            },
+            {
+              "id": "r10",
+              "names": [
+                {
+                  "lang": "fr",
+                  "name": "ISBLSM = Institutions sans but lucratif au service des ménages. Définitions: Institutions sans but lucratif au service des ménages (ISBLSM) (S.15)"
+                },
+                {
+                  "lang": "en",
+                  "name": "ISBLSM = Institutions sans but lucratif au service des ménages. Définitions: Institutions sans but lucratif au service des ménages (ISBLSM) (S.15)"
+                }
+              ]
+            },
+            {
+              "id": "r08",
+              "names": [
+                {
+                  "lang": "fr",
+                  "name": "DCF = Dépense de consommation finale. Définitions: Dépense de consommation finale (P.3)"
+                },
+                {
+                  "lang": "en",
+                  "name": "DCF = Dépense de consommation finale. Définitions: Dépense de consommation finale (P.3)"
+                }
+              ]
+            },
+            {
+              "id": "r11",
+              "names": [
+                {
+                  "lang": "fr",
+                  "name": "Adm. Pub. = Administrations Publiques. Définitions: Administrations publiques (S.13)"
+                },
+                {
+                  "lang": "en",
+                  "name": "Adm. Pub. = Administrations Publiques. Définitions: Administrations publiques (S.13)"
+                }
+              ]
+            },
+            {
+              "id": "r17",
+              "names": [
+                {
+                  "lang": "fr",
+                  "name": "Définitions: Acquisitions moins cessions d’objets de valeur (P.53)"
+                },
+                {
+                  "lang": "en",
+                  "name": "Définitions: Acquisitions moins cessions d’objets de valeur (P.53)"
+                }
+              ]
+            },
+            {
+              "id": "r15",
+              "names": [
+                {
+                  "lang": "fr",
+                  "name": "Définitions: Formation brute de capital fixe (P.51)"
+                },
+                {
+                  "lang": "en",
+                  "name": "Définitions: Formation brute de capital fixe (P.51)"
+                }
+              ]
+            },
+            {
+              "id": "r04",
+              "names": [
+                {
+                  "lang": "fr",
+                  "name": "Définitions: Valeur ajoutée (B.1) (comptabilité nationale)"
+                },
+                {
+                  "lang": "en",
+                  "name": "Définitions: Valeur ajoutée (B.1) (comptabilité nationale)"
+                }
+              ]
+            },
+            {
+              "id": "r06",
+              "names": [
+                {
+                  "lang": "fr",
+                  "name": "Définitions: Subventions sur les produits (D.31)"
+                },
+                {
+                  "lang": "en",
+                  "name": "Définitions: Subventions sur les produits (D.31)"
+                }
+              ]
+            }
+          ],
+          "matched_codes": [],
+          "matched_codes_truncated": false
+        },
+        {
+          "id": "CL_OBS_STATUS",
+          "code_count": 47,
+          "codes_preview": [
+            {
+              "id": "a",
+              "names": [
+                {
+                  "lang": "fr",
+                  "name": "Valeur normale"
+                },
+                {
+                  "lang": "en",
+                  "name": "Normal value"
+                }
+              ]
+            },
+            {
+              "id": "b",
+              "names": [
+                {
+                  "lang": "fr",
+                  "name": "Rupture de série"
+                },
+                {
+                  "lang": "en",
+                  "name": "Break in time series"
+                }
+              ]
+            },
+            {
+              "id": "c",
+              "names": [
+                {
+                  "lang": "fr",
+                  "name": "Confidentiel"
+                },
+                {
+                  "lang": "en",
+                  "name": "Confidential"
+                }
+              ]
+            },
+            {
+              "id": "d",
+              "names": [
+                {
+                  "lang": "fr",
+                  "name": "La définition diffère"
+                },
+                {
+                  "lang": "en",
+                  "name": "Definition differs"
+                }
+              ]
+            },
+            {
+              "id": "e",
+              "names": [
+                {
+                  "lang": "fr",
+                  "name": "Estimé"
+                },
+                {
+                  "lang": "en",
+                  "name": "Estimated"
+                }
+              ]
+            },
+            {
+              "id": "f",
+              "names": [
+                {
+                  "lang": "fr",
+                  "name": "Prévision"
+                },
+                {
+                  "lang": "en",
+                  "name": "Forecast"
+                }
+              ]
+            },
+            {
+              "id": "g",
+              "names": [
+                {
+                  "lang": "fr",
+                  "name": "Valeur expérimentale"
+                },
+                {
+                  "lang": "en",
+                  "name": "Experimental value"
+                }
+              ]
+            },
+            {
+              "id": "h",
+              "names": [
+                {
+                  "lang": "fr",
+                  "name": "Valeur manquante: jour férié ou week-end"
+                },
+                {
+                  "lang": "en",
+                  "name": "Missing value: holiday or weekend"
+                }
+              ]
+            },
+            {
+              "id": "i",
+              "names": [
+                {
+                  "lang": "fr",
+                  "name": "Valeur imputée"
+                },
+                {
+                  "lang": "en",
+                  "name": "Imputed value"
+                }
+              ]
+            },
+            {
+              "id": "j",
+              "names": [
+                {
+                  "lang": "fr",
+                  "name": "Dérogation"
+                },
+                {
+                  "lang": "en",
+                  "name": "Derogation"
+                }
+              ]
+            }
+          ],
+          "matched_codes": [],
+          "matched_codes_truncated": false
+        },
+        {
+          "id": "CL_DECIMALS",
+          "code_count": 16,
+          "codes_preview": [
+            {
+              "id": "0",
+              "names": [
+                {
+                  "lang": "en",
+                  "name": "Zero"
+                },
+                {
+                  "lang": "fr",
+                  "name": "Zéro"
+                }
+              ]
+            },
+            {
+              "id": "1",
+              "names": [
+                {
+                  "lang": "en",
+                  "name": "One"
+                },
+                {
+                  "lang": "fr",
+                  "name": "Un"
+                }
+              ]
+            },
+            {
+              "id": "2",
+              "names": [
+                {
+                  "lang": "en",
+                  "name": "Two"
+                },
+                {
+                  "lang": "fr",
+                  "name": "Deux"
+                }
+              ]
+            },
+            {
+              "id": "3",
+              "names": [
+                {
+                  "lang": "en",
+                  "name": "Three"
+                },
+                {
+                  "lang": "fr",
+                  "name": "Trois"
+                }
+              ]
+            },
+            {
+              "id": "4",
+              "names": [
+                {
+                  "lang": "en",
+                  "name": "Four"
+                },
+                {
+                  "lang": "fr",
+                  "name": "Quatre"
+                }
+              ]
+            },
+            {
+              "id": "5",
+              "names": [
+                {
+                  "lang": "en",
+                  "name": "Five"
+                },
+                {
+                  "lang": "fr",
+                  "name": "Cinq"
+                }
+              ]
+            },
+            {
+              "id": "6",
+              "names": [
+                {
+                  "lang": "en",
+                  "name": "Six"
+                },
+                {
+                  "lang": "fr",
+                  "name": "Six"
+                }
+              ]
+            },
+            {
+              "id": "7",
+              "names": [
+                {
+                  "lang": "en",
+                  "name": "Seven"
+                },
+                {
+                  "lang": "fr",
+                  "name": "Sept"
+                }
+              ]
+            },
+            {
+              "id": "8",
+              "names": [
+                {
+                  "lang": "en",
+                  "name": "Eight"
+                },
+                {
+                  "lang": "fr",
+                  "name": "Huit"
+                }
+              ]
+            },
+            {
+              "id": "9",
+              "names": [
+                {
+                  "lang": "en",
+                  "name": "Nine"
+                },
+                {
+                  "lang": "fr",
+                  "name": "Neuf"
+                }
+              ]
+            }
+          ],
+          "matched_codes": [],
+          "matched_codes_truncated": false
+        },
+        {
+          "id": "CL_FREQ",
+          "code_count": 9,
+          "codes_preview": [
+            {
+              "id": "A",
+              "names": [
+                {
+                  "lang": "en",
+                  "name": "Annual"
+                },
+                {
+                  "lang": "fr",
+                  "name": "Annuelle"
+                }
+              ]
+            },
+            {
+              "id": "S",
+              "names": [
+                {
+                  "lang": "en",
+                  "name": "Half-yearly, semester"
+                },
+                {
+                  "lang": "fr",
+                  "name": "Semestrielle"
+                }
+              ]
+            },
+            {
+              "id": "Q",
+              "names": [
+                {
+                  "lang": "en",
+                  "name": "Quarterly"
+                },
+                {
+                  "lang": "fr",
+                  "name": "Trimestrielle"
+                }
+              ]
+            },
+            {
+              "id": "M",
+              "names": [
+                {
+                  "lang": "en",
+                  "name": "Monthly"
+                },
+                {
+                  "lang": "fr",
+                  "name": "Mensuelle"
+                }
+              ]
+            },
+            {
+              "id": "W",
+              "names": [
+                {
+                  "lang": "en",
+                  "name": "Weekly"
+                },
+                {
+                  "lang": "fr",
+                  "name": "Hebdomadaire"
+                }
+              ]
+            },
+            {
+              "id": "D",
+              "names": [
+                {
+                  "lang": "en",
+                  "name": "Daily"
+                },
+                {
+                  "lang": "fr",
+                  "name": "Quotidienne"
+                }
+              ]
+            },
+            {
+              "id": "H",
+              "names": [
+                {
+                  "lang": "en",
+                  "name": "Hourly"
+                },
+                {
+                  "lang": "fr",
+                  "name": "Toutes les heures"
+                }
+              ]
+            },
+            {
+              "id": "B",
+              "names": [
+                {
+                  "lang": "en",
+                  "name": "Daily – businessweek"
+                },
+                {
+                  "lang": "fr",
+                  "name": "Quotidien - jour ouvrable"
+                }
+              ]
+            },
+            {
+              "id": "N",
+              "names": [
+                {
+                  "lang": "en",
+                  "name": "Minutely"
+                },
+                {
+                  "lang": "fr",
+                  "name": "Toutes les minutes"
+                }
+              ]
+            }
+          ],
+          "matched_codes": [
+            {
+              "id": "A",
+              "names": [
+                {
+                  "lang": "en",
+                  "name": "Annual"
+                },
+                {
+                  "lang": "fr",
+                  "name": "Annuelle"
+                }
+              ]
+            },
+            {
+              "id": "Q",
+              "names": [
+                {
+                  "lang": "en",
+                  "name": "Quarterly"
+                },
+                {
+                  "lang": "fr",
+                  "name": "Trimestrielle"
+                }
+              ]
+            },
+            {
+              "id": "M",
+              "names": [
+                {
+                  "lang": "en",
+                  "name": "Monthly"
+                },
+                {
+                  "lang": "fr",
+                  "name": "Mensuelle"
+                }
+              ]
+            }
+          ],
+          "matched_codes_truncated": false
+        }
+      ],
+      "codelist_count": 7,
+      "series_key_probe": {
+        "url": "https://lustat.statec.lu/rest/data/LU1,DF_E2102/all?detail=nodata",
+        "http_status": 200,
+        "content_type": "application/xml; version=2.1; charset=utf-8",
+        "series_count": 48,
+        "series": [
+          {
+            "element": "Series",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "SeriesKey",
+                "attributes": {},
+                "text": ""
+              }
+            ]
+          },
+          {
+            "element": "SeriesKey",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "Value",
+                "attributes": {
+                  "id": "FREQ",
+                  "value": "A"
+                },
+                "text": ""
+              },
+              {
+                "tag": "Value",
+                "attributes": {
+                  "id": "LABELS",
+                  "value": "r08"
+                },
+                "text": ""
+              }
+            ]
+          },
+          {
+            "element": "Series",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "SeriesKey",
+                "attributes": {},
+                "text": ""
+              }
+            ]
+          },
+          {
+            "element": "SeriesKey",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "Value",
+                "attributes": {
+                  "id": "FREQ",
+                  "value": "A"
+                },
+                "text": ""
+              },
+              {
+                "tag": "Value",
+                "attributes": {
+                  "id": "LABELS",
+                  "value": "r12"
+                },
+                "text": ""
+              }
+            ]
+          },
+          {
+            "element": "Series",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "SeriesKey",
+                "attributes": {},
+                "text": ""
+              }
+            ]
+          },
+          {
+            "element": "SeriesKey",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "Value",
+                "attributes": {
+                  "id": "FREQ",
+                  "value": "A"
+                },
+                "text": ""
+              },
+              {
+                "tag": "Value",
+                "attributes": {
+                  "id": "LABELS",
+                  "value": "r04"
+                },
+                "text": ""
+              }
+            ]
+          },
+          {
+            "element": "Series",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "SeriesKey",
+                "attributes": {},
+                "text": ""
+              }
+            ]
+          },
+          {
+            "element": "SeriesKey",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "Value",
+                "attributes": {
+                  "id": "FREQ",
+                  "value": "A"
+                },
+                "text": ""
+              },
+              {
+                "tag": "Value",
+                "attributes": {
+                  "id": "LABELS",
+                  "value": "r13"
+                },
+                "text": ""
+              }
+            ]
+          },
+          {
+            "element": "Series",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "SeriesKey",
+                "attributes": {},
+                "text": ""
+              }
+            ]
+          },
+          {
+            "element": "SeriesKey",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "Value",
+                "attributes": {
+                  "id": "FREQ",
+                  "value": "A"
+                },
+                "text": ""
+              },
+              {
+                "tag": "Value",
+                "attributes": {
+                  "id": "LABELS",
+                  "value": "r14"
+                },
+                "text": ""
+              }
+            ]
+          },
+          {
+            "element": "Series",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "SeriesKey",
+                "attributes": {},
+                "text": ""
+              }
+            ]
+          },
+          {
+            "element": "SeriesKey",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "Value",
+                "attributes": {
+                  "id": "FREQ",
+                  "value": "A"
+                },
+                "text": ""
+              },
+              {
+                "tag": "Value",
+                "attributes": {
+                  "id": "LABELS",
+                  "value": "r09"
+                },
+                "text": ""
+              }
+            ]
+          },
+          {
+            "element": "Series",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "SeriesKey",
+                "attributes": {},
+                "text": ""
+              }
+            ]
+          },
+          {
+            "element": "SeriesKey",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "Value",
+                "attributes": {
+                  "id": "FREQ",
+                  "value": "A"
+                },
+                "text": ""
+              },
+              {
+                "tag": "Value",
+                "attributes": {
+                  "id": "LABELS",
+                  "value": "r18"
+                },
+                "text": ""
+              }
+            ]
+          },
+          {
+            "element": "Series",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "SeriesKey",
+                "attributes": {},
+                "text": ""
+              }
+            ]
+          },
+          {
+            "element": "SeriesKey",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "Value",
+                "attributes": {
+                  "id": "FREQ",
+                  "value": "A"
+                },
+                "text": ""
+              },
+              {
+                "tag": "Value",
+                "attributes": {
+                  "id": "LABELS",
+                  "value": "r15"
+                },
+                "text": ""
+              }
+            ]
+          },
+          {
+            "element": "Series",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "SeriesKey",
+                "attributes": {},
+                "text": ""
+              }
+            ]
+          },
+          {
+            "element": "SeriesKey",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "Value",
+                "attributes": {
+                  "id": "FREQ",
+                  "value": "A"
+                },
+                "text": ""
+              },
+              {
+                "tag": "Value",
+                "attributes": {
+                  "id": "LABELS",
+                  "value": "r05"
+                },
+                "text": ""
+              }
+            ]
+          },
+          {
+            "element": "Series",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "SeriesKey",
+                "attributes": {},
+                "text": ""
+              }
+            ]
+          },
+          {
+            "element": "SeriesKey",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "Value",
+                "attributes": {
+                  "id": "FREQ",
+                  "value": "A"
+                },
+                "text": ""
+              },
+              {
+                "tag": "Value",
+                "attributes": {
+                  "id": "LABELS",
+                  "value": "r22"
+                },
+                "text": ""
+              }
+            ]
+          },
+          {
+            "element": "Series",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "SeriesKey",
+                "attributes": {},
+                "text": ""
+              }
+            ]
+          },
+          {
+            "element": "SeriesKey",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "Value",
+                "attributes": {
+                  "id": "FREQ",
+                  "value": "A"
+                },
+                "text": ""
+              },
+              {
+                "tag": "Value",
+                "attributes": {
+                  "id": "LABELS",
+                  "value": "r23"
+                },
+                "text": ""
+              }
+            ]
+          },
+          {
+            "element": "Series",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "SeriesKey",
+                "attributes": {},
+                "text": ""
+              }
+            ]
+          },
+          {
+            "element": "SeriesKey",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "Value",
+                "attributes": {
+                  "id": "FREQ",
+                  "value": "A"
+                },
+                "text": ""
+              },
+              {
+                "tag": "Value",
+                "attributes": {
+                  "id": "LABELS",
+                  "value": "L01"
+                },
+                "text": ""
+              }
+            ]
+          },
+          {
+            "element": "Series",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "SeriesKey",
+                "attributes": {},
+                "text": ""
+              }
+            ]
+          },
+          {
+            "element": "SeriesKey",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "Value",
+                "attributes": {
+                  "id": "FREQ",
+                  "value": "A"
+                },
+                "text": ""
+              },
+              {
+                "tag": "Value",
+                "attributes": {
+                  "id": "LABELS",
+                  "value": "r03"
+                },
+                "text": ""
+              }
+            ]
+          },
+          {
+            "element": "Series",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "SeriesKey",
+                "attributes": {},
+                "text": ""
+              }
+            ]
+          },
+          {
+            "element": "SeriesKey",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "Value",
+                "attributes": {
+                  "id": "FREQ",
+                  "value": "A"
+                },
+                "text": ""
+              },
+              {
+                "tag": "Value",
+                "attributes": {
+                  "id": "LABELS",
+                  "value": "r16"
+                },
+                "text": ""
+              }
+            ]
+          },
+          {
+            "element": "Series",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "SeriesKey",
+                "attributes": {},
+                "text": ""
+              }
+            ]
+          },
+          {
+            "element": "SeriesKey",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "Value",
+                "attributes": {
+                  "id": "FREQ",
+                  "value": "A"
+                },
+                "text": ""
+              },
+              {
+                "tag": "Value",
+                "attributes": {
+                  "id": "LABELS",
+                  "value": "r10"
+                },
+                "text": ""
+              }
+            ]
+          },
+          {
+            "element": "Series",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "SeriesKey",
+                "attributes": {},
+                "text": ""
+              }
+            ]
+          },
+          {
+            "element": "SeriesKey",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "Value",
+                "attributes": {
+                  "id": "FREQ",
+                  "value": "A"
+                },
+                "text": ""
+              },
+              {
+                "tag": "Value",
+                "attributes": {
+                  "id": "LABELS",
+                  "value": "L07"
+                },
+                "text": ""
+              }
+            ]
+          },
+          {
+            "element": "Series",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "SeriesKey",
+                "attributes": {},
+                "text": ""
+              }
+            ]
+          },
+          {
+            "element": "SeriesKey",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "Value",
+                "attributes": {
+                  "id": "FREQ",
+                  "value": "A"
+                },
+                "text": ""
+              },
+              {
+                "tag": "Value",
+                "attributes": {
+                  "id": "LABELS",
+                  "value": "r17"
+                },
+                "text": ""
+              }
+            ]
+          },
+          {
+            "element": "Series",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "SeriesKey",
+                "attributes": {},
+                "text": ""
+              }
+            ]
+          },
+          {
+            "element": "SeriesKey",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "Value",
+                "attributes": {
+                  "id": "FREQ",
+                  "value": "A"
+                },
+                "text": ""
+              },
+              {
+                "tag": "Value",
+                "attributes": {
+                  "id": "LABELS",
+                  "value": "L24"
+                },
+                "text": ""
+              }
+            ]
+          },
+          {
+            "element": "Series",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "SeriesKey",
+                "attributes": {},
+                "text": ""
+              }
+            ]
+          },
+          {
+            "element": "SeriesKey",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "Value",
+                "attributes": {
+                  "id": "FREQ",
+                  "value": "A"
+                },
+                "text": ""
+              },
+              {
+                "tag": "Value",
+                "attributes": {
+                  "id": "LABELS",
+                  "value": "r11"
+                },
+                "text": ""
+              }
+            ]
+          },
+          {
+            "element": "Series",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "SeriesKey",
+                "attributes": {},
+                "text": ""
+              }
+            ]
+          },
+          {
+            "element": "SeriesKey",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "Value",
+                "attributes": {
+                  "id": "FREQ",
+                  "value": "A"
+                },
+                "text": ""
+              },
+              {
+                "tag": "Value",
+                "attributes": {
+                  "id": "LABELS",
+                  "value": "r19"
+                },
+                "text": ""
+              }
+            ]
+          },
+          {
+            "element": "Series",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "SeriesKey",
+                "attributes": {},
+                "text": ""
+              }
+            ]
+          },
+          {
+            "element": "SeriesKey",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "Value",
+                "attributes": {
+                  "id": "FREQ",
+                  "value": "A"
+                },
+                "text": ""
+              },
+              {
+                "tag": "Value",
+                "attributes": {
+                  "id": "LABELS",
+                  "value": "r02"
+                },
+                "text": ""
+              }
+            ]
+          },
+          {
+            "element": "Series",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "SeriesKey",
+                "attributes": {},
+                "text": ""
+              }
+            ]
+          },
+          {
+            "element": "SeriesKey",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "Value",
+                "attributes": {
+                  "id": "FREQ",
+                  "value": "A"
+                },
+                "text": ""
+              },
+              {
+                "tag": "Value",
+                "attributes": {
+                  "id": "LABELS",
+                  "value": "r20"
+                },
+                "text": ""
+              }
+            ]
+          },
+          {
+            "element": "Series",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "SeriesKey",
+                "attributes": {},
+                "text": ""
+              }
+            ]
+          },
+          {
+            "element": "SeriesKey",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "Value",
+                "attributes": {
+                  "id": "FREQ",
+                  "value": "A"
+                },
+                "text": ""
+              },
+              {
+                "tag": "Value",
+                "attributes": {
+                  "id": "LABELS",
+                  "value": "r06"
+                },
+                "text": ""
+              }
+            ]
+          },
+          {
+            "element": "Series",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "SeriesKey",
+                "attributes": {},
+                "text": ""
+              }
+            ]
+          },
+          {
+            "element": "SeriesKey",
+            "attributes": {},
+            "children": [
+              {
+                "tag": "Value",
+                "attributes": {
+                  "id": "FREQ",
+                  "value": "A"
+                },
+                "text": ""
+              },
+              {
+                "tag": "Value",
+                "attributes": {
+                  "id": "LABELS",
+                  "value": "r21"
+                },
+                "text": ""
+              }
+            ]
+          }
+        ],
+        "truncated": false
+      },
+      "observation_probe": []
     }
   ],
   "limitations": [
