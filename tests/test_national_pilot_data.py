@@ -27,15 +27,21 @@ def test_france_pilot_files_match_metadata_and_have_complete_series():
 
 def test_netherlands_pilot_has_complete_months_and_calendar_year_gates():
     raw = pd.read_csv(DATA / "cbs_nld_monthly_raw.csv")
+    annual_raw = pd.read_csv(DATA / "cbs_nld_annual_gdp_raw.csv")
     annual = pd.read_csv(DATA / "cbs_nld_annual_pilot.csv")
     metadata = json.loads((DATA / "cbs_nld_pilot_metadata.json").read_text())
     assert len(raw) == sum(source["monthly_rows"] for source in metadata["sources"]) == 781
-    assert len(annual) == 65
+    assert len(annual_raw) == 26
+    assert len(annual) == 91
+    assert annual_raw["value"].notna().all()
+    assert annual_raw["year"].min() == 2000 and annual_raw["year"].max() == 2025
     assert raw["value"].notna().all()
     assert not raw.duplicated(["indicator", "Perioden"]).any()
     assert annual.groupby("indicator")["year"].count().to_dict() == {
-        "cpi": 16, "hicp": 26, "unemployment_rate": 23,
+        "cpi": 16, "hicp": 26, "real_gdp_growth_annual": 26,
+        "unemployment_rate": 23,
     }
+    assert annual.loc[annual["indicator"] == "real_gdp_growth_annual", "source_observations"].eq(1).all()
     for indicator in ("hicp", "cpi"):
         first_year = annual.loc[annual["indicator"] == indicator, "year"].min()
         first_rate = annual.loc[
