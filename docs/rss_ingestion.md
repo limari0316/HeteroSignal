@@ -2,13 +2,16 @@
 
 ## Sources
 
-The active configuration is maintained in `configs/official_rss_sources.json` and currently contains 19 official RSS/Atom feeds across five national geographies plus the euro-area region:
+The active configuration is maintained in `configs/official_rss_sources.json` and currently contains 21 official RSS/Atom feeds. In the latest retrieval snapshot, 19 feeds returned records across eight national geographies plus the euro-area region; one feed returned no entries and one timed out:
 
 - **Euro area (EMU):** European Central Bank press releases and statistical press releases.
 - **United States (USA):** Federal Reserve general press releases and monetary-policy releases.
 - **Australia (AUS):** Reserve Bank of Australia media releases, Statement on Monetary Policy, and Bulletin.
-- **Italy (ITA):** four Istat topic feeds for employment/unemployment, GDP estimates, economic outlook, and consumer prices. These four endpoints timed out in the latest recorded run and produced no documents.
+- **Italy (ITA):** one consolidated Istat English press-release feed is configured, but the latest retrieval attempt timed out; Italy is not yet represented in the current text snapshot.
 - **Canada (CAN):** Bank of Canada press releases and four Statistics Canada The Daily Atom feeds covering economic accounts, labour, international trade, and prices.
+- **Netherlands (NLD):** Statistics Netherlands (CBS) all-news RSS feed; this source returned 40 records in the latest run.
+- **France (FRA):** Insee national releases feed; this source returned 40 records.
+- **Spain (ESP):** INE novedades feed is configured but returned no entries in the latest run; Spain is not counted as covered.
 - **Russia (RUS):** three Bank of Russia English feeds for press releases, news, and events/speeches.
 
 The feed configuration is a live rolling window, not a complete historical archive. A configured endpoint is not considered operational merely because it appears in the configuration; each retrieval run records its outcome. Check publisher terms and attribution requirements before redistribution or research use.
@@ -39,22 +42,26 @@ The command also writes a JSON metadata sidecar with retrieval time, source succ
 
 ## Latest snapshot and limitations
 
-The committed retrieval snapshot dated **2026-12-23** contains **284 unique publication records** from **15 of 19 configured feeds**. Four Istat topic feeds timed out. Thirteen duplicate source URLs were removed. All 284 records are tagged English.
+The committed retrieval snapshot dated **2026-12-23** contains **390 unique publication records** from **19 of 21 configured feeds**. One Istat feed timed out, while the INE Spain feed returned an empty feed. Twelve duplicate source URLs were removed. The records span English, German and French sources; language-specific lexicon performance has not been validated.
 
 The country-level distribution is:
 
 | Geography | Records | Interpretation |
 |---|---:|---|
-| Canada (CAN) | 123 | National |
-| Russia (RUS) | 98 | National; English-language Bank of Russia feeds |
+| Canada (CAN) | 127 | National |
+| Russia (RUS) | 100 | National; English-language Bank of Russia feeds |
 | United States (USA) | 30 | National |
+| France (FRA) | 40 | National; French-language Insee feed |
+| Netherlands (NLD) | 40 | National; English-language CBS feed |
+| United Kingdom (GBR) | 10 | National |
+| Germany (DEU) | 10 | National; German-language Destatis feed |
 | Australia (AUS) | 4 | National |
 | Euro area (EMU) | 29 | Regional; not a country |
-| **Total** | **284** | **Four national countries plus one region** |
+| **Total** | **390** | **Eight national countries plus one region** |
 
-This means the current snapshot does **not** yet provide national publication coverage across the 20-country macro panel. Italy is configured but its four feeds timed out; the other 15 countries have no national publication records in this snapshot. The News & Signals dashboard now displays country-level coverage separately from regional records so this gap is visible.
+This means the current snapshot does **not** yet provide national publication coverage across the 20-country macro panel. Italy is configured but its feed timed out; Spain is configured but returned no entries. The other ten countries have no national publication records in this snapshot. The News & Signals dashboard now displays country-level coverage separately from regional records so this gap is visible.
 
-Four documents (1.4%) contain at least one risk-direction phrase; none contain resilience-direction matches. These are rule activations, not measured precision/recall, verified events, or predictive labels. The low match count may reflect the narrow lexicon, short feed text, source mix, and English-only collection; it must not be interpreted as evidence that risks are absent.
+Four documents (1.03%) contain at least one risk-direction phrase; none contain resilience-direction matches. These are rule activations, not measured precision/recall, verified events, or predictive labels. The low match count may reflect the narrow lexicon, short feed text, source mix, and English-only collection; it must not be interpreted as evidence that risks are absent.
 
 Only feed-provided titles and text fields are analysed; full article pages are not fetched. When a feed exposes both a short description and a longer content field, both are processed in memory; raw text is not committed. Although reusable lexicons exist for English, French, Spanish, Italian, and German, the live snapshot is English-only and the non-English lexicons have not been evaluated on a representative publication corpus.
 
@@ -62,4 +69,4 @@ Central-bank communications and official statistical releases are not a represen
 
 ## Automated graph refresh
 
-The RSS workflow commits the derived text-signal extract and metadata. A separate provenance-graph workflow runs after either the numeric-data or RSS-data workflow succeeds. It checks out the latest main branch and rebuilds the GraphML export, preventing concurrent data workflows from overwriting the same graph metadata.
+The RSS workflow commits the derived text-signal extract and metadata. A separate provenance-graph workflow runs after either the numeric-data or RSS-data workflow succeeds. It checks out the latest main branch and rebuilds the GraphML export. Its commit step now rebases and retries pushes to handle concurrent data-workflow commits. The latest build completed successfully with 3,554 nodes and 10,129 edges.
