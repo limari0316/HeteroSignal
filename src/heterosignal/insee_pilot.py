@@ -52,11 +52,12 @@ def annualize(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
             continue
         mean_index = sum(v["value"] for v in values) / 12
         annual_index[year] = mean_index
-        annual.append({
-            "year": year, "country_code": "FRA", "indicator": "hicp_index_mean",
-            "annual_value": mean_index, "unit": "index (2025=100)",
-            "observations": 12, "aggregation": "mean of 12 monthly all-items HICP index values",
-        })
+        if year >= 2000:
+            annual.append({
+                "year": year, "country_code": "FRA", "indicator": "hicp_index_mean",
+                "annual_value": mean_index, "unit": "index (2025=100)",
+                "observations": 12, "aggregation": "mean of 12 monthly all-items HICP index values",
+            })
     for year, values in sorted(yoy_by_year.items()):
         if year > END_YEAR or len(values) != 12 or any(v["value"] is None for v in values):
             continue
