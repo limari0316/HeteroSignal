@@ -145,6 +145,22 @@
       "country": "ITA",
       "geography_level": "country",
       "language": "en"
+    },
+    {
+      "source_id": "insee_national_releases",
+      "source_name": "Insee — national releases and updates",
+      "feed_url": "https://www.insee.fr/fr/flux/1",
+      "country": "FRA",
+      "geography_level": "country",
+      "language": "fr"
+    },
+    {
+      "source_id": "ine_novedades",
+      "source_name": "Instituto Nacional de Estadística — news and press releases",
+      "feed_url": "https://www.ine.es/ss/Satellite?L=es_ES&c=Page&cid=1254735597426&p=1254735566700&pagename=INEHome%2FHOMELayoutRss&param3=rss",
+      "country": "ESP",
+      "geography_level": "country",
+      "language": "es"
     }
   ],
   "notes": [
@@ -152,10 +168,10 @@
     "EMU denotes the euro area and is a region, not a sovereign country.",
     "Only RSS/Atom titles and summaries are processed. Raw feed text is not written to the processed output.",
     "Feed items are rolling recent-publication windows, not complete historical archives.",
-    "Some Istat releases may appear in more than one topic feed; exact duplicate source URLs are deduplicated during retrieval.",
     "U.S. BLS topic feeds returned HTTP 403 from the GitHub Actions runner in the latest retrieval attempt and are excluded from the automated RSS configuration; the separate BLS monthly numeric-data pipeline remains active.",
     "Added four Statistics Canada The Daily Atom feeds for economic accounts, labour, international trade, and prices. These endpoints are listed in Statistics Canada's official feed directory; GitHub Actions retrieval metadata must be checked to confirm runner accessibility.",
     "Added three English-language Bank of Russia RSS v2.0 feeds (press releases, news, events/speeches) from the official RSS directory. Russian-language feeds are documented but not enabled because the current multilingual text-signal lexicons do not support Russian.",
-    "Replaced four timed-out legacy Istat topic-tag URLs with Istat's current consolidated English press-release RSS endpoint (official Istat feed directory and endpoint checked in December 2026)."
+    "Replaced four timed-out legacy Istat topic-tag URLs with Istat's current consolidated English press-release RSS endpoint (official Istat feed directory and endpoint checked in December 2026).",
+    "Added national Insee RSS feed for France and the INE RSS novelty channel for Spain; these endpoints will be monitored through per-source retrieval status before being treated as established coverage."
   ]
 }
