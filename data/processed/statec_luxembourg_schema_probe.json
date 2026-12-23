@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_statec_luxembourg_schema_probe",
-  "generated_at_utc": "2026-12-23T17:44:37.751424+00:00",
+  "generated_at_utc": "2026-12-23T19:16:02.282058+00:00",
   "status": "sdmx_structure_and_series_key_inspection_only",
   "provider": "STATEC LUSTAT",
   "provider_standard": "SDMX REST",
@@ -1651,6 +1651,109 @@
               ],
               "first_period": "2000-01",
               "last_period": "2025-12"
+            }
+          ]
+        },
+        {
+          "key": "C11.M",
+          "representation": "sdmx_csv",
+          "url": "https://lustat.statec.lu/rest/data/LU1,DF_B3019/C11.M?startPeriod=2000&endPeriod=2025&detail=full",
+          "http_status": 200,
+          "content_type": "application/vnd.sdmx.data+csv; labels=both; charset=utf-8",
+          "columns": [
+            "DATAFLOW",
+            "SPECIFICATION: Specification",
+            "FREQ: Frequency",
+            "TIME_PERIOD: Time period",
+            "OBS_VALUE",
+            "NOTE_MONTH_2: Note Month 2",
+            "NOTE_MONTH_1: Note Month 1",
+            "NOTE_SPECIFICATION_2: Note specification 2",
+            "NOTE_SPECIFICATION_1: Note specification 1",
+            "OBS_STATUS: Observation status",
+            "DECIMALS: Decimals"
+          ],
+          "row_count": 312,
+          "first_rows": [
+            {
+              "DATAFLOW": "LU1:DF_B3019(1.0)",
+              "SPECIFICATION: Specification": "C11: 11. Unemployment rate (in %) - seasonnally adjusted (9 / 10)",
+              "FREQ: Frequency": "M: Monthly",
+              "TIME_PERIOD: Time period": "2000-01",
+              "OBS_VALUE": 2.47823242901255,
+              "NOTE_MONTH_2: Note Month 2": NaN,
+              "NOTE_MONTH_1: Note Month 1": NaN,
+              "NOTE_SPECIFICATION_2: Note specification 2": "C11: 11. Unemployment rate (in %) - seasonnally adjusted (9 / 10)",
+              "NOTE_SPECIFICATION_1: Note specification 1": NaN,
+              "OBS_STATUS: Observation status": NaN,
+              "DECIMALS: Decimals": "1: One"
+            },
+            {
+              "DATAFLOW": "LU1:DF_B3019(1.0)",
+              "SPECIFICATION: Specification": "C11: 11. Unemployment rate (in %) - seasonnally adjusted (9 / 10)",
+              "FREQ: Frequency": "M: Monthly",
+              "TIME_PERIOD: Time period": "2000-02",
+              "OBS_VALUE": 2.48227190356059,
+              "NOTE_MONTH_2: Note Month 2": NaN,
+              "NOTE_MONTH_1: Note Month 1": NaN,
+              "NOTE_SPECIFICATION_2: Note specification 2": "C11: 11. Unemployment rate (in %) - seasonnally adjusted (9 / 10)",
+              "NOTE_SPECIFICATION_1: Note specification 1": NaN,
+              "OBS_STATUS: Observation status": NaN,
+              "DECIMALS: Decimals": "1: One"
+            },
+            {
+              "DATAFLOW": "LU1:DF_B3019(1.0)",
+              "SPECIFICATION: Specification": "C11: 11. Unemployment rate (in %) - seasonnally adjusted (9 / 10)",
+              "FREQ: Frequency": "M: Monthly",
+              "TIME_PERIOD: Time period": "2000-03",
+              "OBS_VALUE": 2.47930404186853,
+              "NOTE_MONTH_2: Note Month 2": NaN,
+              "NOTE_MONTH_1: Note Month 1": NaN,
+              "NOTE_SPECIFICATION_2: Note specification 2": "C11: 11. Unemployment rate (in %) - seasonnally adjusted (9 / 10)",
+              "NOTE_SPECIFICATION_1: Note specification 1": NaN,
+              "OBS_STATUS: Observation status": NaN,
+              "DECIMALS: Decimals": "1: One"
+            }
+          ],
+          "last_rows": [
+            {
+              "DATAFLOW": "LU1:DF_B3019(1.0)",
+              "SPECIFICATION: Specification": "C11: 11. Unemployment rate (in %) - seasonnally adjusted (9 / 10)",
+              "FREQ: Frequency": "M: Monthly",
+              "TIME_PERIOD: Time period": "2025-10",
+              "OBS_VALUE": 5.94945312305662,
+              "NOTE_MONTH_2: Note Month 2": NaN,
+              "NOTE_MONTH_1: Note Month 1": NaN,
+              "NOTE_SPECIFICATION_2: Note specification 2": "C11: 11. Unemployment rate (in %) - seasonnally adjusted (9 / 10)",
+              "NOTE_SPECIFICATION_1: Note specification 1": NaN,
+              "OBS_STATUS: Observation status": NaN,
+              "DECIMALS: Decimals": "1: One"
+            },
+            {
+              "DATAFLOW": "LU1:DF_B3019(1.0)",
+              "SPECIFICATION: Specification": "C11: 11. Unemployment rate (in %) - seasonnally adjusted (9 / 10)",
+              "FREQ: Frequency": "M: Monthly",
+              "TIME_PERIOD: Time period": "2025-11",
+              "OBS_VALUE": 6.17025839809293,
+              "NOTE_MONTH_2: Note Month 2": NaN,
+              "NOTE_MONTH_1: Note Month 1": NaN,
+              "NOTE_SPECIFICATION_2: Note specification 2": "C11: 11. Unemployment rate (in %) - seasonnally adjusted (9 / 10)",
+              "NOTE_SPECIFICATION_1: Note specification 1": NaN,
+              "OBS_STATUS: Observation status": NaN,
+              "DECIMALS: Decimals": "1: One"
+            },
+            {
+              "DATAFLOW": "LU1:DF_B3019(1.0)",
+              "SPECIFICATION: Specification": "C11: 11. Unemployment rate (in %) - seasonnally adjusted (9 / 10)",
+              "FREQ: Frequency": "M: Monthly",
+              "TIME_PERIOD: Time period": "2025-12",
+              "OBS_VALUE": 6.23400954143837,
+              "NOTE_MONTH_2: Note Month 2": NaN,
+              "NOTE_MONTH_1: Note Month 1": NaN,
+              "NOTE_SPECIFICATION_2: Note specification 2": "C11: 11. Unemployment rate (in %) - seasonnally adjusted (9 / 10)",
+              "NOTE_SPECIFICATION_1: Note specification 1": NaN,
+              "OBS_STATUS: Observation status": NaN,
+              "DECIMALS: Decimals": "1: One"
             }
           ]
         }
@@ -30403,6 +30506,137 @@
               "last_period": "2025-12"
             }
           ]
+        },
+        {
+          "key": "IND.IPCH.M.CP00.2015._Z",
+          "representation": "sdmx_csv",
+          "url": "https://lustat.statec.lu/rest/data/LU1,DSD_ECOICOP_PRIX@DF_E5400/IND.IPCH.M.CP00.2015._Z?startPeriod=2000&endPeriod=2025&detail=full",
+          "http_status": 200,
+          "content_type": "application/vnd.sdmx.data+csv; labels=both; charset=utf-8",
+          "columns": [
+            "DATAFLOW",
+            "UNIT_MEASURE: Unit of measure",
+            "MEASURE: Measure",
+            "FREQ: Frequency",
+            "ECOICOP_1999: Products (ECOICOP v.1)",
+            "BASE_PERIOD: Base period",
+            "ECOICOP_2018: Products (ECOICOP v.2)",
+            "TIME_PERIOD: Time period",
+            "OBS_VALUE",
+            "UNIT_MULT: Unit multiplier",
+            "OBS_STATUS: Observation status",
+            "DECIMALS: Decimals",
+            "COMMENT_DSET: Comments on the dataset levels",
+            "COMMENT_OBS: Comments to the observation value",
+            "COMMENT_TS: Detailed description of the group of series"
+          ],
+          "row_count": 312,
+          "first_rows": [
+            {
+              "DATAFLOW": "LU1:DSD_ECOICOP_PRIX@DF_E5400(1.0)",
+              "UNIT_MEASURE: Unit of measure": "IND: Index",
+              "MEASURE: Measure": "IPCH: Harmonised index of consumer prices (HICP)",
+              "FREQ: Frequency": "M: Monthly",
+              "ECOICOP_1999: Products (ECOICOP v.1)": "CP00: All Items",
+              "BASE_PERIOD: Base period": "2015: 2015=100",
+              "ECOICOP_2018: Products (ECOICOP v.2)": "_Z: Not applicable",
+              "TIME_PERIOD: Time period": "2000-01",
+              "OBS_VALUE": 68.46,
+              "UNIT_MULT: Unit multiplier": "0: Units",
+              "OBS_STATUS: Observation status": NaN,
+              "DECIMALS: Decimals": "2: Two",
+              "COMMENT_DSET: Comments on the dataset levels": "ECOICOP: The data concerning the ECOICOP v.1 classification will no longer be updated after 2025.",
+              "COMMENT_OBS: Comments to the observation value": NaN,
+              "COMMENT_TS: Detailed description of the group of series": NaN
+            },
+            {
+              "DATAFLOW": "LU1:DSD_ECOICOP_PRIX@DF_E5400(1.0)",
+              "UNIT_MEASURE: Unit of measure": "IND: Index",
+              "MEASURE: Measure": "IPCH: Harmonised index of consumer prices (HICP)",
+              "FREQ: Frequency": "M: Monthly",
+              "ECOICOP_1999: Products (ECOICOP v.1)": "CP00: All Items",
+              "BASE_PERIOD: Base period": "2015: 2015=100",
+              "ECOICOP_2018: Products (ECOICOP v.2)": "_Z: Not applicable",
+              "TIME_PERIOD: Time period": "2000-02",
+              "OBS_VALUE": 69.18,
+              "UNIT_MULT: Unit multiplier": "0: Units",
+              "OBS_STATUS: Observation status": NaN,
+              "DECIMALS: Decimals": "2: Two",
+              "COMMENT_DSET: Comments on the dataset levels": "ECOICOP: The data concerning the ECOICOP v.1 classification will no longer be updated after 2025.",
+              "COMMENT_OBS: Comments to the observation value": NaN,
+              "COMMENT_TS: Detailed description of the group of series": NaN
+            },
+            {
+              "DATAFLOW": "LU1:DSD_ECOICOP_PRIX@DF_E5400(1.0)",
+              "UNIT_MEASURE: Unit of measure": "IND: Index",
+              "MEASURE: Measure": "IPCH: Harmonised index of consumer prices (HICP)",
+              "FREQ: Frequency": "M: Monthly",
+              "ECOICOP_1999: Products (ECOICOP v.1)": "CP00: All Items",
+              "BASE_PERIOD: Base period": "2015: 2015=100",
+              "ECOICOP_2018: Products (ECOICOP v.2)": "_Z: Not applicable",
+              "TIME_PERIOD: Time period": "2000-03",
+              "OBS_VALUE": 69.51,
+              "UNIT_MULT: Unit multiplier": "0: Units",
+              "OBS_STATUS: Observation status": NaN,
+              "DECIMALS: Decimals": "2: Two",
+              "COMMENT_DSET: Comments on the dataset levels": "ECOICOP: The data concerning the ECOICOP v.1 classification will no longer be updated after 2025.",
+              "COMMENT_OBS: Comments to the observation value": NaN,
+              "COMMENT_TS: Detailed description of the group of series": NaN
+            }
+          ],
+          "last_rows": [
+            {
+              "DATAFLOW": "LU1:DSD_ECOICOP_PRIX@DF_E5400(1.0)",
+              "UNIT_MEASURE: Unit of measure": "IND: Index",
+              "MEASURE: Measure": "IPCH: Harmonised index of consumer prices (HICP)",
+              "FREQ: Frequency": "M: Monthly",
+              "ECOICOP_1999: Products (ECOICOP v.1)": "CP00: All Items",
+              "BASE_PERIOD: Base period": "2015: 2015=100",
+              "ECOICOP_2018: Products (ECOICOP v.2)": "_Z: Not applicable",
+              "TIME_PERIOD: Time period": "2025-10",
+              "OBS_VALUE": 128.99,
+              "UNIT_MULT: Unit multiplier": "0: Units",
+              "OBS_STATUS: Observation status": NaN,
+              "DECIMALS: Decimals": "2: Two",
+              "COMMENT_DSET: Comments on the dataset levels": "ECOICOP: The data concerning the ECOICOP v.1 classification will no longer be updated after 2025.",
+              "COMMENT_OBS: Comments to the observation value": NaN,
+              "COMMENT_TS: Detailed description of the group of series": NaN
+            },
+            {
+              "DATAFLOW": "LU1:DSD_ECOICOP_PRIX@DF_E5400(1.0)",
+              "UNIT_MEASURE: Unit of measure": "IND: Index",
+              "MEASURE: Measure": "IPCH: Harmonised index of consumer prices (HICP)",
+              "FREQ: Frequency": "M: Monthly",
+              "ECOICOP_1999: Products (ECOICOP v.1)": "CP00: All Items",
+              "BASE_PERIOD: Base period": "2015: 2015=100",
+              "ECOICOP_2018: Products (ECOICOP v.2)": "_Z: Not applicable",
+              "TIME_PERIOD: Time period": "2025-11",
+              "OBS_VALUE": 129.13,
+              "UNIT_MULT: Unit multiplier": "0: Units",
+              "OBS_STATUS: Observation status": NaN,
+              "DECIMALS: Decimals": "2: Two",
+              "COMMENT_DSET: Comments on the dataset levels": "ECOICOP: The data concerning the ECOICOP v.1 classification will no longer be updated after 2025.",
+              "COMMENT_OBS: Comments to the observation value": NaN,
+              "COMMENT_TS: Detailed description of the group of series": NaN
+            },
+            {
+              "DATAFLOW": "LU1:DSD_ECOICOP_PRIX@DF_E5400(1.0)",
+              "UNIT_MEASURE: Unit of measure": "IND: Index",
+              "MEASURE: Measure": "IPCH: Harmonised index of consumer prices (HICP)",
+              "FREQ: Frequency": "M: Monthly",
+              "ECOICOP_1999: Products (ECOICOP v.1)": "CP00: All Items",
+              "BASE_PERIOD: Base period": "2015: 2015=100",
+              "ECOICOP_2018: Products (ECOICOP v.2)": "_Z: Not applicable",
+              "TIME_PERIOD: Time period": "2025-12",
+              "OBS_VALUE": 128.92,
+              "UNIT_MULT: Unit multiplier": "0: Units",
+              "OBS_STATUS: Observation status": NaN,
+              "DECIMALS: Decimals": "2: Two",
+              "COMMENT_DSET: Comments on the dataset levels": "ECOICOP: The data concerning the ECOICOP v.1 classification will no longer be updated after 2025.",
+              "COMMENT_OBS: Comments to the observation value": NaN,
+              "COMMENT_TS: Detailed description of the group of series": NaN
+            }
+          ]
         }
       ]
     },
@@ -32353,6 +32587,109 @@
               ],
               "first_period": "2000",
               "last_period": "2025"
+            }
+          ]
+        },
+        {
+          "key": "r25.A",
+          "representation": "sdmx_csv",
+          "url": "https://lustat.statec.lu/rest/data/LU1,DF_E2103/r25.A?startPeriod=2000&endPeriod=2025&detail=full",
+          "http_status": 200,
+          "content_type": "application/vnd.sdmx.data+csv; labels=both; charset=utf-8",
+          "columns": [
+            "DATAFLOW",
+            "LABELS: Labels",
+            "FREQ: Frequency",
+            "TIME_PERIOD: Time period",
+            "OBS_VALUE",
+            "NOTE_YEARS_2: Note years 2",
+            "NOTE_YEARS_1: Note years 1",
+            "NOTE_LABELS_2: Note Labels 2",
+            "NOTE_LABELS_1: Note Labels 1",
+            "OBS_STATUS: Observation status",
+            "DECIMALS: Decimals"
+          ],
+          "row_count": 26,
+          "first_rows": [
+            {
+              "DATAFLOW": "LU1:DF_E2103(1.0)",
+              "LABELS: Labels": "r25: Gross domestic product at market prices (B1*G)",
+              "FREQ: Frequency": "A: Annual",
+              "TIME_PERIOD: Time period": 2000,
+              "OBS_VALUE": 6.938,
+              "NOTE_YEARS_2: Note years 2": NaN,
+              "NOTE_YEARS_1: Note years 1": NaN,
+              "NOTE_LABELS_2: Note Labels 2": NaN,
+              "NOTE_LABELS_1: Note Labels 1": NaN,
+              "OBS_STATUS: Observation status": NaN,
+              "DECIMALS: Decimals": "1: One"
+            },
+            {
+              "DATAFLOW": "LU1:DF_E2103(1.0)",
+              "LABELS: Labels": "r25: Gross domestic product at market prices (B1*G)",
+              "FREQ: Frequency": "A: Annual",
+              "TIME_PERIOD: Time period": 2001,
+              "OBS_VALUE": 3.074,
+              "NOTE_YEARS_2: Note years 2": NaN,
+              "NOTE_YEARS_1: Note years 1": NaN,
+              "NOTE_LABELS_2: Note Labels 2": NaN,
+              "NOTE_LABELS_1: Note Labels 1": NaN,
+              "OBS_STATUS: Observation status": NaN,
+              "DECIMALS: Decimals": "1: One"
+            },
+            {
+              "DATAFLOW": "LU1:DF_E2103(1.0)",
+              "LABELS: Labels": "r25: Gross domestic product at market prices (B1*G)",
+              "FREQ: Frequency": "A: Annual",
+              "TIME_PERIOD: Time period": 2002,
+              "OBS_VALUE": 3.225,
+              "NOTE_YEARS_2: Note years 2": NaN,
+              "NOTE_YEARS_1: Note years 1": NaN,
+              "NOTE_LABELS_2: Note Labels 2": NaN,
+              "NOTE_LABELS_1: Note Labels 1": NaN,
+              "OBS_STATUS: Observation status": NaN,
+              "DECIMALS: Decimals": "1: One"
+            }
+          ],
+          "last_rows": [
+            {
+              "DATAFLOW": "LU1:DF_E2103(1.0)",
+              "LABELS: Labels": "r25: Gross domestic product at market prices (B1*G)",
+              "FREQ: Frequency": "A: Annual",
+              "TIME_PERIOD: Time period": 2023,
+              "OBS_VALUE": 0.099,
+              "NOTE_YEARS_2: Note years 2": NaN,
+              "NOTE_YEARS_1: Note years 1": NaN,
+              "NOTE_LABELS_2: Note Labels 2": NaN,
+              "NOTE_LABELS_1: Note Labels 1": NaN,
+              "OBS_STATUS: Observation status": NaN,
+              "DECIMALS: Decimals": "1: One"
+            },
+            {
+              "DATAFLOW": "LU1:DF_E2103(1.0)",
+              "LABELS: Labels": "r25: Gross domestic product at market prices (B1*G)",
+              "FREQ: Frequency": "A: Annual",
+              "TIME_PERIOD: Time period": 2024,
+              "OBS_VALUE": 2.064,
+              "NOTE_YEARS_2: Note years 2": NaN,
+              "NOTE_YEARS_1: Note years 1": NaN,
+              "NOTE_LABELS_2: Note Labels 2": NaN,
+              "NOTE_LABELS_1: Note Labels 1": NaN,
+              "OBS_STATUS: Observation status": NaN,
+              "DECIMALS: Decimals": "1: One"
+            },
+            {
+              "DATAFLOW": "LU1:DF_E2103(1.0)",
+              "LABELS: Labels": "r25: Gross domestic product at market prices (B1*G)",
+              "FREQ: Frequency": "A: Annual",
+              "TIME_PERIOD: Time period": 2025,
+              "OBS_VALUE": 1.385,
+              "NOTE_YEARS_2: Note years 2": NaN,
+              "NOTE_YEARS_1: Note years 1": NaN,
+              "NOTE_LABELS_2: Note Labels 2": NaN,
+              "NOTE_LABELS_1: Note Labels 1": NaN,
+              "OBS_STATUS: Observation status": NaN,
+              "DECIMALS: Decimals": "1: One"
             }
           ]
         }
@@ -34311,6 +34648,109 @@
               ],
               "first_period": "2000",
               "last_period": "2025"
+            }
+          ]
+        },
+        {
+          "key": "A.L24",
+          "representation": "sdmx_csv",
+          "url": "https://lustat.statec.lu/rest/data/LU1,DF_E2102/A.L24?startPeriod=2000&endPeriod=2025&detail=full",
+          "http_status": 200,
+          "content_type": "application/vnd.sdmx.data+csv; labels=both; charset=utf-8",
+          "columns": [
+            "DATAFLOW",
+            "FREQ: Frequency",
+            "LABELS: Labels",
+            "TIME_PERIOD: Time period",
+            "OBS_VALUE",
+            "OBS_STATUS: Observation status",
+            "DECIMALS: Decimals",
+            "NOTE_YEARS_2: Note years 2",
+            "NOTE_YEARS_1: Note years 1",
+            "NOTE_LABELS_2: Note Labels 2",
+            "NOTE_LABELS_1: Note Labels 1"
+          ],
+          "row_count": 26,
+          "first_rows": [
+            {
+              "DATAFLOW": "LU1:DF_E2102(1.0)",
+              "FREQ: Frequency": "A: Annual",
+              "LABELS: Labels": "L24: 22.Gross domestic product at market prices (B1*G)",
+              "TIME_PERIOD: Time period": 2000,
+              "OBS_VALUE": 6.938,
+              "OBS_STATUS: Observation status": NaN,
+              "DECIMALS: Decimals": "1: One",
+              "NOTE_YEARS_2: Note years 2": NaN,
+              "NOTE_YEARS_1: Note years 1": NaN,
+              "NOTE_LABELS_2: Note Labels 2": NaN,
+              "NOTE_LABELS_1: Note Labels 1": NaN
+            },
+            {
+              "DATAFLOW": "LU1:DF_E2102(1.0)",
+              "FREQ: Frequency": "A: Annual",
+              "LABELS: Labels": "L24: 22.Gross domestic product at market prices (B1*G)",
+              "TIME_PERIOD: Time period": 2001,
+              "OBS_VALUE": 3.074,
+              "OBS_STATUS: Observation status": NaN,
+              "DECIMALS: Decimals": "1: One",
+              "NOTE_YEARS_2: Note years 2": NaN,
+              "NOTE_YEARS_1: Note years 1": NaN,
+              "NOTE_LABELS_2: Note Labels 2": NaN,
+              "NOTE_LABELS_1: Note Labels 1": NaN
+            },
+            {
+              "DATAFLOW": "LU1:DF_E2102(1.0)",
+              "FREQ: Frequency": "A: Annual",
+              "LABELS: Labels": "L24: 22.Gross domestic product at market prices (B1*G)",
+              "TIME_PERIOD: Time period": 2002,
+              "OBS_VALUE": 3.225,
+              "OBS_STATUS: Observation status": NaN,
+              "DECIMALS: Decimals": "1: One",
+              "NOTE_YEARS_2: Note years 2": NaN,
+              "NOTE_YEARS_1: Note years 1": NaN,
+              "NOTE_LABELS_2: Note Labels 2": NaN,
+              "NOTE_LABELS_1: Note Labels 1": NaN
+            }
+          ],
+          "last_rows": [
+            {
+              "DATAFLOW": "LU1:DF_E2102(1.0)",
+              "FREQ: Frequency": "A: Annual",
+              "LABELS: Labels": "L24: 22.Gross domestic product at market prices (B1*G)",
+              "TIME_PERIOD: Time period": 2023,
+              "OBS_VALUE": 0.099,
+              "OBS_STATUS: Observation status": NaN,
+              "DECIMALS: Decimals": "1: One",
+              "NOTE_YEARS_2: Note years 2": NaN,
+              "NOTE_YEARS_1: Note years 1": NaN,
+              "NOTE_LABELS_2: Note Labels 2": NaN,
+              "NOTE_LABELS_1: Note Labels 1": NaN
+            },
+            {
+              "DATAFLOW": "LU1:DF_E2102(1.0)",
+              "FREQ: Frequency": "A: Annual",
+              "LABELS: Labels": "L24: 22.Gross domestic product at market prices (B1*G)",
+              "TIME_PERIOD: Time period": 2024,
+              "OBS_VALUE": 2.064,
+              "OBS_STATUS: Observation status": NaN,
+              "DECIMALS: Decimals": "1: One",
+              "NOTE_YEARS_2: Note years 2": NaN,
+              "NOTE_YEARS_1: Note years 1": NaN,
+              "NOTE_LABELS_2: Note Labels 2": NaN,
+              "NOTE_LABELS_1: Note Labels 1": NaN
+            },
+            {
+              "DATAFLOW": "LU1:DF_E2102(1.0)",
+              "FREQ: Frequency": "A: Annual",
+              "LABELS: Labels": "L24: 22.Gross domestic product at market prices (B1*G)",
+              "TIME_PERIOD: Time period": 2025,
+              "OBS_VALUE": 1.385,
+              "OBS_STATUS: Observation status": NaN,
+              "DECIMALS: Decimals": "1: One",
+              "NOTE_YEARS_2: Note years 2": NaN,
+              "NOTE_YEARS_1: Note years 1": NaN,
+              "NOTE_LABELS_2: Note Labels 2": NaN,
+              "NOTE_LABELS_1: Note Labels 1": NaN
             }
           ]
         }
