@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_official_indicator_candidates",
-  "status": "candidate_shortlist_not_validated_mappings",
+  "status": "partially_validated_mappings",
   "generated_at_utc": "2026-12-23",
   "purpose": "Select a small cross-provider pilot for schema inspection and first observation extraction. Catalogue matches are not yet validated indicator mappings.",
   "canonical_targets": [
@@ -225,5 +225,111 @@
     "Keep CPI, HICP, index levels and annual inflation rates as separate indicator definitions.",
     "Preserve raw provider dimensions, source identifiers, units, observation status and retrieval timestamp.",
     "Do not treat component contributions to GDP growth as the GDP growth rate."
-  ]
+  ],
+  "validation_note": "France INSEE pilot mappings have been validated against live DSD series keys and observation metadata; Luxembourg and Belgium remain candidates pending the same checks.",
+  "validated_mappings": {
+    "FRA": {
+      "provider": "INSEE BDM SDMX 2.1",
+      "validation_date": "2026-12-23",
+      "unemployment_rate": {
+        "dataflow_id": "CHOMAGE-TRIM-NATIONAL",
+        "idbank": "011818543",
+        "frequency": "quarterly",
+        "unit": "percent",
+        "title_en": "ILO unemployment rate - Total - France - SA data",
+        "dimensions": {
+          "FREQ": "T",
+          "INDICATEUR": "CTTXC",
+          "NATURE": "TAUX",
+          "REF_AREA": "FE",
+          "SEXE": "0",
+          "AGE": "00-",
+          "UNIT_MEASURE": "POURCENT",
+          "CORRECTION": "CVS",
+          "SERIE_ARRETEE": "FALSE"
+        },
+        "coverage": "2000-Q1 to 2025-Q4"
+      },
+      "real_gdp_growth_quarterly": {
+        "dataflow_id": "CNT-2020-PIB-EQB-RF",
+        "idbank": "011794844",
+        "frequency": "quarterly",
+        "unit": "percent",
+        "title_en": "Evolution of total GDP volume, chained previous-year prices, seasonally and working-day adjusted",
+        "dimensions": {
+          "FREQ": "T",
+          "INDICATEUR": "CNT-EQUILIBRE_PIB",
+          "SECT-INST": "SO",
+          "OPERATION": "PIB",
+          "CNA_PRODUIT": "SO",
+          "NATURE": "TAUX",
+          "REF_AREA": "FE",
+          "VALORISATION": "L",
+          "UNIT_MEASURE": "POURCENT",
+          "CORRECTION": "CVS-CJO",
+          "SERIE_ARRETEE": "FALSE"
+        },
+        "coverage": "2000-Q1 to 2025-Q4"
+      },
+      "real_gdp_growth_annual": {
+        "dataflow_id": "CNA-2020-PIB",
+        "idbank": "011779995",
+        "frequency": "annual",
+        "unit": "percent",
+        "title_en": "Annual GDP change in volume, chained base-year prices",
+        "dimensions": {
+          "FREQ": "A",
+          "INDICATEUR": "CNA_PIB",
+          "SECT-INST": "S0",
+          "PRIX_REF": "CONTPIB",
+          "OPERATION": "PIB",
+          "CNA_PRODUIT": "NNTOTAL",
+          "NATURE": "PROPORTION_POURCENTAGE",
+          "REF_AREA": "FE",
+          "UNIT_MEASURE": "POURCENT",
+          "CORRECTION": "BRUT",
+          "SERIE_ARRETEE": "FALSE"
+        },
+        "coverage": "2000 to 2025"
+      },
+      "hicp_index": {
+        "dataflow_id": "IPCH-2025",
+        "idbank": "011812231",
+        "frequency": "monthly",
+        "unit": "index (2025=100)",
+        "title_en": "HICP all items, all households, France, reference year 2025=100",
+        "dimensions": {
+          "FREQ": "M",
+          "INDICATEUR": "IPCH",
+          "COICOP2018": "00",
+          "NATURE": "INDICE",
+          "REF_AREA": "FE",
+          "UNIT_MEASURE": "SO",
+          "CORRECTION": "BRUT",
+          "BASIND": "2025",
+          "SERIE_ARRETEE": "FALSE"
+        },
+        "coverage": "1999-01 to 2025-12; 1999 retained as baseline only"
+      },
+      "hicp_inflation_yoy": {
+        "dataflow_id": "IPCH-2025",
+        "idbank": "011812232",
+        "frequency": "monthly",
+        "unit": "percent",
+        "title_en": "HICP all items, year-on-year change, France",
+        "dimensions": {
+          "FREQ": "M",
+          "INDICATEUR": "IPCH",
+          "COICOP2018": "00",
+          "NATURE": "GLISSEMENT_ANNUEL",
+          "REF_AREA": "FE",
+          "UNIT_MEASURE": "SO",
+          "CORRECTION": "BRUT",
+          "BASIND": "2025",
+          "SERIE_ARRETEE": "FALSE"
+        },
+        "coverage": "2000-01 to 2025-12"
+      }
+    }
+  }
 }
