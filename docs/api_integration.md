@@ -32,6 +32,47 @@ not proof of production ingestion. Provider-specific dataset and
 series selection, query keys, pagination, unit harmonisation, revision handling,
 licence review and reconciliation against provider metadata remain required.
 
+## Validated observation pilots
+
+### Netherlands (CBS StatLine)
+
+- Monthly unemployment, HICP and CPI observations extracted for the pilot.
+- Raw monthly data: `data/processed/cbs_nld_monthly_raw.csv`.
+- Annual aggregates: `data/processed/cbs_nld_annual_pilot.csv`.
+- Extraction entry point: `scripts/extract_cbs_pilot.py`.
+- CBS status labels are preserved where exposed by the table API.
+
+### France (INSEE BDM)
+
+The INSEE SDMX structures and exact series identifiers were inspected before
+observation extraction. The selected IDBANKs are recorded in
+`configs/official_indicator_candidates.json` under `validated_mappings.FRA`.
+
+- ILO unemployment rate: quarterly, seasonally adjusted, total population,
+  France (IDBANK `011818543`).
+- Real GDP growth: quarterly series (IDBANK `011794844`) and a separate
+  annual national-accounts series (IDBANK `011779995`). These frequencies are
+  intentionally not collapsed into one series.
+- HICP: monthly all-items index (IDBANK `011812231`) and monthly year-on-year
+  rate (IDBANK `011812232`), using the 2025 reference base.
+- Raw observations: `data/processed/insee_fr_monthly_quarterly_raw.csv`.
+- Annual pilot: `data/processed/insee_fr_annual_pilot.csv`.
+- Source metadata and coverage: `data/processed/insee_fr_pilot_metadata.json`.
+- Extraction entry point: `scripts/extract_insee_pilot.py`.
+
+The France pilot contains 870 raw observations across five validated series:
+104 quarterly unemployment observations, 104 quarterly GDP observations, 26
+annual GDP observations, 324 monthly HICP index observations (1999 is retained
+only as the baseline for 2000 inflation), and 312 monthly HICP year-on-year
+observations. No missing values were reported in these extracted series.
+The annual output contains 130 rows for 2000–2025. It is not yet merged into
+the canonical multi-country panel.
+
+The annualisation rules are tested in `tests/test_insee_pilot.py`. Complete
+calendar years are required for monthly and quarterly aggregates. HICP index
+levels, monthly year-on-year rates, and inflation derived from annual mean
+indices remain separate measures.
+
 ## Canonical observation contract
 
 The adapter returns one row per provider observation. The existing core columns
