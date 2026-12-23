@@ -267,6 +267,7 @@ def main() -> None:
     metadata["monthly_observations"] = int(len(monthly_all))
     metadata["annual_source_observations"] = int(len(annual_source_all))
     metadata["source_observations"] = int(len(monthly_all) + len(annual_source_all))
+    metadata["annual_rows"] = int(len(annual_all))
     (args.output_dir / "cbs_nld_pilot_metadata.json").write_text(
         json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
