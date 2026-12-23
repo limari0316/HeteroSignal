@@ -226,45 +226,174 @@ if page == "Overview":
 
 elif page == "Country Explorer":
     st.subheader("Country Explorer")
-    c1, c2, c3 = st.columns(3)
-    country = c1.selectbox("Country", countries, index=countries.index("USA") if "USA" in countries else 0)
-    indicator = c2.selectbox("Indicator", list(INDICATORS), format_func=lambda x: INDICATORS[x])
+    st.write(
+        "Build a country profile from annual indicators. Latest values, observation years, "
+        "historical trends and source coverage are shown together."
+    )
+    country_names = {
+        "GBR": "United Kingdom", "ITA": "Italy", "ESP": "Spain", "BEL": "Belgium",
+        "AUT": "Austria", "FRA": "France", "USA": "United States", "AUS": "Australia",
+        "RUS": "Russia", "LUX": "Luxembourg", "DEU": "Germany", "NLD": "Netherlands",
+        "SWE": "Sweden", "CHE": "Switzerland", "CAN": "Canada", "JPN": "Japan",
+        "KOR": "South Korea", "IND": "India", "BRA": "Brazil", "SGP": "Singapore",
+    }
+    selector_col, period_col = st.columns([1, 2])
+    country = selector_col.selectbox(
+        "Select a country", countries,
+        index=countries.index("USA") if "USA" in countries else 0,
+        format_func=lambda code: f"{country_names.get(code, code)} ({code})",
+    )
     min_year, max_year = int(min(years)), int(max(years))
-    year_range = c3.slider("Year range", min_year, max_year, (min_year, max_year))
-    subset = observations[
+    year_range = period_col.slider(
+        "Analysis period", min_year, max_year, (min_year, max_year)
+    )
+    country_data = observations[
         (observations.country == country)
-        & (observations.indicator == indicator)
         & observations.date.dt.year.between(year_range[0], year_range[1])
-    ].sort_values("date")
-    x, y, z = st.columns(3)
-    x.metric("Observations", len(subset))
-    y.metric("Latest value", f"{subset.value.iloc[-1]:,.2f}" if not subset.empty else "N/A")
-    z.metric("Latest year", str(subset.date.dt.year.iloc[-1]) if not subset.empty else "N/A")
-    if not subset.empty:
-        fig = px.line(subset, x="date", y="value", markers=True, title=f"{INDICATORS[indicator]} · {country}")
-        fig.update_layout(height=430, yaxis_title=subset.unit.iloc[0], xaxis_title="")
-        st.plotly_chart(fig, use_container_width=True)
-        st.dataframe(subset[["date", "value", "unit", "source"]], use_container_width=True, hide_index=True)
+    ].copy()
+    st.markdown(f"### {country_names.get(country, country)} · {country}")
+    if country_data.empty:
+        st.warning("No observations are available for this country and period.")
     else:
-        st.warning("No observations for this selection.")
+        st.caption(
+            f"{country_data.date.dt.year.nunique()} observation years · "
+            f"{country_data.indicator.nunique()} of {len(INDICATORS)} indicators represented."
+        )
+        st.markdown("#### Latest available indicator values")
+        for row_start in range(0, len(INDICATORS), 3):
+            cols = st.columns(3)
+            for col, code in zip(cols, list(INDICATORS)[row_start:row_start + 3]):
+                series = country_data[country_data.indicator == code].sort_values("date")
+                with col:
+                    if series.empty:
+                        st.metric(INDICATORS[code], "No data")
+                        st.caption("No observation in selected period.")
+                    else:
+                        latest_row = series.iloc[-1]
+                        previous_row = series.iloc[-2] if len(series) > 1 else None
+                        delta = float(latest_row.value - previous_row.value) if previous_row is not None else None
+                        st.metric(
+                            INDICATORS[code], f"{latest_row.value:,.2f}",
+                            delta=f"{delta:+,.2f}" if delta is not None else None,
+                            help=f"Latest observation: {latest_row.date.year}; unit: {latest_row.unit}.",
+                        )
+                        st.caption(f"{latest_row.date.year} · {latest_row.unit}")
 
-    st.markdown("### Compare countries")
-    compare_indicator = st.selectbox("Comparison indicator", list(INDICATORS), format_func=lambda x: INDICATORS[x], key="compare_indicator")
-    compare_year = st.select_slider("Comparison year", options=years, value=latest_year)
-    comp = observations[(observations.indicator == compare_indicator) & (observations.date.dt.year == compare_year)]
-    comp = comp.sort_values("value", ascending=False)
-    if not comp.empty:
-        fig = px.bar(comp, x="country", y="value", title=f"{INDICATORS[compare_indicator]} by country · {compare_year}", hover_data=["unit"])
-        fig.update_layout(height=400, xaxis_title="", yaxis_title=comp.unit.iloc[0])
-        st.plotly_chart(fig, use_container_width=True)
+        st.markdown("#### Indicator history")
+        trend_indicator = st.selectbox(
+            "Choose an indicator", list(INDICATORS),
+            format_func=lambda code: INDICATORS[code], key="country_trend_indicator",
+        )
+        trend = country_data[country_data.indicator == trend_indicator].sort_values("date")
+        if not trend.empty:
+            fig = px.line(
+                trend, x="date", y="value", markers=True,
+                title=f"{INDICATORS[trend_indicator]} · {country_names.get(country, country)}",
+                hover_data={"unit": True, "source": True},
+            )
+            fig.update_layout(
+                height=410, xaxis_title="Year", yaxis_title=trend.unit.iloc[0],
+                margin=dict(l=10, r=10, t=55, b=10),
+            )
+            st.plotly_chart(fig, use_container_width=True)
+        else:
+            st.info("No observations for this indicator in the selected period.")
 
-    st.markdown("### Coverage quality")
-    if not coverage.empty:
-        cov = coverage.groupby("country", as_index=False).completeness_pct.mean().sort_values("completeness_pct")
-        fig = px.bar(cov, x="completeness_pct", y="country", orientation="h", title="Average indicator completeness by country")
-        fig.update_layout(height=520, xaxis_title="Completeness (%)", yaxis_title="")
-        st.plotly_chart(fig, use_container_width=True)
-        st.caption("Completeness is calculated against expected annual observations; it is not an economic performance score.")
+        st.markdown("#### Compare with other countries")
+        peer_default = [country]
+        for candidate in ["GBR", "FRA", "DEU", "USA"]:
+            if candidate in countries and candidate not in peer_default and len(peer_default) < 4:
+                peer_default.append(candidate)
+        peers = st.multiselect(
+            "Countries to compare", countries, default=peer_default,
+            format_func=lambda code: f"{country_names.get(code, code)} ({code})",
+            key="country_peer_selection",
+        )
+        comparison_years = sorted(
+            observations.loc[
+                (observations.indicator == trend_indicator)
+                & observations.country.isin(peers), "date"
+            ].dt.year.unique().tolist()
+        )
+        if comparison_years:
+            selected_compare_year = st.select_slider(
+                "Comparison year", options=comparison_years,
+                value=max(comparison_years), key="country_compare_year",
+            )
+            compare = observations[
+                (observations.indicator == trend_indicator)
+                & observations.country.isin(peers)
+                & (observations.date.dt.year == selected_compare_year)
+            ].copy()
+            compare["country_label"] = compare.country.map(
+                lambda code: f"{country_names.get(code, code)} ({code})"
+            )
+            compare["selected_country"] = compare.country.eq(country)
+            compare = compare.sort_values("value", ascending=False)
+            if not compare.empty:
+                fig = px.bar(
+                    compare, x="country_label", y="value", color="selected_country",
+                    color_discrete_map={True: "#247a78", False: "#9aa6b2"},
+                    hover_data={"country": True, "unit": True, "selected_country": False},
+                    title=f"{INDICATORS[trend_indicator]} · {selected_compare_year}",
+                )
+                fig.update_layout(
+                    height=360, xaxis_title="", yaxis_title=compare.unit.iloc[0],
+                    showlegend=False, margin=dict(l=10, r=10, t=55, b=10),
+                )
+                st.plotly_chart(fig, use_container_width=True)
+                if country not in compare.country.values:
+                    st.caption("The selected country has no observation for this indicator in the comparison year.")
+        else:
+            st.info("Choose at least one country with observations for this indicator.")
+
+        st.markdown("#### Data coverage for this country")
+        if not coverage.empty:
+            country_coverage = coverage[coverage.country == country].copy()
+            if not country_coverage.empty:
+                country_coverage["indicator_name"] = country_coverage.indicator.map(INDICATORS)
+                country_coverage = country_coverage.sort_values("completeness_pct")
+                fig = px.bar(
+                    country_coverage, x="completeness_pct", y="indicator_name",
+                    orientation="h", text="completeness_pct",
+                    title="Available observations against expected years",
+                )
+                fig.update_traces(texttemplate="%{text:.1f}%", textposition="outside")
+                fig.update_layout(
+                    height=330, xaxis_title="Completeness (%)", yaxis_title="",
+                    xaxis_range=[0, 110], margin=dict(l=10, r=35, t=55, b=10),
+                )
+                st.plotly_chart(fig, use_container_width=True)
+                st.dataframe(
+                    country_coverage[[
+                        "indicator_name", "expected_years", "observed_years",
+                        "missing_years", "completeness_pct",
+                    ]].rename(columns={
+                        "indicator_name": "Indicator", "expected_years": "Expected years",
+                        "observed_years": "Observed years", "missing_years": "Missing years",
+                        "completeness_pct": "Completeness (%)",
+                    }),
+                    use_container_width=True, hide_index=True,
+                )
+        st.markdown("#### Source observations")
+        evidence_indicator = st.selectbox(
+            "Filter the observation table", list(INDICATORS),
+            format_func=lambda code: INDICATORS[code], key="country_evidence_indicator",
+        )
+        evidence = country_data[country_data.indicator == evidence_indicator].sort_values("date", ascending=False)
+        if not evidence.empty:
+            st.dataframe(
+                evidence[["date", "value", "unit", "source"]].rename(columns={
+                    "date": "Year", "value": "Value", "unit": "Unit", "source": "Source"
+                }),
+                use_container_width=True, hide_index=True,
+            )
+        else:
+            st.info("No source observations for this indicator in the selected period.")
+    st.caption(
+        "Historical observations from the committed World Bank WDI extract. Missing values are not zero; "
+        "year-to-year differences are descriptive, not causal."
+    )
 
 elif page == "Forecasting & Model Evaluation":
     st.subheader("Forecasting & Model Evaluation")
