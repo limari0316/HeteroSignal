@@ -2,11 +2,13 @@
 
 The Streamlit application provides five analytical sections:
 
+The Country Explorer lets users select a country and analysis period, review latest available values for all six WDI indicators, inspect one indicator's historical series, compare selected countries for a chosen year, and inspect country-specific coverage and source observations.
+
 - **Overview** — international coverage, latest country values and data-pipeline summary.
-- **Economic Data** — country and indicator time series, cross-country comparisons and coverage diagnostics.
-- **Forecasting & ML** — a five-method GDP-growth benchmark, yearly and country error diagnostics, four expanding-window validation folds, and Random Forest permutation importance.
-- **NLP & Signals** — rule-based signal counts, publication timeline, and matched/unmatched document coverage by official publisher and language. The lexicons support five languages, although the current 113-document snapshot is English-only.
-- **Knowledge Graph** — provenance graph composition and a direct GraphML link for Gephi Lite.
+- **Country Explorer** — country profiles with latest values for all six indicators, historical trends, peer comparisons, and country-specific coverage diagnostics.
+- **Forecasting & Model Evaluation** — a five-method GDP-growth benchmark, yearly and country error diagnostics, four expanding-window validation folds, and Random Forest permutation importance.
+- **News & Signals** — rule-based signal counts, publication timeline, and matched/unmatched document coverage by official publisher and language. The lexicons support five languages, although the current 113-document snapshot is English-only.
+- **Data & Knowledge Graph** — provenance graph composition and a direct GraphML link for Gephi Lite.
 
 ## Run locally
 
