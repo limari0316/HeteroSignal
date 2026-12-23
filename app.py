@@ -953,7 +953,11 @@ elif page == "National Data Comparison":
 
     national_parts = []
     if not france_national.empty:
-        fr = france_national[["year", "indicator", "annual_value", "unit", "aggregation"]].copy()
+        fr = france_national[
+            france_national["indicator"].isin([
+                "real_gdp_growth_annual", "unemployment_rate", "hicp_inflation_yoy_mean"
+            ])
+        ][["year", "indicator", "annual_value", "unit", "aggregation"]].copy()
         fr["country_code"] = "FRA"
         national_parts.append(fr.rename(columns={"annual_value": "national_value"}))
     if not netherlands_national.empty:
