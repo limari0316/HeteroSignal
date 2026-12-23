@@ -218,6 +218,33 @@ def inspect_flow(client: SDMXClient, flow_id: str, proposed: str) -> dict[str, A
                     "content_type": data_response.content_type,
                     "series": series_rows,
                 })
+
+                # Cross-check actual numeric values through STATEC's SDMX-CSV
+                # representation; this avoids mistaking observation attributes
+                # (for example DECIMALS or OBS_STATUS) for the value itself.
+                csv_accept = (
+                    "application/vnd.sdmx.data+csv;urn=true;"
+                    "file=true;labels=both"
+                )
+                csv_frame, csv_response = client.fetch_csv(
+                    data_url,
+                    accept=csv_accept,
+                )
+                observations.append({
+                    "key": target_key,
+                    "representation": "sdmx_csv",
+                    "url": data_url,
+                    "http_status": csv_response.status_code,
+                    "content_type": csv_response.content_type,
+                    "columns": list(csv_frame.columns),
+                    "row_count": len(csv_frame),
+                    "first_rows": csv_frame.head(3).where(
+                        csv_frame.notna(), None
+                    ).to_dict(orient="records"),
+                    "last_rows": csv_frame.tail(3).where(
+                        csv_frame.notna(), None
+                    ).to_dict(orient="records"),
+                })
             except Exception as exc:
                 observations.append({
                     "key": target_key,
