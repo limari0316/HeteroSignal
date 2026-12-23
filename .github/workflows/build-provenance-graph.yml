@@ -47,6 +47,15 @@ jobs:
             echo "No graph changes to commit."
           else
             git commit -m "Refresh integrated international provenance graph"
-            git pull --rebase origin main
-            git push
+            # Another data workflow may push while this graph is being built.
+            # Rebase and retry so concurrent commits are not lost or rejected.
+            for attempt in 1 2 3; do
+              git pull --rebase origin main
+              if git push; then
+                exit 0
+              fi
+              echo "Push attempt ${attempt} failed; retrying after rebase."
+            done
+            echo "Unable to push graph after three attempts."
+            exit 1
           fi
