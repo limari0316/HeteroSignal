@@ -93,8 +93,12 @@ def extract_table(client: SDMXClient, name: str, spec: dict) -> tuple[pd.DataFra
     if frame.empty:
         raise ValueError(f"{name}: CBS returned no observations")
     frame["Perioden"] = frame["Perioden"].astype(str).str.strip()
+    # CBS includes annual summary keys such as YYYYJJ00 alongside monthly keys.
+    # This pilot intentionally retains monthly observations only.
+    monthly_key = frame["Perioden"].str.fullmatch(r"\\d{4}MM\\d{2}")
     frame = frame[
-        (frame["Perioden"] >= spec["start"])
+        monthly_key
+        & (frame["Perioden"] >= spec["start"])
         & (frame["Perioden"] <= f"{END_YEAR}MM12")
     ].copy()
     if frame.empty:
