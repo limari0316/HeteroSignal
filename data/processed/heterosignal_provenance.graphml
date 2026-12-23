@@ -25743,6 +25743,22 @@
       <data key="d5">Statistics Canada — The Daily: Economic accounts</data>
       <data key="d6">Statistics Canada — The Daily: Economic accounts</data>
     </node>
+    <node id="document:917fa647d388a958c5bb38bf88996c5fb764e2011f918200cfaab7c897303324">
+      <data key="d2">document</data>
+      <data key="d5">Gross domestic product by industry, October 2026</data>
+      <data key="d12">917fa647d388a958c5bb38bf88996c5fb764e2011f918200cfaab7c897303324</data>
+      <data key="d13">2026-12-23T13:30:00+00:00</data>
+      <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261223/dq261223a-eng.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:96d166e87d09639e07e7827c91c10f6835921c410a8bdb7ad9b99cb846933f64">
+      <data key="d2">document</data>
+      <data key="d5">Product/Study: Economic and Social Reports</data>
+      <data key="d12">96d166e87d09639e07e7827c91c10f6835921c410a8bdb7ad9b99cb846933f64</data>
+      <data key="d13">2026-12-23T13:30:00+00:00</data>
+      <data key="d14">https://www.statcan.gc.ca/cgi-bin/IPS/display?cat_num=36280001</data>
+      <data key="d15">en</data>
+    </node>
     <node id="document:8251409dd24746e7e0804afd255ab398672cff771bdc41844d1ec8d780edb9d2">
       <data key="d2">document</data>
       <data key="d5">Monthly estimates of business openings and closures, September 2026</data>
@@ -25911,14 +25927,6 @@
       <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261126/dq261126e-eng.htm</data>
       <data key="d15">en</data>
     </node>
-    <node id="document:96d166e87d09639e07e7827c91c10f6835921c410a8bdb7ad9b99cb846933f64">
-      <data key="d2">document</data>
-      <data key="d5">Product/Study: Economic and Social Reports</data>
-      <data key="d12">96d166e87d09639e07e7827c91c10f6835921c410a8bdb7ad9b99cb846933f64</data>
-      <data key="d13">2026-11-25T13:30:00+00:00</data>
-      <data key="d14">https://www.statcan.gc.ca/cgi-bin/IPS/display?cat_num=36280001</data>
-      <data key="d15">en</data>
-    </node>
     <node id="document:6665c977f7ceec33e83e0fcfa25a0187c9780842e4044933be3be0af8be4a754">
       <data key="d2">document</data>
       <data key="d5">Consolidated Canadian Government Finance Statistics, 2025</data>
@@ -26055,18 +26063,34 @@
       <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261008/dq261008a-eng.htm</data>
       <data key="d15">en</data>
     </node>
-    <node id="document:bee2e8d3159da6863ac517572f33329b2989de27e6c3a2663e4ffc8dc8899713">
-      <data key="d2">document</data>
-      <data key="d5">Canadian international trade in services, August 2026</data>
-      <data key="d12">bee2e8d3159da6863ac517572f33329b2989de27e6c3a2663e4ffc8dc8899713</data>
-      <data key="d13">2026-10-06T12:30:00+00:00</data>
-      <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261006/dq261006b-eng.htm</data>
-      <data key="d15">en</data>
-    </node>
     <node id="source:Statistics Canada — The Daily: Labour">
       <data key="d2">source</data>
       <data key="d5">Statistics Canada — The Daily: Labour</data>
       <data key="d6">Statistics Canada — The Daily: Labour</data>
+    </node>
+    <node id="document:bc8de618084ca92d9b5f5decc39ef392d307c3bb70e42d4c9d455485ca7181be">
+      <data key="d2">document</data>
+      <data key="d5">Payroll employment, earnings and hours, and job vacancies, October 2026</data>
+      <data key="d12">bc8de618084ca92d9b5f5decc39ef392d307c3bb70e42d4c9d455485ca7181be</data>
+      <data key="d13">2026-12-23T13:30:00+00:00</data>
+      <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261223/dq261223b-eng.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:92d45edd3d1a504911018c3988f496e6d2881600153297f6d7ec23eddb7428bf">
+      <data key="d2">document</data>
+      <data key="d5">Economic and Social Reports, December 2026</data>
+      <data key="d12">92d45edd3d1a504911018c3988f496e6d2881600153297f6d7ec23eddb7428bf</data>
+      <data key="d13">2026-12-23T13:30:00+00:00</data>
+      <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261223/dq261223c-eng.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:7a9734510973d6a4821a298ae23b8f45bd79f8659432910976c3667b390ced8e">
+      <data key="d2">document</data>
+      <data key="d5">Product/Study: Canadian Labour Market Observatory, Vol. , No.</data>
+      <data key="d12">7a9734510973d6a4821a298ae23b8f45bd79f8659432910976c3667b390ced8e</data>
+      <data key="d13">2026-12-23T13:30:00+00:00</data>
+      <data key="d14">https://www.statcan.gc.ca/cgi-bin/IPS/display?cat_num=14200001</data>
+      <data key="d15">en</data>
     </node>
     <node id="document:41db448823e86e0025cbe2c0c8f2ac25f87b54c1e95feff13ae0cd8e9717c745">
       <data key="d2">document</data>
@@ -26114,14 +26138,6 @@
       <data key="d12">7799ac49d21a6b3c0efb2b1d935eff2be50a9a9a2c82f965d0fce4212abd8a3f</data>
       <data key="d13">2026-12-04T13:30:00+00:00</data>
       <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261204/dq261204a-eng.htm</data>
-      <data key="d15">en</data>
-    </node>
-    <node id="document:7a9734510973d6a4821a298ae23b8f45bd79f8659432910976c3667b390ced8e">
-      <data key="d2">document</data>
-      <data key="d5">Product/Study: Canadian Labour Market Observatory, Vol. , No.</data>
-      <data key="d12">7a9734510973d6a4821a298ae23b8f45bd79f8659432910976c3667b390ced8e</data>
-      <data key="d13">2026-12-04T13:30:00+00:00</data>
-      <data key="d14">https://www.statcan.gc.ca/cgi-bin/IPS/display?cat_num=14200001</data>
       <data key="d15">en</data>
     </node>
     <node id="document:19b13e2be6edaab89431a0d8a72bda6f61fe6f0133a61cb5cc129981ef665afe">
@@ -26318,6 +26334,14 @@
       <data key="d5">Statistics Canada — The Daily: International trade</data>
       <data key="d6">Statistics Canada — The Daily: International trade</data>
     </node>
+    <node id="document:2dc16d6c7687a2323b34996e302708749f487d3f1bf41596b60f74b1f3e290a6">
+      <data key="d2">document</data>
+      <data key="d5">Product/Study: Standard Classification of Countries and Areas of Interest (SCCAI), Vol. , No.</data>
+      <data key="d12">2dc16d6c7687a2323b34996e302708749f487d3f1bf41596b60f74b1f3e290a6</data>
+      <data key="d13">2026-12-23T13:30:00+00:00</data>
+      <data key="d14">https://www.statcan.gc.ca/cgi-bin/IPS/display?cat_num=12-608-X</data>
+      <data key="d15">en</data>
+    </node>
     <node id="document:62f721d6eb609ea1dfa1ec88a7dc8e92ee6c238ac372b5ce3b6d48f84626e27a">
       <data key="d2">document</data>
       <data key="d5">Product/Study: Survey Methodology</data>
@@ -26374,10 +26398,26 @@
       <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261006/dq261006a-eng.htm</data>
       <data key="d15">en</data>
     </node>
+    <node id="document:fadd4044618ee3c0f3b30bc5f975d8611e09a917c9fe726fe864856e05c2483f">
+      <data key="d2">document</data>
+      <data key="d5">Canadian international trade in services, August 2026</data>
+      <data key="d12">fadd4044618ee3c0f3b30bc5f975d8611e09a917c9fe726fe864856e05c2483f</data>
+      <data key="d13">2026-10-06T12:30:00+00:00</data>
+      <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261006/dq261006b-eng.htm</data>
+      <data key="d15">en</data>
+    </node>
     <node id="source:Statistics Canada — The Daily: Prices and price indexes">
       <data key="d2">source</data>
       <data key="d5">Statistics Canada — The Daily: Prices and price indexes</data>
       <data key="d6">Statistics Canada — The Daily: Prices and price indexes</data>
+    </node>
+    <node id="document:48e50fbe25c59aa8eee0b15e414c787a3cca161510039384cc43e3067adf3da5">
+      <data key="d2">document</data>
+      <data key="d5">Couriers and Messengers Services Price Index, November 2026</data>
+      <data key="d12">48e50fbe25c59aa8eee0b15e414c787a3cca161510039384cc43e3067adf3da5</data>
+      <data key="d13">2026-12-23T13:30:00+00:00</data>
+      <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261223/dq261223f-eng.htm</data>
+      <data key="d15">en</data>
     </node>
     <node id="document:630b27926dbeb63ba4216c0a472e2e3e5f0dca7cb43e2f680c52f699fff13902">
       <data key="d2">document</data>
@@ -26659,18 +26699,18 @@
       <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261019/dq261019a-eng.htm</data>
       <data key="d15">en</data>
     </node>
-    <node id="document:bd00a5346b4257df7afc6b16bb6fa9aa1ec3a139d57cc791a9cebd17d421d5da">
-      <data key="d2">document</data>
-      <data key="d5">Transportation Services Index and Supply Chain Services Price Index, August 2026</data>
-      <data key="d12">bd00a5346b4257df7afc6b16bb6fa9aa1ec3a139d57cc791a9cebd17d421d5da</data>
-      <data key="d13">2026-10-19T12:30:00+00:00</data>
-      <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261019/dq261019f-eng.htm</data>
-      <data key="d15">en</data>
-    </node>
     <node id="source:Bank of Russia — English press releases">
       <data key="d2">source</data>
       <data key="d5">Bank of Russia — English press releases</data>
       <data key="d6">Bank of Russia — English press releases</data>
+    </node>
+    <node id="document:e02184dde4a1271e125a3929adefd4c611a532dd8c5b52616c272026d74ee973">
+      <data key="d2">document</data>
+      <data key="d5">Bank of Russia recognises Joint Stock Company Technological Bureau of Credit Histories as qualified (23.12.2026)</data>
+      <data key="d12">e02184dde4a1271e125a3929adefd4c611a532dd8c5b52616c272026d74ee973</data>
+      <data key="d13">2026-12-23T12:11:00+00:00</data>
+      <data key="d14">https://www.cbr.ru/eng/press/PR/?file=639336435692709387ENG_PP.htm</data>
+      <data key="d15">en</data>
     </node>
     <node id="document:9922d2864f8a9b3cf8b46351d386452766953204d6ab5498366f4f38a646f2bb">
       <data key="d2">document</data>
@@ -26678,6 +26718,14 @@
       <data key="d12">9922d2864f8a9b3cf8b46351d386452766953204d6ab5498366f4f38a646f2bb</data>
       <data key="d13">2026-12-22T14:26:38+00:00</data>
       <data key="d14">https://www.cbr.ru/eng/press/PR/?file=639335595775799209ENG_BANK_SECTOR.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:74ee8d12e76ab05f4c2d22070b8fb795ee65bcefd00c88131fa1789f859837ce">
+      <data key="d2">document</data>
+      <data key="d5">Facts of misuse of insider information by individual in transactions with shares on Moscow Exchange established (22.12.2026)</data>
+      <data key="d12">74ee8d12e76ab05f4c2d22070b8fb795ee65bcefd00c88131fa1789f859837ce</data>
+      <data key="d13">2026-12-22T14:10:00+00:00</data>
+      <data key="d14">https://www.cbr.ru/eng/press/PR/?file=639336409938608567ENG_PNP.htm</data>
       <data key="d15">en</data>
     </node>
     <node id="document:346c809db56d9c5e8ab2cac7148a20403f8a324bca9b61dee8c0911102a5567d">
@@ -26821,6 +26869,78 @@
       <data key="d5">Bank of Russia — English news</data>
       <data key="d6">Bank of Russia — English news</data>
     </node>
+    <node id="document:258b09b60f6ea610004acd88b3e5f200c5dc720939131a6d7a7b8f2ccd412902">
+      <data key="d2">document</data>
+      <data key="d5">Terms and conditions of the Bank of Russia standing deposit facilities</data>
+      <data key="d12">258b09b60f6ea610004acd88b3e5f200c5dc720939131a6d7a7b8f2ccd412902</data>
+      <data key="d13">2026-12-23T22:01:05+00:00</data>
+      <data key="d14">https://www.cbr.ru/eng/DKP/depfNew/</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:10997cd2612374721e9fe0f342e664cdb8c56b38f5af1e5eba067814151085f7">
+      <data key="d2">document</data>
+      <data key="d5">Amount outstanding of securities issued in domestic market</data>
+      <data key="d12">10997cd2612374721e9fe0f342e664cdb8c56b38f5af1e5eba067814151085f7</data>
+      <data key="d13">2026-12-23T15:48:01+00:00</data>
+      <data key="d14">https://www.cbr.ru/eng/statistics/macro_itm/sec_st/#a_132976page</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:226eeb88428f4a9eb14a62fb9d5611ebbbccb7b3164d7e6d00164425388aab54">
+      <data key="d2">document</data>
+      <data key="d5">Amount outstanding of shares of resident issuers in domestic market by type of economic activity of issuers</data>
+      <data key="d12">226eeb88428f4a9eb14a62fb9d5611ebbbccb7b3164d7e6d00164425388aab54</data>
+      <data key="d13">2026-12-23T15:43:49+00:00</data>
+      <data key="d14">https://www.cbr.ru/eng/statistics/macro_itm/sec_st/#a_186748</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:e6695e6825de09d49706b7175f3ee878f4aaa3c2201a5ff4f530f2ab521d54b6">
+      <data key="d2">document</data>
+      <data key="d5">Amount outstanding of shares of resident issuers in domestic market</data>
+      <data key="d12">e6695e6825de09d49706b7175f3ee878f4aaa3c2201a5ff4f530f2ab521d54b6</data>
+      <data key="d13">2026-12-23T15:43:48+00:00</data>
+      <data key="d14">https://www.cbr.ru/eng/statistics/macro_itm/sec_st/#a_132058</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:9c7c3f53c2dbd3cd34abb0b6f61e7b1ee239a5e61922a047f2d7528cf3361460">
+      <data key="d2">document</data>
+      <data key="d5">Amount outstanding of debt securities issued in domestic market by type of economic activity of issuers</data>
+      <data key="d12">9c7c3f53c2dbd3cd34abb0b6f61e7b1ee239a5e61922a047f2d7528cf3361460</data>
+      <data key="d13">2026-12-23T15:43:47+00:00</data>
+      <data key="d14">https://www.cbr.ru/eng/statistics/macro_itm/sec_st/#a_186749</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:9129a3475eea101fdbcc499303b1638c253ab8f47bc68be234a8653c3dc56e94">
+      <data key="d2">document</data>
+      <data key="d5">Amount outstanding of debt securities issued in domestic market by type of debt instrument</data>
+      <data key="d12">9129a3475eea101fdbcc499303b1638c253ab8f47bc68be234a8653c3dc56e94</data>
+      <data key="d13">2026-12-23T15:43:46+00:00</data>
+      <data key="d14">https://www.cbr.ru/eng/statistics/macro_itm/sec_st/#a_185208</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:0d107a2493e14e988b930656b9065a3ac7e98963e0610d00274a228fac40c7c2">
+      <data key="d2">document</data>
+      <data key="d5">Amount outstanding of debt securities issued in domestic market by interest rate type and benchmark interest rate type</data>
+      <data key="d12">0d107a2493e14e988b930656b9065a3ac7e98963e0610d00274a228fac40c7c2</data>
+      <data key="d13">2026-12-23T15:43:45+00:00</data>
+      <data key="d14">https://www.cbr.ru/eng/statistics/macro_itm/sec_st/#a_118563</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:dec5d3b19a90ec1cb40e8e752d2f5c47feee3a4aa08e95483d77910ce7d08f11">
+      <data key="d2">document</data>
+      <data key="d5">Amount outstanding of debt securities issued in domestic market</data>
+      <data key="d12">dec5d3b19a90ec1cb40e8e752d2f5c47feee3a4aa08e95483d77910ce7d08f11</data>
+      <data key="d13">2026-12-23T15:43:43+00:00</data>
+      <data key="d14">https://www.cbr.ru/eng/statistics/macro_itm/sec_st/#a_63463</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:0b224e7a5848c9419293df2dd75947a06d2b014178109fbbffd50c6e045d359b">
+      <data key="d2">document</data>
+      <data key="d5">Organisations that signed agreements with the Bank of Russia on the distribution of its commemorative and investment coins</data>
+      <data key="d12">0b224e7a5848c9419293df2dd75947a06d2b014178109fbbffd50c6e045d359b</data>
+      <data key="d13">2026-12-23T14:45:45+00:00</data>
+      <data key="d14">https://www.cbr.ru/eng/cash_circulation/memorable_coins/list_org_coins/</data>
+      <data key="d15">en</data>
+    </node>
     <node id="document:9d5db6b2c8742ace51ab2fb5765e911ebff74634df733a47cdb2af6ee5c74229">
       <data key="d2">document</data>
       <data key="d5">Implied Rate on CNY/RUB Overnight FX Swaps</data>
@@ -26867,14 +26987,6 @@
       <data key="d12">a55772dddbde621f9544428a1c5a64fd2279fb64028d74fb202ce88a8fb54079</data>
       <data key="d13">2026-12-23T03:19:10+00:00</data>
       <data key="d14">https://www.cbr.ru/eng/DKP/creditco/</data>
-      <data key="d15">en</data>
-    </node>
-    <node id="document:258b09b60f6ea610004acd88b3e5f200c5dc720939131a6d7a7b8f2ccd412902">
-      <data key="d2">document</data>
-      <data key="d5">Terms and conditions of the Bank of Russia standing deposit facilities</data>
-      <data key="d12">258b09b60f6ea610004acd88b3e5f200c5dc720939131a6d7a7b8f2ccd412902</data>
-      <data key="d13">2026-12-22T22:00:38+00:00</data>
-      <data key="d14">https://www.cbr.ru/eng/DKP/depfNew/</data>
       <data key="d15">en</data>
     </node>
     <node id="document:9fad28c239f9443313adbb348392ff53ad07e5bd73c9fda9ae2081afb504b8c4">
@@ -27077,74 +27189,26 @@
       <data key="d14">https://www.cbr.ru/eng/statistics/macro_itm/external_sector/pb/#a_132823page</data>
       <data key="d15">en</data>
     </node>
-    <node id="document:1b5d2df74b8aa39e11e9d4bce74202dfa7a015e4eea0301daf68a014c21f0505">
-      <data key="d2">document</data>
-      <data key="d5">Balance of Payments of the Russian Federation (Estimate)</data>
-      <data key="d12">1b5d2df74b8aa39e11e9d4bce74202dfa7a015e4eea0301daf68a014c21f0505</data>
-      <data key="d13">2026-12-15T13:00:00+00:00</data>
-      <data key="d14">https://www.cbr.ru/eng/statistics/macro_itm/external_sector/pb/#a_71598</data>
-      <data key="d15">en</data>
-    </node>
-    <node id="document:fd18c71fa6adbeb62c9b3e7e466b75a6a9d3d14c4972ad36ae0c2b99d4e71bec">
-      <data key="d2">document</data>
-      <data key="d5">Amount outstanding of debt securities provided by Other depository corporations to the Bank of Russia under a REPO</data>
-      <data key="d12">fd18c71fa6adbeb62c9b3e7e466b75a6a9d3d14c4972ad36ae0c2b99d4e71bec</data>
-      <data key="d13">2026-12-15T06:54:08+00:00</data>
-      <data key="d14">https://www.cbr.ru/eng/statistics/macro_itm/sec_st/#a_63462</data>
-      <data key="d15">en</data>
-    </node>
-    <node id="document:605e62c0d68e79b69223ee74b99d7982368b8fa3f11d363ff6b04a5780c4fdbc">
-      <data key="d2">document</data>
-      <data key="d5">Main Stock Market Indicators</data>
-      <data key="d12">605e62c0d68e79b69223ee74b99d7982368b8fa3f11d363ff6b04a5780c4fdbc</data>
-      <data key="d13">2026-12-14T15:38:44+00:00</data>
-      <data key="d14">https://www.cbr.ru/eng/statistics/finr/#a_73668</data>
-      <data key="d15">en</data>
-    </node>
-    <node id="document:c0956d90912c86ecb44f43c16b3aa313e9a19fd3015cc7e846a62a9c7b0491a9">
-      <data key="d2">document</data>
-      <data key="d5">Statistical annex to the Monitoring of Sectoral Financial Flows</data>
-      <data key="d12">c0956d90912c86ecb44f43c16b3aa313e9a19fd3015cc7e846a62a9c7b0491a9</data>
-      <data key="d13">2026-12-14T10:59:52+00:00</data>
-      <data key="d14">https://www.cbr.ru/eng/analytics/finflows/#a_120860link</data>
-      <data key="d15">en</data>
-    </node>
-    <node id="document:95caa7204cae7e4ccde2790c0906865b4236683368084b8595df473ae2542053">
-      <data key="d2">document</data>
-      <data key="d5">Merchandise Trade of the Russian Federation</data>
-      <data key="d12">95caa7204cae7e4ccde2790c0906865b4236683368084b8595df473ae2542053</data>
-      <data key="d13">2026-12-11T13:00:00+00:00</data>
-      <data key="d14">https://www.cbr.ru/eng/statistics/macro_itm/external_sector/etg/#a_71637</data>
-      <data key="d15">en</data>
-    </node>
-    <node id="document:38e5a7627c49b25b23bc7f43e0020994e58f449a0a428d3525d3283849dc71dd">
-      <data key="d2">document</data>
-      <data key="d5">Basic Derived Indicators of Ruble's Exchange Rate Dynamics</data>
-      <data key="d12">38e5a7627c49b25b23bc7f43e0020994e58f449a0a428d3525d3283849dc71dd</data>
-      <data key="d13">2026-12-11T07:38:34+00:00</data>
-      <data key="d14">https://www.cbr.ru/eng/statistics/macro_itm/external_sector/er/#a_172665</data>
-      <data key="d15">en</data>
-    </node>
-    <node id="document:755d143c2c053ba45b575293fda269e9c23e32f47f5619aa13f7cda8ca0e4d02">
-      <data key="d2">document</data>
-      <data key="d5">Financial Corporations Survey</data>
-      <data key="d12">755d143c2c053ba45b575293fda269e9c23e32f47f5619aa13f7cda8ca0e4d02</data>
-      <data key="d13">2026-12-10T15:52:24+00:00</data>
-      <data key="d14">https://www.cbr.ru/eng/statistics/macro_itm/dkfs/#a_63257</data>
-      <data key="d15">en</data>
-    </node>
-    <node id="document:072e605e27152b2643d453ee98bcbc35f26259d7ccf6d971f44fb1d66cd3ef9c">
-      <data key="d2">document</data>
-      <data key="d5">Other Financial Corporations Survey</data>
-      <data key="d12">072e605e27152b2643d453ee98bcbc35f26259d7ccf6d971f44fb1d66cd3ef9c</data>
-      <data key="d13">2026-12-10T15:52:23+00:00</data>
-      <data key="d14">https://www.cbr.ru/eng/statistics/macro_itm/dkfs/#a_63254</data>
-      <data key="d15">en</data>
-    </node>
     <node id="source:Bank of Russia — English news, speeches and events">
       <data key="d2">source</data>
       <data key="d5">Bank of Russia — English news, speeches and events</data>
       <data key="d6">Bank of Russia — English news, speeches and events</data>
+    </node>
+    <node id="document:fffdfdf695ec582fc4447610ff102d13d32ddc728cf8a4a1e9c999bdedc100e8">
+      <data key="d2">document</data>
+      <data key="d5">Households’ inflation expectations and businesses’ price expectations edge up in December</data>
+      <data key="d12">fffdfdf695ec582fc4447610ff102d13d32ddc728cf8a4a1e9c999bdedc100e8</data>
+      <data key="d13">2026-12-23T14:00:00+00:00</data>
+      <data key="d14">https://www.cbr.ru/eng/press/event/?id=33102</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:3dfdd64f9052e815818b80922c31f949667906082b01dc0d6c569abe10851ad2">
+      <data key="d2">document</data>
+      <data key="d5">Regulation of Russian stablecoins: results following discussion of Bank of Russia’s consultation paper</data>
+      <data key="d12">3dfdd64f9052e815818b80922c31f949667906082b01dc0d6c569abe10851ad2</data>
+      <data key="d13">2026-12-23T10:33:00+00:00</data>
+      <data key="d14">https://www.cbr.ru/eng/press/event/?id=33101</data>
+      <data key="d15">en</data>
     </node>
     <node id="document:98b343f5b385fc412a696b5f367134559aa8aa27cef34eae45859a2d5cc50c94">
       <data key="d2">document</data>
@@ -27450,21 +27514,175 @@
       <data key="d14">https://www.cbr.ru/eng/press/event/?id=33020</data>
       <data key="d15">en</data>
     </node>
-    <node id="document:79be2650c9fbf039785039c0eec4c47f30bbdcf6e16ee017b0eb830408c173a2">
+    <node id="source:UK Office for National Statistics — release calendar">
+      <data key="d2">source</data>
+      <data key="d5">UK Office for National Statistics — release calendar</data>
+      <data key="d6">UK Office for National Statistics — release calendar</data>
+    </node>
+    <node id="document:58605f0121db3363365614983771f804cb6cc747f53d23c0f5383a38b5d5ab39">
       <data key="d2">document</data>
-      <data key="d5">Brokerage clients invest ₽730 billion in securities market</data>
-      <data key="d12">79be2650c9fbf039785039c0eec4c47f30bbdcf6e16ee017b0eb830408c173a2</data>
-      <data key="d13">2026-11-26T12:23:00+00:00</data>
-      <data key="d14">https://www.cbr.ru/eng/press/event/?id=33018</data>
+      <data key="d5">Foreign direct investment, contributions to UK trade: 2023</data>
+      <data key="d12">58605f0121db3363365614983771f804cb6cc747f53d23c0f5383a38b5d5ab39</data>
+      <data key="d13">2026-12-23T09:30:00+00:00</data>
+      <data key="d14">https://www.ons.gov.uk/releases/foreigndirectinvestmentcontributionstotradeuk2023</data>
       <data key="d15">en</data>
     </node>
-    <node id="document:c05af3b384d234e3be19bd9ccd57e06b13686648137217e0d65c3a22b6487911">
+    <node id="document:544d2d659913a3224393ca40d1238223275cfe564bfdcb87dfe0200871380dda">
       <data key="d2">document</data>
-      <data key="d5">October sees sharp acceleration in corporate lending and slowdown in mortgage growth</data>
-      <data key="d12">c05af3b384d234e3be19bd9ccd57e06b13686648137217e0d65c3a22b6487911</data>
-      <data key="d13">2026-11-25T15:40:00+00:00</data>
-      <data key="d14">https://www.cbr.ru/eng/press/event/?id=33015</data>
+      <data key="d5">Business investment in the UK: July to September 2026 revised results</data>
+      <data key="d12">544d2d659913a3224393ca40d1238223275cfe564bfdcb87dfe0200871380dda</data>
+      <data key="d13">2026-12-22T09:30:00+00:00</data>
+      <data key="d14">https://www.ons.gov.uk/releases/businessinvestmentintheukjulytoseptember2026revisedresults</data>
       <data key="d15">en</data>
+    </node>
+    <node id="document:425d289390112445d9db3373f6f1a06b86d24385b37161f9de00e5f6c98c2380">
+      <data key="d2">document</data>
+      <data key="d5">Consumer trends, UK: July to September 2026</data>
+      <data key="d12">425d289390112445d9db3373f6f1a06b86d24385b37161f9de00e5f6c98c2380</data>
+      <data key="d13">2026-12-22T09:30:00+00:00</data>
+      <data key="d14">https://www.ons.gov.uk/releases/consumertrendsukjulytoseptember2026</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:f89fff56666c4b1076ea5dc591770414d827a9fa2583dd1f59f7ea8dbea0bb70">
+      <data key="d2">document</data>
+      <data key="d5">Quarterly economic commentary: July to September 2026</data>
+      <data key="d12">f89fff56666c4b1076ea5dc591770414d827a9fa2583dd1f59f7ea8dbea0bb70</data>
+      <data key="d13">2026-12-22T09:30:00+00:00</data>
+      <data key="d14">https://www.ons.gov.uk/releases/quarterlyeconomiccommentaryjulytoseptember2026</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:4d9b8060807b9e7bfb5ece051565599216412b33ed8e7ca14358f8b3d993167e">
+      <data key="d2">document</data>
+      <data key="d5">Balance of payments, UK: July to September 2026 time series</data>
+      <data key="d12">4d9b8060807b9e7bfb5ece051565599216412b33ed8e7ca14358f8b3d993167e</data>
+      <data key="d13">2026-12-22T07:00:00+00:00</data>
+      <data key="d14">https://www.ons.gov.uk/releases/balanceofpaymentsukjulytoseptember2026timeseries</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:48138a84426a6d1e5a788ebc3fc0bb01a2faa8caec8b2a43fde145db135ed1fd">
+      <data key="d2">document</data>
+      <data key="d5">Public sector finances, UK: November 2026 time series</data>
+      <data key="d12">48138a84426a6d1e5a788ebc3fc0bb01a2faa8caec8b2a43fde145db135ed1fd</data>
+      <data key="d13">2026-12-22T07:00:00+00:00</data>
+      <data key="d14">https://www.ons.gov.uk/releases/publicsectorfinancesuknovember2026timeseries</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:e9e77b62668b9aef1d7badafe4f3ccb7d99e364c41810ef2b65979fc57f72c5b">
+      <data key="d2">document</data>
+      <data key="d5">UK Economic Accounts: July to September 2026</data>
+      <data key="d12">e9e77b62668b9aef1d7badafe4f3ccb7d99e364c41810ef2b65979fc57f72c5b</data>
+      <data key="d13">2026-12-22T07:00:00+00:00</data>
+      <data key="d14">https://www.ons.gov.uk/releases/ukeconomicaccountsjulytoseptember2026</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:2332ee8f87dd8360ab569d6a61669f6eedc52134ef3290e0bfa61a7c397fe1da">
+      <data key="d2">document</data>
+      <data key="d5">Quarterly Sector Accounts, UK: July to September 2026</data>
+      <data key="d12">2332ee8f87dd8360ab569d6a61669f6eedc52134ef3290e0bfa61a7c397fe1da</data>
+      <data key="d13">2026-12-22T07:00:00+00:00</data>
+      <data key="d14">https://www.ons.gov.uk/releases/ukquarterlysectoraccountsjulytoseptember2026</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:dc49095be3f74b02543b87219b4fd9b427fa6213a3b75175ddf96f1f2e57ef9b">
+      <data key="d2">document</data>
+      <data key="d5">Public sector finances, UK: November 2026</data>
+      <data key="d12">dc49095be3f74b02543b87219b4fd9b427fa6213a3b75175ddf96f1f2e57ef9b</data>
+      <data key="d13">2026-12-22T07:00:00+00:00</data>
+      <data key="d14">https://www.ons.gov.uk/releases/publicsectorfinancesuknovember2026</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:8a495b0a28080ab59c5a261fb5f9bb3cabf0617598b252bd8da706c736bf7bd2">
+      <data key="d2">document</data>
+      <data key="d5">GDP quarterly national accounts, UK: July to September 2026</data>
+      <data key="d12">8a495b0a28080ab59c5a261fb5f9bb3cabf0617598b252bd8da706c736bf7bd2</data>
+      <data key="d13">2026-12-22T07:00:00+00:00</data>
+      <data key="d14">https://www.ons.gov.uk/releases/gdpquarterlynationalaccountsukjulytoseptember2026</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="source:Destatis — official press releases">
+      <data key="d2">source</data>
+      <data key="d5">Destatis — official press releases</data>
+      <data key="d6">Destatis — official press releases</data>
+    </node>
+    <node id="document:690ec59464a1808f5a5141b4ff28ac8b373bd21fbbf39d4380515e5f5d006b96">
+      <data key="d2">document</data>
+      <data key="d5">Auftragseingang im Bauhauptgewerbe im Oktober 2026: +1,1 % zum Vormonat</data>
+      <data key="d12">690ec59464a1808f5a5141b4ff28ac8b373bd21fbbf39d4380515e5f5d006b96</data>
+      <data key="d13">2026-12-23T07:00:00+00:00</data>
+      <data key="d14">https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_456_441.html</data>
+      <data key="d15">de</data>
+    </node>
+    <node id="document:47325411877c20580676adba57ccdebcc4849a8579bcdc775dca137c0728d3a1">
+      <data key="d2">document</data>
+      <data key="d5">Importpreise im November 2026: +11,3 % gegenüber November 2025</data>
+      <data key="d12">47325411877c20580676adba57ccdebcc4849a8579bcdc775dca137c0728d3a1</data>
+      <data key="d13">2026-12-23T07:00:00+00:00</data>
+      <data key="d14">https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_455_614.html</data>
+      <data key="d15">de</data>
+    </node>
+    <node id="document:804391c311cb8006dfd6165f083cc9ee35b695a392b4956d27db4dcea283f861">
+      <data key="d2">document</data>
+      <data key="d5">Preise für Wohnimmobilien im 3. Quartal 2026: -0,3 % zum Vorjahresquartal</data>
+      <data key="d12">804391c311cb8006dfd6165f083cc9ee35b695a392b4956d27db4dcea283f861</data>
+      <data key="d13">2026-12-23T07:00:00+00:00</data>
+      <data key="d14">https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_457_61262.html</data>
+      <data key="d15">de</data>
+    </node>
+    <node id="document:4073ea9789f8804b960aeacbc2fe6e1ec565468ce42e83a381bfbccc95f7bec8">
+      <data key="d2">document</data>
+      <data key="d5">Herbstaussaat zur Ernte 2027: Anbau von Wintergetreide nahezu unverändert</data>
+      <data key="d12">4073ea9789f8804b960aeacbc2fe6e1ec565468ce42e83a381bfbccc95f7bec8</data>
+      <data key="d13">2026-12-22T07:00:00+00:00</data>
+      <data key="d14">https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_454_41241.html</data>
+      <data key="d15">de</data>
+    </node>
+    <node id="document:afb5d1cc45fe83d7eaf7d53a4a6153160fdcdf1a591c342cbfaf21a0c61a0bce">
+      <data key="d2">document</data>
+      <data key="d5">Öffentliche Schulden im 3. Quartal 2026 um 1,9 % höher als im Vorquartal</data>
+      <data key="d12">afb5d1cc45fe83d7eaf7d53a4a6153160fdcdf1a591c342cbfaf21a0c61a0bce</data>
+      <data key="d13">2026-12-22T07:00:00+00:00</data>
+      <data key="d14">https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_452_713.html</data>
+      <data key="d15">de</data>
+    </node>
+    <node id="document:ad6432a8d4795bfe4aeab15c220dbb1605e10b46ead65771c2e4a0c1e915a89d">
+      <data key="d2">document</data>
+      <data key="d5">Potenzieller Treibhauseffekt verwendeter fluorierter Treibhausgase sinkt 2025 um 8,4 %</data>
+      <data key="d12">ad6432a8d4795bfe4aeab15c220dbb1605e10b46ead65771c2e4a0c1e915a89d</data>
+      <data key="d13">2026-12-22T07:00:00+00:00</data>
+      <data key="d14">https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_453_32421.html</data>
+      <data key="d15">de</data>
+    </node>
+    <node id="document:8e3349b8f5dcdc46cc45c30908ae6a42d404ee21e60f671602e821e5d9575147">
+      <data key="d2">document</data>
+      <data key="d5">1 459 Babys werden im Schnitt an Heiligabend geboren</data>
+      <data key="d12">8e3349b8f5dcdc46cc45c30908ae6a42d404ee21e60f671602e821e5d9575147</data>
+      <data key="d13">2026-12-21T23:00:00+00:00</data>
+      <data key="d14">https://www.destatis.de/DE/Presse/Pressemitteilungen/Zahl-der-Woche/2026/PD26_52_p002.html</data>
+      <data key="d15">de</data>
+    </node>
+    <node id="document:2939caeb8b843cfa334b9e0ebb0d6d02e5f1a0044c93f353bde95b7fe439d87a">
+      <data key="d2">document</data>
+      <data key="d5">Apfelernte 2026: Mit 915 500 Tonnen drittniedrigste Ernte der vergangenen zehn Jahre</data>
+      <data key="d12">2939caeb8b843cfa334b9e0ebb0d6d02e5f1a0044c93f353bde95b7fe439d87a</data>
+      <data key="d13">2026-12-21T07:00:00+00:00</data>
+      <data key="d14">https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_451_412.html</data>
+      <data key="d15">de</data>
+    </node>
+    <node id="document:275def49f6f1201503063245518936e03b310c9083a21b5cf47867aa1ef08052">
+      <data key="d2">document</data>
+      <data key="d5">Zahl der Suizide 2025 in nahezu allen Altersgruppen gestiegen</data>
+      <data key="d12">275def49f6f1201503063245518936e03b310c9083a21b5cf47867aa1ef08052</data>
+      <data key="d13">2026-12-21T07:00:00+00:00</data>
+      <data key="d14">https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_N088_23211.html</data>
+      <data key="d15">de</data>
+    </node>
+    <node id="document:adafd8d41d81e6025a068f5f6ee4d486a4fe3ecb60c8d66415447831e50d797d">
+      <data key="d2">document</data>
+      <data key="d5">Erzeugerpreise im November 2026: +8,5 % gegenüber November 2025</data>
+      <data key="d12">adafd8d41d81e6025a068f5f6ee4d486a4fe3ecb60c8d66415447831e50d797d</data>
+      <data key="d13">2026-12-18T07:00:00+00:00</data>
+      <data key="d14">https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_447_61241.html</data>
+      <data key="d15">de</data>
     </node>
     <edge source="geography:AUS" target="observation:AUS:BX.KLT.DINV.WD.GD.ZS:2000-01-01">
       <data key="d17">has_observation</data>
@@ -33592,6 +33810,12 @@
     <edge source="geography:CAN" target="document:1057572cffb312a6fbad741551d53a4a48612f68fc9a341b80ea7b91ac19ead5">
       <data key="d17">has_document</data>
     </edge>
+    <edge source="geography:CAN" target="document:917fa647d388a958c5bb38bf88996c5fb764e2011f918200cfaab7c897303324">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:CAN" target="document:96d166e87d09639e07e7827c91c10f6835921c410a8bdb7ad9b99cb846933f64">
+      <data key="d17">has_document</data>
+    </edge>
     <edge source="geography:CAN" target="document:8251409dd24746e7e0804afd255ab398672cff771bdc41844d1ec8d780edb9d2">
       <data key="d17">has_document</data>
     </edge>
@@ -33655,9 +33879,6 @@
     <edge source="geography:CAN" target="document:f5e1ddca6cdf701ae2d845104515651c5ee47b7acb9db8f75493fd1f2e6ebb12">
       <data key="d17">has_document</data>
     </edge>
-    <edge source="geography:CAN" target="document:96d166e87d09639e07e7827c91c10f6835921c410a8bdb7ad9b99cb846933f64">
-      <data key="d17">has_document</data>
-    </edge>
     <edge source="geography:CAN" target="document:6665c977f7ceec33e83e0fcfa25a0187c9780842e4044933be3be0af8be4a754">
       <data key="d17">has_document</data>
     </edge>
@@ -33709,7 +33930,13 @@
     <edge source="geography:CAN" target="document:4df67b1265b4ad683d6c28f84b4fb642052f9c208ba029286200acc3d58c15fe">
       <data key="d17">has_document</data>
     </edge>
-    <edge source="geography:CAN" target="document:bee2e8d3159da6863ac517572f33329b2989de27e6c3a2663e4ffc8dc8899713">
+    <edge source="geography:CAN" target="document:bc8de618084ca92d9b5f5decc39ef392d307c3bb70e42d4c9d455485ca7181be">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:CAN" target="document:92d45edd3d1a504911018c3988f496e6d2881600153297f6d7ec23eddb7428bf">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:CAN" target="document:7a9734510973d6a4821a298ae23b8f45bd79f8659432910976c3667b390ced8e">
       <data key="d17">has_document</data>
     </edge>
     <edge source="geography:CAN" target="document:41db448823e86e0025cbe2c0c8f2ac25f87b54c1e95feff13ae0cd8e9717c745">
@@ -33728,9 +33955,6 @@
       <data key="d17">has_document</data>
     </edge>
     <edge source="geography:CAN" target="document:7799ac49d21a6b3c0efb2b1d935eff2be50a9a9a2c82f965d0fce4212abd8a3f">
-      <data key="d17">has_document</data>
-    </edge>
-    <edge source="geography:CAN" target="document:7a9734510973d6a4821a298ae23b8f45bd79f8659432910976c3667b390ced8e">
       <data key="d17">has_document</data>
     </edge>
     <edge source="geography:CAN" target="document:19b13e2be6edaab89431a0d8a72bda6f61fe6f0133a61cb5cc129981ef665afe">
@@ -33802,6 +34026,9 @@
     <edge source="geography:CAN" target="document:45c8cc99ec8ccb2222fc95d9fe3953bf2cd59b2bf93115404fbbeb966ef5c3a2">
       <data key="d17">has_document</data>
     </edge>
+    <edge source="geography:CAN" target="document:2dc16d6c7687a2323b34996e302708749f487d3f1bf41596b60f74b1f3e290a6">
+      <data key="d17">has_document</data>
+    </edge>
     <edge source="geography:CAN" target="document:62f721d6eb609ea1dfa1ec88a7dc8e92ee6c238ac372b5ce3b6d48f84626e27a">
       <data key="d17">has_document</data>
     </edge>
@@ -33821,6 +34048,12 @@
       <data key="d17">has_document</data>
     </edge>
     <edge source="geography:CAN" target="document:e82dbad6a3fb750cd932d4ed7a05f09539260733edefb23a19e377f747d1ee84">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:CAN" target="document:fadd4044618ee3c0f3b30bc5f975d8611e09a917c9fe726fe864856e05c2483f">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:CAN" target="document:48e50fbe25c59aa8eee0b15e414c787a3cca161510039384cc43e3067adf3da5">
       <data key="d17">has_document</data>
     </edge>
     <edge source="geography:CAN" target="document:630b27926dbeb63ba4216c0a472e2e3e5f0dca7cb43e2f680c52f699fff13902">
@@ -33926,9 +34159,6 @@
       <data key="d17">has_document</data>
     </edge>
     <edge source="geography:CAN" target="document:a313c72a1561aa4126e952491e21d6e8e22a8b57337b453ee3a113fe1cfdf25c">
-      <data key="d17">has_document</data>
-    </edge>
-    <edge source="geography:CAN" target="document:bd00a5346b4257df7afc6b16bb6fa9aa1ec3a139d57cc791a9cebd17d421d5da">
       <data key="d17">has_document</data>
     </edge>
     <edge source="observation:CAN:BX.KLT.DINV.WD.GD.ZS:2000-01-01" target="indicator:BX.KLT.DINV.WD.GD.ZS">
@@ -36738,6 +36968,36 @@
     </edge>
     <edge source="geography:DEU" target="observation:DEU:SP.POP.TOTL:2025-01-01">
       <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:DEU" target="document:690ec59464a1808f5a5141b4ff28ac8b373bd21fbbf39d4380515e5f5d006b96">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:DEU" target="document:47325411877c20580676adba57ccdebcc4849a8579bcdc775dca137c0728d3a1">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:DEU" target="document:804391c311cb8006dfd6165f083cc9ee35b695a392b4956d27db4dcea283f861">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:DEU" target="document:4073ea9789f8804b960aeacbc2fe6e1ec565468ce42e83a381bfbccc95f7bec8">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:DEU" target="document:afb5d1cc45fe83d7eaf7d53a4a6153160fdcdf1a591c342cbfaf21a0c61a0bce">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:DEU" target="document:ad6432a8d4795bfe4aeab15c220dbb1605e10b46ead65771c2e4a0c1e915a89d">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:DEU" target="document:8e3349b8f5dcdc46cc45c30908ae6a42d404ee21e60f671602e821e5d9575147">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:DEU" target="document:2939caeb8b843cfa334b9e0ebb0d6d02e5f1a0044c93f353bde95b7fe439d87a">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:DEU" target="document:275def49f6f1201503063245518936e03b310c9083a21b5cf47867aa1ef08052">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:DEU" target="document:adafd8d41d81e6025a068f5f6ee4d486a4fe3ecb60c8d66415447831e50d797d">
+      <data key="d17">has_document</data>
     </edge>
     <edge source="observation:DEU:BX.KLT.DINV.WD.GD.ZS:2000-01-01" target="indicator:BX.KLT.DINV.WD.GD.ZS">
       <data key="d17">measures</data>
@@ -40950,6 +41210,36 @@
     </edge>
     <edge source="geography:GBR" target="observation:GBR:SP.POP.TOTL:2025-01-01">
       <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:GBR" target="document:58605f0121db3363365614983771f804cb6cc747f53d23c0f5383a38b5d5ab39">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:GBR" target="document:544d2d659913a3224393ca40d1238223275cfe564bfdcb87dfe0200871380dda">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:GBR" target="document:425d289390112445d9db3373f6f1a06b86d24385b37161f9de00e5f6c98c2380">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:GBR" target="document:f89fff56666c4b1076ea5dc591770414d827a9fa2583dd1f59f7ea8dbea0bb70">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:GBR" target="document:4d9b8060807b9e7bfb5ece051565599216412b33ed8e7ca14358f8b3d993167e">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:GBR" target="document:48138a84426a6d1e5a788ebc3fc0bb01a2faa8caec8b2a43fde145db135ed1fd">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:GBR" target="document:e9e77b62668b9aef1d7badafe4f3ccb7d99e364c41810ef2b65979fc57f72c5b">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:GBR" target="document:2332ee8f87dd8360ab569d6a61669f6eedc52134ef3290e0bfa61a7c397fe1da">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:GBR" target="document:dc49095be3f74b02543b87219b4fd9b427fa6213a3b75175ddf96f1f2e57ef9b">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:GBR" target="document:8a495b0a28080ab59c5a261fb5f9bb3cabf0617598b252bd8da706c736bf7bd2">
+      <data key="d17">has_document</data>
     </edge>
     <edge source="observation:GBR:BX.KLT.DINV.WD.GD.ZS:2000-01-01" target="indicator:BX.KLT.DINV.WD.GD.ZS">
       <data key="d17">measures</data>
@@ -50752,7 +51042,13 @@
     <edge source="geography:RUS" target="observation:RUS:SP.POP.TOTL:2025-01-01">
       <data key="d17">has_observation</data>
     </edge>
+    <edge source="geography:RUS" target="document:e02184dde4a1271e125a3929adefd4c611a532dd8c5b52616c272026d74ee973">
+      <data key="d17">has_document</data>
+    </edge>
     <edge source="geography:RUS" target="document:9922d2864f8a9b3cf8b46351d386452766953204d6ab5498366f4f38a646f2bb">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:RUS" target="document:74ee8d12e76ab05f4c2d22070b8fb795ee65bcefd00c88131fa1789f859837ce">
       <data key="d17">has_document</data>
     </edge>
     <edge source="geography:RUS" target="document:346c809db56d9c5e8ab2cac7148a20403f8a324bca9b61dee8c0911102a5567d">
@@ -50806,6 +51102,33 @@
     <edge source="geography:RUS" target="document:48b0e95523fe4ad84ce76fa6da6815bdd19c0a0c4cab0f9670a6a163599e2b64">
       <data key="d17">has_document</data>
     </edge>
+    <edge source="geography:RUS" target="document:258b09b60f6ea610004acd88b3e5f200c5dc720939131a6d7a7b8f2ccd412902">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:RUS" target="document:10997cd2612374721e9fe0f342e664cdb8c56b38f5af1e5eba067814151085f7">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:RUS" target="document:226eeb88428f4a9eb14a62fb9d5611ebbbccb7b3164d7e6d00164425388aab54">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:RUS" target="document:e6695e6825de09d49706b7175f3ee878f4aaa3c2201a5ff4f530f2ab521d54b6">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:RUS" target="document:9c7c3f53c2dbd3cd34abb0b6f61e7b1ee239a5e61922a047f2d7528cf3361460">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:RUS" target="document:9129a3475eea101fdbcc499303b1638c253ab8f47bc68be234a8653c3dc56e94">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:RUS" target="document:0d107a2493e14e988b930656b9065a3ac7e98963e0610d00274a228fac40c7c2">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:RUS" target="document:dec5d3b19a90ec1cb40e8e752d2f5c47feee3a4aa08e95483d77910ce7d08f11">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:RUS" target="document:0b224e7a5848c9419293df2dd75947a06d2b014178109fbbffd50c6e045d359b">
+      <data key="d17">has_document</data>
+    </edge>
     <edge source="geography:RUS" target="document:9d5db6b2c8742ace51ab2fb5765e911ebff74634df733a47cdb2af6ee5c74229">
       <data key="d17">has_document</data>
     </edge>
@@ -50822,9 +51145,6 @@
       <data key="d17">has_document</data>
     </edge>
     <edge source="geography:RUS" target="document:a55772dddbde621f9544428a1c5a64fd2279fb64028d74fb202ce88a8fb54079">
-      <data key="d17">has_document</data>
-    </edge>
-    <edge source="geography:RUS" target="document:258b09b60f6ea610004acd88b3e5f200c5dc720939131a6d7a7b8f2ccd412902">
       <data key="d17">has_document</data>
     </edge>
     <edge source="geography:RUS" target="document:9fad28c239f9443313adbb348392ff53ad07e5bd73c9fda9ae2081afb504b8c4">
@@ -50902,28 +51222,10 @@
     <edge source="geography:RUS" target="document:fc38d20bf5b6932d61be360e37cf97f37470b856b7c8464a555465b736ca370c">
       <data key="d17">has_document</data>
     </edge>
-    <edge source="geography:RUS" target="document:1b5d2df74b8aa39e11e9d4bce74202dfa7a015e4eea0301daf68a014c21f0505">
+    <edge source="geography:RUS" target="document:fffdfdf695ec582fc4447610ff102d13d32ddc728cf8a4a1e9c999bdedc100e8">
       <data key="d17">has_document</data>
     </edge>
-    <edge source="geography:RUS" target="document:fd18c71fa6adbeb62c9b3e7e466b75a6a9d3d14c4972ad36ae0c2b99d4e71bec">
-      <data key="d17">has_document</data>
-    </edge>
-    <edge source="geography:RUS" target="document:605e62c0d68e79b69223ee74b99d7982368b8fa3f11d363ff6b04a5780c4fdbc">
-      <data key="d17">has_document</data>
-    </edge>
-    <edge source="geography:RUS" target="document:c0956d90912c86ecb44f43c16b3aa313e9a19fd3015cc7e846a62a9c7b0491a9">
-      <data key="d17">has_document</data>
-    </edge>
-    <edge source="geography:RUS" target="document:95caa7204cae7e4ccde2790c0906865b4236683368084b8595df473ae2542053">
-      <data key="d17">has_document</data>
-    </edge>
-    <edge source="geography:RUS" target="document:38e5a7627c49b25b23bc7f43e0020994e58f449a0a428d3525d3283849dc71dd">
-      <data key="d17">has_document</data>
-    </edge>
-    <edge source="geography:RUS" target="document:755d143c2c053ba45b575293fda269e9c23e32f47f5619aa13f7cda8ca0e4d02">
-      <data key="d17">has_document</data>
-    </edge>
-    <edge source="geography:RUS" target="document:072e605e27152b2643d453ee98bcbc35f26259d7ccf6d971f44fb1d66cd3ef9c">
+    <edge source="geography:RUS" target="document:3dfdd64f9052e815818b80922c31f949667906082b01dc0d6c569abe10851ad2">
       <data key="d17">has_document</data>
     </edge>
     <edge source="geography:RUS" target="document:98b343f5b385fc412a696b5f367134559aa8aa27cef34eae45859a2d5cc50c94">
@@ -51038,12 +51340,6 @@
       <data key="d17">has_document</data>
     </edge>
     <edge source="geography:RUS" target="document:cb3edd25edcf1f7669026bc356d44a1a1e9c44dd4d4c387b5f6b98ee222dd7a1">
-      <data key="d17">has_document</data>
-    </edge>
-    <edge source="geography:RUS" target="document:79be2650c9fbf039785039c0eec4c47f30bbdcf6e16ee017b0eb830408c173a2">
-      <data key="d17">has_document</data>
-    </edge>
-    <edge source="geography:RUS" target="document:c05af3b384d234e3be19bd9ccd57e06b13686648137217e0d65c3a22b6487911">
       <data key="d17">has_document</data>
     </edge>
     <edge source="observation:RUS:BX.KLT.DINV.WD.GD.ZS:2000-01-01" target="indicator:BX.KLT.DINV.WD.GD.ZS">
@@ -56578,6 +56874,12 @@
       <data key="d19">1.0</data>
       <data key="d20">0.0</data>
     </edge>
+    <edge source="document:917fa647d388a958c5bb38bf88996c5fb764e2011f918200cfaab7c897303324" target="source:Statistics Canada — The Daily: Economic accounts">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:96d166e87d09639e07e7827c91c10f6835921c410a8bdb7ad9b99cb846933f64" target="source:Statistics Canada — The Daily: Economic accounts">
+      <data key="d17">published_by</data>
+    </edge>
     <edge source="document:8251409dd24746e7e0804afd255ab398672cff771bdc41844d1ec8d780edb9d2" target="source:Statistics Canada — The Daily: Economic accounts">
       <data key="d17">published_by</data>
     </edge>
@@ -56641,9 +56943,6 @@
     <edge source="document:f5e1ddca6cdf701ae2d845104515651c5ee47b7acb9db8f75493fd1f2e6ebb12" target="source:Statistics Canada — The Daily: Economic accounts">
       <data key="d17">published_by</data>
     </edge>
-    <edge source="document:96d166e87d09639e07e7827c91c10f6835921c410a8bdb7ad9b99cb846933f64" target="source:Statistics Canada — The Daily: Economic accounts">
-      <data key="d17">published_by</data>
-    </edge>
     <edge source="document:6665c977f7ceec33e83e0fcfa25a0187c9780842e4044933be3be0af8be4a754" target="source:Statistics Canada — The Daily: Economic accounts">
       <data key="d17">published_by</data>
     </edge>
@@ -56695,7 +56994,13 @@
     <edge source="document:4df67b1265b4ad683d6c28f84b4fb642052f9c208ba029286200acc3d58c15fe" target="source:Statistics Canada — The Daily: Economic accounts">
       <data key="d17">published_by</data>
     </edge>
-    <edge source="document:bee2e8d3159da6863ac517572f33329b2989de27e6c3a2663e4ffc8dc8899713" target="source:Statistics Canada — The Daily: Economic accounts">
+    <edge source="document:bc8de618084ca92d9b5f5decc39ef392d307c3bb70e42d4c9d455485ca7181be" target="source:Statistics Canada — The Daily: Labour">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:92d45edd3d1a504911018c3988f496e6d2881600153297f6d7ec23eddb7428bf" target="source:Statistics Canada — The Daily: Labour">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:7a9734510973d6a4821a298ae23b8f45bd79f8659432910976c3667b390ced8e" target="source:Statistics Canada — The Daily: Labour">
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:41db448823e86e0025cbe2c0c8f2ac25f87b54c1e95feff13ae0cd8e9717c745" target="source:Statistics Canada — The Daily: Labour">
@@ -56714,9 +57019,6 @@
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:7799ac49d21a6b3c0efb2b1d935eff2be50a9a9a2c82f965d0fce4212abd8a3f" target="source:Statistics Canada — The Daily: Labour">
-      <data key="d17">published_by</data>
-    </edge>
-    <edge source="document:7a9734510973d6a4821a298ae23b8f45bd79f8659432910976c3667b390ced8e" target="source:Statistics Canada — The Daily: Labour">
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:19b13e2be6edaab89431a0d8a72bda6f61fe6f0133a61cb5cc129981ef665afe" target="source:Statistics Canada — The Daily: Labour">
@@ -56800,6 +57102,9 @@
     <edge source="document:45c8cc99ec8ccb2222fc95d9fe3953bf2cd59b2bf93115404fbbeb966ef5c3a2" target="source:Statistics Canada — The Daily: Labour">
       <data key="d17">published_by</data>
     </edge>
+    <edge source="document:2dc16d6c7687a2323b34996e302708749f487d3f1bf41596b60f74b1f3e290a6" target="source:Statistics Canada — The Daily: International trade">
+      <data key="d17">published_by</data>
+    </edge>
     <edge source="document:62f721d6eb609ea1dfa1ec88a7dc8e92ee6c238ac372b5ce3b6d48f84626e27a" target="source:Statistics Canada — The Daily: International trade">
       <data key="d17">published_by</data>
     </edge>
@@ -56819,6 +57124,12 @@
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:e82dbad6a3fb750cd932d4ed7a05f09539260733edefb23a19e377f747d1ee84" target="source:Statistics Canada — The Daily: International trade">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:fadd4044618ee3c0f3b30bc5f975d8611e09a917c9fe726fe864856e05c2483f" target="source:Statistics Canada — The Daily: International trade">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:48e50fbe25c59aa8eee0b15e414c787a3cca161510039384cc43e3067adf3da5" target="source:Statistics Canada — The Daily: Prices and price indexes">
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:630b27926dbeb63ba4216c0a472e2e3e5f0dca7cb43e2f680c52f699fff13902" target="source:Statistics Canada — The Daily: Prices and price indexes">
@@ -56926,10 +57237,13 @@
     <edge source="document:a313c72a1561aa4126e952491e21d6e8e22a8b57337b453ee3a113fe1cfdf25c" target="source:Statistics Canada — The Daily: Prices and price indexes">
       <data key="d17">published_by</data>
     </edge>
-    <edge source="document:bd00a5346b4257df7afc6b16bb6fa9aa1ec3a139d57cc791a9cebd17d421d5da" target="source:Statistics Canada — The Daily: Prices and price indexes">
+    <edge source="document:e02184dde4a1271e125a3929adefd4c611a532dd8c5b52616c272026d74ee973" target="source:Bank of Russia — English press releases">
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:9922d2864f8a9b3cf8b46351d386452766953204d6ab5498366f4f38a646f2bb" target="source:Bank of Russia — English press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:74ee8d12e76ab05f4c2d22070b8fb795ee65bcefd00c88131fa1789f859837ce" target="source:Bank of Russia — English press releases">
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:346c809db56d9c5e8ab2cac7148a20403f8a324bca9b61dee8c0911102a5567d" target="source:Bank of Russia — English press releases">
@@ -56989,6 +57303,33 @@
     <edge source="document:48b0e95523fe4ad84ce76fa6da6815bdd19c0a0c4cab0f9670a6a163599e2b64" target="source:Bank of Russia — English press releases">
       <data key="d17">published_by</data>
     </edge>
+    <edge source="document:258b09b60f6ea610004acd88b3e5f200c5dc720939131a6d7a7b8f2ccd412902" target="source:Bank of Russia — English news">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:10997cd2612374721e9fe0f342e664cdb8c56b38f5af1e5eba067814151085f7" target="source:Bank of Russia — English news">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:226eeb88428f4a9eb14a62fb9d5611ebbbccb7b3164d7e6d00164425388aab54" target="source:Bank of Russia — English news">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:e6695e6825de09d49706b7175f3ee878f4aaa3c2201a5ff4f530f2ab521d54b6" target="source:Bank of Russia — English news">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:9c7c3f53c2dbd3cd34abb0b6f61e7b1ee239a5e61922a047f2d7528cf3361460" target="source:Bank of Russia — English news">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:9129a3475eea101fdbcc499303b1638c253ab8f47bc68be234a8653c3dc56e94" target="source:Bank of Russia — English news">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:0d107a2493e14e988b930656b9065a3ac7e98963e0610d00274a228fac40c7c2" target="source:Bank of Russia — English news">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:dec5d3b19a90ec1cb40e8e752d2f5c47feee3a4aa08e95483d77910ce7d08f11" target="source:Bank of Russia — English news">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:0b224e7a5848c9419293df2dd75947a06d2b014178109fbbffd50c6e045d359b" target="source:Bank of Russia — English news">
+      <data key="d17">published_by</data>
+    </edge>
     <edge source="document:9d5db6b2c8742ace51ab2fb5765e911ebff74634df733a47cdb2af6ee5c74229" target="source:Bank of Russia — English news">
       <data key="d17">published_by</data>
     </edge>
@@ -57005,9 +57346,6 @@
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:a55772dddbde621f9544428a1c5a64fd2279fb64028d74fb202ce88a8fb54079" target="source:Bank of Russia — English news">
-      <data key="d17">published_by</data>
-    </edge>
-    <edge source="document:258b09b60f6ea610004acd88b3e5f200c5dc720939131a6d7a7b8f2ccd412902" target="source:Bank of Russia — English news">
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:9fad28c239f9443313adbb348392ff53ad07e5bd73c9fda9ae2081afb504b8c4" target="source:Bank of Russia — English news">
@@ -57085,28 +57423,10 @@
     <edge source="document:fc38d20bf5b6932d61be360e37cf97f37470b856b7c8464a555465b736ca370c" target="source:Bank of Russia — English news">
       <data key="d17">published_by</data>
     </edge>
-    <edge source="document:1b5d2df74b8aa39e11e9d4bce74202dfa7a015e4eea0301daf68a014c21f0505" target="source:Bank of Russia — English news">
+    <edge source="document:fffdfdf695ec582fc4447610ff102d13d32ddc728cf8a4a1e9c999bdedc100e8" target="source:Bank of Russia — English news, speeches and events">
       <data key="d17">published_by</data>
     </edge>
-    <edge source="document:fd18c71fa6adbeb62c9b3e7e466b75a6a9d3d14c4972ad36ae0c2b99d4e71bec" target="source:Bank of Russia — English news">
-      <data key="d17">published_by</data>
-    </edge>
-    <edge source="document:605e62c0d68e79b69223ee74b99d7982368b8fa3f11d363ff6b04a5780c4fdbc" target="source:Bank of Russia — English news">
-      <data key="d17">published_by</data>
-    </edge>
-    <edge source="document:c0956d90912c86ecb44f43c16b3aa313e9a19fd3015cc7e846a62a9c7b0491a9" target="source:Bank of Russia — English news">
-      <data key="d17">published_by</data>
-    </edge>
-    <edge source="document:95caa7204cae7e4ccde2790c0906865b4236683368084b8595df473ae2542053" target="source:Bank of Russia — English news">
-      <data key="d17">published_by</data>
-    </edge>
-    <edge source="document:38e5a7627c49b25b23bc7f43e0020994e58f449a0a428d3525d3283849dc71dd" target="source:Bank of Russia — English news">
-      <data key="d17">published_by</data>
-    </edge>
-    <edge source="document:755d143c2c053ba45b575293fda269e9c23e32f47f5619aa13f7cda8ca0e4d02" target="source:Bank of Russia — English news">
-      <data key="d17">published_by</data>
-    </edge>
-    <edge source="document:072e605e27152b2643d453ee98bcbc35f26259d7ccf6d971f44fb1d66cd3ef9c" target="source:Bank of Russia — English news">
+    <edge source="document:3dfdd64f9052e815818b80922c31f949667906082b01dc0d6c569abe10851ad2" target="source:Bank of Russia — English news, speeches and events">
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:98b343f5b385fc412a696b5f367134559aa8aa27cef34eae45859a2d5cc50c94" target="source:Bank of Russia — English news, speeches and events">
@@ -57223,10 +57543,64 @@
     <edge source="document:cb3edd25edcf1f7669026bc356d44a1a1e9c44dd4d4c387b5f6b98ee222dd7a1" target="source:Bank of Russia — English news, speeches and events">
       <data key="d17">published_by</data>
     </edge>
-    <edge source="document:79be2650c9fbf039785039c0eec4c47f30bbdcf6e16ee017b0eb830408c173a2" target="source:Bank of Russia — English news, speeches and events">
+    <edge source="document:58605f0121db3363365614983771f804cb6cc747f53d23c0f5383a38b5d5ab39" target="source:UK Office for National Statistics — release calendar">
       <data key="d17">published_by</data>
     </edge>
-    <edge source="document:c05af3b384d234e3be19bd9ccd57e06b13686648137217e0d65c3a22b6487911" target="source:Bank of Russia — English news, speeches and events">
+    <edge source="document:544d2d659913a3224393ca40d1238223275cfe564bfdcb87dfe0200871380dda" target="source:UK Office for National Statistics — release calendar">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:425d289390112445d9db3373f6f1a06b86d24385b37161f9de00e5f6c98c2380" target="source:UK Office for National Statistics — release calendar">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:f89fff56666c4b1076ea5dc591770414d827a9fa2583dd1f59f7ea8dbea0bb70" target="source:UK Office for National Statistics — release calendar">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:4d9b8060807b9e7bfb5ece051565599216412b33ed8e7ca14358f8b3d993167e" target="source:UK Office for National Statistics — release calendar">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:48138a84426a6d1e5a788ebc3fc0bb01a2faa8caec8b2a43fde145db135ed1fd" target="source:UK Office for National Statistics — release calendar">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:e9e77b62668b9aef1d7badafe4f3ccb7d99e364c41810ef2b65979fc57f72c5b" target="source:UK Office for National Statistics — release calendar">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:2332ee8f87dd8360ab569d6a61669f6eedc52134ef3290e0bfa61a7c397fe1da" target="source:UK Office for National Statistics — release calendar">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:dc49095be3f74b02543b87219b4fd9b427fa6213a3b75175ddf96f1f2e57ef9b" target="source:UK Office for National Statistics — release calendar">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:8a495b0a28080ab59c5a261fb5f9bb3cabf0617598b252bd8da706c736bf7bd2" target="source:UK Office for National Statistics — release calendar">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:690ec59464a1808f5a5141b4ff28ac8b373bd21fbbf39d4380515e5f5d006b96" target="source:Destatis — official press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:47325411877c20580676adba57ccdebcc4849a8579bcdc775dca137c0728d3a1" target="source:Destatis — official press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:804391c311cb8006dfd6165f083cc9ee35b695a392b4956d27db4dcea283f861" target="source:Destatis — official press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:4073ea9789f8804b960aeacbc2fe6e1ec565468ce42e83a381bfbccc95f7bec8" target="source:Destatis — official press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:afb5d1cc45fe83d7eaf7d53a4a6153160fdcdf1a591c342cbfaf21a0c61a0bce" target="source:Destatis — official press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:ad6432a8d4795bfe4aeab15c220dbb1605e10b46ead65771c2e4a0c1e915a89d" target="source:Destatis — official press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:8e3349b8f5dcdc46cc45c30908ae6a42d404ee21e60f671602e821e5d9575147" target="source:Destatis — official press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:2939caeb8b843cfa334b9e0ebb0d6d02e5f1a0044c93f353bde95b7fe439d87a" target="source:Destatis — official press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:275def49f6f1201503063245518936e03b310c9083a21b5cf47867aa1ef08052" target="source:Destatis — official press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:adafd8d41d81e6025a068f5f6ee4d486a4fe3ecb60c8d66415447831e50d797d" target="source:Destatis — official press releases">
       <data key="d17">published_by</data>
     </edge>
     <data key="d0">HeteroSignal provenance graph</data>
