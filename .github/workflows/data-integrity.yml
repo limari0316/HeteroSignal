@@ -31,7 +31,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for attempt in 1 2 3; do
+          for attempt in $(seq 1 10); do
             git fetch origin main
             git reset --hard origin/main
             python scripts/build_national_wdi_reconciliation.py
@@ -47,7 +47,7 @@ jobs:
               exit 0
             fi
             echo "Push raced with another main-branch update; retrying."
-            sleep 2
+            sleep 3
           done
-          echo "Unable to update integrity manifest after three attempts."
+          echo "Unable to update integrity manifest after ten attempts."
           exit 1
