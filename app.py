@@ -1093,12 +1093,9 @@ elif page == "National Data Comparison":
 
     with st.expander("Source metadata and admission policy"):
         st.markdown(
-            "- France: INSEE BDM official series; quarterly unemployment averaged across four quarters; annual GDP growth is direct.
-"
-            "- Netherlands: CBS StatLine; monthly unemployment averaged across 12 months; 2025 GDP is provisional.
-"
-            "- Luxembourg: STATEC LUSTAT; monthly unemployment averaged across 12 months; HICP uses 2015=100 and ECOICOP v1.
-"
+            "- France: INSEE BDM official series; quarterly unemployment averaged across four quarters; annual GDP growth is direct.\\n"
+            "- Netherlands: CBS StatLine; monthly unemployment averaged across 12 months; 2025 GDP is provisional.\\n"
+            "- Luxembourg: STATEC LUSTAT; monthly unemployment averaged across 12 months; HICP uses 2015=100 and ECOICOP v1.\\n"
             "- All national series are parallel comparators only. They do not overwrite or enter the WDI modelling panel."
         )
         st.markdown(
