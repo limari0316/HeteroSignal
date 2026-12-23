@@ -87,7 +87,7 @@ st.sidebar.title("HeteroSignal")
 st.sidebar.caption("Heterogeneous economic data integration")
 page = st.sidebar.radio(
     "Explore",
-    ["Overview", "Economic Data", "Forecasting & ML", "NLP & Signals", "Knowledge Graph"],
+    ["Overview", "Country Explorer", "Forecasting & Model Evaluation", "News & Signals", "Data & Knowledge Graph"],
 )
 st.sidebar.divider()
 st.sidebar.caption("Dataset mode")
@@ -154,8 +154,8 @@ if page == "Overview":
     p3.metric("Integration", "Country + period keys")
     st.info("The project combines structured macroeconomic observations with rule-based signals extracted from official economic publications. Missing matches are preserved rather than treated as zero.")
 
-elif page == "Economic Data":
-    st.subheader("Economic Data Explorer")
+elif page == "Country Explorer":
+    st.subheader("Country Explorer")
     c1, c2, c3 = st.columns(3)
     country = c1.selectbox("Country", countries, index=countries.index("USA") if "USA" in countries else 0)
     indicator = c2.selectbox("Indicator", list(INDICATORS), format_func=lambda x: INDICATORS[x])
@@ -196,8 +196,8 @@ elif page == "Economic Data":
         st.plotly_chart(fig, use_container_width=True)
         st.caption("Completeness is calculated against expected annual observations; it is not an economic performance score.")
 
-elif page == "Forecasting & ML":
-    st.subheader("Forecasting & Machine Learning")
+elif page == "Forecasting & Model Evaluation":
+    st.subheader("Forecasting & Model Evaluation")
     st.markdown("### GDP-growth model benchmark")
     if not ml_metrics.empty:
         display = ml_metrics.copy()
@@ -270,8 +270,8 @@ elif page == "Forecasting & ML":
             st.dataframe(fc, use_container_width=True, hide_index=True)
     st.caption("Forecast metrics summarize back-tested baseline errors. The dashboard does not present future values as if they were observed.")
 
-elif page == "NLP & Signals":
-    st.subheader("NLP & Official Economic Signals")
+elif page == "News & Signals":
+    st.subheader("News & Economic Signals")
     st.caption("Transparent multilingual keyword rules; these are not sentiment probabilities or a trained language model.")
     if documents.empty:
         st.warning("No official text records are available.")
@@ -436,8 +436,8 @@ elif page == "NLP & Signals":
             "Risk and resilience counts can overlap; low match rates do not establish that no economic risks exist."
         )
 
-elif page == "Knowledge Graph":
-    st.subheader("Knowledge Graph & Data Provenance")
+elif page == "Data & Knowledge Graph":
+    st.subheader("Data & Knowledge Graph")
     if graph:
         a, b, c = st.columns(3)
         a.metric("Nodes", graph.get("node_count", "—"))
