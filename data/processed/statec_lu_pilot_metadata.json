@@ -64,5 +64,6 @@
     "STATEC HICP uses 2015=100 and ECOICOP v1; methodology and base-year differences must be reconciled before cross-country modelling.",
     "Derived monthly HICP year-on-year rates are not a provider-published annual rate series.",
     "Annual unemployment is the mean of monthly seasonally adjusted rates; retain source frequency and aggregation method."
-  ]
+  ],
+  "status": "official_source_extracted_and_committed_not_merged_to_canonical_wdi_panel"
 }
