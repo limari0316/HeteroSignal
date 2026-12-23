@@ -158,6 +158,58 @@ def inspect_flow(client: SDMXClient, flow_id: str, proposed: str) -> dict[str, A
                 "url": series_url,
                 "error": f"{type(exc).__name__}: {exc}"[:1200],
             }
+
+        # Fetch exact all-items / total series candidates to verify that the
+        # service returns observations and to establish real time coverage.
+        target_keys = {
+            "DF_B3019": ["C11.M"],
+            "DF_E2103": ["r25.A"],
+            "DSD_ECOICOP_PRIX@DF_E5400": ["IND.IPCH.M.CP00.2015._Z"],
+        }.get(flow_id, [])
+        observations = []
+        for target_key in target_keys:
+            data_url = (
+                f"{BASE}/data/LU1,{flow_id}/{target_key}"
+                "?startPeriod=2000&endPeriod=2025&detail=full"
+            )
+            try:
+                data_root, data_response = fetch_retry(
+                    client,
+                    data_url,
+                    "application/vnd.sdmx.data+compact-2.1, application/vnd.sdmx.data+xml;version=2.1, application/xml",
+                )
+                series_rows = []
+                for series_element in data_root.iter():
+                    if local(series_element.tag) != "Series":
+                        continue
+                    series_attrs = dict(series_element.attrib)
+                    obs_rows = [
+                        dict(child.attrib)
+                        for child in series_element.iter()
+                        if local(child.tag) == "Obs"
+                    ]
+                    series_rows.append({
+                        "series_attributes": series_attrs,
+                        "observation_count": len(obs_rows),
+                        "first_observations": obs_rows[:3],
+                        "last_observations": obs_rows[-3:],
+                        "first_period": next((o.get("TIME_PERIOD") for o in obs_rows if o.get("TIME_PERIOD")), None),
+                        "last_period": next((o.get("TIME_PERIOD") for o in reversed(obs_rows) if o.get("TIME_PERIOD")), None),
+                    })
+                observations.append({
+                    "key": target_key,
+                    "url": data_url,
+                    "http_status": data_response.status_code,
+                    "content_type": data_response.content_type,
+                    "series": series_rows,
+                })
+            except Exception as exc:
+                observations.append({
+                    "key": target_key,
+                    "url": data_url,
+                    "error": f"{type(exc).__name__}: {exc}"[:1200],
+                })
+        record["observation_probe"] = observations
     except Exception as exc:
         record["error"] = f"{type(exc).__name__}: {exc}"[:1200]
     return record
