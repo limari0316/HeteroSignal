@@ -73,6 +73,6 @@ def test_1999_hicp_is_baseline_only_for_2000_inflation():
     assert any(
         row["indicator"] == "hicp_inflation_from_annual_mean_index"
         and row["year"] == 2000
-        and row["annual_value"] == 2.0
+        and round(row["annual_value"], 8) == 2.0
         for row in result
     )
