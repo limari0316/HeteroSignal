@@ -192,7 +192,7 @@ def main() -> None:
         "dataset_name": "heterosignal_insee_france_pilot",
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "coverage_target": "2000-2025",
-        "status": "official_series_extracted_not_yet_merged_to_canonical_panel",
+        "status": "official_source_extracted_and_committed_not_merged_to_canonical_wdi_panel",
         "provider": "INSEE BDM",
         "provider_standard": "SDMX 2.1",
         "sources": source_metadata,
