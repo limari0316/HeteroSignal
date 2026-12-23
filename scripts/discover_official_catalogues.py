@@ -60,7 +60,7 @@ def _catalogue_record(source: dict[str, Any], client: SDMXClient) -> dict[str, A
                 "http_status": response.status_code,
                 "catalogue_entries": int(len(tables)),
                 "matched_entries": int(mask.sum()),
-                "selected_entries": selected.where(selected.notna(), None).to_dict("records"),
+                "selected_entries": selected.astype(object).where(selected.notna(), None).to_dict("records"),
             })
         else:
             root, response = client.fetch_xml(
