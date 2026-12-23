@@ -1,0 +1,51 @@
+name: Discover official statistical catalogues
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "configs/official_api_sources.json"
+      - "src/heterosignal/sdmx.py"
+      - "src/heterosignal/statistical_adapters.py"
+      - "scripts/discover_official_catalogues.py"
+      - ".github/workflows/discover-official-catalogues.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: heterosignal-catalogue-discovery
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install project
+        run: python -m pip install -e .
+      - name: Discover catalogue entries
+        run: |
+          python scripts/discover_official_catalogues.py \
+            --config configs/official_api_sources.json \
+            --output data/processed/official_api_catalogues.json
+      - name: Commit catalogue metadata
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/processed/official_api_catalogues.json
+          if git diff --cached --quiet; then
+            echo "No catalogue metadata changes."
+          else
+            git commit -m "Discover official statistical API catalogues"
+            git pull --rebase origin main
+            git push
+          fi
