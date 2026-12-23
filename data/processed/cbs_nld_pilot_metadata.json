@@ -1,0 +1,49 @@
+{
+  "dataset_name": "heterosignal_cbs_netherlands_pilot",
+  "generated_at_utc": "2026-12-23T16:50:33.818228+00:00",
+  "coverage_target": "2000-2025",
+  "status": "raw_monthly_and_derived_annual_pilot_not_yet_merged_to_canonical_panel",
+  "aggregation_policy": {
+    "unemployment_rate": "mean of 12 monthly seasonally adjusted rates",
+    "hicp_and_cpi": "annual mean index; annual inflation calculated as year-on-year percentage change in annual mean index"
+  },
+  "sources": [
+    {
+      "table_id": "80590ned",
+      "indicator": "unemployment_rate",
+      "source_period_start": "2003MM01",
+      "source_period_end": "2025MM12",
+      "monthly_rows": 276,
+      "missing_values": 0,
+      "annual_aggregation": "annual arithmetic mean of seasonally adjusted monthly rate",
+      "status_dictionary_error": null
+    },
+    {
+      "table_id": "86144NED",
+      "indicator": "hicp",
+      "source_period_start": "2000MM01",
+      "source_period_end": "2025MM12",
+      "monthly_rows": 312,
+      "missing_values": 0,
+      "annual_aggregation": "annual mean index; annual inflation is percentage change in annual mean index",
+      "status_dictionary_error": null
+    },
+    {
+      "table_id": "86141NED",
+      "indicator": "cpi",
+      "source_period_start": "2009MM12",
+      "source_period_end": "2025MM12",
+      "monthly_rows": 193,
+      "missing_values": 0,
+      "annual_aggregation": "annual mean index; annual inflation is percentage change in annual mean index",
+      "status_dictionary_error": null
+    }
+  ],
+  "limitations": [
+    "CBS monthly observations are retained separately from annual aggregates.",
+    "Only complete calendar years with 12 monthly observations are annualised.",
+    "HICP and CPI are separate indicators and must not be conflated.",
+    "CBS status labels are preserved where the API exposes them.",
+    "This pilot covers the Netherlands only and is not yet part of the canonical panel."
+  ]
+}

@@ -1,0 +1,66 @@
+year,annual_value,monthly_observations,country_code,indicator,unit,aggregation,annual_inflation_pct,inflation_method
+2003,5.925000000000001,12,NLD,unemployment_rate,%,mean of 12 monthly observations,,
+2004,6.783333333333334,12,NLD,unemployment_rate,%,mean of 12 monthly observations,,
+2005,6.991666666666667,12,NLD,unemployment_rate,%,mean of 12 monthly observations,,
+2006,6.091666666666666,12,NLD,unemployment_rate,%,mean of 12 monthly observations,,
+2007,5.3,12,NLD,unemployment_rate,%,mean of 12 monthly observations,,
+2008,4.766666666666667,12,NLD,unemployment_rate,%,mean of 12 monthly observations,,
+2009,5.416666666666667,12,NLD,unemployment_rate,%,mean of 12 monthly observations,,
+2010,6.091666666666668,12,NLD,unemployment_rate,%,mean of 12 monthly observations,,
+2011,6.033333333333332,12,NLD,unemployment_rate,%,mean of 12 monthly observations,,
+2012,6.825,12,NLD,unemployment_rate,%,mean of 12 monthly observations,,
+2013,8.200000000000001,12,NLD,unemployment_rate,%,mean of 12 monthly observations,,
+2014,8.341666666666665,12,NLD,unemployment_rate,%,mean of 12 monthly observations,,
+2015,7.908333333333332,12,NLD,unemployment_rate,%,mean of 12 monthly observations,,
+2016,7.008333333333334,12,NLD,unemployment_rate,%,mean of 12 monthly observations,,
+2017,5.891666666666667,12,NLD,unemployment_rate,%,mean of 12 monthly observations,,
+2018,4.875000000000001,12,NLD,unemployment_rate,%,mean of 12 monthly observations,,
+2019,4.425,12,NLD,unemployment_rate,%,mean of 12 monthly observations,,
+2020,4.858333333333333,12,NLD,unemployment_rate,%,mean of 12 monthly observations,,
+2021,4.241666666666667,12,NLD,unemployment_rate,%,mean of 12 monthly observations,,
+2022,3.516666666666666,12,NLD,unemployment_rate,%,mean of 12 monthly observations,,
+2023,3.5500000000000007,12,NLD,unemployment_rate,%,mean of 12 monthly observations,,
+2024,3.6583333333333345,12,NLD,unemployment_rate,%,mean of 12 monthly observations,,
+2025,3.883333333333333,12,NLD,unemployment_rate,%,mean of 12 monthly observations,,
+2000,54.84250000000001,12,NLD,hicp,2025=100,mean of 12 monthly observations,,percentage change in annual mean index
+2001,57.65083333333333,12,NLD,hicp,2025=100,mean of 12 monthly observations,5.120724498943918,percentage change in annual mean index
+2002,59.87416666666667,12,NLD,hicp,2025=100,mean of 12 monthly observations,3.856550208872389,percentage change in annual mean index
+2003,61.2125,12,NLD,hicp,2025=100,mean of 12 monthly observations,2.235243357597172,percentage change in annual mean index
+2004,62.0625,12,NLD,hicp,2025=100,mean of 12 monthly observations,1.3886052685317507,percentage change in annual mean index
+2005,62.98916666666667,12,NLD,hicp,2025=100,mean of 12 monthly observations,1.4931184961396449,percentage change in annual mean index
+2006,64.02666666666666,12,NLD,hicp,2025=100,mean of 12 monthly observations,1.6471086297908277,percentage change in annual mean index
+2007,65.04166666666667,12,NLD,hicp,2025=100,mean of 12 monthly observations,1.5852769679300494,percentage change in annual mean index
+2008,66.4775,12,NLD,hicp,2025=100,mean of 12 monthly observations,2.2075592568866043,percentage change in annual mean index
+2009,67.12666666666667,12,NLD,hicp,2025=100,mean of 12 monthly observations,0.9765208779912937,percentage change in annual mean index
+2010,67.75083333333335,12,NLD,hicp,2025=100,mean of 12 monthly observations,0.9298341444036407,percentage change in annual mean index
+2011,69.43000000000002,12,NLD,hicp,2025=100,mean of 12 monthly observations,2.478444299578131,percentage change in annual mean index
+2012,71.38916666666667,12,NLD,hicp,2025=100,mean of 12 monthly observations,2.821786931681758,percentage change in annual mean index
+2013,73.21916666666665,12,NLD,hicp,2025=100,mean of 12 monthly observations,2.563414150139476,percentage change in annual mean index
+2014,73.45166666666667,12,NLD,hicp,2025=100,mean of 12 monthly observations,0.3175398062893686,percentage change in annual mean index
+2015,73.60666666666667,12,NLD,hicp,2025=100,mean of 12 monthly observations,0.21102312178076232,percentage change in annual mean index
+2016,73.68416666666666,12,NLD,hicp,2025=100,mean of 12 monthly observations,0.10528937596230303,percentage change in annual mean index
+2017,74.63833333333334,12,NLD,hicp,2025=100,mean of 12 monthly observations,1.2949412469888566,percentage change in annual mean index
+2018,75.83083333333333,12,NLD,hicp,2025=100,mean of 12 monthly observations,1.5977044860773004,percentage change in annual mean index
+2019,77.86166666666666,12,NLD,hicp,2025=100,mean of 12 monthly observations,2.6781102673714585,percentage change in annual mean index
+2020,78.72749999999998,12,NLD,hicp,2025=100,mean of 12 monthly observations,1.1120148982169065,percentage change in annual mean index
+2021,80.95,12,NLD,hicp,2025=100,mean of 12 monthly observations,2.8230288018799454,percentage change in annual mean index
+2022,90.37166666666667,12,NLD,hicp,2025=100,mean of 12 monthly observations,11.638871731521515,percentage change in annual mean index
+2023,94.07166666666667,12,NLD,hicp,2025=100,mean of 12 monthly observations,4.094203566752119,percentage change in annual mean index
+2024,97.10249999999998,12,NLD,hicp,2025=100,mean of 12 monthly observations,3.221834417022462,percentage change in annual mean index
+2025,99.99916666666665,12,NLD,hicp,2025=100,mean of 12 monthly observations,2.9831020485226123,percentage change in annual mean index
+2010,68.10166666666667,12,NLD,cpi,2025=100,mean of 12 monthly observations,,percentage change in annual mean index
+2011,69.69666666666667,12,NLD,cpi,2025=100,mean of 12 monthly observations,2.3420865862313622,percentage change in annual mean index
+2012,71.40833333333335,12,NLD,cpi,2025=100,mean of 12 monthly observations,2.4558802429575977,percentage change in annual mean index
+2013,73.20166666666667,12,NLD,cpi,2025=100,mean of 12 monthly observations,2.511378223830074,percentage change in annual mean index
+2014,73.9125,12,NLD,cpi,2025=100,mean of 12 monthly observations,0.9710616789235127,percentage change in annual mean index
+2015,74.35666666666667,12,NLD,cpi,2025=100,mean of 12 monthly observations,0.6009357911945568,percentage change in annual mean index
+2016,74.59416666666667,12,NLD,cpi,2025=100,mean of 12 monthly observations,0.31940646433854525,percentage change in annual mean index
+2017,75.62333333333335,12,NLD,cpi,2025=100,mean of 12 monthly observations,1.379687866566881,percentage change in annual mean index
+2018,76.91166666666668,12,NLD,cpi,2025=100,mean of 12 monthly observations,1.703618812535801,percentage change in annual mean index
+2019,78.93749999999999,12,NLD,cpi,2025=100,mean of 12 monthly observations,2.6339740394824895,percentage change in annual mean index
+2020,79.93833333333333,12,NLD,cpi,2025=100,mean of 12 monthly observations,1.2678807073106535,percentage change in annual mean index
+2021,82.08166666666665,12,NLD,cpi,2025=100,mean of 12 monthly observations,2.68123345078497,percentage change in annual mean index
+2022,90.28833333333334,12,NLD,cpi,2025=100,mean of 12 monthly observations,9.99817255172697,percentage change in annual mean index
+2023,93.75750000000001,12,NLD,cpi,2025=100,mean of 12 monthly observations,3.8423199748952364,percentage change in annual mean index
+2024,96.895,12,NLD,cpi,2025=100,mean of 12 monthly observations,3.346398954750285,percentage change in annual mean index
+2025,99.99916666666665,12,NLD,cpi,2025=100,mean of 12 monthly observations,3.2036396786899735,percentage change in annual mean index
