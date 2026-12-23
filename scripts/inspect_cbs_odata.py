@@ -55,6 +55,30 @@ def inspect_table(client: SDMXClient, table_id: str) -> dict[str, Any]:
     except Exception as exc:
         result["metadata_error"] = f"{type(exc).__name__}: {exc}"[:500]
 
+    # Fetch dimension dictionaries and table metadata so coded values can be
+    # mapped to human-readable categories before any observation is harmonised.
+    service_entities = result.get("service_document", {}).get("value", [])
+    dimension_previews: dict[str, Any] = {}
+    for entity in service_entities:
+        name = entity.get("name") if isinstance(entity, dict) else None
+        if not name or name in {"UntypedDataSet", "TypedDataSet"}:
+            continue
+        top = 5 if name == "Perioden" else 100
+        try:
+            url = urljoin(base, f"{name}?$top={top}&$format=json")
+            payload, response = client.fetch_json(url, accept="application/json")
+            rows = payload.get("value", []) if isinstance(payload, dict) else []
+            dimension_previews[name] = {
+                "http_status": response.status_code,
+                "row_count_returned": len(rows) if isinstance(rows, list) else None,
+                "columns": sorted(rows[0].keys()) if rows and isinstance(rows[0], dict) else [],
+                "rows": rows[:100] if isinstance(rows, list) else payload,
+                "truncated": len(rows) == top if isinstance(rows, list) else None,
+            }
+        except Exception as exc:
+            dimension_previews[name] = {"error": f"{type(exc).__name__}: {exc}"[:500]}
+    result["dimension_previews"] = dimension_previews
+
     try:
         sample_url = urljoin(base, "TypedDataSet?$top=5&$format=json")
         sample, response = client.fetch_json(sample_url, accept="application/json")
