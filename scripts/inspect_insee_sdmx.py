@@ -24,6 +24,17 @@ DATAFLOWS = {
     "IPCH-2015": "hicp",
     "IPCH-2025": "hicp_current_base_candidate",
 }
+SERIES_FILTERS = {
+    "CHOMAGE-TRIM-NATIONAL": {"INDICATEUR": "CTTXC"},
+    "CNT-2020-PIB-EQB-RF": {
+        "INDICATEUR": "CNT-EQUILIBRE_PIB",
+        "SECT-INST": "S1",
+        "OPERATION": "B1GQ",
+        "CNA_PRODUIT": "D-CNT",
+    },
+    "IPCH-2015": {"INDICATEUR": "IPCH", "COICOP2016": "00"},
+    "IPCH-2025": {"INDICATEUR": "IPCH", "COICOP2018": "00"},
+}
 BASE = "https://bdm.insee.fr/series/sdmx"
 MATCH_TERMS = ("chômage", "chomage", "unemployment", "taux", "pib", "gross domestic product", "gdp", "produit intérieur brut", "all items", "ensemble", "france", "indice", "index", "year-on-year", "glissement annuel", "évolution", "growth")
 
@@ -129,6 +140,43 @@ def inspect_structure(client: SDMXClient, flow_id: str, indicator: str) -> dict[
             })
         record["codelists"] = codelists
         record["codelist_count"] = len(codelists)
+
+        # Query only series keys and series attributes for the relevant
+        # indicator dimensions. This reveals exact IDBANKs and labels without
+        # downloading full observation histories or unrelated series.
+        ordered_dimensions = [
+            item["id"] for item in dimensions
+            if item["component_type"] in {"Dimension", "MeasureDimension"}
+        ]
+        filter_values = SERIES_FILTERS.get(flow_id, {})
+        key_parts = [filter_values.get(dimension, "") for dimension in ordered_dimensions]
+        key = ".".join(key_parts)
+        series_url = f"{BASE}/data/{flow_id}/{key}?detail=nodata"
+        try:
+            series_root, series_response = client.fetch_xml(
+                series_url,
+                accept="application/vnd.sdmx.structurespecificdata+xml;version=2.1, application/xml",
+            )
+            series = [
+                dict(element.attrib)
+                for element in series_root.iter()
+                if local(element.tag) == "Series"
+            ]
+            record["series_key_probe"] = {
+                "url": series_url,
+                "http_status": series_response.status_code,
+                "dimensions_order": ordered_dimensions,
+                "filters": filter_values,
+                "series_count": len(series),
+                "series": series[:1000],
+                "truncated": len(series) > 1000,
+            }
+        except Exception as exc:
+            record["series_key_probe"] = {
+                "url": series_url,
+                "filters": filter_values,
+                "error": f"{type(exc).__name__}: {exc}"[:1000],
+            }
     except Exception as exc:
         record["error"] = f"{type(exc).__name__}: {exc}"[:1000]
     return record
@@ -167,6 +215,11 @@ def main() -> None:
             "http_status": item.get("http_status"),
             "components": item.get("components"),
             "codelist_count": item.get("codelist_count"),
+            "series_key_probe": {
+                "http_status": item.get("series_key_probe", {}).get("http_status"),
+                "series_count": item.get("series_key_probe", {}).get("series_count"),
+                "error": item.get("series_key_probe", {}).get("error"),
+            },
             "error": item.get("error"),
         } for item in flows],
     }, ensure_ascii=False, indent=2))
