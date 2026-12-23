@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_official_economic_text_signals",
-  "retrieved_at_utc": "2026-12-22T22:45:19.102820+00:00",
+  "retrieved_at_utc": "2026-12-23T12:56:36.306313+00:00",
   "configured_sources": [
     "ecb_press",
     "federal_reserve_press",
@@ -13,7 +13,11 @@
     "istat_employment_unemployment",
     "istat_gdp_estimate",
     "istat_economic_outlook",
-    "istat_consumer_prices"
+    "istat_consumer_prices",
+    "statcan_economic_accounts",
+    "statcan_labour",
+    "statcan_international_trade",
+    "statcan_prices"
   ],
   "successful_sources": [
     "ecb_press",
@@ -24,34 +28,55 @@
     "fed_monetary_policy",
     "rba_statement_monetary_policy",
     "rba_bulletin",
-    "istat_employment_unemployment",
-    "istat_gdp_estimate",
-    "istat_economic_outlook",
-    "istat_consumer_prices"
+    "statcan_economic_accounts",
+    "statcan_labour",
+    "statcan_international_trade",
+    "statcan_prices"
   ],
-  "source_errors": [],
-  "document_count": 113,
-  "duplicate_documents_removed": 5,
-  "signal_rows": 113,
-  "documents_with_signal": 13,
-  "document_signal_rate": 0.11504424778761062,
-  "documents_with_risk_signal": 8,
-  "document_risk_signal_rate": 0.07079646017699115,
-  "documents_with_resilience_signal": 6,
-  "documents_with_mixed_evidence": 1,
+  "source_errors": [
+    {
+      "source_id": "istat_employment_unemployment",
+      "error_type": "URLError",
+      "message": "<urlopen error timed out>"
+    },
+    {
+      "source_id": "istat_gdp_estimate",
+      "error_type": "URLError",
+      "message": "<urlopen error timed out>"
+    },
+    {
+      "source_id": "istat_economic_outlook",
+      "error_type": "URLError",
+      "message": "<urlopen error timed out>"
+    },
+    {
+      "source_id": "istat_consumer_prices",
+      "error_type": "URLError",
+      "message": "<urlopen error timed out>"
+    }
+  ],
+  "document_count": 186,
+  "duplicate_documents_removed": 13,
+  "signal_rows": 186,
+  "documents_with_signal": 3,
+  "document_signal_rate": 0.016129032258064516,
+  "documents_with_risk_signal": 3,
+  "document_risk_signal_rate": 0.016129032258064516,
+  "documents_with_resilience_signal": 0,
+  "documents_with_mixed_evidence": 0,
   "category_document_counts": {
-    "inflation_pressure": 3,
-    "labour_weakness": 9,
-    "economic_slowdown": 2
+    "inflation_pressure": 1,
+    "labour_weakness": 2,
+    "economic_slowdown": 0
   },
   "category_risk_document_counts": {
-    "inflation_pressure": 3,
-    "labour_weakness": 4,
-    "economic_slowdown": 2
+    "inflation_pressure": 1,
+    "labour_weakness": 2,
+    "economic_slowdown": 0
   },
   "category_resilience_document_counts": {
     "inflation_pressure": 0,
-    "labour_weakness": 6,
+    "labour_weakness": 0,
     "economic_slowdown": 0
   },
   "source_coverage": [
@@ -101,42 +126,6 @@
       "risk_signal_rate": 0.0
     },
     {
-      "source": "Istat — Consumer prices",
-      "documents": 10,
-      "documents_with_signal": 0,
-      "documents_with_risk_signal": 0,
-      "documents_with_resilience_signal": 0,
-      "signal_rate": 0.0,
-      "risk_signal_rate": 0.0
-    },
-    {
-      "source": "Istat — Employment and unemployment",
-      "documents": 10,
-      "documents_with_signal": 8,
-      "documents_with_risk_signal": 4,
-      "documents_with_resilience_signal": 5,
-      "signal_rate": 0.8,
-      "risk_signal_rate": 0.4
-    },
-    {
-      "source": "Istat — Italy's Economic Outlook",
-      "documents": 10,
-      "documents_with_signal": 4,
-      "documents_with_risk_signal": 3,
-      "documents_with_resilience_signal": 1,
-      "signal_rate": 0.4,
-      "risk_signal_rate": 0.3
-    },
-    {
-      "source": "Istat — Preliminary estimate of GDP",
-      "documents": 10,
-      "documents_with_signal": 0,
-      "documents_with_risk_signal": 0,
-      "documents_with_resilience_signal": 0,
-      "signal_rate": 0.0,
-      "risk_signal_rate": 0.0
-    },
-    {
       "source": "Reserve Bank of Australia Bulletin",
       "documents": 2,
       "documents_with_signal": 1,
@@ -162,17 +151,53 @@
       "documents_with_resilience_signal": 0,
       "signal_rate": 0.0,
       "risk_signal_rate": 0.0
+    },
+    {
+      "source": "Statistics Canada — The Daily: Economic accounts",
+      "documents": 40,
+      "documents_with_signal": 0,
+      "documents_with_risk_signal": 0,
+      "documents_with_resilience_signal": 0,
+      "signal_rate": 0.0,
+      "risk_signal_rate": 0.0
+    },
+    {
+      "source": "Statistics Canada — The Daily: International trade",
+      "documents": 7,
+      "documents_with_signal": 0,
+      "documents_with_risk_signal": 0,
+      "documents_with_resilience_signal": 0,
+      "signal_rate": 0.0,
+      "risk_signal_rate": 0.0
+    },
+    {
+      "source": "Statistics Canada — The Daily: Labour",
+      "documents": 30,
+      "documents_with_signal": 2,
+      "documents_with_risk_signal": 2,
+      "documents_with_resilience_signal": 0,
+      "signal_rate": 0.06666666666666667,
+      "risk_signal_rate": 0.06666666666666667
+    },
+    {
+      "source": "Statistics Canada — The Daily: Prices and price indexes",
+      "documents": 36,
+      "documents_with_signal": 0,
+      "documents_with_risk_signal": 0,
+      "documents_with_resilience_signal": 0,
+      "signal_rate": 0.0,
+      "risk_signal_rate": 0.0
     }
   ],
   "language_coverage": [
     {
       "language": "en",
-      "documents": 113,
-      "documents_with_signal": 13,
-      "documents_with_risk_signal": 8,
-      "documents_with_resilience_signal": 6,
-      "signal_rate": 0.11504424778761062,
-      "risk_signal_rate": 0.07079646017699115
+      "documents": 186,
+      "documents_with_signal": 3,
+      "documents_with_risk_signal": 3,
+      "documents_with_resilience_signal": 0,
+      "signal_rate": 0.016129032258064516,
+      "risk_signal_rate": 0.016129032258064516
     }
   ],
   "output_file": "official_economic_text_signals.csv",
