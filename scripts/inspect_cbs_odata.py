@@ -18,6 +18,7 @@ TABLES = {
     "80590ned": "unemployment_rate",
     "86144NED": "hicp",
     "86141NED": "cpi",
+    "85865ENG": "real_gdp_growth_annual",
 }
 
 
