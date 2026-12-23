@@ -1,0 +1,44 @@
+{
+  "description": "Official public statistical API discovery endpoints. These are discovery/probe URLs, not yet production data queries.",
+  "sources": [
+    {
+      "source_id": "insee_bdm",
+      "organization": "INSEE",
+      "country": "FRA",
+      "protocol": "SDMX 2.1",
+      "discovery_url": "https://bdm.insee.fr/series/sdmx/dataflow/",
+      "accept": "application/vnd.sdmx.structure+xml;version=2.1",
+      "notes": "Official INSEE BDM dataflow discovery endpoint; select dataflow and series identifiers before data extraction."
+    },
+    {
+      "source_id": "statec_lustat",
+      "organization": "STATEC",
+      "country": "LUX",
+      "protocol": "SDMX / .Stat",
+      "discovery_url": "https://lustat.statec.lu/rest/dataflow/LU1/all/all",
+      "accept": "application/vnd.sdmx.structure+xml;version=2.1",
+      "notes": "Official LUSTAT dataflow list; provider examples use /rest/data/LU1,{dataflow},/A.?startPeriod=...&endPeriod=..."
+    },
+    {
+      "source_id": "nbb_stat",
+      "organization": "National Bank of Belgium",
+      "country": "BEL",
+      "protocol": "SDMX REST v2",
+      "discovery_url": "https://nsidisseminate-stat.nbb.be/rest/v2/dataflow",
+      "accept": "application/vnd.sdmx.structure+xml;version=2.1",
+      "headers": {
+        "Origin": "https://dataexplorer.nbb.be"
+      },
+      "notes": "NBB service catalogue documents REST v2. A browser-like User-Agent and data-explorer Origin header may be required by the upstream WAF; confirm route and query before production."
+    },
+    {
+      "source_id": "cbs_statline",
+      "organization": "Statistics Netherlands (CBS)",
+      "country": "NLD",
+      "protocol": "OData v4",
+      "discovery_url": "https://opendata.cbs.nl/ODataApi/OData/",
+      "accept": "application/json",
+      "notes": "Catalog/service root for StatLine OData. Discover table IDs, then query individual table endpoints; standard API is limited to 10,000 cells per request."
+    }
+  ]
+}
