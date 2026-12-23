@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_official_economic_text_signals",
-  "retrieved_at_utc": "2026-12-23T12:56:36.306313+00:00",
+  "retrieved_at_utc": "2026-12-23T12:59:28.369476+00:00",
   "configured_sources": [
     "ecb_press",
     "federal_reserve_press",
@@ -17,7 +17,10 @@
     "statcan_economic_accounts",
     "statcan_labour",
     "statcan_international_trade",
-    "statcan_prices"
+    "statcan_prices",
+    "cbr_english_press",
+    "cbr_english_news",
+    "cbr_english_events"
   ],
   "successful_sources": [
     "ecb_press",
@@ -31,7 +34,10 @@
     "statcan_economic_accounts",
     "statcan_labour",
     "statcan_international_trade",
-    "statcan_prices"
+    "statcan_prices",
+    "cbr_english_press",
+    "cbr_english_news",
+    "cbr_english_events"
   ],
   "source_errors": [
     {
@@ -55,22 +61,22 @@
       "message": "<urlopen error timed out>"
     }
   ],
-  "document_count": 186,
+  "document_count": 284,
   "duplicate_documents_removed": 13,
-  "signal_rows": 186,
-  "documents_with_signal": 3,
-  "document_signal_rate": 0.016129032258064516,
-  "documents_with_risk_signal": 3,
-  "document_risk_signal_rate": 0.016129032258064516,
+  "signal_rows": 284,
+  "documents_with_signal": 4,
+  "document_signal_rate": 0.014084507042253521,
+  "documents_with_risk_signal": 4,
+  "document_risk_signal_rate": 0.014084507042253521,
   "documents_with_resilience_signal": 0,
   "documents_with_mixed_evidence": 0,
   "category_document_counts": {
-    "inflation_pressure": 1,
+    "inflation_pressure": 2,
     "labour_weakness": 2,
     "economic_slowdown": 0
   },
   "category_risk_document_counts": {
-    "inflation_pressure": 1,
+    "inflation_pressure": 2,
     "labour_weakness": 2,
     "economic_slowdown": 0
   },
@@ -88,6 +94,33 @@
       "documents_with_resilience_signal": 0,
       "signal_rate": 0.0,
       "risk_signal_rate": 0.0
+    },
+    {
+      "source": "Bank of Russia — English news",
+      "documents": 40,
+      "documents_with_signal": 0,
+      "documents_with_risk_signal": 0,
+      "documents_with_resilience_signal": 0,
+      "signal_rate": 0.0,
+      "risk_signal_rate": 0.0
+    },
+    {
+      "source": "Bank of Russia — English news, speeches and events",
+      "documents": 40,
+      "documents_with_signal": 0,
+      "documents_with_risk_signal": 0,
+      "documents_with_resilience_signal": 0,
+      "signal_rate": 0.0,
+      "risk_signal_rate": 0.0
+    },
+    {
+      "source": "Bank of Russia — English press releases",
+      "documents": 18,
+      "documents_with_signal": 1,
+      "documents_with_risk_signal": 1,
+      "documents_with_resilience_signal": 0,
+      "signal_rate": 0.05555555555555555,
+      "risk_signal_rate": 0.05555555555555555
     },
     {
       "source": "European Central Bank press releases",
@@ -192,12 +225,12 @@
   "language_coverage": [
     {
       "language": "en",
-      "documents": 186,
-      "documents_with_signal": 3,
-      "documents_with_risk_signal": 3,
+      "documents": 284,
+      "documents_with_signal": 4,
+      "documents_with_risk_signal": 4,
       "documents_with_resilience_signal": 0,
-      "signal_rate": 0.016129032258064516,
-      "risk_signal_rate": 0.016129032258064516
+      "signal_rate": 0.014084507042253521,
+      "risk_signal_rate": 0.014084507042253521
     }
   ],
   "output_file": "official_economic_text_signals.csv",
