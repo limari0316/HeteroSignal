@@ -26,6 +26,7 @@ The country panel covers 20 countries and 2000–2025. WDI is the current common
 | France / INSEE | Unemployment | Quarterly ILO unemployment, total, seasonally adjusted; 2000-Q1–2025-Q4 | Mean of four quarterly rates, only complete years | Extracted; national ILO series is conceptually close to WDI but source and adjustment methods may differ. |
 | France / INSEE | Real GDP growth | Separate quarterly volume-growth series and annual national-accounts volume-growth series | Direct annual series; do not average quarterly growth rates into it | Extracted; annual and quarterly series remain separate. |
 | France / INSEE | Inflation | Monthly all-items HICP index (2025=100) and published monthly year-on-year HICP rate | Mean of 12 monthly year-on-year rates; retain annual-mean-index-derived rate separately | Extracted; HICP is not identical to WDI CPI inflation. Index level cannot be compared directly with another base year. |
+| Netherlands / CBS | Real GDP growth | Annual GDP volume change, production approach, 2000–2025 | Direct annual percentage change in GDP volume | Extracted and committed: 26 annual observations; 2025 is provisional in the CBS release. |
 | Netherlands / CBS | Unemployment | Monthly seasonally adjusted unemployment observations, 2003–2025 | Mean of 12 monthly rates, complete years only | Extracted; reconcile population and labour-force definitions against WDI before comparison. |
 | Netherlands / CBS | Inflation | Monthly HICP and CPI index series | Annual inflation derived from percentage change in annual mean index; HICP and CPI remain separate | Extracted; use HICP for harmonised cross-country price comparison where suitable, but do not relabel it as CPI. |
 | Luxembourg / STATEC | Unemployment | Monthly seasonally adjusted rate, 2000-01–2025-12 | Mean of 12 monthly rates; retain month count and completeness flag | Extracted and committed: 312 monthly observations; 26 annual means, all with 12 months. |
@@ -39,7 +40,7 @@ All three country pilots now have source-native raw files, annual comparison fil
 | Country | Provider | Raw observations | Annual output rows | Key coverage |
 |---|---|---:|---:|---|
 | France | INSEE BDM | 870 | 130 | 2000–2025; quarterly unemployment and GDP, monthly HICP, direct annual GDP |
-| Netherlands | CBS OData | 781 | 65 | 2003–2025 unemployment; 2000–2025 HICP; 2010–2025 complete CPI years |
+| Netherlands | CBS OData | 807 | 91 | 2000–2025 annual GDP; 2003–2025 unemployment; 2000–2025 HICP; 2010–2025 complete CPI years |
 | Luxembourg | STATEC LUSTAT | 650 | 26 | 2000–2025 monthly unemployment/HICP and direct annual GDP |
 
 Counts refer to source observations and annual indicator rows, not unique country-years. Annualisation is performed only on complete calendar years for monthly and quarterly aggregates. For Luxembourg, 2000 HICP inflation is unavailable because a 12-month lag is required; the HICP index and annual GDP values remain available.
