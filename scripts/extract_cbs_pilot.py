@@ -49,6 +49,19 @@ TABLES = {
         "yoy": "JaarmutatieCPI_5",
         "aggregation": "annual mean index; annual inflation is percentage change in annual mean index",
     },
+    "real_gdp_growth_annual": {
+        "table": "85865ENG",
+        "start": "2000JJ00",
+        "end": "2025JJ00",
+        "filter": "Periods ge '2000JJ00' and Periods le '2025JJ00'",
+        "select": ["Periods", "GrossDomesticProduct_63"],
+        "value": "GrossDomesticProduct_63",
+        "unit": "%",
+        "frequency": "annual",
+        "period_column": "Periods",
+        "period_entity": "Periods",
+        "aggregation": "direct annual percentage change in GDP volume, production approach",
+    },
 }
 
 
@@ -92,19 +105,32 @@ def extract_table(client: SDMXClient, name: str, spec: dict) -> tuple[pd.DataFra
         raise ValueError(f"{name}: missing expected columns: {sorted(missing_columns)}")
     if frame.empty:
         raise ValueError(f"{name}: CBS returned no observations")
-    frame["Perioden"] = frame["Perioden"].astype(str).str.strip()
-    # CBS includes annual summary keys such as YYYYJJ00 alongside monthly keys.
-    # This pilot intentionally retains monthly observations only.
-    monthly_key = frame["Perioden"].str.fullmatch(r"\d{4}MM\d{2}")
-    frame = frame[
-        monthly_key
-        & (frame["Perioden"] >= spec["start"])
-        & (frame["Perioden"] <= f"{END_YEAR}MM12")
-    ].copy()
+    period_col = spec.get("period_column", "Perioden")
+    period_entity = spec.get("period_entity", "Perioden")
+    frame[period_col] = frame[period_col].astype(str).str.strip()
+    frequency = spec.get("frequency", "monthly")
+    if frequency == "annual":
+        end_period = spec.get("end", f"{END_YEAR}JJ00")
+        period_key = frame[period_col].str.fullmatch(r"\d{4}JJ00")
+        frame = frame[
+            period_key
+            & (frame[period_col] >= spec["start"])
+            & (frame[period_col] <= end_period)
+        ].copy()
+    else:
+        # CBS includes annual summary keys alongside monthly observations.
+        monthly_key = frame[period_col].str.fullmatch(r"\d{4}MM\d{2}")
+        frame = frame[
+            monthly_key
+            & (frame[period_col] >= spec["start"])
+            & (frame[period_col] <= f"{END_YEAR}MM12")
+        ].copy()
     if frame.empty:
         raise ValueError(f"{name}: no observations within configured period range")
-    frame["year"] = frame["Perioden"].str[:4].astype(int)
-    frame["month"] = frame["Perioden"].str[6:8].astype(int)
+    frame["year"] = frame[period_col].str[:4].astype(int)
+    frame["month"] = (
+        frame[period_col].str[6:8].astype(int) if frequency == "monthly" else pd.NA
+    )
     frame["value"] = pd.to_numeric(frame[spec["value"]], errors="coerce")
     frame["indicator"] = name
     frame["country_code"] = "NLD"
@@ -112,8 +138,8 @@ def extract_table(client: SDMXClient, name: str, spec: dict) -> tuple[pd.DataFra
     frame["source_table"] = table
     frame["retrieved_at_utc"] = datetime.now(timezone.utc).isoformat()
 
-    if frame.duplicated(["Perioden"]).any():
-        duplicates = frame.loc[frame.duplicated(["Perioden"], keep=False), "Perioden"].tolist()
+    if frame.duplicated([period_col]).any():
+        duplicates = frame.loc[frame.duplicated([period_col], keep=False), period_col].tolist()
         raise ValueError(f"{name}: duplicate periods returned: {duplicates[:10]}")
     if frame["value"].isna().any():
         bad = frame.loc[frame["value"].isna(), "Perioden"].tolist()
@@ -123,18 +149,18 @@ def extract_table(client: SDMXClient, name: str, spec: dict) -> tuple[pd.DataFra
 
     # Retrieve period status labels from the CBS dimension dictionary.
     period_params = {
-        "$filter": f"Key ge '{spec['start']}' and Key le '{END_YEAR}MM12'",
+        "$filter": f"Key ge '{spec['start']}' and Key le '{spec.get('end', f'{END_YEAR}MM12')}'",
         "$select": "Key,Title,Status",
         "$format": "json",
     }
     try:
-        period_rows = fetch_collection(client, query_url(table, "Perioden", period_params))
+        period_rows = fetch_collection(client, query_url(table, period_entity, period_params))
         period_status = pd.DataFrame(period_rows)
         if not period_status.empty and {"Key", "Status"}.issubset(period_status.columns):
             period_status["Key"] = period_status["Key"].astype(str).str.strip()
             frame = frame.merge(
-                period_status[["Key", "Status"]].rename(columns={"Key": "Perioden"}),
-                on="Perioden", how="left", validate="one_to_one",
+                period_status[["Key", "Status"]].rename(columns={"Key": period_col}),
+                on=period_col, how="left", validate="one_to_one",
             )
     except Exception as exc:
         # Keep the observations, but record the status-dictionary limitation.
@@ -147,9 +173,12 @@ def extract_table(client: SDMXClient, name: str, spec: dict) -> tuple[pd.DataFra
     metadata = {
         "table_id": table,
         "indicator": name,
-        "source_period_start": str(frame["Perioden"].iloc[0]),
-        "source_period_end": str(frame["Perioden"].iloc[-1]),
-        "monthly_rows": int(len(frame)),
+        "source_period_start": str(frame[period_col].iloc[0]),
+        "source_period_end": str(frame[period_col].iloc[-1]),
+        "frequency": frequency,
+        "observations": int(len(frame)),
+        "monthly_rows": int(len(frame)) if frequency == "monthly" else 0,
+        "annual_rows": int(len(frame)) if frequency == "annual" else 0,
         "missing_values": int(frame["value"].isna().sum()),
         "annual_aggregation": spec["aggregation"],
         "status_dictionary_error": status_error,
@@ -158,16 +187,22 @@ def extract_table(client: SDMXClient, name: str, spec: dict) -> tuple[pd.DataFra
 
 
 def annualise(name: str, frame: pd.DataFrame, spec: dict) -> pd.DataFrame:
+    frequency = spec.get("frequency", "monthly")
     grouped = frame.groupby("year", as_index=False).agg(
         annual_value=("value", "mean"),
-        monthly_observations=("value", "count"),
+        source_observations=("value", "count"),
     )
-    # Do not publish partial-year averages as full annual observations.
-    grouped = grouped[grouped["monthly_observations"] == 12].copy()
+    if frequency == "monthly":
+        # Do not publish partial-year averages as full annual observations.
+        grouped = grouped[grouped["source_observations"] == 12].copy()
+        grouped["aggregation"] = "mean of 12 monthly observations"
+    else:
+        # Direct annual source series must have exactly one observation per year.
+        grouped = grouped[grouped["source_observations"] == 1].copy()
+        grouped["aggregation"] = spec["aggregation"]
     grouped["country_code"] = "NLD"
     grouped["indicator"] = name
-    grouped["unit"] = spec["unit"] if name == "unemployment_rate" else "2025=100"
-    grouped["aggregation"] = "mean of 12 monthly observations"
+    grouped["unit"] = spec["unit"] if name in {"unemployment_rate", "real_gdp_growth_annual"} else "2025=100"
     if name in {"hicp", "cpi"}:
         # Compare only adjacent calendar years. pandas pct_change() would
         # otherwise compare consecutive rows even when a calendar year is absent.
@@ -191,6 +226,7 @@ def main() -> None:
     args.output_dir.mkdir(parents=True, exist_ok=True)
     client = SDMXClient(timeout=90)
     monthly_frames = []
+    annual_source_frames = []
     annual_frames = []
     metadata = {
         "dataset_name": "heterosignal_cbs_netherlands_pilot",
@@ -199,7 +235,8 @@ def main() -> None:
         "status": "official_source_extracted_and_committed_not_merged_to_canonical_wdi_panel",
         "aggregation_policy": {
             "unemployment_rate": "mean of 12 monthly seasonally adjusted rates",
-            "hicp_and_cpi": "annual mean index; annual inflation calculated as year-on-year percentage change in annual mean index",
+            "hicp_and_cpi": "annual mean index; annual inflation calculated as year-on-year percentage change in adjacent annual mean indices",
+            "real_gdp_growth_annual": "direct annual percentage change in GDP volume from the CBS national accounts production approach",
         },
         "sources": [],
         "limitations": [
@@ -213,22 +250,33 @@ def main() -> None:
     for name, spec in TABLES.items():
         monthly, source_meta = extract_table(client, name, spec)
         annual = annualise(name, monthly, spec)
-        monthly_frames.append(monthly)
+        if spec.get("frequency", "monthly") == "monthly":
+            monthly_frames.append(monthly)
+        else:
+            annual_source_frames.append(monthly)
         annual_frames.append(annual)
         metadata["sources"].append(source_meta)
     monthly_all = pd.concat(monthly_frames, ignore_index=True, sort=False)
+    annual_source_all = pd.concat(annual_source_frames, ignore_index=True, sort=False)
     annual_all = pd.concat(annual_frames, ignore_index=True, sort=False)
     monthly_all.to_csv(args.output_dir / "cbs_nld_monthly_raw.csv", index=False)
+    annual_source_all.to_csv(args.output_dir / "cbs_nld_annual_gdp_raw.csv", index=False)
     annual_all.to_csv(args.output_dir / "cbs_nld_annual_pilot.csv", index=False)
+    metadata["monthly_observations"] = int(len(monthly_all))
+    metadata["annual_source_observations"] = int(len(annual_source_all))
+    metadata["source_observations"] = int(len(monthly_all) + len(annual_source_all))
     (args.output_dir / "cbs_nld_pilot_metadata.json").write_text(
         json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     print(json.dumps({
         "monthly_rows": len(monthly_all),
+        "annual_source_rows": len(annual_source_all),
+        "source_observations": len(monthly_all) + len(annual_source_all),
         "annual_rows": len(annual_all),
         "sources": metadata["sources"],
         "output_files": [
             "cbs_nld_monthly_raw.csv",
+            "cbs_nld_annual_gdp_raw.csv",
             "cbs_nld_annual_pilot.csv",
             "cbs_nld_pilot_metadata.json",
         ],
