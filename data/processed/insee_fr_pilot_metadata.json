@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_insee_france_pilot",
-  "generated_at_utc": "2026-12-23T17:20:39.429193+00:00",
+  "generated_at_utc": "2026-12-23T17:21:56.304768+00:00",
   "coverage_target": "2000-2025",
   "status": "official_series_extracted_not_yet_merged_to_canonical_panel",
   "provider": "INSEE BDM",
