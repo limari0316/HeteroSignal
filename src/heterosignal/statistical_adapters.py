@@ -111,7 +111,7 @@ def normalize_observations(
     result["country"] = country
     result["indicator"] = indicator
     result["date"] = frame[period_col].map(_period_to_date).dt.date
-    raw_values = frame[value_col].replace(r"^\\s*$", pd.NA, regex=True)
+    raw_values = frame[value_col].replace(r"^\s*$", pd.NA, regex=True)
     result["value"] = pd.to_numeric(raw_values, errors="coerce")
     invalid = raw_values.notna() & result["value"].isna()
     if invalid.any():
