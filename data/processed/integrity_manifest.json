@@ -1,8 +1,23 @@
 {
   "algorithm": "sha256",
-  "generated_at_utc": "2026-12-23T16:50:29.977532Z",
-  "file_count": 24,
+  "generated_at_utc": "2026-12-23T16:50:55.488473Z",
+  "file_count": 27,
   "files": [
+    {
+      "path": "data/processed/cbs_nld_annual_pilot.csv",
+      "size_bytes": 7513,
+      "sha256": "ae8dbb96282f0cd29044bb03c6a5d5c4071c94cb90fe1a8c42eb55378b3295ad"
+    },
+    {
+      "path": "data/processed/cbs_nld_monthly_raw.csv",
+      "size_bytes": 93666,
+      "sha256": "35005c5d1098a232db269e0c6948707e413e149d23a9b4c69e723302c3931d31"
+    },
+    {
+      "path": "data/processed/cbs_nld_pilot_metadata.json",
+      "size_bytes": 1942,
+      "sha256": "ac3ce053c163c239fcce6c26040d65ff8e778ad187132ea05fb1c50d856a0eb3"
+    },
     {
       "path": "data/processed/cbs_odata_schema_probe.json",
       "size_bytes": 210965,
