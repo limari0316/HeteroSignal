@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_cbs_odata_schema_probe",
-  "generated_at_utc": "2026-12-23T16:30:53.032068+00:00",
+  "generated_at_utc": "2026-12-23T16:39:36.588649+00:00",
   "status": "schema_discovery_only_not_harmonised_observations",
   "tables": [
     {
@@ -72,6 +72,493 @@
         "TopicGroup",
         "CategoryGroup"
       ],
+      "dimension_previews": {
+        "TableInfos": {
+          "http_status": 200,
+          "row_count_returned": 1,
+          "columns": [
+            "Catalog",
+            "DefaultPresentation",
+            "DefaultSelection",
+            "Description",
+            "ExplanatoryText",
+            "Frequency",
+            "GraphTypes",
+            "ID",
+            "Identifier",
+            "Language",
+            "MetaDataModified",
+            "Modified",
+            "OutputStatus",
+            "Period",
+            "ReasonDelivery",
+            "SearchPriority",
+            "ShortDescription",
+            "ShortTitle",
+            "Source",
+            "Summary",
+            "Title"
+          ],
+          "rows": [
+            {
+              "ID": 0,
+              "Title": "Arbeidsdeelname en werkloosheid per maand ",
+              "ShortTitle": "Arbeidsdeelname per maand ",
+              "Identifier": "80590ned",
+              "Summary": "Werkzame, werkloze en niet beroepsbevolking volgens internationale \ndefinitie naar geslacht en leeftijd",
+              "Modified": "2026-12-18T02:00:00",
+              "ReasonDelivery": "Actualisering",
+              "ExplanatoryText": "",
+              "Language": "nl",
+              "Catalog": "CBS",
+              "Frequency": "Permaand",
+              "Period": "2003 januari – 2026 november",
+              "ShortDescription": "\nDeze tabel bevat maand-, kwartaal- en jaarcijfers over de arbeidsdeelname en werkloosheid in Nederland. De bevolking van 15 tot 75 jaar (exclusief de institutionele bevolking) wordt hiervoor ingedeeld in de werkzame, de werkloze en de niet-beroepsbevolking. De verschillende groepen worden verder onderscheiden naar geslacht en leeftijd. Naast de oorspronkelijke maandcijfers over de beroepsbevolking kunt u in de tabel ook maandcijfers vinden die zijn gecorrigeerd voor seizoensinvloeden.\n\nGegevens beschikbaar vanaf: Januari 2003 \n\nStatus van de cijfers:\nDe cijfers in deze tabel zijn definitief.\n\nWijzigingen per 18 december 2026:\nDe definitieve cijfers over de maand november 2026 zijn toegevoegd.\n\nWanneer komen er nieuwe cijfers?\nDeze tabel wordt iedere maand aangevuld met nieuwe cijfers.\n",
+              "Description": "INHOUDSOPGAVE\r\n\r\n1. Toelichting\r\n2. Definities en verklaring van symbolen\r\n3. Koppelingen naar relevante tabellen en artikelen\r\n4. Bronnen en methoden\r\n5. Meer informatie \r\n\r\n1. TOELICHTING\r\n\r\nDeze tabel bevat maand-, kwartaal- en jaarcijfers over de arbeidsdeelname en werkloosheid in Nederland. De bevolking van 15 tot 75 jaar (exclusief de institutionele bevolking) wordt hiervoor ingedeeld in de werkzame, de werkloze en de niet-beroepsbevolking. De verschillende groepen worden verder onderscheiden naar geslacht en leeftijd. Naast de oorspronkelijke maandcijfers over de beroepsbevolking kunt u in de tabel ook maandcijfers vinden die zijn gecorrigeerd voor seizoensinvloeden.\r\n\r\nGegevens beschikbaar vanaf: Januari 2003 \r\n\r\nStatus van de cijfers:\r\nDe cijfers in deze tabel zijn definitief.\r\n\r\nWijzigingen per 18 december 2026:\r\nDe definitieve cijfers over de maand november 2026 zijn toegevoegd.\r\n\r\nWanneer komen er nieuwe cijfers?\r\nDeze tabel wordt iedere maand aangevuld met nieuwe cijfers.\r\n\r\n2. DEFINITIES EN VERKLARING VAN SYMBOLEN\r\n\r\nDefinities:\r\n\r\nWerkzame beroepsbevolking \r\nPersonen die betaald werk hebben.\r\nDeze definitie heeft betrekking op personen die in Nederland wonen (exclusief de institutionele bevolking). De gegevens worden meestal gepresenteerd voor de bevolking van 15 tot 75 jaar. Bij betaald werk gaat het om werkzaamheden ongeacht de arbeidsduur.\r\n\r\nWerkloze beroepsbevolking \r\nPersonen zonder betaald werk, die recent naar werk hebben gezocht en daarvoor direct beschikbaar zijn.\r\nDeze definitie heeft betrekking op personen die in Nederland wonen (exclusief de institutionele bevolking). De gegevens worden meestal gepresenteerd voor de bevolking van 15 tot 75 jaar. Bij betaald werk gaat het om werkzaamheden ongeacht de arbeidsduur.\r\n\r\nNiet-beroepsbevolking \r\nPersonen zonder betaald werk die niet recent naar werk hebben gezocht of daarvoor niet direct beschikbaar zijn.\r\nDeze definitie heeft betrekking op personen die in Nederland wonen (exclusief de institutionele bevolking). De gegevens worden meestal gepresenteerd voor de bevolking van 15 tot 75 jaar. Bij betaald werk gaat het om werkzaamheden ongeacht de arbeidsduur.\r\n\r\nVerklaring van symbolen:\r\n\r\nniets (blanco)\t: het cijfer kan op logische gronden niet voorkomen\r\n. \t\t: het cijfer is onbekend, onvoldoende betrouwbaar of geheim\r\n*\t\t: voorlopige cijfers\r\n**\t\t: nader voorlopige cijfers\r\n\r\nEnkele cijfers zijn afgerond op duizendtallen. Hierdoor kan het voorkomen, dat de som van de detailgegevens afwijkt van het totaal.\r\n\r\n3. KOPPELINGEN NAAR RELEVANTE TABELLEN EN ARTIKELEN\r\n\r\nRelevante tabellen:\r\n\r\n<a href='https://opendata.cbs.nl/statline/#/CBS/nl/dataset/82848NED'>Arbeidsdeelname; wisselingen arbeidspositie na drie maanden, per maand</a>  \r\n\r\nAndere tabellen over de Beroepsbevolking zijn te vinden op StatLine onder het thema <a href='https://opendata.cbs.nl/statline/#/CBS/nl/navigatieScherm/thema?themaNr=50870'>Beroepsbevolking</a>   \r\n\r\nRelevante artikelen: \r\n\r\nVoor meer informatie over de revisie zie <a href='https://www.cbs.nl/nl-nl/nieuws/2021/48/meer-werklozen-maar-ook-meer-werkenden-met-nieuwe-meetmethode'>Meer werklozen, maar ook meer werkenden met nieuwe meetmethode</a> en <a href='https://www.cbs.nl/nl-nl/achtergrond/2022/03/effect-herontwerp-op-maandcijfers-beroepsbevolking'>Effect herontwerp op maandcijfers beroepsbevolking</a> \r\n\r\nMeer informatie is te vinden op de themapagina <a href='https://opendata.cbs.nl/statline/#/CBS/nl/navigatieScherm/thema?themaNr=50750'>Arbeid en Sociale Zekerheid</a>\r\n\r\n4. BRONNEN EN METHODEN\r\n\r\nDe cijfers in deze tabel zijn gebaseerd op de Enquête beroepsbevolking (EBB). Om de maandcijfers te maken, is gebruik gemaakt van een tijdreeksmodel. Een beschrijving van de EBB en het tijdreeksmodel is te vinden bij de korte onderzoeksbeschrijvingen van de <a href='https://www.cbs.nl/nl-nl/onze-diensten/methoden/onderzoeksomschrijvingen/korte-onderzoeksbeschrijvingen/werkloosheid-en-beroepsbevolking-maandcijfers'>Werkloosheid en beroepsbevolking; maandcijfers </a>.\r\n\r\nMEER INFORMATIE\r\n\r\n<a href='https://www.cbs.nl/nl-nl/over-ons/contact/infoservice'>Infoservice</a>\r\n\r\nCopyright (c) Centraal Bureau voor de Statistiek, Den Haag/Heerlen \r\nVerveelvoudiging is toegestaan, mits het CBS als bron wordt vermeld.\r\n\r\n",
+              "DefaultPresentation": "ts=1797493653699&graphtype=Table&r=Perioden&k=Topics&t=Geslacht,Leeftijd",
+              "DefaultSelection": "$filter=((Geslacht eq 'T001038')) and ((Leeftijd eq '52052   ')) and ((Perioden eq '2025MM11') or (Perioden eq '2025MM12') or (Perioden eq '2026MM01') or (Perioden eq '2026MM02') or (Perioden eq '2026MM03') or (Perioden eq '2026MM04') or (Perioden eq '2026MM05') or (Perioden eq '2026MM06') or (Perioden eq '2026MM07') or (Perioden eq '2026MM08') or (Perioden eq '2026MM09') or (Perioden eq '2026MM10') or (Perioden eq '2026MM11'))&$select=Geslacht, Leeftijd, Perioden, Seizoengecorrigeerd_2, Seizoengecorrigeerd_4, Seizoengecorrigeerd_6, Seizoengecorrigeerd_8, Seizoengecorrigeerd_10, Seizoengecorrigeerd_12, Seizoengecorrigeerd_14",
+              "GraphTypes": "Table,Bar,Line",
+              "OutputStatus": "Regulier",
+              "Source": "CBS.",
+              "MetaDataModified": "2026-12-18T02:00:00",
+              "SearchPriority": "3"
+            }
+          ],
+          "truncated": false
+        },
+        "DataProperties": {
+          "http_status": 200,
+          "row_count_returned": 24,
+          "columns": [
+            "Description",
+            "ID",
+            "Key",
+            "ParentID",
+            "Position",
+            "Title",
+            "Type",
+            "odata.type"
+          ],
+          "rows": [
+            {
+              "odata.type": "Cbs.OData.Dimension",
+              "ID": 0,
+              "Position": 0,
+              "ParentID": null,
+              "Type": "Dimension",
+              "Key": "Geslacht",
+              "Title": "Geslacht",
+              "Description": null
+            },
+            {
+              "odata.type": "Cbs.OData.Dimension",
+              "ID": 1,
+              "Position": 1,
+              "ParentID": null,
+              "Type": "Dimension",
+              "Key": "Leeftijd",
+              "Title": "Leeftijd",
+              "Description": null
+            },
+            {
+              "odata.type": "Cbs.OData.TimeDimension",
+              "ID": 2,
+              "Position": 2,
+              "ParentID": null,
+              "Type": "TimeDimension",
+              "Key": "Perioden",
+              "Title": "Perioden",
+              "Description": "",
+              "ReleasePolicy": true
+            },
+            {
+              "odata.type": "Cbs.OData.TopicGroup",
+              "ID": 3,
+              "Position": null,
+              "ParentID": null,
+              "Type": "TopicGroup",
+              "Key": "",
+              "Title": "Beroepsbevolking",
+              "Description": "Personen:\r\n- die betaald werk hebben (werkzame beroepsbevolking), of\r\n- die geen betaald werk hebben, recent naar betaald werk hebben gezocht en daarvoor direct beschikbaar zijn (werkloze beroepsbevolking).\r\nDeze definitie heeft betrekking op personen die in Nederland wonen (exclusief de institutionele bevolking). De gegevens worden meestal gepresenteerd voor de bevolking van 15 tot 75 jaar. Bij betaald werk gaat het om werkzaamheden ongeacht de arbeidsduur.\r\n"
+            },
+            {
+              "odata.type": "Cbs.OData.Topic",
+              "ID": 4,
+              "Position": 3,
+              "ParentID": 3,
+              "Type": "Topic",
+              "Key": "NietSeizoengecorrigeerd_1",
+              "Title": "Niet-seizoengecorrigeerd",
+              "Description": null,
+              "Datatype": "Double",
+              "Unit": "x 1000",
+              "Decimals": 0,
+              "Default": "Zero"
+            },
+            {
+              "odata.type": "Cbs.OData.Topic",
+              "ID": 5,
+              "Position": 4,
+              "ParentID": 3,
+              "Type": "Topic",
+              "Key": "Seizoengecorrigeerd_2",
+              "Title": "Seizoengecorrigeerd",
+              "Description": "Seizoengecorrigeerd wil zeggen dat de maandcijfers geschoond zijn voor een jaarlijks terugkerend patroon van verschillen die normaal voor de tijd van het jaar zijn. Voor de jaarcijfers zijn geen seizoengecorrigeerde cijfers beschikbaar omdat binnen ieder afzonderlijk jaar dezelfde seizoeninvloeden een rol spelen.",
+              "Datatype": "Double",
+              "Unit": "x 1000",
+              "Decimals": 0,
+              "Default": "Impossible"
+            },
+            {
+              "odata.type": "Cbs.OData.TopicGroup",
+              "ID": 6,
+              "Position": null,
+              "ParentID": null,
+              "Type": "TopicGroup",
+              "Key": "",
+              "Title": "Werkzame beroepsbevolking",
+              "Description": "Personen die betaald werk hebben.\r\nDeze definitie heeft betrekking op personen die in Nederland wonen (exclusief de institutionele bevolking). De gegevens worden meestal gepresenteerd voor de bevolking van 15 tot 75 jaar. Bij betaald werk gaat het om werkzaamheden ongeacht de arbeidsduur.\r\n"
+            },
+            {
+              "odata.type": "Cbs.OData.Topic",
+              "ID": 7,
+              "Position": 5,
+              "ParentID": 6,
+              "Type": "Topic",
+              "Key": "NietSeizoengecorrigeerd_3",
+              "Title": "Niet-seizoengecorrigeerd",
+              "Description": null,
+              "Datatype": "Double",
+              "Unit": "x 1000",
+              "Decimals": 0,
+              "Default": "Zero"
+            },
+            {
+              "odata.type": "Cbs.OData.Topic",
+              "ID": 8,
+              "Position": 6,
+              "ParentID": 6,
+              "Type": "Topic",
+              "Key": "Seizoengecorrigeerd_4",
+              "Title": "Seizoengecorrigeerd",
+              "Description": "Seizoengecorrigeerd wil zeggen dat de maandcijfers geschoond zijn voor een jaarlijks terugkerend patroon van verschillen die normaal voor de tijd van het jaar zijn. Voor de jaarcijfers zijn geen seizoengecorrigeerde cijfers beschikbaar omdat binnen ieder afzonderlijk jaar dezelfde seizoeninvloeden een rol spelen.",
+              "Datatype": "Double",
+              "Unit": "x 1000",
+              "Decimals": 0,
+              "Default": "Impossible"
+            },
+            {
+              "odata.type": "Cbs.OData.TopicGroup",
+              "ID": 9,
+              "Position": null,
+              "ParentID": null,
+              "Type": "TopicGroup",
+              "Key": "",
+              "Title": "Werkloze beroepsbevolking",
+              "Description": "Personen zonder betaald werk, die recent naar werk hebben gezocht en daarvoor direct beschikbaar zijn.\r\nDeze definitie heeft betrekking op personen die in Nederland wonen (exclusief de institutionele bevolking). De gegevens worden meestal gepresenteerd voor de bevolking van 15 tot 75 jaar. Bij betaald werk gaat het om werkzaamheden ongeacht de arbeidsduur.\r\n"
+            },
+            {
+              "odata.type": "Cbs.OData.Topic",
+              "ID": 10,
+              "Position": 7,
+              "ParentID": 9,
+              "Type": "Topic",
+              "Key": "NietSeizoengecorrigeerd_5",
+              "Title": "Niet-seizoengecorrigeerd",
+              "Description": null,
+              "Datatype": "Double",
+              "Unit": "x 1000",
+              "Decimals": 0,
+              "Default": "Zero"
+            },
+            {
+              "odata.type": "Cbs.OData.Topic",
+              "ID": 11,
+              "Position": 8,
+              "ParentID": 9,
+              "Type": "Topic",
+              "Key": "Seizoengecorrigeerd_6",
+              "Title": "Seizoengecorrigeerd",
+              "Description": "Seizoengecorrigeerd wil zeggen dat de maandcijfers geschoond zijn voor een jaarlijks terugkerend patroon van verschillen die normaal voor de tijd van het jaar zijn. Voor de jaarcijfers zijn geen seizoengecorrigeerde cijfers beschikbaar omdat binnen ieder afzonderlijk jaar dezelfde seizoeninvloeden een rol spelen.",
+              "Datatype": "Double",
+              "Unit": "x 1000",
+              "Decimals": 0,
+              "Default": "Impossible"
+            },
+            {
+              "odata.type": "Cbs.OData.TopicGroup",
+              "ID": 12,
+              "Position": null,
+              "ParentID": null,
+              "Type": "TopicGroup",
+              "Key": "",
+              "Title": "Werkloosheidspercentage",
+              "Description": "De werkloze beroepsbevolking als percentage van de (werkzame en werkloze) beroepsbevolking.\r\nDeze definitie heeft betrekking op personen die in Nederland wonen (exclusief de institutionele bevolking). De gegevens worden meestal gepresenteerd voor de bevolking van 15 tot 75 jaar.\r\n"
+            },
+            {
+              "odata.type": "Cbs.OData.Topic",
+              "ID": 13,
+              "Position": 9,
+              "ParentID": 12,
+              "Type": "Topic",
+              "Key": "NietSeizoengecorrigeerd_7",
+              "Title": "Niet-seizoengecorrigeerd",
+              "Description": null,
+              "Datatype": "Double",
+              "Unit": "%",
+              "Decimals": 1,
+              "Default": "Zero"
+            },
+            {
+              "odata.type": "Cbs.OData.Topic",
+              "ID": 14,
+              "Position": 10,
+              "ParentID": 12,
+              "Type": "Topic",
+              "Key": "Seizoengecorrigeerd_8",
+              "Title": "Seizoengecorrigeerd",
+              "Description": "Seizoengecorrigeerd wil zeggen dat de maandcijfers geschoond zijn voor een jaarlijks terugkerend patroon van verschillen die normaal voor de tijd van het jaar zijn. Voor de jaarcijfers zijn geen seizoengecorrigeerde cijfers beschikbaar omdat binnen ieder afzonderlijk jaar dezelfde seizoeninvloeden een rol spelen.",
+              "Datatype": "Double",
+              "Unit": "%",
+              "Decimals": 1,
+              "Default": "Impossible"
+            },
+            {
+              "odata.type": "Cbs.OData.TopicGroup",
+              "ID": 15,
+              "Position": null,
+              "ParentID": null,
+              "Type": "TopicGroup",
+              "Key": "",
+              "Title": "Niet-beroepsbevolking",
+              "Description": "Personen zonder betaald werk die niet recent naar werk hebben gezocht of daarvoor niet direct beschikbaar zijn.\r\nDeze definitie heeft betrekking op personen die in Nederland wonen (exclusief de institutionele bevolking). De gegevens worden meestal gepresenteerd voor de bevolking van 15 tot 75 jaar. Bij betaald werk gaat het om werkzaamheden ongeacht de arbeidsduur.\r\n"
+            },
+            {
+              "odata.type": "Cbs.OData.Topic",
+              "ID": 16,
+              "Position": 11,
+              "ParentID": 15,
+              "Type": "Topic",
+              "Key": "NietSeizoengecorrigeerd_9",
+              "Title": "Niet-seizoengecorrigeerd",
+              "Description": null,
+              "Datatype": "Double",
+              "Unit": "x 1000",
+              "Decimals": 0,
+              "Default": "Zero"
+            },
+            {
+              "odata.type": "Cbs.OData.Topic",
+              "ID": 17,
+              "Position": 12,
+              "ParentID": 15,
+              "Type": "Topic",
+              "Key": "Seizoengecorrigeerd_10",
+              "Title": "Seizoengecorrigeerd",
+              "Description": "Seizoengecorrigeerd wil zeggen dat de maandcijfers geschoond zijn voor een jaarlijks terugkerend patroon van verschillen die normaal voor de tijd van het jaar zijn. Voor de jaarcijfers zijn geen seizoengecorrigeerde cijfers beschikbaar omdat binnen ieder afzonderlijk jaar dezelfde seizoeninvloeden een rol spelen.",
+              "Datatype": "Double",
+              "Unit": "x 1000",
+              "Decimals": 0,
+              "Default": "Impossible"
+            },
+            {
+              "odata.type": "Cbs.OData.TopicGroup",
+              "ID": 18,
+              "Position": null,
+              "ParentID": null,
+              "Type": "TopicGroup",
+              "Key": "",
+              "Title": "Bruto arbeidsparticipatie",
+              "Description": "Het aandeel van de (werkzame en werkloze) beroepsbevolking in de bevolking (beroeps- en niet-beroepsbevolking).\r\nDeze definitie heeft betrekking op personen die in Nederland wonen (exclusief de institutionele bevolking). De gegevens worden meestal gepresenteerd voor de bevolking van 15 tot 75 jaar.\r\n"
+            },
+            {
+              "odata.type": "Cbs.OData.Topic",
+              "ID": 19,
+              "Position": 13,
+              "ParentID": 18,
+              "Type": "Topic",
+              "Key": "NietSeizoengecorrigeerd_11",
+              "Title": "Niet-seizoengecorrigeerd",
+              "Description": null,
+              "Datatype": "Double",
+              "Unit": "%",
+              "Decimals": 1,
+              "Default": "Zero"
+            },
+            {
+              "odata.type": "Cbs.OData.Topic",
+              "ID": 20,
+              "Position": 14,
+              "ParentID": 18,
+              "Type": "Topic",
+              "Key": "Seizoengecorrigeerd_12",
+              "Title": "Seizoengecorrigeerd",
+              "Description": "Het aandeel van de seizoengecorrigeerde (werkzame en werkloze) beroepsbevolking in de potentiële beroepsbevolking. Voor de jaarcijfers zijn geen seizoengecorrigeerde cijfers beschikbaar omdat binnen ieder afzonderlijk jaar dezelfde seizoeninvloeden een rol spelen.",
+              "Datatype": "Double",
+              "Unit": "%",
+              "Decimals": 1,
+              "Default": "Impossible"
+            },
+            {
+              "odata.type": "Cbs.OData.TopicGroup",
+              "ID": 21,
+              "Position": null,
+              "ParentID": null,
+              "Type": "TopicGroup",
+              "Key": "",
+              "Title": "Netto arbeidsparticipatie",
+              "Description": "Het aandeel van de werkzame beroepsbevolking in de bevolking (beroeps- en niet-beroepsbevolking).\r\nDeze definitie heeft betrekking op personen die in Nederland wonen (exclusief de institutionele bevolking). De gegevens worden meestal gepresenteerd voor de bevolking van 15 tot 75 jaar.\r\n"
+            },
+            {
+              "odata.type": "Cbs.OData.Topic",
+              "ID": 22,
+              "Position": 15,
+              "ParentID": 21,
+              "Type": "Topic",
+              "Key": "NietSeizoengecorrigeerd_13",
+              "Title": "Niet-seizoengecorrigeerd",
+              "Description": null,
+              "Datatype": "Double",
+              "Unit": "%",
+              "Decimals": 1,
+              "Default": "Zero"
+            },
+            {
+              "odata.type": "Cbs.OData.Topic",
+              "ID": 23,
+              "Position": 16,
+              "ParentID": 21,
+              "Type": "Topic",
+              "Key": "Seizoengecorrigeerd_14",
+              "Title": "Seizoengecorrigeerd",
+              "Description": "Het aandeel van de seizoengecorrigeerde werkzame beroepsbevolking in de potentiële beroepsbevolking. Voor de jaarcijfers zijn geen seizoengecorrigeerde cijfers beschikbaar omdat binnen ieder afzonderlijk jaar dezelfde seizoeninvloeden een rol spelen.",
+              "Datatype": "Double",
+              "Unit": "%",
+              "Decimals": 1,
+              "Default": "Impossible"
+            }
+          ],
+          "truncated": false
+        },
+        "CategoryGroups": {
+          "http_status": 200,
+          "row_count_returned": 0,
+          "columns": [],
+          "rows": [],
+          "truncated": false
+        },
+        "Geslacht": {
+          "http_status": 200,
+          "row_count_returned": 3,
+          "columns": [
+            "CategoryGroupID",
+            "Description",
+            "Key",
+            "Title"
+          ],
+          "rows": [
+            {
+              "Key": "T001038",
+              "Title": "Totaal",
+              "Description": null,
+              "CategoryGroupID": null
+            },
+            {
+              "Key": "3000   ",
+              "Title": "Mannen",
+              "Description": null,
+              "CategoryGroupID": null
+            },
+            {
+              "Key": "4000   ",
+              "Title": "Vrouwen",
+              "Description": null,
+              "CategoryGroupID": null
+            }
+          ],
+          "truncated": false
+        },
+        "Leeftijd": {
+          "http_status": 200,
+          "row_count_returned": 4,
+          "columns": [
+            "CategoryGroupID",
+            "Description",
+            "Key",
+            "Title"
+          ],
+          "rows": [
+            {
+              "Key": "52052   ",
+              "Title": "15 tot 75 jaar",
+              "Description": null,
+              "CategoryGroupID": null
+            },
+            {
+              "Key": "53050   ",
+              "Title": "15 tot 25 jaar",
+              "Description": null,
+              "CategoryGroupID": null
+            },
+            {
+              "Key": "53310   ",
+              "Title": "25 tot 45 jaar",
+              "Description": null,
+              "CategoryGroupID": null
+            },
+            {
+              "Key": "53825   ",
+              "Title": "45 tot 75 jaar",
+              "Description": null,
+              "CategoryGroupID": null
+            }
+          ],
+          "truncated": false
+        },
+        "Perioden": {
+          "http_status": 200,
+          "row_count_returned": 5,
+          "columns": [
+            "Description",
+            "Key",
+            "Status",
+            "Title"
+          ],
+          "rows": [
+            {
+              "Key": "2003JJ00",
+              "Title": "2003",
+              "Description": "",
+              "Status": "Definitief"
+            },
+            {
+              "Key": "2004JJ00",
+              "Title": "2004",
+              "Description": "",
+              "Status": "Definitief"
+            },
+            {
+              "Key": "2005JJ00",
+              "Title": "2005",
+              "Description": "",
+              "Status": "Definitief"
+            },
+            {
+              "Key": "2006JJ00",
+              "Title": "2006",
+              "Description": "",
+              "Status": "Definitief"
+            },
+            {
+              "Key": "2007JJ00",
+              "Title": "2007",
+              "Description": "",
+              "Status": "Definitief"
+            }
+          ],
+          "truncated": true
+        }
+      },
       "sample_http_status": 200,
       "sample_row_count": 5,
       "sample_columns": [
@@ -261,6 +748,923 @@
         "TopicGroup",
         "CategoryGroup"
       ],
+      "dimension_previews": {
+        "TableInfos": {
+          "http_status": 200,
+          "row_count_returned": 1,
+          "columns": [
+            "Catalog",
+            "DefaultPresentation",
+            "DefaultSelection",
+            "Description",
+            "ExplanatoryText",
+            "Frequency",
+            "GraphTypes",
+            "ID",
+            "Identifier",
+            "Language",
+            "MetaDataModified",
+            "Modified",
+            "OutputStatus",
+            "Period",
+            "ReasonDelivery",
+            "SearchPriority",
+            "ShortDescription",
+            "ShortTitle",
+            "Source",
+            "Summary",
+            "Title"
+          ],
+          "rows": [
+            {
+              "ID": 0,
+              "Title": "Consumentenprijzen; HICP 2025=100, index en mutaties",
+              "ShortTitle": "HICP 2025=100, index en mutaties",
+              "Identifier": "86144NED",
+              "Summary": "Europees geharmoniseerde consumentenprijsindex naar bestedingen 2025=100\nPrijsindex, mutaties, wegingscoëfficiënt High Value Dataset – Statistiek",
+              "Modified": "2026-12-08T06:30:00",
+              "ReasonDelivery": "Bijstelling",
+              "ExplanatoryText": "",
+              "Language": "nl",
+              "Catalog": "CBS",
+              "Frequency": "Permaand",
+              "Period": "1996 januari - 2026 november",
+              "ShortDescription": "\nIn deze tabel staan cijfers van de Europees geharmoniseerde consumentenprijsindex (HICP) voor Nederland. De HICP meet de prijsverandering van goederen en diensten die consumenten op Nederlands grondgebied voor de eigen consumptie aanschaffen. De HICP wordt berekend volgens internationaal afgesproken definities en methoden en maakt het mogelijk om de prijsontwikkelingen van verschillende Europese landen met elkaar te vergelijken. De tabel geeft informatie over indexcijfers, maandmutaties, jaarmutaties en wegingscoëfficiënten.\n\nNaast cijfers over de totale bestedingen worden ook cijfers voor gedetailleerde productgroepen (bestedingscategorieën) bekendgemaakt. Van iedere productgroep is in de tabel te vinden hoeveel consumenten in Nederland er gemiddeld aan uitgeven in verhouding tot de totale uitgaven. Dit noemen we de wegingscoëfficiënt. De totale weging van de HICP is 100.000.\n\nIn de tabel staat ook de HICP constante belastingen. Dit is de HICP waarin veranderingen in belastingen (bijvoorbeeld btw of accijns) buiten beschouwing worden gelaten. Het is daarmee een prijsindex die bij benadering weergeeft wat de prijsverandering is als de belastingtarieven niet gewijzigd waren.\n\nCijfers over de HICP worden elke maand gepubliceerd. Na afloop van elk kalenderjaar worden ook jaarcijfers bekendgemaakt. Het indexcijfer van een kalenderjaar wordt berekend als het gemiddelde van de indexcijfers van de twaalf maanden van dat jaar.\n\nGegevens beschikbaar vanaf: januari 1996.\n\nStatus van de cijfers: \nVan elke verslagmaand worden eerst cijfers van de snelle raming gepubliceerd. Bij de snelle raming worden cijfers bekendgemaakt van het totaal HICP en van een aantal hoofdgroepen (speciale aggregaten). Deze cijfers worden berekend op basis van nog onvolledige brongegevens. De uitkomsten van de snelle raming hebben een voorlopige status.\n\nBij de tweede publicatie over dezelfde verslagmaand zijn de cijfers in de meeste gevallen definitief. Verschillen tussen de snelle raming en de definitieve uitkomsten komen door brongegevens die na de snelle raming beschikbaar zijn gekomen. Uitkomsten van de HICP worden bij de tweede publicatie uitsluitend als voorlopig gekenmerkt als bij de publicatie al bekend is dat data nog onvolledig zijn of een herziening in de volgende maand wordt verwacht. In dat geval worden de cijfers een maand later definitief.\n\nWijzigingen ten opzichte van de vorige versie: \nEr zijn gegevens over een nieuwe periode toegevoegd en/of er zijn bijstellingen doorgevoerd.\n\nWanneer komen er nieuwe cijfers?\nDe cijfers van de snelle raming worden gepubliceerd op de laatste werkdag van de maand waarop de cijfers betrekking hebben, of kort daarna.\n\nDe definitieve cijfers worden doorgaans tussen de eerste en tweede donderdag van de maand die volgt op de verslagmaand gepubliceerd.\n\nAlle publicatiemomenten van de CPI en HICP zijn beschikbaar op de publicatieplanning (zie paragraaf 3).\n",
+              "Description": "INHOUDSOPGAVE\r\n\r\n1. Toelichting\r\n2. Definities en verklaring van symbolen\r\n3. Koppelingen naar relevante tabellen en artikelen\r\n4. Bronnen en methoden\r\n5. Meer informatie\r\n\r\n1. TOELICHTING\r\n\r\nIn deze tabel staan cijfers van de Europees geharmoniseerde consumentenprijsindex (HICP) voor Nederland. De HICP meet de prijsverandering van goederen en diensten die consumenten op Nederlands grondgebied voor de eigen consumptie aanschaffen. De HICP wordt berekend volgens internationaal afgesproken definities en methoden en maakt het mogelijk om de prijsontwikkelingen van verschillende Europese landen met elkaar te vergelijken. De tabel geeft informatie over indexcijfers, maandmutaties, jaarmutaties en wegingscoëfficiënten.\r\n\r\nNaast cijfers over de totale bestedingen worden ook cijfers voor gedetailleerde productgroepen (bestedingscategorieën) bekendgemaakt. Van iedere productgroep is in de tabel te vinden hoeveel consumenten in Nederland er gemiddeld aan uitgeven in verhouding tot de totale uitgaven. Dit noemen we de wegingscoëfficiënt. De totale weging van de HICP is 100.000.\r\n\r\nIn de tabel staat ook de HICP constante belastingen. Dit is de HICP waarin veranderingen in belastingen (bijvoorbeeld btw of accijns) buiten beschouwing worden gelaten. Het is daarmee een prijsindex die bij benadering weergeeft wat de prijsverandering is als de belastingtarieven niet gewijzigd waren.\r\n\r\nCijfers over de HICP worden elke maand gepubliceerd. Na afloop van elk kalenderjaar worden ook jaarcijfers bekendgemaakt. Het indexcijfer van een kalenderjaar wordt berekend als het gemiddelde van de indexcijfers van de twaalf maanden van dat jaar.\r\n\r\nGegevens beschikbaar vanaf: januari 1996.\r\n\r\nStatus van de cijfers: \r\nVan elke verslagmaand worden eerst cijfers van de snelle raming gepubliceerd. Bij de snelle raming worden cijfers bekendgemaakt van het totaal HICP en van een aantal hoofdgroepen (speciale aggregaten). Deze cijfers worden berekend op basis van nog onvolledige brongegevens. De uitkomsten van de snelle raming hebben een voorlopige status.\r\n\r\nBij de tweede publicatie over dezelfde verslagmaand zijn de cijfers in de meeste gevallen definitief. Verschillen tussen de snelle raming en de definitieve uitkomsten komen door brongegevens die na de snelle raming beschikbaar zijn gekomen. Uitkomsten van de HICP worden bij de tweede publicatie uitsluitend als voorlopig gekenmerkt als bij de publicatie al bekend is dat data nog onvolledig zijn of een herziening in de volgende maand wordt verwacht. In dat geval worden de cijfers een maand later definitief.\r\n\r\nWijzigingen ten opzichte van de vorige versie: \r\nEr zijn gegevens over een nieuwe periode toegevoegd en/of er zijn bijstellingen doorgevoerd.\r\n\r\nWanneer komen er nieuwe cijfers?\r\nDe cijfers van de snelle raming worden gepubliceerd op de laatste werkdag van de maand waarop de cijfers betrekking hebben, of kort daarna.\r\n\r\nDe definitieve cijfers worden doorgaans tussen de eerste en tweede donderdag van de maand die volgt op de verslagmaand gepubliceerd.\r\n\r\nAlle publicatiemomenten van de CPI en HICP zijn beschikbaar op de publicatieplanning (zie paragraaf 3).\r\n\r\n2. DEFINITIES EN VERKLARING VAN SYMBOLEN\r\n\r\nDefinities:\r\nGeharmoniseerde consumentenprijsindex (HICP): \r\nDe HICP meet de prijsverandering van goederen en diensten die consumenten op Nederlands grondgebied voor eigen consumptie aanschaffen.\r\n\r\nHICP constante belastingen: \r\nDe HICP constante belastingen is de prijsindex waarin veranderingen in de tarieven van productgebonden belastingen (bijvoorbeeld btw en accijns op alcohol en tabak) buiten beschouwing worden gelaten.\r\n\r\nBestedingscategorie:\r\nIn de HICP wordt de prijsontwikkeling gemeten van een groot aantal bestedingscategorieën (productgroepen). De categorieën zijn onderverdeeld in verschillende classificatieniveaus: afdelingen, groepen, klassen, subklassen en microklassen. Verder staan er speciale samentellingen van productgroepen (speciale aggregaten) in de tabel. In de toelichting van de categorieën wordt met een afkorting tussen haakjes aangegeven of het gaat om duurzame goederen (D), semi-duurzame goederen (SD), niet-duurzame goederen (ND) of diensten (S). Verder betekent de afkorting 'n.e.g.' niet elders geclassificeerd.\r\n\r\nIndexcijfer:\r\nHet indexcijfer geeft het relatieve prijsniveau in een periode weer ten opzichte van een referentieperiode. Uit de indexcijfers van verschillende periodes kan een prijsontwikkeling worden berekend, zoals de maandmutatie en jaarmutatie.\r\n\r\nMaandmutatie:\r\nDe maandmutatie is de gemiddelde prijsontwikkeling in een maand tijd. De maandmutatie wordt gemeten als de ontwikkeling van het indexcijfer ten opzichte van de voorgaande verslagmaand.\r\n\r\nJaarmutatie:\r\nDe jaarmutatie is de gemiddelde prijsontwikkeling in een jaar tijd. De jaarmutatie wordt gemeten als de ontwikkeling van het indexcijfer ten opzichte van de overeenkomstige periode in het voorgaande verslagjaar. \r\n\r\nWegingscoëfficiënt:\r\nVan iedere bestedingscategorie is te vinden hoeveel consumenten op Nederlands grondgebied er gemiddeld aan uitgeven in verhouding tot de totale uitgaven. Dit noemen we de wegingscoëfficiënt. De totale weging van de HICP is 100.000.\r\n\r\nMaandcijfer:\r\nDe HICP wordt iedere maand gepubliceerd. Het indexcijfer geeft het gemiddelde prijsniveau van consumentenproducten in de verslagmaand weer.\r\n\r\nJaarcijfer:\r\nNa afloop van elk kalenderjaar worden jaarcijfers bekendgemaakt. Het indexcijfer van een kalenderjaar wordt berekend als het gemiddelde van de indexcijfers van de twaalf maanden van dat jaar. Het CBS publiceert in deze tabel alleen cijfers voor kalenderjaren, maar een gemiddeld indexcijfer kan op dezelfde manier ook voor elke andere aaneengesloten periode van twaalf maanden worden vastgesteld.\r\n\r\nVerklaring van symbolen:\r\nniets (blanco)\t: het cijfer kan op logische gronden niet voorkomen\r\n. \t\t        : het cijfer is onbekend, onvoldoende betrouwbaar of geheim\r\n*\t\t        : voorlopige cijfers\r\n**\t\t        : nader voorlopige cijfers\r\n\r\nIndexcijfers zijn afgerond op twee decimalen. Maandmutaties en jaarmutaties zijn afgerond op één decimaal. De wegingscoëfficiënten zijn afgerond op hele getallen.\r\n\r\n3. KOPPELINGEN NAAR RELEVANTE TABELLEN EN ARTIKELEN\r\n\r\nRelevante tabellen:\r\n<a href='https://opendata.cbs.nl/statline/#/CBS/nl/dataset/86145NED'>Europees geharmoniseerde consumentenprijsindex (HICP) 2025=100, bijdrage en impact</a>\r\n<a href='https://opendata.cbs.nl/statline/#/CBS/nl/dataset/86146NED'>Europees geharmoniseerde consumentenprijsindex (HICP) 2025=100, index en jaarmutatie Europa</a>\r\n<a href='https://opendata.cbs.nl/statline/#/CBS/nl/dataset/86141NED'>Consumentenprijsindex (CPI) 2025=100, index en mutaties</a>\r\n\r\nRelevante artikelen:\r\nHet dashboard consumentenprijzen toont grafieken over de CPI, de HICP en de inflatie: <a href='https://www.cbs.nl/nl-nl/visualisaties/dashboard-consumentenprijzen'>Dashboard consumentenprijzen</a>.   \r\n\r\nMeer informatie is te vinden op de themapagina <a href='https://www.cbs.nl/nl-nl/economie/prijzen'>Prijzen</a>.\r\n\r\nAlle publicatiemomenten van de CPI en HICP zijn beschikbaar op de <a href='https://www.cbs.nl/nl-nl/publicatieplanning'>publicatieplanning</a>.\r\n\r\n4. BRONNEN EN METHODEN\r\n\r\nDe onderzoeksmethode van de HICP is te vinden in de <a href='https://www.cbs.nl/nl-nl/onze-diensten/methoden/onderzoeksomschrijvingen/korte-onderzoeksomschrijvingen/geharmoniseerde-consumentenprijsindex--hicp---2025-100'>korte onderzoeksbeschrijving HICP 2025=100</a>. \r\n\r\nMeer achtergrondinformatie over de CPI en de HICP is beschikbaar in de <a href='https://www.cbs.nl/nl-nl/longread/diversen/2026/cpi-lange-onderzoeksbeschrijving'>lange onderzoeksbeschrijving CPI</a>.\r\n\r\nZie voor de classificatie die wordt gebruikt voor de indeling van het pakket goederen en diensten: <a href='https://www.cbs.nl/nl-nl/longread/diversen/2026/de-ecoicopv2-indeling'>ECOICOPv2 classificatie</a>.\r\n\r\nSnelle raming:\r\nOp de laatste werkdag van de maand waarop de cijfers betrekking hebben, of kort daarna, wordt de snelle raming gepubliceerd. Er worden cijfers gepubliceerd van het hoofdniveau van de HICP en van een aantal speciale aggregaten zoals diensten, energie en voeding. Daarmee wordt aangesloten op het publicatieschema van Eurostat. De snelle raming wordt berekend op basis van nog onvolledige brongegevens. De definitieve cijfers kunnen afwijken.\r\n\r\nNieuw referentiejaar HICP vanaf 2026:\r\nVanaf 2026 zijn de CPI en de HICP overgegaan op een nieuw referentiejaar, van 2015=100 naar 2025=100. Er is daarbij ook een update van de classificatie van goederen en diensten in gebruik genomen, die beter aansluit bij veranderde consumptiepatronen. Bovendien sluit de CPI vanaf 2026 meer aan bij de HICP. Meer informatie vindt u in het methodedocument <a href='https://www.cbs.nl/nl-nl/longread/rapportages/2026/de-consumentenprijsindex-vanaf-2026'>De consumentenprijsindex vanaf 2026</a>.\r\n\r\nCoronacrisis tussen 2020 en 2022:\r\nAls gevolg van de overheidsmaatregelen in verband met de coronacrisis is tussen 16 maart 2020 en 25 januari 2022 de verkoop van sommige goederen en diensten tijdelijk stilgelegd geweest. Hierdoor waren er voor deze goederen en diensten geen of beperkt transacties waarvan de prijzen gemeten konden worden. Deze prijzen moesten daarom worden geschat voor de berekening van de HICP. Meer informatie over de statistische implicaties van de coronacrisis op de berekening van de CPI en de HICP is te vinden via de onderstaande links:\r\n\r\n<a href='https://www.cbs.nl/nl-nl/longread/diversen/2020/de-gevolgen-van-de-coronacrisis-voor-het-samenstellen-van-de-cpi'>De gevolgen van de coronacrisis voor het samenstellen van de CPI</a>\r\n<a href='https://www.cbs.nl/nl-nl/longread/rapportages/2021/de-gevolgen-van-de-coronacrisis-voor-het-wegingsschema-van-de-cpi'>De gevolgen van de coronacrisis voor het wegingsschema van de CPI</a>\r\n\r\n5. MEER INFORMATIE\r\n\r\n<a href='https://www.cbs.nl/nl-nl/over-ons/contact/infoservice'>Infoservice</a>\r\n\r\nCopyright © Centraal Bureau voor de Statistiek, Den Haag/Heerlen\r\nVerveelvoudiging is toegestaan, mits het CBS als bron wordt vermeld.\r\n",
+              "DefaultPresentation": "ts=1796030274767&graphtype=Table&r=Perioden&k=Topics&t=Bestedingscategorieen",
+              "DefaultSelection": "$filter=((Bestedingscategorieen eq 'T001112  ')) and ((Perioden eq '2025MM08') or (Perioden eq '2025MM09') or (Perioden eq '2025MM10') or (Perioden eq '2025MM11') or (Perioden eq '2025MM12') or (Perioden eq '2025JJ00') or (Perioden eq '2026MM01') or (Perioden eq '2026MM02') or (Perioden eq '2026MM03') or (Perioden eq '2026MM04') or (Perioden eq '2026MM05') or (Perioden eq '2026MM06') or (Perioden eq '2026MM07') or (Perioden eq '2026MM08') or (Perioden eq '2026MM09') or (Perioden eq '2026MM10') or (Perioden eq '2026MM11'))&$select=Bestedingscategorieen, Perioden, HICP_1, HICPConstanteBelastingen_2, JaarmutatieHICP_5, JaarmutatieHICPConstanteBelastingen_6",
+              "GraphTypes": "Table,Bar,Line",
+              "OutputStatus": "Regulier",
+              "Source": "CBS.",
+              "MetaDataModified": "2026-12-08T06:30:00",
+              "SearchPriority": "2"
+            }
+          ],
+          "truncated": false
+        },
+        "DataProperties": {
+          "http_status": 200,
+          "row_count_returned": 9,
+          "columns": [
+            "Description",
+            "ID",
+            "Key",
+            "ParentID",
+            "Position",
+            "Title",
+            "Type",
+            "odata.type"
+          ],
+          "rows": [
+            {
+              "odata.type": "Cbs.OData.Dimension",
+              "ID": 0,
+              "Position": 0,
+              "ParentID": null,
+              "Type": "Dimension",
+              "Key": "Bestedingscategorieen",
+              "Title": "Bestedingscategorieën",
+              "Description": ""
+            },
+            {
+              "odata.type": "Cbs.OData.TimeDimension",
+              "ID": 1,
+              "Position": 1,
+              "ParentID": null,
+              "Type": "TimeDimension",
+              "Key": "Perioden",
+              "Title": "Perioden",
+              "Description": "",
+              "ReleasePolicy": true
+            },
+            {
+              "odata.type": "Cbs.OData.Topic",
+              "ID": 2,
+              "Position": 2,
+              "ParentID": null,
+              "Type": "Topic",
+              "Key": "HICP_1",
+              "Title": "HICP",
+              "Description": "Indexcijfer dat de prijsverandering meet van goederen en diensten die consumenten op Nederlands grondgebied voor de eigen consumptie aanschaffen.",
+              "Datatype": "Double",
+              "Unit": "2025=100",
+              "Decimals": 2,
+              "Default": "Impossible"
+            },
+            {
+              "odata.type": "Cbs.OData.Topic",
+              "ID": 3,
+              "Position": 3,
+              "ParentID": null,
+              "Type": "Topic",
+              "Key": "HICPConstanteBelastingen_2",
+              "Title": "HICP constante belastingen",
+              "Description": "Geharmoniseerde consumentenprijsindex, waarin veranderingen in de tarieven van productgebonden belastingen (bijvoorbeeld btw en accijns op alcohol en tabak) en subsidies buiten beschouwing worden gelaten.",
+              "Datatype": "Double",
+              "Unit": "2025=100",
+              "Decimals": 2,
+              "Default": "Impossible"
+            },
+            {
+              "odata.type": "Cbs.OData.Topic",
+              "ID": 4,
+              "Position": 4,
+              "ParentID": null,
+              "Type": "Topic",
+              "Key": "MaandmutatieHICP_3",
+              "Title": "Maandmutatie HICP",
+              "Description": "Procentuele mutatie van de HICP t.o.v. de voorgaande maand.",
+              "Datatype": "Double",
+              "Unit": "%",
+              "Decimals": 1,
+              "Default": "Impossible"
+            },
+            {
+              "odata.type": "Cbs.OData.Topic",
+              "ID": 5,
+              "Position": 5,
+              "ParentID": null,
+              "Type": "Topic",
+              "Key": "MaandmutatieHICPConstanteBelastingen_4",
+              "Title": "Maandmutatie HICP constante belastingen",
+              "Description": "Procentuele mutatie van de HICP constante belastingen t.o.v. de voorgaande maand.",
+              "Datatype": "Double",
+              "Unit": "%",
+              "Decimals": 1,
+              "Default": "Impossible"
+            },
+            {
+              "odata.type": "Cbs.OData.Topic",
+              "ID": 6,
+              "Position": 6,
+              "ParentID": null,
+              "Type": "Topic",
+              "Key": "JaarmutatieHICP_5",
+              "Title": "Jaarmutatie HICP",
+              "Description": "Procentuele mutatie van de HICP t.o.v. dezelfde periode van een jaar eerder.",
+              "Datatype": "Double",
+              "Unit": "%",
+              "Decimals": 1,
+              "Default": "Impossible"
+            },
+            {
+              "odata.type": "Cbs.OData.Topic",
+              "ID": 7,
+              "Position": 7,
+              "ParentID": null,
+              "Type": "Topic",
+              "Key": "JaarmutatieHICPConstanteBelastingen_6",
+              "Title": "Jaarmutatie HICP constante belastingen",
+              "Description": "Procentuele mutatie van de HICP constante belastingen t.o.v. dezelfde periode een jaar eerder.",
+              "Datatype": "Double",
+              "Unit": "%",
+              "Decimals": 1,
+              "Default": "Impossible"
+            },
+            {
+              "odata.type": "Cbs.OData.Topic",
+              "ID": 8,
+              "Position": 8,
+              "ParentID": null,
+              "Type": "Topic",
+              "Key": "Wegingscoefficient_7",
+              "Title": "Wegingscoëfficiënt",
+              "Description": "De wegingscoëfficiënt geeft het aandeel weer (in honderdduizendsten) in de totale consumptieve uitgaven.",
+              "Datatype": "Long",
+              "Unit": "Coëfficiënt",
+              "Decimals": 0,
+              "Default": "Impossible"
+            }
+          ],
+          "truncated": false
+        },
+        "CategoryGroups": {
+          "http_status": 200,
+          "row_count_returned": 8,
+          "columns": [
+            "Description",
+            "DimensionKey",
+            "ID",
+            "ParentID",
+            "Title"
+          ],
+          "rows": [
+            {
+              "ID": 0,
+              "DimensionKey": "Bestedingscategorieen",
+              "Title": "Alle groepen",
+              "Description": "",
+              "ParentID": null
+            },
+            {
+              "ID": 1,
+              "DimensionKey": "Bestedingscategorieen",
+              "Title": "Alle bestedingen",
+              "Description": null,
+              "ParentID": 0
+            },
+            {
+              "ID": 2,
+              "DimensionKey": "Bestedingscategorieen",
+              "Title": "Afdelingen",
+              "Description": "Afdelingen bevat de eerste niveaus van de ECOICOP-classificatie ",
+              "ParentID": 0
+            },
+            {
+              "ID": 3,
+              "DimensionKey": "Bestedingscategorieen",
+              "Title": "Groepen",
+              "Description": "Groepen bevat de tweede niveaus van de ECOICOP-classificatie",
+              "ParentID": 0
+            },
+            {
+              "ID": 4,
+              "DimensionKey": "Bestedingscategorieen",
+              "Title": "Klassen",
+              "Description": "Klassen bevat de derde niveaus van de ECOICOP-classificatie ",
+              "ParentID": 0
+            },
+            {
+              "ID": 5,
+              "DimensionKey": "Bestedingscategorieen",
+              "Title": "Subklassen",
+              "Description": "Subklassen bevat de vierde niveaus van de ECOICOP-classificatie ",
+              "ParentID": 0
+            },
+            {
+              "ID": 6,
+              "DimensionKey": "Bestedingscategorieen",
+              "Title": "Microklassen",
+              "Description": "Microklassen bevat de vijfde niveaus van de ECOICOP-classificatie",
+              "ParentID": 0
+            },
+            {
+              "ID": 7,
+              "DimensionKey": "Bestedingscategorieen",
+              "Title": "Speciale aggregaten",
+              "Description": null,
+              "ParentID": 0
+            }
+          ],
+          "truncated": false
+        },
+        "Bestedingscategorieen": {
+          "http_status": 200,
+          "row_count_returned": 100,
+          "columns": [
+            "CategoryGroupID",
+            "Description",
+            "Key",
+            "Title"
+          ],
+          "rows": [
+            {
+              "Key": "T001112  ",
+              "Title": "000000 Alle bestedingen",
+              "Description": "000000 Alle bestedingen",
+              "CategoryGroupID": 1
+            },
+            {
+              "Key": "CPI010000",
+              "Title": "010000 Voeding en alcoholvrije dranken",
+              "Description": "010000 Voedingsmiddelen en alcoholvrije dranken\r\n\r\nAfdeling 010000 omvat voedingsmiddelen (011000) die worden gekocht door huishoudens voor consumptie of bereiding thuis en alcoholvrije dranken (012000) die worden gekocht door huishoudens, ongeacht waar ze worden geconsumeerd. Niet inbegrepen in afdeling 010000 zijn voedingsmiddelen en alcoholvrije dranken die worden geleverd door voorzieningen als restaurants en schoolkantines als onderdeel van een cateringdienst (afdeling 110000).\r\n\r\nDiensten afgenomen voor het verwerken van primaire producten geleverd door huishoudens om voedingsmiddelen en alcoholvrije dranken te produceren voor eigen verbruik zijn ook ingedeeld in deze afdeling (013000).\r\n\r\nOnder voedingsmiddelen worden alle eetbare goederen verstaan die door huishoudens worden gekocht en geconsumeerd met als doel zichzelf te voeden. Onder voedingsmiddelen vallen: granen en graanproducten; vlees; vis en schaal- en schelpdieren; melk, andere zuivelproducten en eieren; oliën en vetten; fruit en noten; groenten, knollen, bakbananen, plantains en peulvruchten; suiker, zoetwaren en desserts; zout, sauzen en soortgelijke smaakmakers, specerijen en keukenkruiden en zaden.\r\n\r\nAfdeling 010000 omvat ook babyvoeding en kant-en-klare voeding die zonder of na verhitting kan worden gegeten.\r\n\r\nAfdeling 010000 omvat geen alcoholhoudende dranken (021000).",
+              "CategoryGroupID": 2
+            },
+            {
+              "Key": "CPI011000",
+              "Title": "011000 Voedingsmiddelen",
+              "Description": "011000 Voedingsmiddelen\r\n\r\nGroep 011000 omvat voedingsmiddelen gekocht door huishoudens, hoofdzakelijk voor het thuis consumeren of bereiden, exclusief voedingsmiddelen die worden geleverd door voorzieningen als restaurants als onderdeel van hun cateringdiensten.\r\n\r\nOnder voedingsmiddelen worden alle eetbare goederen verstaan die door huishoudens worden gekocht en geconsumeerd met als doel zichzelf te voeden. Onder voedingsmiddelen vallen: granen en graanproducten; vlees; vis en schaal- en schelpdieren; melk, andere zuivelproducten en eieren; oliën en vetten; vruchten en noten; groenten, knollen, bakbananen, plantains en peulvruchten; suiker, zoetwaren en desserts; en zout, sauzen en soortgelijke smaakmakers, specerijen en keukenkruiden en zaden.\r\n\r\nInclusief:\r\n- producten die gekookt of verder bereid moeten worden alsmede kant-en-klare voedingsmiddelen.\r\n\r\nExclusief:\r\n- diensten met betrekking tot lokale bezorging van voedingsmiddelen of dranken, indien apart in rekening gebracht (074920)\r\n- diervoedingsproducten (093220)\r\n- voedingsmiddelen verzorgd door cateraars (afdeling 110000)",
+              "CategoryGroupID": 3
+            },
+            {
+              "Key": "CPI011100",
+              "Title": "011100 Granen en graanproducten",
+              "Description": "011100 Granen en graanproducten (ND)",
+              "CategoryGroupID": 4
+            },
+            {
+              "Key": "CPI011110",
+              "Title": "011110 Granen",
+              "Description": "011110 Granen (ND)\r\n\r\nGedroogde granen, gebroken of voorgegaard (gestoomd), niet verder bereid.\r\n\r\nInclusief:\r\n- tarwe\r\n- rijst, inclusief voorgekookte rijst\r\n- sorghum\r\n- gerst\r\n- gierst\r\n- maïs\r\n- quinoa\r\n- teff\r\n\r\nOmvat ook:\r\n- bulgur\r\n- rogge\r\n- haver\r\n- triticale\r\n- boekweit\r\n- kanariezaad\r\n- kiwicha of Inca-tarwe\r\n- ganzenvoet of coaihua\r\n- adlay of jobstranen\r\n- gemengde graankorrels, in de vorm van gedroogde granen, ook andere ingrediënten bevattend (mits deze niet het hoofdingrediënt zijn), maar niet verder bewerkt\r\n\r\nExclusief:\r\n- meel van granen (011120)\r\n- ontbijtgranen (011140)\r\n- kant-en-klare bereidingen op basis van granen, zoals kant-en-klare soepen op basis van granen (011910)\r\n- babyrijstgranen en andere babygranen (011920)\r\n- zaden voor aanplant (093120)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011120",
+              "Title": "011120 Meel van granen",
+              "Description": "011120 Meel van granen (ND)\r\n\r\nMeel van granen genoemd in subklasse 011110, al dan niet instant (voorgegaard - gestoomd - of met gist toegevoegd).\r\n\r\nInclusief:\r\n- meel van granen vermeld in subklasse 011110\r\n\r\nOmvat ook:\r\n- instantmeel voor bakkerijproducten met toegevoegde gist\r\n- meel van polenta, al dan niet instant (voorgestoomd)\r\n\r\nExclusief:\r\n- meel als babyvoeding, babyrijstgranen en andere babygranen (011920)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011130",
+              "Title": "011130 Brood en bakkerijproducten",
+              "Description": "011130 Brood en bakkerijproducten (ND)\r\n\r\nInclusief:\r\n- brood en broodjes\r\n- knäckebröd, beschuit, geroosterd brood en crackers\r\n- tortilla's\r\n- injera\r\n- pizzabodems zonder beleg, al dan niet voorgebakken\r\n- ontbijtkoek en dergelijke\r\n- zoete biscuits (koekjes)\r\n- wafels en wafeltjes\r\n- ijshoorntjes\r\n- crumpets, muffins, croissants, cakes, zoete taarten, vlaaien, en ander gebak en taart\r\n\r\nExclusief:\r\n- pizza met beleg, al dan niet voorgebakken, quiche en vlees- en vispasteien (011910)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011140",
+              "Title": "011140 Ontbijtgranen",
+              "Description": "011140 Ontbijtgranen (ND)\r\n\r\nInclusief:\r\n- cornflakes, havermout en havervlokken, muesli, granola en gepofte granen waaronder gepofte rijstwafels\r\n- ontbijtgranen met noten of gedroogd fruit\r\n\r\nExclusief:\r\n- popcorn (011190)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011150",
+              "Title": "011150 Pastaproducten, noedels, couscous",
+              "Description": "011150 Macaroni, noedels, couscous en soortgelijke pastaproducten (ND)\r\n\r\nInclusief:\r\n- ongekookte pastaproducten, al dan niet gevuld, en couscous\r\n- ongekookte knoedels, ravioli en dergelijke\r\n\r\nExclusief:\r\n- bulgur (011110)\r\n- bereide gerechten met gevulde deegwaren en bereide couscousgerechten (011910)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011190",
+              "Title": "011190 Overige graanproducten",
+              "Description": "011190 Overige gemalen granen en graanproducten (ND)\r\n\r\nInclusief:\r\n- mengsels en deeg voor de bereiding van bakkerijproducten\r\n- popcorn\r\n- mueslirepen\r\n- mout en moutextract\r\n- zoutjes op basis van granen\r\n\r\nOmvat ook:\r\n- seitan en andere vleesvervangers gemaakt van granen\r\n\r\nExclusief:\r\n- sojavlees en -burgers, vegetarische hamburgers, tofu, tempeh en andere vleesvervangers gemaakt van groenten en noten en aardappelzetmeel, tapioca en ander zetmeel (011790)\r\n- kant-en-klare bereidingen op basis van granen, zoals kant-en-klare soepen op basis van granen (011910)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011200",
+              "Title": "011200 Levende dieren en vlees",
+              "Description": "011200 Levende dieren en vlees en andere delen van geslachte landdieren (ND)",
+              "CategoryGroupID": 4
+            },
+            {
+              "Key": "CPI011220",
+              "Title": "011220 Vlees, vers, gekoeld of bevroren",
+              "Description": "011220 Vlees, vers, gekoeld of bevroren (ND)\r\n\r\nVlees van alle dieren, zowel gedomesticeerde als wilde, vers, gekoeld of bevroren.\r\n\r\nInclusief:\r\n- vlees van rundvee (koe, kalf, gewone os, zeboe of bultrund, watusirund, gaur, gayal, banteng en jak)\r\n- vlees van buffels (waterbuffels, Indochinese wilde waterbuffel (Bubalus arnee), anoa of dwergbuffels, kafferbuffels of Afrikaanse buffels waaronder kleine bosbuffels en grote kafferbuffels, de Amerikaanse bizon of \"buffalo\" en de wisent of Europese bizon, de \"beefalo\" (kruising tussen een bizon en een gedomesticeerd rund)\r\n- vlees van varkens\r\n- vlees van geiten, lammeren en schapen\r\n- vlees van pluimvee (kippen, eenden, ganzen, kalkoenen en parelhoenders)\r\n- vlees van hazen en konijnen\r\n- vlees van paarden, ezels en andere paardachtigen\r\n- vlees van kamelen, dromedarissen, alpaca's, lama's, guanaco's, vicuña's en andere kameelachtigen\r\n- vlees van antilopen, herten, zwijnen en kangoeroes\r\n- vlees van struisvogels, emoes, nandoes, fazanten, korhoenders, duiven, kwartels en andere vogels\r\n- vlees van slangen, alligators en andere reptielen\r\n- spinnen, schorpioenen, insecten en wormen (niet levend)\r\n- landslakken\r\n- kikkers\r\n\r\nOmvat ook:\r\n- gehakt van de bovengenoemde dieren\r\n- vlees van zeehonden, walrussen, walvissen en andere zeezoogdieren",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011221",
+              "Title": "011221 Vlees van runderen",
+              "Description": "011221 Vlees van runderen, vers, gekoeld of bevroren (ND)\r\n\r\nVlees van rundvee en van buffels, vers, gekoeld of bevroren.\r\n\r\nInclusief:\r\n\r\nVers, gekoeld of bevroren vlees van:\r\n- rundvee: koe, kalf, gewone os, zeboe of bultrund, watusirund, gaur, gayal, banteng, jak\r\n- buffels (waterbuffels, Indochinese wilde waterbuffel (Bubalus arnee), anoa of dwergbuffels, kafferbuffels of Afrikaanse buffels waaronder kleine bosbuffels en grote kafferbuffels, de Amerikaanse bizon of \"buffalo\" en de wisent of Europese bizon, de \"beefalo\" (kruising tussen een bizon en een gedomesticeerd rund)",
+              "CategoryGroupID": 6
+            },
+            {
+              "Key": "CPI011222",
+              "Title": "011222 Vlees van varkens",
+              "Description": "011222 Vlees van varkens, vers, gekoeld of bevroren (ND)\r\n\r\nVlees van varkens, vers, gekoeld of bevroren.",
+              "CategoryGroupID": 6
+            },
+            {
+              "Key": "CPI011223",
+              "Title": "011223 Vlees van geiten en schapen",
+              "Description": "011223 Vlees van geiten, lammeren en schapen, vers, gekoeld of bevroren (ND)\r\n\r\nVlees van geiten, lammeren en schapen, vers, gekoeld of bevroren.",
+              "CategoryGroupID": 6
+            },
+            {
+              "Key": "CPI011224",
+              "Title": "011224 Vlees van pluimvee",
+              "Description": "011224 Vlees van pluimvee, vers, gekoeld of bevroren (ND)\r\n\r\nVlees van kippen, eenden, ganzen, kalkoenen en parelhoenders, vers, gekoeld of bevroren.",
+              "CategoryGroupID": 6
+            },
+            {
+              "Key": "CPI011229",
+              "Title": "011229 Overig vlees",
+              "Description": "011229 Overig vlees, vers, gekoeld of bevroren (ND)\r\n\r\nOverig vlees, vers, gekoeld of bevroren n.e.g. \r\n\r\nInclusief:\r\n- vlees van zeehonden, walrussen, walvissen en andere zeezoogdieren\r\n- vlees van antilopen, herten, zwijnen en kangoeroes\r\n- vlees van struisvogels, emoes, nandoes, fazanten, korhoenders, duiven, kwartels en andere vogels\r\n- vlees van slangen, alligators en andere reptielen\r\n- spinnen, schorpioenen, insecten en wormen\r\n- landslakken\r\n- kikkers, vers, gekoeld of bevroren",
+              "CategoryGroupID": 6
+            },
+            {
+              "Key": "CPI011230",
+              "Title": "011230 Vlees, gedroogd, gezouten e.d.",
+              "Description": "011230 Vlees, gedroogd, gezouten, gepekeld of gerookt (ND)\r\n\r\nVlees van alle dieren, gedroogd, gezouten, gepekeld of gerookt.\r\n\r\nInclusief:\r\n- vlees van alle in 011220 vermelde dieren, zowel gedomesticeerd als wild, gedroogd, gezouten, gepekeld of gerookt\r\n- spek, ham en salami\r\n\r\nExclusief:\r\n- paté (011250)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011250",
+              "Title": "011250 Bereidingen van vlees",
+              "Description": "011250 Bereidingen van vlees, orgaanvlees, bloed en andere delen van geslachte dieren (ND)\r\n\r\nBereid vlees, orgaanvlees of bloed, al dan niet bevroren.\r\n\r\nInclusief:\r\n- worsten en soortgelijke producten van vlees, orgaanvlees of bloed\r\n- gemarineerd vlees\r\n- ingeblikt vlees, vleesextracten en vleessappen\r\n- gemengd gehakt, van verschillende soorten vlees\r\n- alle soorten paté, waaronder leverpaté\r\n- gepaneerd vlees\r\n- overige bereidingen van vlees, orgaanvlees en bloed",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011300",
+              "Title": "011300 Vis en schaal‑ en schelpdieren",
+              "Description": "011300 Vis en andere schaal‑ en schelpdieren (ND)\r\n\r\nVis en schaal- en schelpdieren (zoals schaaldieren, weekdieren en andere ongewervelde waterdieren), geoogst of gekweekt in zoet water en in zeewater, in hun geheel of gedeeltelijk (d.w.z. stukken, filets, vlees, al dan niet fijngemalen, met inbegrip van levers, kuit, vinnen, zwemblazen, meel en andere visresten.\r\n\r\nInclusief:\r\n- waterschildpadden\r\n- overige eetbare ongewervelde waterdieren en zeedieren, zoals zeekomkommers, zee-egels, zakpijpen en kwallen\r\n\r\nExclusief:\r\n- zeezoogdieren, kikkers en landslakken (011210, 011220, 011230)\r\n- zeewieren en andere waterplanten (011740)",
+              "CategoryGroupID": 4
+            },
+            {
+              "Key": "CPI011310",
+              "Title": "011310 Vis, vers, gekoeld, bevroren",
+              "Description": "011310 Vis, levend, vers, gekoeld of bevroren (ND)\r\n\r\nVis, levend, vers, gekoeld of bevroren.\r\n\r\nInclusief:\r\n- levende vis, gekocht als voeding\r\n- vis, vers, gekoeld of bevroren\r\n- visfilet en visvlees, al dan niet fijngemalen; vers, gekoeld of bevroren\r\n\r\nExclusief:\r\n- meel, levers, kuit, vinnen, zwemblazen en andere visresten (011370).",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011320",
+              "Title": "011320 Vis, gedroogd, gezouten e.d.",
+              "Description": "011320 Vis, gedroogd, gezouten, gepekeld of gerookt (ND)\r\n\r\nVis, gedroogd, gezouten, gepekeld of gerookt.\r\n\r\nInclusief:\r\n- visfilets en -vlees, gedroogd, gezouten, gepekeld of gerookt\r\n\r\nExclusief:\r\n- meel, levers, kuit, vinnen, zwemblazen en andere visresten (011370).",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011330",
+              "Title": "011330 Visbereidingen",
+              "Description": "011330 Visbereidingen (ND)\r\n\r\nBereide voedingsmiddelen bestaande uit vis, al dan niet bevroren.\r\n\r\nInclusief:\r\n- filets, uitsluitend bedekt met beslag of paneermeel, al dan niet bevroren\r\n- vis in blik\r\n- surimi en ander imitatiekrabvlees\r\n\r\nExclusief:\r\n- levers, kuit, vinnen en andere visresten, bereid of geconserveerd (011370)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011340",
+              "Title": "011340 Schaal- en schelpdieren vers e.d.",
+              "Description": "011340 Overige schaal‑ en schelpdieren, levend, vers, gekoeld of bevroren (ND)\r\n\r\nInclusief:\r\n- krab, kreeft, rivierkreeft, krill, zeespin, garnalen, gamba's en andere schaaldieren, levend, vers, gekoeld of bevroren \r\n- inktvis, pijlinktvis, octopus, zeeslakken, zeeoor en tweekleppigen zoals oesters, sint-jakobsschelpen, mosselen, kokkels en arkschelpen en andere weekdieren, levend, vers, gekoeld of bevroren\r\n- zee-egels, zeekomkommers (bêches-de-mer), kwallen en andere ongewervelde waterdieren, levend, vers, gekoeld of bevroren\r\n\r\nExclusief:\r\n- landweekdieren, waaronder landslakken, levend, vers, gekoeld of bevroren (011210, 011220, 011230)\r\n- zeewieren en andere eetbare waterplanten (011740)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011350",
+              "Title": "011350 Schaal- en schelpdieren zout e.d.",
+              "Description": "011350 Overige schaal‑ en schelpdieren, gedroogd, gezouten, gepekeld of gerookt (ND)\r\n\r\nOverige schaal- en schelpdieren zoals vermeld in subklasse 011340, gedroogd, gezouten, gepekeld of gerookt.",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011400",
+              "Title": "011400 Melk, zuivel en eieren",
+              "Description": "011400 Melk, andere zuivelproducten en eieren (ND)",
+              "CategoryGroupID": 4
+            },
+            {
+              "Key": "CPI011410",
+              "Title": "011410 Rauwe en volle melk",
+              "Description": "011410 Rauwe en volle melk (ND)\r\n\r\nRauwe en volle melk van melkvee en buffels, schapen en geiten, kamelen en andere dieren, vers, gepasteuriseerd, gesteriliseerd (UHT) of opnieuw samengesteld.\r\n\r\nExclusief:\r\n- gestremde, gefermenteerde of aangezuurde melk en room (011460)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011420",
+              "Title": "011420 Halfvolle en magere melk",
+              "Description": "011420 Halfvolle en magere melk (ND)\r\n\r\nHalfvolle en magere melk van rundvee en buffels, schapen en geiten, kamelen en andere dieren",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011430",
+              "Title": "011430 Overige melk en room",
+              "Description": "011430 Overige melk en room (ND)\r\n\r\nOverige melk en room van alle dieren.\r\n\r\nInclusief:\r\n- melkpoeder, volle en magere melk\r\n- geëvaporeerde en gecondenseerde melk\r\n- verse, 'clotted', dikke en geslagen room\r\n\r\nOmvat ook:\r\n- gebakken melk\r\n\r\nExclusief:\r\n- dranken gearomatiseerd met cacao, koffie of andere stoffen (011470)\r\n- gecondenseerde en geëvaporeerde melk en melkpoeder als babyvoeding (011920)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011440",
+              "Title": "011440 Niet‑dierlijke melk",
+              "Description": "011440 Niet‑dierlijke melk (ND)\r\n\r\nMelk van niet-dierlijke oorsprong in alle vormen.\r\n\r\nInclusief:\r\n- amandelmelk\r\n- kokosmelk om te drinken\r\n- havermelk\r\n- rijstmelk\r\n- sojamelk\r\n- overige melk van groenten en noten\r\n\r\nExclusief:\r\n- kokosmelk om te koken (011930)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011450",
+              "Title": "011450 Kaas",
+              "Description": "011450 Kaas (ND)\r\n\r\nAlle soorten kaas (verse harde, halfharde, blauwe kaas en cottagecheese) en kwark, van dierlijke en niet-dierlijke melk.\r\n\r\nExclusief:\r\n- tofu (011790)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011460",
+              "Title": "011460 Yoghurt en soortgelijke producten",
+              "Description": "011460 Yoghurt en soortgelijke producten (ND)\r\n\r\nInclusief:\r\n- yoghurt\r\n- karnemelk en andere gefermenteerde zuivelproducten\r\n- gestremde melk en room\r\n- kefir en andere gefermenteerde of verzuurde melk en room, al dan niet ingedikt of met toegevoegde suiker of andere zoetstof, of gearomatiseerd of met toegevoegde vruchten, noten of cacao\r\n- yoghurt van niet-dierlijke melk (bv. kokosyoghurt en sojayoghurt)\r\n\r\nExclusief:\r\n- yoghurtijs (011860)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011470",
+              "Title": "011470 Desserts en dranken op melkbasis",
+              "Description": "011470 Desserts en dranken op basis van melk (ND)\r\n\r\nInclusief:\r\n- desserts die melk van dierlijke dan wel niet-dierlijke oorsprong bevatten\r\n- dranken op basis van melk van dierlijke dan wel niet-dierlijke oorsprong, gearomatiseerd met cacao, koffie of andere stoffen\r\n\r\nOmvat ook:\r\n- puddingen op basis van melk van dierlijke dan wel niet-dierlijke oorsprong; panna cotta; crème brûlée en crema catalana\r\n\r\nExclusief:\r\n- lemoncurd en andere vruchtencurds (011830)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011480",
+              "Title": "011480 Eieren",
+              "Description": "011480 Eieren (ND)\r\n\r\nInclusief:\r\n- eieren van kippen en ander gevogelte in de schaal, vers\r\n- eieren van andere dieren, inclusief schildpadeieren, in de schaal, vers\r\n- eieren al dan niet in de schaal, geconserveerd of gekookt\r\n- eierdooiers, vers of geconserveerd\r\n- ovoalbumine\r\n\r\nExclusief:\r\n- viskuit (011370)\r\n- omeletten, crêpes en andere kant-en-klare voedingsmiddelen op basis van ei (011910)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011490",
+              "Title": "011490 Overige zuivelproducten",
+              "Description": "011490 Overige zuivelproducten (ND)\r\n\r\nInclusief:\r\n- wei en caseïne\r\n- room, ingedikt of met toegevoegde suiker of andere zoetstof, en roompoeder\r\n- andere producten bestaande uit melkbestanddelen, melkeiwitconcentraten, en producten verkregen uit wei\r\n\r\nExclusief:\r\n- boter en andere vetten en oliën verkregen uit melk (011520)\r\n- roomijs (011860).",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011500",
+              "Title": "011500 Oliën en vetten",
+              "Description": "011500 Oliën en vetten (ND)",
+              "CategoryGroupID": 4
+            },
+            {
+              "Key": "CPI011510",
+              "Title": "011510 Plantaardige oliën",
+              "Description": "011510 Plantaardige oliën (ND)\r\n\r\nAlle olie van plantaardige oorsprong, met inbegrip van olie uit vruchten, noten en andere gewassen.\r\n\r\nInclusief:\r\n- zonnebloem- en saffloerolie\r\n- palm- en olijfolie\r\n- sojaolie\r\n- arachideolie\r\n- koolzaad-, raapzaad- en mosterdzaadolie\r\n- maïsolie\r\n- katoenolie\r\n- andere oliën van plantaardige oorsprong\r\n\r\nOmvat ook:\r\n- kokosolie\r\n- avocado-olie\r\n- rijstzemelolie",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011520",
+              "Title": "011520 Boter en andere vetten van melk",
+              "Description": "011520 Boter en andere van melk afkomstige oliën en vetten (ND)\r\n\r\nInclusief:\r\n- boter\r\n- boterolie\r\n- ghee (geklaarde boter)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011530",
+              "Title": "011530 Margarine, dergelijke bereidingen",
+              "Description": "011530 Margarine en dergelijke bereidingen (ND)\r\n\r\nInclusief:\r\n- margarine\r\n- dieetmargarine\r\n\r\nExclusief:\r\n- pindakaas (011840)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011600",
+              "Title": "011600 Fruit en noten",
+              "Description": "011600 Fruit en noten (ND)",
+              "CategoryGroupID": 4
+            },
+            {
+              "Key": "CPI011610",
+              "Title": "011610 Dadels, vijgen en tropisch fruit",
+              "Description": "011610 Dadels, vijgen en tropische vruchten, vers (ND)\r\n\r\nInclusief:\r\n- dadels\r\n- vijgen\r\n- avocado's\r\n- zoete/dessertbananen\r\n- mango's, guaves en mangistans\r\n- papaja's\r\n- ananassen\r\n- kokosnoten\r\n- broodvruchten\r\n- andere tropische en subtropische vruchten, vers\r\n\r\nExclusief:\r\n- bakbananen en plantains (011750)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011620",
+              "Title": "011620 Citrusvruchten",
+              "Description": "011620 Citrusvruchten, vers (ND)\r\n\r\nInclusief:\r\n- sinaasappelen\r\n- pomelo's en grapefruits\r\n- citroenen en limoenen\r\n- tangerines\r\n- mandarijnen en clementines\r\n- overige citrusvruchten, vers",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011630",
+              "Title": "011630 Steenvruchten en pitvruchten",
+              "Description": "011630 Steenvruchten en pitvruchten, vers (ND)\r\n\r\nInclusief:\r\n- appels\r\n- peren en kweeperen\r\n- abrikozen\r\n- kersen en krieken\r\n- perziken en nectarines\r\n- pruimen en sleepruimen\r\n- overige pit- en steenvruchten, vers",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011640",
+              "Title": "011640 Bessen",
+              "Description": "011640 Bessen, vers (ND)\r\n\r\nInclusief:\r\n- bessen en kruisbessen\r\n- frambozen\r\n- bramen\r\n- moerbeien en loganbessen\r\n- aardbeien\r\n- overige bessen, vers",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011650",
+              "Title": "011650 Overig fruit",
+              "Description": "011650 Overig fruit, vers (ND)\r\n\r\nInclusief:\r\n- druiven\r\n- kiwi's\r\n- cantaloupes en andere meloenen\r\n- watermeloenen\r\n- granaatappels\r\n- overige vruchten of mengsels van vruchten, vers, n.e.g.",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011670",
+              "Title": "011670 Vruchten, gedroogd",
+              "Description": "011670 Vruchten, gedroogd en gedehydrateerd (ND)\r\n\r\nInclusief:\r\n- rozijnen\r\n- pruimen\r\n- gedroogde abrikozen\r\n- gedroogde kokosnoten\r\n- overige gedroogde vruchten\r\n\r\nExclusief:\r\n- meel van vruchten (011690)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011680",
+              "Title": "011680 Noten, met of zonder dop",
+              "Description": "011680 Noten, met of zonder dop (ND)\r\n\r\nInclusief:\r\n- amandelen\r\n- cashewnoten\r\n- kastanjes\r\n- hazelnoten\r\n- pistachenoten\r\n- walnoten\r\n- paranoten\r\n- pinda's\r\n- overige noten in de dop of gedopt",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011690",
+              "Title": "011690 Vruchten en noten, gemalen e.d.",
+              "Description": "011690 Vruchten en noten, gemalen, en in andere bereidingen (ND)\r\n\r\nBereide vruchten en noten, al dan niet bevroren.\r\n\r\nInclusief:\r\n- meel van vruchten en noten\r\n- noten, pinda's en andere zaden, geroosterd, gezouten of anderszins bereid\r\n- fruit in blik\r\n- bereidingen van gehomogeniseerd fruit\r\n- ingelegd fruit\r\n\r\nExclusief:\r\n- jam, marmelade, vruchtengelei, vruchtenmoes en vruchtenpasta (011830)\r\n- notenpuree en notenpasta (011840)\r\n- gehomogeniseerde babyvoeding (011920)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011700",
+              "Title": "011700 Groenten, knollen e.d.",
+              "Description": "011700 Groenten, knollen, plantains, bakbananen en peulvruchten (ND)",
+              "CategoryGroupID": 4
+            },
+            {
+              "Key": "CPI011710",
+              "Title": "011710 Blad‑ of stengelgroenten",
+              "Description": "011710 Blad‑ of stengelgroenten, vers of gekoeld (ND)\r\n\r\nInclusief:\r\n- asperges\r\n- kolen\r\n- bloemkolen en broccoli\r\n- sla, witlof en andijvie\r\n- spinazie\r\n- artisjokken\r\n- overige bladgroenten of stengelgroenten, vers of gekoeld",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011720",
+              "Title": "011720 Vruchtdragende groenten",
+              "Description": "011720 Vruchtdragende groenten, vers of gekoeld (ND)\r\n\r\nInclusief:\r\n- chilipepers en paprika's\r\n- komkommers en augurken\r\n- aubergines\r\n- tomaten\r\n- pompoenen\r\n- courgettes en kalebassen\r\n- overige vruchtdragende groenten, vers of gekoeld",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011730",
+              "Title": "011730 Groene peulgroenten",
+              "Description": "011730 Groene peulgroenten, vers of gekoeld (ND)\r\n\r\nInclusief:\r\n- bonen\r\n- erwten\r\n- tuinbonen en veldbonen\r\n- sojabonen\r\n- overige groene peulgroenten, vers of gekoeld",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011740",
+              "Title": "011740 Overige groenten",
+              "Description": "011740 Overige groenten, vers of gekoeld (ND)\r\n\r\nInclusief:\r\n- wortelen en rapen\r\n- knoflook\r\n- uien\r\n- prei en andere lookgroenten\r\n- overige wortel-, bol- en knolgewassen, vers of gekoeld\r\n- paddenstoelen en truffels\r\n- zeewieren en andere waterplanten\r\n- olijven\r\n- overige groenten, vers of gekoeld, n.e.g.\r\n- groentemengsels, vers of gekoeld",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011750",
+              "Title": "011750 Knollen, plantains en bakbananen",
+              "Description": "011750 Knollen, plantains en bakbananen vers of gekoeld (ND)\r\n\r\nKnollen, plantains en bakbananen, vers of gekoeld.\r\n\r\nInclusief:\r\n- alle soorten aardappelen inclusief zoete aardappelen \r\n- cassave, maniok en yucca\r\n- bataten\r\n- taro\r\n- tayer\r\n- bakbananen en plantains\r\n\r\nOmvat ook:\r\n- pijlwortel, lotuswortel, aardperen (topinamboer) en tacca\r\n\r\nExclusief:\r\n- dessertbananen (011610)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011760",
+              "Title": "011760 Peulvruchten",
+              "Description": "011760 Peulvruchten (ND)\r\n\r\nGedroogde peulgroenten, al dan niet gedopt, al dan niet gebroken, maar niet verder bereid.\r\n\r\nInclusief:\r\n- gewone bonen en andere bonen\r\n- tuinbonen en veldbonen \r\n- kikkererwten\r\n- linzen\r\n- erwten\r\n- kousenband\r\n- wandoe\r\n- bambara-bonen\r\n- mengsels van peulvruchten",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011770",
+              "Title": "011770 Gedroogde groenten, knollen e.d.",
+              "Description": "011770 Overige groenten, knollen, plantains en bakbananen, gedroogd en gedehydrateerd (ND)\r\n\r\nGroenten behalve peulgroenten; knollen; bakbananen en plantains, gedroogd en gedehydrateerd.\r\n\r\nInclusief:\r\n- gedroogde sojabonen\r\n- gedroogde aardappelen\r\n- gedehydrateerde knoflook en uien\r\n\r\nExclusief:\r\n- meel van groenten (011790).",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011780",
+              "Title": "011780 Bevroren groenten, knollen e.d.",
+              "Description": "011780 Groenten, knollen, plantains en bakbananen, bevroren (ND)\r\n\r\nInclusief:\r\n- groenten vermeld in de subklassen 011710 tot en met 011740, bevroren\r\n- bevroren knollen\r\n- bevroren plantains en bakbananen\r\n\r\nExclusief:\r\n- bereidingen zoals bevroren aardappelschijfjes (011790).",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011790",
+              "Title": "011790 Gemalen en bereide groenten e.d. ",
+              "Description": "011790 Groenten, knollen, plantains, bakbananen en peulvruchten, gemalen, en in andere bereidingen (ND)\r\n\r\nBereidingen van groenten, knollen, bakbananen, plantains en peulvruchten, al dan niet bevroren.\r\n\r\nInclusief:\r\n- meel van groenten, peulvruchten, knollen, bakbananen en plantains\r\n- groenten in blik\r\n- ingemaakte olijven, groentevlokken, groentenpuree, groentefrietjes en -chips\r\n- bevroren aardappelschijfjes\r\n- groenteconcentraten\r\n- gehomogeniseerde bereidingen\r\n- ingelegde groenten\r\n\r\nOmvat ook:\r\n- sojavlees en -burgers, vegetarische hamburgers, tofu, tempeh en andere vleesvervangers gemaakt van groenten en noten\r\n- kocho (een plat brood gemaakt van zetmeel dat is verkregen door de groene schutbladen van de rode bananenplant te fermenteren)\r\n- aardappelzetmeel, tapioca, sago en ander zetmeel\r\n\r\nExclusief:\r\n- seitan en andere vleesvervangers gemaakt van granen (011190)\r\n- kant-en-klare groentebereidingen, al dan niet bevroren, inclusief andere ingrediënten zoals kaas, vlees of vis; kant-en-klare soepen (011910)\r\n- gehomogeniseerde babyvoeding (011920)\r\n- culinaire kruiden en specerijen (011940)\r\n- bouillons en fond met groenten (011990)\r\n- groentesappen (012100)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011800",
+              "Title": "011800 Suiker, suikerwerk en desserts",
+              "Description": "011800 Suiker, suikerwerk en desserts (ND)",
+              "CategoryGroupID": 4
+            },
+            {
+              "Key": "CPI011810",
+              "Title": "011810 Rietsuiker en bietsuiker",
+              "Description": "011810 Rietsuiker en bietsuiker (ND)\r\n\r\nInclusief:\r\n- riet- en bietsuiker, ruw of geraffineerd, in poedervorm, gekristalliseerd of in klontjes\r\n\r\nExclusief:\r\n- geraffineerde riet- of bietsuiker, gearomatiseerd of met toegevoegde kleurstoffen (011820)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011820",
+              "Title": "011820 Overige suikers, suikervervangers",
+              "Description": "011820 Overige suikers en suikervervangers (ND)\r\n\r\nInclusief:\r\n- suikers, andere dan riet- en bietsuiker (bv. kokossuiker)\r\n- stevia\r\n- glucose en glucosesiroop; fructose en fructosesiroop\r\n- lactose en lactosesiroop\r\n- invertsuiker\r\n- kunsthoning, sacharine en andere kunstmatige zoetstoffen\r\n- geraffineerde riet- of bietsuiker, in vaste vorm, gearomatiseerd of met toegevoegde kleurstoffen\r\n- ahornsuiker en ahornsiroop, karamel, melasse, suikers en suikersiropen n.e.g.",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011830",
+              "Title": "011830 Jam, marmelade en honing e.d.",
+              "Description": "011830 Jam, marmelade, vruchtengelei, vruchtenmoes en vruchtenpasta, en honing (ND)\r\n\r\nInclusief:\r\n- jam, marmelade, compote, vruchtengelei, -moes en -pasta\r\n- honing\r\n\r\nOmvat ook:\r\n- lemoncurd en andere vruchtencurds",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011840",
+              "Title": "011840 Puree, boter en pasta van noten",
+              "Description": "011840 Notenpuree, notenboter en notenpasta (ND)\r\n\r\nInclusief:\r\n- pindakaas\r\n- overige notenpasta's, zoals: amandelpasta, cashewnotenpasta, hazelnotenpasta, macadamiapasta, pecannotenpasta, pistachepasta en walnotenpasta",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011850",
+              "Title": "011850 Chocolade en cacao e.d.",
+              "Description": "011850 Chocolade, cacao en voedingsmiddelen op basis van cacao (ND)\r\n\r\nInclusief:\r\n- cacao (inclusief cacaobonen) en cacaopoeder voor alle doeleinden\r\n- chocolade in repen of plakken\r\n- voedingsmiddelen en desserts op basis van chocolade en cacao\r\n- room en smeersels op basis van chocolade en cacao\r\n- met chocolade omhulde voedingsmiddelen, als het product hoofdzakelijk uit chocolade bestaat\r\n\r\nExclusief:\r\n- witte chocolade (011890)\r\n- dranken op basis van cacao en chocolade (012400)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011860",
+              "Title": "011860 IJs, roomijs en sorbets",
+              "Description": "011860 IJs, roomijs en sorbets (ND)\r\n\r\nInclusief:\r\n- ijsklontjes voor dranken\r\n- roomijs en kulfi\r\n- sorbet\r\n- yoghurtijs\r\n- waterijs\r\n\r\nOmvat ook:\r\n- tofu-ijs\r\n\r\nExclusief:\r\n- ijs voor koeling (045500)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011890",
+              "Title": "011890 Overig suikerwerk n.e.g.",
+              "Description": "011890 Overig suikerwerk en desserts n.e.g. (ND)\r\n\r\nInclusief:\r\n- groenten, fruit, noten, fruitschillen en andere plantendelen, geconserveerd in suiker\r\n- kauwgom, toffees, lolly's, snoepjes, pastilles\r\n- witte chocolade\r\n- overige zoetwaren\r\n- desserts n.e.g.\r\n\r\nExclusief:\r\n- zoetwaren op basis van cacao en chocolade (011850)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011900",
+              "Title": "011900 Kant-en-klare en andere voeding",
+              "Description": "011900 Kant- en klare voeding en andere voedingsmiddelen (ND)",
+              "CategoryGroupID": 4
+            },
+            {
+              "Key": "CPI011910",
+              "Title": "011910 Kant-en-klare voeding",
+              "Description": "011910 Kant- en klare voeding (ND)\r\n\r\nKant-en-klare voeding en maaltijden die kunnen worden gegeten zoals ze zijn of na verhitting, maar die niet hoeven te worden klaargemaakt, of die zodanig zijn samengesteld en geportioneerd dat ze kunnen worden klaargemaakt. Ze kunnen gemengde ingrediënten bevatten en kunnen vers, bevroren of gedehydrateerd/instant zijn. Ze kunnen sauzen en dressings bevatten die, vooral als het vers voedsel is, in aparte zakjes kunnen worden geleverd. Soms worden ook wegwerpvorken, -messen, -lepels of -stokjes mee verpakt.\r\n\r\nInclusief:\r\n- voorgegaarde gerechten met gevulde deegwaren, rijst of andere granen, zoals couscous, met groenten, vlees, vis, kaas of andere ingrediënten; kant-en-klare knoedels, ravioli, noedels en dergelijke gerechten, met saus\r\n- kant-en-klare gerechten en maaltijden op basis van voorgegaard vlees of voorgegaarde vleesvervangers of vis\r\n- diepvriesmaaltijden\r\n- samengestelde salades en andere bereide gerechten en maaltijden op basis van groenten, peulvruchten of aardappelen, met toevoeging van andere ingrediënten zoals vlees, vis en kaas\r\n- belegde broodjes, pizza's, quiches, vlees- of vispasteien, al dan niet bevroren\r\n- omeletten, crêpes en andere voedingsmiddelen op basis van eieren, voorgegaard en opgediend als hoofdmaaltijd\r\n- kant-en-klare soepen inclusief gedehydrateerde en instant soepen en stoofschotels\r\n- overige bereide, kant-en-klare gerechten en maaltijden n.e.g.\r\n\r\nOmvat ook:\r\n- maaltijdpakketten\r\n\r\nExclusief:\r\n- brood en bakkerijproducten, taarten (011130)\r\n- macaroni, noedels, couscous en soortgelijke deegwaren, ongekookt, al dan niet gevuld (011150)\r\n- kaas (011450) en yoghurt (011460)\r\n- bevroren aardappelschijfjes (011790)\r\n- roomijs (011860) en andere desserts n.e.g. (011890)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011920",
+              "Title": "011920 Babyvoeding",
+              "Description": "011920 Babyvoeding (ND)\r\n\r\nVoeding en dranken uitsluitend bestemd voor baby's.\r\n\r\nInclusief:\r\n- babyvoeding (poedermelk, gecondenseerde en geëvaporeerde melk bestemd voor baby's)\r\n- babyrijstgranen en rijstmeel voor babymaaltijden\r\n- gehomogeniseerde babyvoeding\r\n\r\nExclusief:\r\n- granen en meel niet uitsluitend bestemd voor baby's (011110, 011120)\r\n- melkpoeder niet uitsluitend bestemd voor baby's (011430)\r\n- yoghurt voor kinderen (011460)\r\n- gehomogeniseerde bereidingen van fruit en groenten niet uitsluitend bestemd voor baby's (011690, 011790)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011930",
+              "Title": "011930 Zout, sauzen e.d.",
+              "Description": "011930 Zout, samengestelde kruiderijen en sauzen (ND)\r\n\r\nInclusief:\r\n- zout, sauzen, specerijen en smaakmakers (zoals mosterd, mayonaise, ketchup en sojasaus), azijn\r\n\r\nOmvat ook:\r\n- kokosmelk om te koken\r\n\r\nExclusief:\r\n- kokosmelk om te drinken (011440)\r\n- ingelegd fruit (011690)\r\n- ingelegde groenten (011790)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011940",
+              "Title": "011940 Specerijen, keukenkruiden, zaden",
+              "Description": "011940 Specerijen, keukenkruiden en zaden (ND)\r\n\r\nInclusief:\r\n- peper, piment, gember en andere specerijen\r\n- peterselie, rozemarijn, tijm en andere keukenkruiden\r\n- maanzaad, sesamzaad, lijnzaad en andere zaden\r\n\r\nExclusief:\r\n- plantaardige oliën (011510)\r\n- zaden voor aanplant (093120)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011990",
+              "Title": "011990 Overige voedingsmiddelen n.e.g.",
+              "Description": "011990 Overige voedingsmiddelen n.e.g. (ND)\r\n\r\nInclusief:\r\n- suikerriet voor het winnen van sap of als snack\r\n- samengesteld bakpoeder en gist, bouillon, fond, bouillonblokjes, soepbasis, agaragar, instantdessertbereidingen;\r\n- overige kant-en-klare voeding en andere voedingsmiddelen",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI012000",
+              "Title": "012000 Alcoholvrije dranken",
+              "Description": "012000 Alcoholvrije dranken\r\n\r\nAlcoholvrije dranken die worden gekocht door huishoudens, ongeacht waar deze worden geconsumeerd, exclusief alcoholvrije dranken die worden geleverd door voorzieningen als restaurants en schoolkantines als onderdeel van een cateringdienst (afdeling 110000).\r\n\r\nInclusief:\r\n- dranken die geen alcohol bevatten\r\n\r\nExclusief:\r\n- melk (011410, 011420, 011430, 011440)\r\n- alcoholvrije wijn (021210)\r\n- alcoholvrij bier (021300)\r\n- alcoholvrije dranken voor directe consumptie, die worden geleverd door voorzieningen als restaurants en schoolkantines als onderdeel van een cateringdienst (111100)",
+              "CategoryGroupID": 3
+            },
+            {
+              "Key": "CPI012100",
+              "Title": "012100 Groente‑ en fruitsappen",
+              "Description": "012100 Groente‑ en fruitsappen (ND)\r\n\r\nInclusief:\r\n- ongegiste vruchten- en groentesappen, zonder toegevoegde alcohol, al dan niet met toegevoegde suiker of andere zoetstoffen\r\n- siropen van groenten en fruit en concentraten van groenten en fruit\r\n- sappen in poedervorm\r\n\r\nExclusief:\r\n- koolzuurhoudende sappen (012600)",
+              "CategoryGroupID": 4
+            },
+            {
+              "Key": "CPI012200",
+              "Title": "012200 Koffie en koffiesurrogaten",
+              "Description": "012200 Koffie en koffiesurrogaten (ND)\r\n\r\nInclusief:\r\n- koffie, al dan niet cafeïnevrij, gebrand of gemalen, inclusief oploskoffie\r\n- koffiesurrogaten\r\n- extracten, essences en concentraten van koffie\r\n- bereidingen voor het maken van dranken op basis van koffie\r\n\r\nOmvat ook:\r\n- gebrande cichorei en andere gebrande koffiesurrogaten, alsmede extracten, essences en concentraten daarvan\r\n\r\nExclusief:\r\n- met koffie gearomatiseerde dranken op basis van melk (011470)",
+              "CategoryGroupID": 4
+            },
+            {
+              "Key": "CPI012300",
+              "Title": "012300 Thee, maté en kruidenthee",
+              "Description": "012300 Thee, maté en andere plantaardige producten voor het maken van kruidenthee (ND)\r\n\r\nInclusief:\r\n- groene (niet gefermenteerde) thee, zwarte (gefermenteerde) thee, maté en andere (deels gefermenteerde) plantaardige producten voor het maken van kruidenthee\r\n- theesurrogaten, -extracten en -essences\r\n\r\nOmvat ook:\r\n- fruit- en kruidenthee\r\n- rooibosthee\r\n- oplosthee\r\n- ijsthee",
+              "CategoryGroupID": 4
+            },
+            {
+              "Key": "CPI012400",
+              "Title": "012400 Cacaodranken",
+              "Description": "012400 Cacaodranken (ND)\r\n\r\nInclusief:\r\n- dranken op basis van cacao en chocolade\r\n\r\nExclusief:\r\n- met chocolade of cacao gearomatiseerde melk (011470)\r\n- cacaopoeder voor alle doeleinden; chocolade in repen of plakken; voedingsmiddelen en dessertbereidingen op basis van cacao (011850)",
+              "CategoryGroupID": 4
+            },
+            {
+              "Key": "CPI012500",
+              "Title": "012500 Water",
+              "Description": "012500 Water (ND)\r\n\r\nMineraal- en bronwater, met of zonder koolzuur, zonder toegevoegde ingrediënten.\r\n\r\nExclusief:\r\n- gearomatiseerd water (012900)",
+              "CategoryGroupID": 4
+            },
+            {
+              "Key": "CPI012600",
+              "Title": "012600 Frisdranken",
+              "Description": "012600 Frisdranken (ND)\r\n\r\nInclusief:\r\n- frisdranken zoals koolzuurhoudende dranken, limonades en cola's\r\n- koolzuurhoudende sappen\r\n\r\nExclusief:\r\n- ijsthee (012300)\r\n- koolzuurhoudend water (012500)\r\n- gearomatiseerd water (012900)",
+              "CategoryGroupID": 4
+            },
+            {
+              "Key": "CPI012900",
+              "Title": "012900 Overige alcoholvrije dranken",
+              "Description": "012900 Overige alcoholvrije dranken (ND)\r\n\r\nInclusief:\r\n- gearomatiseerd water\r\n- energiedranken, energiesupplementen en eiwitpoeder voor drankbereiding\r\n- berkensap, aloë vera-sap en overige drankjes van aloë vera\r\n- siropen en concentraten die worden gebruikt voor de bereiding van dranken\r\n- andere alcoholvrije dranken\r\n\r\nExclusief:\r\n- siropen van groenten en fruit en concentraten van groenten en fruit (012100)",
+              "CategoryGroupID": 4
+            },
+            {
+              "Key": "CPI020000",
+              "Title": "020000 Alcoholhoudende dranken en tabak",
+              "Description": "020000 Alcoholhoudende dranken, tabak en verdovende en stimulerende middelen\r\n\r\nAfdeling 020000 omvat de aankoop van alcoholhoudende dranken (021000), tabaksproducten (023000) en verdovende middelen (024000), ongeacht waar deze worden geconsumeerd, exclusief de aankoop van deze producten bij voorzieningen als restaurants als onderdeel van hun cateringdiensten.\r\n \r\nAfdeling 020000 omvat ook alcoholarme dranken en alcoholvrije dranken die doorgaans alcohol bevatten, zoals alcoholvrij bier. Diensten voor de productie van alcohol voor eigen gebruik (022000) vallen ook onder deze afdeling.\r\n\r\nAfdeling 020000 omvat geen alcoholhoudende dranken die worden gekocht voor directe consumptie, bijvoorbeeld in hotels, restaurants, cafés, bars en kiosken en bij straatverkopers en verkoopautomaten (111100).",
+              "CategoryGroupID": 2
+            },
+            {
+              "Key": "CPI021000",
+              "Title": "021000 Alcoholhoudende dranken",
+              "Description": "021000 Alcoholhoudende dranken\r\n\r\nDe hier ingedeelde dranken zijn inclusief alcoholarme dranken en alcoholvrije dranken die gewoonlijk wat alcohol bevatten.",
+              "CategoryGroupID": 3
+            },
+            {
+              "Key": "CPI021100",
+              "Title": "021100 Gedistilleerde dranken, likeuren",
+              "Description": "021100 Gedistilleerde dranken en likeuren (ND)\r\n\r\nInclusief:\r\n- eau de vies, likeuren en andere dranken met een hoog alcoholpercentage\r\n- mede\r\n- brandewijnen uit pulp, zoals pisco, grappa en marc\r\n- aperitieven met uitzondering van die op basis van wijn\r\n\r\nExclusief:\r\n- aperitieven op basis van wijn (021210, 021220)",
+              "CategoryGroupID": 4
+            },
+            {
+              "Key": "CPI021200",
+              "Title": "021200 Wijn",
+              "Description": "021200 Wijn (ND)\r\n\r\nInclusief:\r\n- wijn, appel- en perencider, inclusief sake\r\n- aperitieven op basis van wijn, distillatiewijn, champagne en andere mousserende wijn\r\n- ijswijn\r\n- alcoholarme en alcoholvrije wijn",
+              "CategoryGroupID": 4
+            },
+            {
+              "Key": "CPI021210",
+              "Title": "021210 Wijn van druiven",
+              "Description": "021210 Wijn van druiven (ND)\r\n\r\nInclusief:\r\n- wijn van druiven\r\n- distillatiewijnen, zoals vermout, sherry en port\r\n- champagne en andere mousserende wijnen van druiven\r\n- ijswijn\r\n- alcoholarme en alcoholvrije wijn\r\n- aperitieven op basis van wijn",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI021300",
+              "Title": "021300 Bier",
+              "Description": "021300 Bier (ND)\r\n\r\nInclusief:\r\n- alle soorten bier, zoals ale, lager, stout en porter\r\n- alcoholarm en alcoholvrij bier",
+              "CategoryGroupID": 4
+            },
+            {
+              "Key": "CPI023000",
+              "Title": "023000 Tabak",
+              "Description": "023000 Tabak\r\n\r\nGroep 023000 omvat alle aankopen van tabak en tabaksartikelen door huishoudens, inclusief aankopen van tabak in restaurants, cafés, bars en benzinestations, omdat er in deze gelegenheden geen waarde of dienst wordt toegevoegd aan de verkochte tabaksartikelen. De consumptie van tabak door middel van shisha of waterpijp in bijvoorbeeld restaurants, cafés of bars valt onder afdeling 110000, omdat deze gelegenheden in dat geval wel een dienst verlenen. Navullingen voor elektronische sigaretten vallen onder groep 023000, ook al bevatten ze geen tabak, omdat ze een vervanging zijn voor tabaksartikelen.\r\n\r\nInclusief:\r\n- sigaretten, shag en tabaksblad\r\n- sigarettenpapier en wegwerpfilters die samen met de sigaret worden geconsumeerd\r\n- sigaren, pijptabak, pruimtabak en snuiftabak\r\n- navullingen voor elektronische sigaretten, met of zonder nicotine\r\n- tabak die thuis wordt geconsumeerd met een shisha of waterpijp\r\n- tabak die wordt aangekocht in bars en restaurants, mits er geen servicekosten in rekening worden gebracht\r\n\r\nExclusief:\r\n- tabak die wordt geconsumeerd met behulp van een shisha of waterpijp in restaurants, bars, cafés en shisha lounges (111100)\r\n- elektronische sigaretten en andere artikelen voor rokers (132910)",
+              "CategoryGroupID": 3
+            },
+            {
+              "Key": "CPI023010",
+              "Title": "023010 Sigaretten",
+              "Description": "023010 Sigaretten (ND)\r\n\r\nInclusief:\r\n- sigaretten\r\n- sigaretten aangekocht in bars en restaurants, mits er geen servicekosten in rekening worden gebracht",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI023020",
+              "Title": "023020 Sigaren",
+              "Description": "023020 Sigaren (ND)\r\n\r\nInclusief:\r\n- sigaren\r\n- sigaren aangekocht in bars en restaurants, mits er geen servicekosten in rekening worden gebracht",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI023090",
+              "Title": "023090 Andere tabaksproducten",
+              "Description": "023090 Andere tabaksproducten (ND)\r\n\r\nInclusief:\r\n- pijptabak, pruimtabak, waterpijptabak, snus en snuiftabak\r\n- shag en tabaksblad\r\n- sigarettenpapier en wegwerpfilters die met de sigaret worden geconsumeerd\r\n- navullingen voor elektronische sigaretten, met of zonder nicotine\r\n- tabak die thuis wordt geconsumeerd met een shisha of waterpijp\r\n\r\nExclusief:\r\n- tabak die wordt geconsumeerd met een shisha of waterpijp in restaurants, cafés of shisha lounges (111100)\r\n- elektronische sigaretten (132910) en andere artikelen voor rokers",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI030000",
+              "Title": "030000 Kleding en schoenen",
+              "Description": "030000 Kleding en schoenen\r\n\r\nAfdeling 030000 omvat alle kledingstoffen, kledingstukken, artikelen en accessoires (031000), schoeisel (032000) en aanverwante dienstverlening inclusief reiniging, reparatie en verhuur van kleding (031400) en schoeisel (032200). De aankoop van tweedehands kleding en schoeisel behoort inbegrepen te zijn in dezelfde klassen als de nieuwe artikelen omdat het doel hetzelfde is. Uniseks kleding en schoeisel behoort te worden geclassificeerd op basis van de gender van de persoon die het draagt. \r\n\r\nAfdeling 030000 bevat geen speciale sportkleding en schoeisel voor specifieke sporten en geen beschermende sportuitrustingen (092210).",
+              "CategoryGroupID": 2
+            },
+            {
+              "Key": "CPI031000",
+              "Title": "031000 Kleding",
+              "Description": "031000 Kleding\r\n\r\nGroep 031000 omvat kleding voor mannen, vrouwen en kinderen, overige kledingartikelen (bijv. handschoenen) en kledingaccessoires, alsmede materialen die worden gekocht voor het vervaardigen van kleding en diensten met betrekking tot kleding (bijv. reiniging, reparatie en kleermakerswerk).\r\n\r\nDe aankoop van maatkleding is ingedeeld als de aankoop van kleding (031200) als de verkoper alle materialen levert en als de aankoop van een kleermakersdienst (031400) als de klant de voornaamste materialen verstrekt.",
+              "CategoryGroupID": 3
+            },
+            {
+              "Key": "CPI031100",
+              "Title": "031100 Kledingstoffen",
+              "Description": "031100 Kledingstoffen (SD)\r\n\r\nInclusief:\r\n- kledingstoffen van natuurlijke, synthetische en gemengde weefsels\r\n- leer, bont, plakvlieseline, watteermateriaal en viltvlies voor het maken van kleding\r\n\r\nExclusief:\r\n- meubelstoffen (052110)",
+              "CategoryGroupID": 4
+            },
+            {
+              "Key": "CPI031200",
+              "Title": "031200 Kleding",
+              "Description": "031200 Kleding (SD)\r\n\r\nHeren- en jongenskleding, dames- en meisjeskleding en babykleding, confectie- of maatkleding, van alle materialen (inclusief leer, bont, plastic en rubber), voor dagelijks gebruik, voor sport of voor werk.\r\n\r\nInclusief:\r\n- capes, mantels, regenjassen, anoraks, parka’s, blousons, colbertjassen, broeken, gilets, pakken, kostuums, jurken, rokken, enz.\r\n- overhemden, blouses, pullovers, truien, vesten, korte broeken, zwemkleding, trainingspakken, joggingpakken, sweatshirts, T-shirts, turnpakken, enz.\r\n- hemden, onderbroeken, sokken, kousen, panty's, onderrokken, bustehouders, slips, gaines (step-ins), korsetten, bodystockings, enz.\r\n- pyjama's, nachthemden, nachtjaponnen, kamerjassen, ochtendjassen, badjassen, enz.\r\n- traditionele kledingstukken\r\n\r\nExclusief:\r\n- kleermakersdiensten waarbij de klant het materiaal levert (031420)\r\n- steunkousen en dergelijke kousen voor medisch gebruik (061220)\r\n- luiers van elk materiaal (132910)",
+              "CategoryGroupID": 4
+            },
+            {
+              "Key": "CPI031210",
+              "Title": "031210 Heren‑ of jongenskleding",
+              "Description": "031210 Heren‑ of jongenskleding (SD)\r\n\r\nKleding voor heren of jongens, confectie of maatkleding, ongeacht het materiaal (met inbegrip van leer, bont, plastic en rubber), voor dagelijks gebruik, sport- of werkkleding\r\n\r\nInclusief:\r\n- capes, mantels, regenjassen, anoraks, parka’s, colbertjassen, broeken, gilets, pakken, kostuums enz.\r\n- overhemden, pullovers, truien, vesten, korte broeken, zwemkleding, trainingspakken, joggingpakken, sweatshirts, T-shirts, turnpakken, enz.\r\n- traditionele kledingstukken\r\n- hemden, onderbroeken, sokken, enz.\r\n- pyjama's, kamerjassen, badjassen, enz.\r\n\r\nExclusief:\r\n- babykleding (0 tot 2 jaar) (031230)\r\n- kleermakersdiensten waarbij de klant het materiaal levert (031420)\r\n- steunkousen en dergelijke kousen voor medisch gebruik (061220)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI031220",
+              "Title": "031220 Dames‑ of meisjeskleding",
+              "Description": "031220 Dames‑ of meisjeskleding (SD)\r\n\r\nKleding voor dames of meisjes, confectie of maatkleding, ongeacht het materiaal (met inbegrip van leer, bont, plastic en rubber), voor dagelijks gebruik, sport- of werkkleding.\r\n\r\nInclusief:\r\n- capes, mantels, regenjassen, anoraks, parka’s, blousons, colbertjassen, broeken, gilets, pakken, kostuums, jurken, rokken, enz.\r\n- overhemden, blouses, pullovers, truien, vesten, korte broeken, zwemkleding, trainingspakken, joggingpakken, sweatshirts, T-shirts, turnpakken, enz.\r\n- traditionele kledingstukken\r\n- hemden, onderbroeken, sokken, kousen, panty's, onderrokken, bustehouders, slips, gaines (step-ins), korsetten, bodystockings, enz.\r\n- pyjama's, nachthemden, nachtjaponnen, kamerjassen, ochtendjassen, badjassen, enz.\r\n\r\nExclusief:\r\n- babykleding (0 tot 2 jaar) (031230)\r\n- kleermakersdiensten waarbij de klant het materiaal levert (031420)\r\n- steunkousen en dergelijke kousen voor medisch gebruik (061220)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI031230",
+              "Title": "031230 Babykleding (jonger dan 2 jaar)",
+              "Description": "031230 Babykleding (jonger dan 2 jaar) (SD)\r\n\r\nKleding voor baby's (0 tot 2 jaar), confectie of maatkleding, ongeacht het materiaal.\r\n\r\nInclusief:\r\n- regenjassen, anoraks, parka’s, blousons, colbertjassen, broeken, vesten, kostuums, kostuums, jurken, rokken, enz.\r\n- hemden, onderbroeken, sokken, kousen, panty's, enz.\r\n- pyjama's, nachthemden, nachtjaponnen, ochtendjassen, badjassen, enz.\r\n\r\nExclusief:\r\n- kleermakersdiensten waarbij de klant het materiaal levert (031420)\r\n- luiers van elk materiaal (132910)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI031300",
+              "Title": "031300 Overige kleding en fournituren",
+              "Description": "031300 Overige kledingartikelen en fournituren (SD)\r\n\r\nInclusief:\r\n- dassen, zakdoeken, sjaals, handschoenen, wanten, moffen, riemen, bretels, schorten, jasschorten, slabbetjes, mouwbeschermers, hoeden, petten, baretten, mutsen, enz.\r\n- naaigaren, breigaren en toebehoren voor het maken van kleding, zoals gespen, knopen, drukknoopjes, ritssluitingen, linten, kant, garnituren, enz.\r\n\r\nOmvat ook:\r\n- werkhandschoenen\r\n\r\nExclusief:\r\n- spelden, veiligheidsspelden, naalden, breinaalden, vingerhoeden, rubberen handschoenen en overige artikelen gemaakt van rubber, en tuinhandschoenen (056190)\r\n- beschermende helmen voor sportbeoefening en andere beschermende materialen voor sportbeoefening, zoals reddingsvesten, boks- en andere sporthandschoenen, beschermende kleding, gordels, steunen, enz. (092210)\r\n- papieren zakdoeken (131200)\r\n- horloges, sieraden, manchetknopen en dasspelden (132110)\r\n- paraplu’s en parasols, waaiers en sleutelhangers (132910)",
+              "CategoryGroupID": 4
+            },
+            {
+              "Key": "CPI031310",
+              "Title": "031310 Overige kledingartikelen",
+              "Description": "031310 Overige kledingartikelen (SD)\r\n\r\nInclusief:\r\n- dassen, zakdoeken, sjaals, handschoenen, wanten, moffen, riemen, bretels, schorten, jasschorten, slabbetjes, mouwbeschermers, hoeden, petten, baretten, mutsen, enz.\r\n\r\nOmvat ook:\r\n- werkhandschoenen\r\n\r\nExclusief:\r\n- spelden, veiligheidsspelden, naalden, breinaalden, vingerhoeden, rubberen handschoenen en overige artikelen gemaakt van rubber, en tuinhandschoenen (056190)\r\n- beschermende helmen voor sportbeoefening en andere beschermende materialen voor sportbeoefening, zoals reddingsvesten, boks- en andere sporthandschoenen, beschermende kleding, gordels, steunen, enz. (092210)\r\n- papieren zakdoeken (131200)\r\n- horloges, sieraden, manchetknopen en dasspelden (132110)\r\n- paraplu’s en parasols, waaiers en sleutelhangers (132910)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI031400",
+              "Title": "031400 Wassen, reparatie en huur kleding",
+              "Description": "031400 Wasserijen en stomerijen, reparatie, op maat maken en huur van kleding (S)\r\n\r\nDe materiaalkosten zijn alleen inbegrepen als ze niet afzonderlijk in rekening worden gebracht.\r\n\r\nInclusief:\r\n- chemisch reinigen, wassen en verven van kleding\r\n- stoppen, verstellen, repareren en veranderen van kleding\r\n- kleermakersdiensten waarbij de klant het materiaal levert\r\n- verhuur van kleding\r\n\r\nExclusief:\r\n- aankopen van materiaal, garen en toebehoren door huishoudens met de bedoeling zelf onderhoud en reparaties uit te voeren (031100, 031320)\r\n- maatkleding (031210, 031220, 031230, 031240)\r\n- reparatie, verhuur en naaiwerk van huishoudlinnen en ander huishoudtextiel (052200)\r\n- chemisch reinigen, wassen en verven van huishoudlinnen en ander huishoudtextiel (056290)",
+              "CategoryGroupID": 4
+            }
+          ],
+          "truncated": true
+        },
+        "Perioden": {
+          "http_status": 200,
+          "row_count_returned": 5,
+          "columns": [
+            "Description",
+            "Key",
+            "Status",
+            "Title"
+          ],
+          "rows": [
+            {
+              "Key": "1996MM01",
+              "Title": "1996 januari",
+              "Description": "",
+              "Status": "Definitief"
+            },
+            {
+              "Key": "1996MM02",
+              "Title": "1996 februari",
+              "Description": "",
+              "Status": "Definitief"
+            },
+            {
+              "Key": "1996MM03",
+              "Title": "1996 maart",
+              "Description": "",
+              "Status": "Definitief"
+            },
+            {
+              "Key": "1996MM04",
+              "Title": "1996 april",
+              "Description": "",
+              "Status": "Definitief"
+            },
+            {
+              "Key": "1996MM05",
+              "Title": "1996 mei",
+              "Description": "",
+              "Status": "Definitief"
+            }
+          ],
+          "truncated": true
+        }
+      },
       "sample_http_status": 200,
       "sample_row_count": 5,
       "sample_columns": [
@@ -402,6 +1806,923 @@
         "TopicGroup",
         "CategoryGroup"
       ],
+      "dimension_previews": {
+        "TableInfos": {
+          "http_status": 200,
+          "row_count_returned": 1,
+          "columns": [
+            "Catalog",
+            "DefaultPresentation",
+            "DefaultSelection",
+            "Description",
+            "ExplanatoryText",
+            "Frequency",
+            "GraphTypes",
+            "ID",
+            "Identifier",
+            "Language",
+            "MetaDataModified",
+            "Modified",
+            "OutputStatus",
+            "Period",
+            "ReasonDelivery",
+            "SearchPriority",
+            "ShortDescription",
+            "ShortTitle",
+            "Source",
+            "Summary",
+            "Title"
+          ],
+          "rows": [
+            {
+              "ID": 0,
+              "Title": "Consumentenprijzen; CPI 2025=100, index en mutaties",
+              "ShortTitle": "CPI 2025=100, index en mutaties",
+              "Identifier": "86141NED",
+              "Summary": "Consumentenprijsindex naar consumentenbestedingen 2025=100\nPrijsindex, maandmutatie, jaarmutatie, wegingscoëfficiënt",
+              "Modified": "2026-12-08T06:30:00",
+              "ReasonDelivery": "Bijstelling",
+              "ExplanatoryText": "",
+              "Language": "nl",
+              "Catalog": "CBS",
+              "Frequency": "Permaand",
+              "Period": "2009 december - 2026 november",
+              "ShortDescription": "\nIn deze tabel staan cijfers van de consumentenprijsindex (CPI). De CPI meet de prijsverandering van goederen en diensten die Nederlandse huishoudens voor de eigen consumptie aanschaffen. De tabel geeft informatie over indexcijfers, maandmutaties, jaarmutaties en wegingscoëfficiënten. De jaarmutatie van de totale bestedingen van de CPI staat bekend als de inflatie. \n\nNaast cijfers over de totale bestedingen worden ook cijfers over gedetailleerde productgroepen (bestedingscategorieën) bekendgemaakt. Van iedere productgroep is in de tabel te vinden hoeveel Nederlandse huishoudens er gemiddeld aan uitgeven in verhouding tot de totale uitgaven. Dit noemen we de wegingscoëfficiënt. De totale weging van de CPI is 100.000.\n\nIn de tabel staat ook de afgeleide CPI. Dit is de CPI waarin veranderingen in belastingen (bijvoorbeeld btw of accijns) buiten beschouwing worden gelaten. Het is daarmee een prijsindex die bij benadering weergeeft wat de prijsverandering is als de belastingtarieven niet gewijzigd waren.\n\nCijfers van de CPI worden elke maand gepubliceerd. Na afloop van elk kalenderjaar worden ook jaarcijfers bekendgemaakt. Het indexcijfer van een kalenderjaar wordt berekend als het gemiddelde van de indexcijfers van de twaalf maanden van dat jaar.\n\nGegevens beschikbaar vanaf: december 2009.\n\nStatus van de cijfers:\nVan elke verslagmaand worden eerst cijfers van de snelle raming gepubliceerd. Bij de snelle raming worden de maandmutaties en jaarmutaties bekendgemaakt van het totaal CPI en van een aantal hoofdgroepen (speciale aggregaten). Deze cijfers worden berekend op basis van nog onvolledige brongegevens en zijn niet geschikt om te gebruiken voor indexering. Er worden daarom bij de snelle raming geen indexcijfers gepubliceerd. De uitkomsten van de snelle raming hebben een voorlopige status.\n\nNa de snelle raming volgt de eerste publicatie van de indexcijfers en mutaties van alle bestedingscategorieën. Deze cijfers zijn ook voorlopig. Een maand later worden de cijfers over diezelfde verslagmaand definitief. Verschillen tussen de voorlopige en de definitieve cijfers komen door nagekomen brongegevens.\n\nWijzigingen ten opzichte van de vorige versie: \nEr zijn gegevens over een nieuwe periode toegevoegd en/of er zijn bijstellingen doorgevoerd.\n\nWanneer komen er nieuwe cijfers?\nDe cijfers van de snelle raming worden gepubliceerd op de laatste werkdag van de maand waarop de cijfers betrekking hebben, of kort daarna. \n\nDe nieuwe indexcijfers worden doorgaans tussen de eerste en tweede donderdag van de maand die volgt op de verslagmaand gepubliceerd. \n\nAlle publicatiemomenten van de CPI zijn beschikbaar op de publicatieplanning (zie paragraaf 3).\n",
+              "Description": "INHOUDSOPGAVE\r\n\r\n1. Toelichting\r\n2. Definities en verklaring van symbolen\r\n3. Koppelingen naar relevante tabellen en artikelen\r\n4. Bronnen en methoden\r\n5. Meer informatie\r\n\r\n1. TOELICHTING\r\n\r\nIn deze tabel staan cijfers van de consumentenprijsindex (CPI). De CPI meet de prijsverandering van goederen en diensten die Nederlandse huishoudens voor de eigen consumptie aanschaffen. De tabel geeft informatie over indexcijfers, maandmutaties, jaarmutaties en wegingscoëfficiënten. De jaarmutatie van de totale bestedingen van de CPI staat bekend als de inflatie. \r\n\r\nNaast cijfers over de totale bestedingen worden ook cijfers over gedetailleerde productgroepen (bestedingscategorieën) bekendgemaakt. Van iedere productgroep is in de tabel te vinden hoeveel Nederlandse huishoudens er gemiddeld aan uitgeven in verhouding tot de totale uitgaven. Dit noemen we de wegingscoëfficiënt. De totale weging van de CPI is 100.000.\r\n\r\nIn de tabel staat ook de afgeleide CPI. Dit is de CPI waarin veranderingen in belastingen (bijvoorbeeld btw of accijns) buiten beschouwing worden gelaten. Het is daarmee een prijsindex die bij benadering weergeeft wat de prijsverandering is als de belastingtarieven niet gewijzigd waren.\r\n\r\nCijfers van de CPI worden elke maand gepubliceerd. Na afloop van elk kalenderjaar worden ook jaarcijfers bekendgemaakt. Het indexcijfer van een kalenderjaar wordt berekend als het gemiddelde van de indexcijfers van de twaalf maanden van dat jaar.\r\n\r\nGegevens beschikbaar vanaf: december 2009.\r\n\r\nStatus van de cijfers:\r\nVan elke verslagmaand worden eerst cijfers van de snelle raming gepubliceerd. Bij de snelle raming worden de maandmutaties en jaarmutaties bekendgemaakt van het totaal CPI en van een aantal hoofdgroepen (speciale aggregaten). Deze cijfers worden berekend op basis van nog onvolledige brongegevens en zijn niet geschikt om te gebruiken voor indexering. Er worden daarom bij de snelle raming geen indexcijfers gepubliceerd. De uitkomsten van de snelle raming hebben een voorlopige status.\r\n\r\nNa de snelle raming volgt de eerste publicatie van de indexcijfers en mutaties van alle bestedingscategorieën. Deze cijfers zijn ook voorlopig. Een maand later worden de cijfers over diezelfde verslagmaand definitief. Verschillen tussen de voorlopige en de definitieve cijfers komen door nagekomen brongegevens.\r\n\r\nWijzigingen ten opzichte van de vorige versie: \r\nEr zijn gegevens over een nieuwe periode toegevoegd en/of er zijn bijstellingen doorgevoerd.\r\n\r\nWanneer komen er nieuwe cijfers?\r\nDe cijfers van de snelle raming worden gepubliceerd op de laatste werkdag van de maand waarop de cijfers betrekking hebben, of kort daarna. \r\n\r\nDe nieuwe indexcijfers worden doorgaans tussen de eerste en tweede donderdag van de maand die volgt op de verslagmaand gepubliceerd. \r\n\r\nAlle publicatiemomenten van de CPI zijn beschikbaar op de publicatieplanning (zie paragraaf 3).\r\n\r\n2. DEFINITIES EN VERKLARING VAN SYMBOLEN\r\n\r\nDefinities:\r\nConsumentenprijsindex (CPI):\r\nDe CPI meet de prijsverandering van goederen en diensten die Nederlandse huishoudens voor de eigen consumptie aanschaffen.\r\n\r\nCPI afgeleid:\r\nDe CPI afgeleid is de prijsindex waarin veranderingen in de tarieven van productgebonden belastingen (bijvoorbeeld btw en accijns op alcohol en tabak) en subsidies en van consumptiegebonden belastingen (bijvoorbeeld motorrijtuigenbelasting) buiten beschouwing worden gelaten.\r\n\r\nBestedingscategorie:\r\nIn de CPI wordt de prijsontwikkeling gemeten van een groot aantal bestedingscategorieën (productgroepen). De categorieën zijn onderverdeeld in verschillende classificatieniveaus: afdelingen, groepen, klassen, subklassen en microklassen. Verder staan er speciale samentellingen van productgroepen (speciale aggregaten) in de tabel. In de toelichting van de categorieën wordt met een afkorting tussen haakjes aangegeven of het gaat om duurzame goederen (D), semi-duurzame goederen (SD), niet-duurzame goederen (ND) of diensten (S). Verder betekent de afkorting 'n.e.g.' niet elders geclassificeerd.\r\n\r\nIndexcijfer:\r\nHet indexcijfer geeft het relatieve prijsniveau in een periode weer ten opzichte van een referentieperiode. Uit de indexcijfers van verschillende periodes kan een prijsontwikkeling worden berekend, zoals de maandmutatie en jaarmutatie.\r\n\r\nMaandmutatie:\r\nDe maandmutatie is de gemiddelde prijsontwikkeling in een maand tijd. De maandmutatie wordt gemeten als de ontwikkeling van het indexcijfer ten opzichte van de voorgaande verslagmaand.\r\n\r\nJaarmutatie:\r\nDe jaarmutatie is de gemiddelde prijsontwikkeling in een jaar tijd. De jaarmutatie wordt gemeten als de ontwikkeling van het indexcijfer ten opzichte van de overeenkomstige periode in het voorgaande verslagjaar. \r\n\r\nWegingscoëfficiënt:\r\nVan iedere bestedingscategorie is te vinden hoeveel Nederlandse huishoudens er gemiddeld aan uitgeven in verhouding tot de totale uitgaven. Dit noemen we de wegingscoëfficiënt. De totale weging van de CPI is 100.000.\r\n\r\nMaandcijfer:\r\nDe CPI wordt iedere maand gepubliceerd. Het indexcijfer geeft het gemiddelde prijsniveau van consumentenproducten in de verslagmaand weer.\r\n\r\nJaarcijfer:\r\nNa afloop van elk kalenderjaar worden jaarcijfers bekendgemaakt. Het indexcijfer van een kalenderjaar wordt berekend als het gemiddelde van de indexcijfers van de twaalf maanden van dat jaar. Het CBS publiceert in deze tabel alleen cijfers voor kalenderjaren, maar een gemiddeld indexcijfer kan op dezelfde manier ook voor elke andere aaneengesloten periode van twaalf maanden worden vastgesteld.\r\n\r\nVerklaring van symbolen:\r\nniets (blanco)\t: het cijfer kan op logische gronden niet voorkomen\r\n. \t\t        : het cijfer is onbekend, onvoldoende betrouwbaar of geheim\r\n*\t\t        : voorlopige cijfers\r\n**\t\t        : nader voorlopige cijfers\r\n\r\nIndexcijfers zijn afgerond op twee decimalen. Maandmutaties en jaarmutaties zijn afgerond op één decimaal. De wegingscoëfficiënten zijn afgerond op hele getallen.\r\n\r\n3. KOPPELINGEN NAAR RELEVANTE TABELLEN EN ARTIKELEN\r\n\r\nRelevante tabellen:\r\n<a href='https://opendata.cbs.nl/statline/#/CBS/nl/dataset/70936NED'>Consumentenprijsindex (CPI) vanaf 1963, jaarmutatie</a>\r\n<a href='https://opendata.cbs.nl/statline/#/CBS/nl/dataset/86142NED'>Consumentenprijsindex (CPI) 2025=100, bijdrage en impact</a>\r\n<a href='https://opendata.cbs.nl/statline/#/CBS/nl/dataset/86143NED'>Consumentenprijsindex (CPI) 2025=100, twaalfmaandsgemiddelde</a>\r\n<a href='https://opendata.cbs.nl/statline/#/CBS/nl/dataset/71905NED'>Consumentenprijsindex (CPI) 1900=100, index en jaarmutatie</a>\r\n<a href='https://opendata.cbs.nl/statline/#/CBS/nl/dataset/86144NED'>Europees geharmoniseerde consumentenprijsindex (HICP) 2025=100, index en mutaties</a>\r\n<a href='https://opendata.cbs.nl/statline/#/CBS/nl/dataset/86146NED'>Europees geharmoniseerde consumentenprijsindex (HICP) 2025=100, index en jaarmutatie Europa</a>\r\n\r\nRelevante artikelen:\r\nHet dashboard consumentenprijzen toont grafieken over de CPI, de HICP en de inflatie: <a href='https://www.cbs.nl/nl-nl/visualisaties/dashboard-consumentenprijzen'>Dashboard consumentenprijzen</a>.   \r\n\r\nMeer informatie is te vinden op de themapagina <a href='https://www.cbs.nl/nl-nl/economie/prijzen'>Prijzen</a>.\r\n\r\nAlle publicatiemomenten van de CPI zijn beschikbaar op de <a href='https://www.cbs.nl/nl-nl/publicatieplanning'>publicatieplanning</a>.\r\n\r\n4. BRONNEN EN METHODEN\r\nDe onderzoeksmethode van de CPI is te vinden in de <a href='https://www.cbs.nl/nl-nl/onze-diensten/methoden/onderzoeksomschrijvingen/korte-onderzoeksomschrijvingen/consumentenprijsindex--cpi---2025-100'>korte onderzoeksbeschrijving CPI 2025=100</a>. \r\n\r\nMeer achtergrondinformatie over de CPI is beschikbaar in de <a href='https://www.cbs.nl/nl-nl/longread/diversen/2026/cpi-lange-onderzoeksbeschrijving'>lange onderzoeksbeschrijving CPI</a>.\r\n\r\nZie voor de classificatie die wordt gebruikt voor de indeling van het pakket goederen en diensten: <a href='https://www.cbs.nl/nl-nl/longread/diversen/2026/de-ecoicopv2-indeling'>ECOICOPv2 classificatie</a>.\r\n\r\nSnelle raming:\r\nOp de laatste werkdag van de maand waarop de cijfers betrekking hebben, of kort daarna, wordt de snelle raming gepubliceerd. Er worden maandmutaties en jaarmutaties gepubliceerd van het hoofdniveau van de CPI en van een aantal speciale aggregaten zoals diensten, energie en voeding. Daarmee wordt aangesloten op het publicatieschema van Eurostat voor de Europees geharmoniseerde consumentenprijsindex (HICP). De snelle raming wordt berekend op basis van nog onvolledige brongegevens. De snelle raming is daarom niet geschikt om te gebruiken voor indexering. \r\n\r\nNieuw referentiejaar CPI vanaf 2026:\r\nVanaf 2026 zijn de CPI en de HICP overgegaan op een nieuw referentiejaar, van 2015=100 naar 2025=100. Er is daarbij ook een update van de classificatie van goederen en diensten in gebruik genomen, die beter aansluit bij veranderde consumptiepatronen. Bovendien sluit de CPI vanaf 2026 meer aan bij de HICP. Meer informatie vindt u in het methodedocument <a href='https://www.cbs.nl/nl-nl/longread/rapportages/2026/de-consumentenprijsindex-vanaf-2026'>De consumentenprijsindex vanaf 2026</a>.\r\n\r\nCoronacrisis tussen 2020 en 2022:\r\nAls gevolg van de overheidsmaatregelen in verband met de coronacrisis is tussen 16 maart 2020 en 25 januari 2022 de verkoop van sommige goederen en diensten tijdelijk stilgelegd geweest. Hierdoor waren er voor deze goederen en diensten geen of beperkt transacties waarvan de prijzen gemeten konden worden. Deze prijzen moesten daarom worden geschat voor de berekening van de CPI. Meer informatie over de statistische implicaties van de coronacrisis op de berekening van de CPI is te vinden via de onderstaande links:\r\n\r\n<a href='https://www.cbs.nl/nl-nl/longread/diversen/2020/de-gevolgen-van-de-coronacrisis-voor-het-samenstellen-van-de-cpi'>De gevolgen van de coronacrisis voor het samenstellen van de CPI</a>\r\n<a href='https://www.cbs.nl/nl-nl/longread/rapportages/2021/de-gevolgen-van-de-coronacrisis-voor-het-wegingsschema-van-de-cpi'>De gevolgen van de coronacrisis voor het wegingsschema van de CPI</a>\r\n\r\n5. MEER INFORMATIE\r\n\r\n<a href='http://www.cbs.nl/nl-NL/menu/informatie/publiek/inlichtingen/default.htm'>Infoservice</a>\r\n\r\nCopyright © Centraal Bureau voor de Statistiek, Den Haag/Heerlen\r\nVerveelvoudiging is toegestaan, mits het CBS als bron wordt vermeld.\r\n\r\n\r\n",
+              "DefaultPresentation": "ts=1796030204248&graphtype=Table&r=Perioden&k=Topics&t=Bestedingscategorieen",
+              "DefaultSelection": "$filter=((Bestedingscategorieen eq 'T001112  ')) and ((Perioden eq '2025MM08') or (Perioden eq '2025MM09') or (Perioden eq '2025MM10') or (Perioden eq '2025MM11') or (Perioden eq '2025MM12') or (Perioden eq '2025JJ00') or (Perioden eq '2026MM01') or (Perioden eq '2026MM02') or (Perioden eq '2026MM03') or (Perioden eq '2026MM04') or (Perioden eq '2026MM05') or (Perioden eq '2026MM06') or (Perioden eq '2026MM07') or (Perioden eq '2026MM08') or (Perioden eq '2026MM09') or (Perioden eq '2026MM10') or (Perioden eq '2026MM11'))&$select=Bestedingscategorieen, Perioden, CPI_1, CPIAfgeleid_2, JaarmutatieCPI_5, JaarmutatieCPIAfgeleid_6",
+              "GraphTypes": "Table,Bar,Line",
+              "OutputStatus": "Regulier",
+              "Source": "CBS.",
+              "MetaDataModified": "2026-12-08T06:30:00",
+              "SearchPriority": "2"
+            }
+          ],
+          "truncated": false
+        },
+        "DataProperties": {
+          "http_status": 200,
+          "row_count_returned": 9,
+          "columns": [
+            "Description",
+            "ID",
+            "Key",
+            "ParentID",
+            "Position",
+            "Title",
+            "Type",
+            "odata.type"
+          ],
+          "rows": [
+            {
+              "odata.type": "Cbs.OData.Dimension",
+              "ID": 0,
+              "Position": 0,
+              "ParentID": null,
+              "Type": "Dimension",
+              "Key": "Bestedingscategorieen",
+              "Title": "Bestedingscategorieën",
+              "Description": ""
+            },
+            {
+              "odata.type": "Cbs.OData.TimeDimension",
+              "ID": 1,
+              "Position": 1,
+              "ParentID": null,
+              "Type": "TimeDimension",
+              "Key": "Perioden",
+              "Title": "Perioden",
+              "Description": "",
+              "ReleasePolicy": true
+            },
+            {
+              "odata.type": "Cbs.OData.Topic",
+              "ID": 2,
+              "Position": 2,
+              "ParentID": null,
+              "Type": "Topic",
+              "Key": "CPI_1",
+              "Title": "CPI",
+              "Description": "Indexcijfer dat de prijsverandering meet van goederen en diensten die Nederlandse huishoudens voor de eigen consumptie aanschaffen.",
+              "Datatype": "Double",
+              "Unit": "2025=100",
+              "Decimals": 2,
+              "Default": "Impossible"
+            },
+            {
+              "odata.type": "Cbs.OData.Topic",
+              "ID": 3,
+              "Position": 3,
+              "ParentID": null,
+              "Type": "Topic",
+              "Key": "CPIAfgeleid_2",
+              "Title": "CPI afgeleid",
+              "Description": "Consumentenprijsindex afgeleid, waarin veranderingen in de tarieven van productgebonden belastingen (bijvoorbeeld btw en accijns op alcohol en tabak) en subsidies buiten beschouwing worden gelaten.",
+              "Datatype": "Double",
+              "Unit": "2025=100",
+              "Decimals": 2,
+              "Default": "Impossible"
+            },
+            {
+              "odata.type": "Cbs.OData.Topic",
+              "ID": 4,
+              "Position": 4,
+              "ParentID": null,
+              "Type": "Topic",
+              "Key": "MaandmutatieCPI_3",
+              "Title": "Maandmutatie CPI",
+              "Description": "Procentuele mutatie van de CPI t.o.v. de voorgaande maand.",
+              "Datatype": "Double",
+              "Unit": "%",
+              "Decimals": 1,
+              "Default": "Impossible"
+            },
+            {
+              "odata.type": "Cbs.OData.Topic",
+              "ID": 5,
+              "Position": 5,
+              "ParentID": null,
+              "Type": "Topic",
+              "Key": "MaandmutatieCPIAfgeleid_4",
+              "Title": "Maandmutatie CPI afgeleid",
+              "Description": "Procentuele mutatie van de CPI afgeleid t.o.v. de voorgaande maand.",
+              "Datatype": "Double",
+              "Unit": "%",
+              "Decimals": 1,
+              "Default": "Impossible"
+            },
+            {
+              "odata.type": "Cbs.OData.Topic",
+              "ID": 6,
+              "Position": 6,
+              "ParentID": null,
+              "Type": "Topic",
+              "Key": "JaarmutatieCPI_5",
+              "Title": "Jaarmutatie CPI",
+              "Description": "Procentuele mutatie van de CPI t.o.v. dezelfde periode een jaar eerder.",
+              "Datatype": "Double",
+              "Unit": "%",
+              "Decimals": 1,
+              "Default": "Impossible"
+            },
+            {
+              "odata.type": "Cbs.OData.Topic",
+              "ID": 7,
+              "Position": 7,
+              "ParentID": null,
+              "Type": "Topic",
+              "Key": "JaarmutatieCPIAfgeleid_6",
+              "Title": "Jaarmutatie CPI afgeleid",
+              "Description": "Procentuele mutatie van de CPI afgeleid t.o.v. dezelfde periode een jaar eerder.",
+              "Datatype": "Double",
+              "Unit": "%",
+              "Decimals": 1,
+              "Default": "Impossible"
+            },
+            {
+              "odata.type": "Cbs.OData.Topic",
+              "ID": 8,
+              "Position": 8,
+              "ParentID": null,
+              "Type": "Topic",
+              "Key": "Wegingscoefficient_7",
+              "Title": "Wegingscoëfficiënt",
+              "Description": "De wegingscoëfficiënt geeft het aandeel weer (in honderdduizendsten) in de totale consumptieve uitgaven.",
+              "Datatype": "Long",
+              "Unit": "Coëfficiënt",
+              "Decimals": 0,
+              "Default": "Impossible"
+            }
+          ],
+          "truncated": false
+        },
+        "CategoryGroups": {
+          "http_status": 200,
+          "row_count_returned": 8,
+          "columns": [
+            "Description",
+            "DimensionKey",
+            "ID",
+            "ParentID",
+            "Title"
+          ],
+          "rows": [
+            {
+              "ID": 0,
+              "DimensionKey": "Bestedingscategorieen",
+              "Title": "Alle groepen",
+              "Description": "",
+              "ParentID": null
+            },
+            {
+              "ID": 1,
+              "DimensionKey": "Bestedingscategorieen",
+              "Title": "Alle bestedingen",
+              "Description": null,
+              "ParentID": 0
+            },
+            {
+              "ID": 2,
+              "DimensionKey": "Bestedingscategorieen",
+              "Title": "Afdelingen",
+              "Description": "Afdelingen bevat de eerste niveaus van de ECOICOP-classificatie ",
+              "ParentID": 0
+            },
+            {
+              "ID": 3,
+              "DimensionKey": "Bestedingscategorieen",
+              "Title": "Groepen",
+              "Description": "Groepen bevat de tweede niveaus van de ECOICOP-classificatie",
+              "ParentID": 0
+            },
+            {
+              "ID": 4,
+              "DimensionKey": "Bestedingscategorieen",
+              "Title": "Klassen",
+              "Description": "Klassen bevat de derde niveaus van de ECOICOP-classificatie ",
+              "ParentID": 0
+            },
+            {
+              "ID": 5,
+              "DimensionKey": "Bestedingscategorieen",
+              "Title": "Subklassen",
+              "Description": "Subklassen bevat de vierde niveaus van de ECOICOP-classificatie ",
+              "ParentID": 0
+            },
+            {
+              "ID": 6,
+              "DimensionKey": "Bestedingscategorieen",
+              "Title": "Microklassen",
+              "Description": "Microklassen bevat de vijfde niveaus van de ECOICOP-classificatie",
+              "ParentID": 0
+            },
+            {
+              "ID": 7,
+              "DimensionKey": "Bestedingscategorieen",
+              "Title": "Speciale aggregaten",
+              "Description": null,
+              "ParentID": 0
+            }
+          ],
+          "truncated": false
+        },
+        "Bestedingscategorieen": {
+          "http_status": 200,
+          "row_count_returned": 100,
+          "columns": [
+            "CategoryGroupID",
+            "Description",
+            "Key",
+            "Title"
+          ],
+          "rows": [
+            {
+              "Key": "T001112  ",
+              "Title": "000000 Alle bestedingen",
+              "Description": "000000 Alle bestedingen",
+              "CategoryGroupID": 1
+            },
+            {
+              "Key": "CPI010000",
+              "Title": "010000 Voeding en alcoholvrije dranken",
+              "Description": "010000 Voedingsmiddelen en alcoholvrije dranken\r\n\r\nAfdeling 010000 omvat voedingsmiddelen (011000) die worden gekocht door huishoudens voor consumptie of bereiding thuis en alcoholvrije dranken (012000) die worden gekocht door huishoudens, ongeacht waar ze worden geconsumeerd. Niet inbegrepen in afdeling 010000 zijn voedingsmiddelen en alcoholvrije dranken die worden geleverd door voorzieningen als restaurants en schoolkantines als onderdeel van een cateringdienst (afdeling 110000).\r\n\r\nDiensten afgenomen voor het verwerken van primaire producten geleverd door huishoudens om voedingsmiddelen en alcoholvrije dranken te produceren voor eigen verbruik zijn ook ingedeeld in deze afdeling (013000).\r\n\r\nOnder voedingsmiddelen worden alle eetbare goederen verstaan die door huishoudens worden gekocht en geconsumeerd met als doel zichzelf te voeden. Onder voedingsmiddelen vallen: granen en graanproducten; vlees; vis en schaal- en schelpdieren; melk, andere zuivelproducten en eieren; oliën en vetten; fruit en noten; groenten, knollen, bakbananen, plantains en peulvruchten; suiker, zoetwaren en desserts; zout, sauzen en soortgelijke smaakmakers, specerijen en keukenkruiden en zaden.\r\n\r\nAfdeling 010000 omvat ook babyvoeding en kant-en-klare voeding die zonder of na verhitting kan worden gegeten.\r\n\r\nAfdeling 010000 omvat geen alcoholhoudende dranken (021000).",
+              "CategoryGroupID": 2
+            },
+            {
+              "Key": "CPI011000",
+              "Title": "011000 Voedingsmiddelen",
+              "Description": "011000 Voedingsmiddelen\r\n\r\nGroep 011000 omvat voedingsmiddelen gekocht door huishoudens, hoofdzakelijk voor het thuis consumeren of bereiden, exclusief voedingsmiddelen die worden geleverd door voorzieningen als restaurants als onderdeel van hun cateringdiensten.\r\n\r\nOnder voedingsmiddelen worden alle eetbare goederen verstaan die door huishoudens worden gekocht en geconsumeerd met als doel zichzelf te voeden. Onder voedingsmiddelen vallen: granen en graanproducten; vlees; vis en schaal- en schelpdieren; melk, andere zuivelproducten en eieren; oliën en vetten; vruchten en noten; groenten, knollen, bakbananen, plantains en peulvruchten; suiker, zoetwaren en desserts; en zout, sauzen en soortgelijke smaakmakers, specerijen en keukenkruiden en zaden.\r\n\r\nInclusief:\r\n- producten die gekookt of verder bereid moeten worden alsmede kant-en-klare voedingsmiddelen.\r\n\r\nExclusief:\r\n- diensten met betrekking tot lokale bezorging van voedingsmiddelen of dranken, indien apart in rekening gebracht (074920)\r\n- diervoedingsproducten (093220)\r\n- voedingsmiddelen verzorgd door cateraars (afdeling 110000)",
+              "CategoryGroupID": 3
+            },
+            {
+              "Key": "CPI011100",
+              "Title": "011100 Granen en graanproducten",
+              "Description": "011100 Granen en graanproducten (ND)",
+              "CategoryGroupID": 4
+            },
+            {
+              "Key": "CPI011110",
+              "Title": "011110 Granen",
+              "Description": "011110 Granen (ND)\r\n\r\nGedroogde granen, gebroken of voorgegaard (gestoomd), niet verder bereid.\r\n\r\nInclusief:\r\n- tarwe\r\n- rijst, inclusief voorgekookte rijst\r\n- sorghum\r\n- gerst\r\n- gierst\r\n- maïs\r\n- quinoa\r\n- teff\r\n\r\nOmvat ook:\r\n- bulgur\r\n- rogge\r\n- haver\r\n- triticale\r\n- boekweit\r\n- kanariezaad\r\n- kiwicha of Inca-tarwe\r\n- ganzenvoet of coaihua\r\n- adlay of jobstranen\r\n- gemengde graankorrels, in de vorm van gedroogde granen, ook andere ingrediënten bevattend (mits deze niet het hoofdingrediënt zijn), maar niet verder bewerkt\r\n\r\nExclusief:\r\n- meel van granen (011120)\r\n- ontbijtgranen (011140)\r\n- kant-en-klare bereidingen op basis van granen, zoals kant-en-klare soepen op basis van granen (011910)\r\n- babyrijstgranen en andere babygranen (011920)\r\n- zaden voor aanplant (093120)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011120",
+              "Title": "011120 Meel van granen",
+              "Description": "011120 Meel van granen (ND)\r\n\r\nMeel van granen genoemd in subklasse 011110, al dan niet instant (voorgegaard - gestoomd - of met gist toegevoegd).\r\n\r\nInclusief:\r\n- meel van granen vermeld in subklasse 011110\r\n\r\nOmvat ook:\r\n- instantmeel voor bakkerijproducten met toegevoegde gist\r\n- meel van polenta, al dan niet instant (voorgestoomd)\r\n\r\nExclusief:\r\n- meel als babyvoeding, babyrijstgranen en andere babygranen (011920)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011130",
+              "Title": "011130 Brood en bakkerijproducten",
+              "Description": "011130 Brood en bakkerijproducten (ND)\r\n\r\nInclusief:\r\n- brood en broodjes\r\n- knäckebröd, beschuit, geroosterd brood en crackers\r\n- tortilla's\r\n- injera\r\n- pizzabodems zonder beleg, al dan niet voorgebakken\r\n- ontbijtkoek en dergelijke\r\n- zoete biscuits (koekjes)\r\n- wafels en wafeltjes\r\n- ijshoorntjes\r\n- crumpets, muffins, croissants, cakes, zoete taarten, vlaaien, en ander gebak en taart\r\n\r\nExclusief:\r\n- pizza met beleg, al dan niet voorgebakken, quiche en vlees- en vispasteien (011910)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011140",
+              "Title": "011140 Ontbijtgranen",
+              "Description": "011140 Ontbijtgranen (ND)\r\n\r\nInclusief:\r\n- cornflakes, havermout en havervlokken, muesli, granola en gepofte granen waaronder gepofte rijstwafels\r\n- ontbijtgranen met noten of gedroogd fruit\r\n\r\nExclusief:\r\n- popcorn (011190)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011150",
+              "Title": "011150 Pastaproducten, noedels, couscous",
+              "Description": "011150 Macaroni, noedels, couscous en soortgelijke pastaproducten (ND)\r\n\r\nInclusief:\r\n- ongekookte pastaproducten, al dan niet gevuld, en couscous\r\n- ongekookte knoedels, ravioli en dergelijke\r\n\r\nExclusief:\r\n- bulgur (011110)\r\n- bereide gerechten met gevulde deegwaren en bereide couscousgerechten (011910)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011190",
+              "Title": "011190 Overige graanproducten",
+              "Description": "011190 Overige gemalen granen en graanproducten (ND)\r\n\r\nInclusief:\r\n- mengsels en deeg voor de bereiding van bakkerijproducten\r\n- popcorn\r\n- mueslirepen\r\n- mout en moutextract\r\n- zoutjes op basis van granen\r\n\r\nOmvat ook:\r\n- seitan en andere vleesvervangers gemaakt van granen\r\n\r\nExclusief:\r\n- sojavlees en -burgers, vegetarische hamburgers, tofu, tempeh en andere vleesvervangers gemaakt van groenten en noten en aardappelzetmeel, tapioca en ander zetmeel (011790)\r\n- kant-en-klare bereidingen op basis van granen, zoals kant-en-klare soepen op basis van granen (011910)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011200",
+              "Title": "011200 Levende dieren en vlees",
+              "Description": "011200 Levende dieren en vlees en andere delen van geslachte landdieren (ND)",
+              "CategoryGroupID": 4
+            },
+            {
+              "Key": "CPI011220",
+              "Title": "011220 Vlees, vers, gekoeld of bevroren",
+              "Description": "011220 Vlees, vers, gekoeld of bevroren (ND)\r\n\r\nVlees van alle dieren, zowel gedomesticeerde als wilde, vers, gekoeld of bevroren.\r\n\r\nInclusief:\r\n- vlees van rundvee (koe, kalf, gewone os, zeboe of bultrund, watusirund, gaur, gayal, banteng en jak)\r\n- vlees van buffels (waterbuffels, Indochinese wilde waterbuffel (Bubalus arnee), anoa of dwergbuffels, kafferbuffels of Afrikaanse buffels waaronder kleine bosbuffels en grote kafferbuffels, de Amerikaanse bizon of \"buffalo\" en de wisent of Europese bizon, de \"beefalo\" (kruising tussen een bizon en een gedomesticeerd rund)\r\n- vlees van varkens\r\n- vlees van geiten, lammeren en schapen\r\n- vlees van pluimvee (kippen, eenden, ganzen, kalkoenen en parelhoenders)\r\n- vlees van hazen en konijnen\r\n- vlees van paarden, ezels en andere paardachtigen\r\n- vlees van kamelen, dromedarissen, alpaca's, lama's, guanaco's, vicuña's en andere kameelachtigen\r\n- vlees van antilopen, herten, zwijnen en kangoeroes\r\n- vlees van struisvogels, emoes, nandoes, fazanten, korhoenders, duiven, kwartels en andere vogels\r\n- vlees van slangen, alligators en andere reptielen\r\n- spinnen, schorpioenen, insecten en wormen (niet levend)\r\n- landslakken\r\n- kikkers\r\n\r\nOmvat ook:\r\n- gehakt van de bovengenoemde dieren\r\n- vlees van zeehonden, walrussen, walvissen en andere zeezoogdieren",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011221",
+              "Title": "011221 Vlees van runderen",
+              "Description": "011221 Vlees van runderen, vers, gekoeld of bevroren (ND)\r\n\r\nVlees van rundvee en van buffels, vers, gekoeld of bevroren.\r\n\r\nInclusief:\r\n\r\nVers, gekoeld of bevroren vlees van:\r\n- rundvee: koe, kalf, gewone os, zeboe of bultrund, watusirund, gaur, gayal, banteng, jak\r\n- buffels (waterbuffels, Indochinese wilde waterbuffel (Bubalus arnee), anoa of dwergbuffels, kafferbuffels of Afrikaanse buffels waaronder kleine bosbuffels en grote kafferbuffels, de Amerikaanse bizon of \"buffalo\" en de wisent of Europese bizon, de \"beefalo\" (kruising tussen een bizon en een gedomesticeerd rund)",
+              "CategoryGroupID": 6
+            },
+            {
+              "Key": "CPI011222",
+              "Title": "011222 Vlees van varkens",
+              "Description": "011222 Vlees van varkens, vers, gekoeld of bevroren (ND)\r\n\r\nVlees van varkens, vers, gekoeld of bevroren.",
+              "CategoryGroupID": 6
+            },
+            {
+              "Key": "CPI011223",
+              "Title": "011223 Vlees van geiten en schapen",
+              "Description": "011223 Vlees van geiten, lammeren en schapen, vers, gekoeld of bevroren (ND)\r\n\r\nVlees van geiten, lammeren en schapen, vers, gekoeld of bevroren.",
+              "CategoryGroupID": 6
+            },
+            {
+              "Key": "CPI011224",
+              "Title": "011224 Vlees van pluimvee",
+              "Description": "011224 Vlees van pluimvee, vers, gekoeld of bevroren (ND)\r\n\r\nVlees van kippen, eenden, ganzen, kalkoenen en parelhoenders, vers, gekoeld of bevroren.",
+              "CategoryGroupID": 6
+            },
+            {
+              "Key": "CPI011229",
+              "Title": "011229 Overig vlees",
+              "Description": "011229 Overig vlees, vers, gekoeld of bevroren (ND)\r\n\r\nOverig vlees, vers, gekoeld of bevroren n.e.g. \r\n\r\nInclusief:\r\n- vlees van zeehonden, walrussen, walvissen en andere zeezoogdieren\r\n- vlees van antilopen, herten, zwijnen en kangoeroes\r\n- vlees van struisvogels, emoes, nandoes, fazanten, korhoenders, duiven, kwartels en andere vogels\r\n- vlees van slangen, alligators en andere reptielen\r\n- spinnen, schorpioenen, insecten en wormen\r\n- landslakken\r\n- kikkers, vers, gekoeld of bevroren",
+              "CategoryGroupID": 6
+            },
+            {
+              "Key": "CPI011230",
+              "Title": "011230 Vlees, gedroogd, gezouten e.d.",
+              "Description": "011230 Vlees, gedroogd, gezouten, gepekeld of gerookt (ND)\r\n\r\nVlees van alle dieren, gedroogd, gezouten, gepekeld of gerookt.\r\n\r\nInclusief:\r\n- vlees van alle in 011220 vermelde dieren, zowel gedomesticeerd als wild, gedroogd, gezouten, gepekeld of gerookt\r\n- spek, ham en salami\r\n\r\nExclusief:\r\n- paté (011250)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011250",
+              "Title": "011250 Bereidingen van vlees",
+              "Description": "011250 Bereidingen van vlees, orgaanvlees, bloed en andere delen van geslachte dieren (ND)\r\n\r\nBereid vlees, orgaanvlees of bloed, al dan niet bevroren.\r\n\r\nInclusief:\r\n- worsten en soortgelijke producten van vlees, orgaanvlees of bloed\r\n- gemarineerd vlees\r\n- ingeblikt vlees, vleesextracten en vleessappen\r\n- gemengd gehakt, van verschillende soorten vlees\r\n- alle soorten paté, waaronder leverpaté\r\n- gepaneerd vlees\r\n- overige bereidingen van vlees, orgaanvlees en bloed",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011300",
+              "Title": "011300 Vis en schaal‑ en schelpdieren",
+              "Description": "011300 Vis en andere schaal‑ en schelpdieren (ND)\r\n\r\nVis en schaal- en schelpdieren (zoals schaaldieren, weekdieren en andere ongewervelde waterdieren), geoogst of gekweekt in zoet water en in zeewater, in hun geheel of gedeeltelijk (d.w.z. stukken, filets, vlees, al dan niet fijngemalen, met inbegrip van levers, kuit, vinnen, zwemblazen, meel en andere visresten.\r\n\r\nInclusief:\r\n- waterschildpadden\r\n- overige eetbare ongewervelde waterdieren en zeedieren, zoals zeekomkommers, zee-egels, zakpijpen en kwallen\r\n\r\nExclusief:\r\n- zeezoogdieren, kikkers en landslakken (011210, 011220, 011230)\r\n- zeewieren en andere waterplanten (011740)",
+              "CategoryGroupID": 4
+            },
+            {
+              "Key": "CPI011310",
+              "Title": "011310 Vis, vers, gekoeld, bevroren",
+              "Description": "011310 Vis, levend, vers, gekoeld of bevroren (ND)\r\n\r\nVis, levend, vers, gekoeld of bevroren.\r\n\r\nInclusief:\r\n- levende vis, gekocht als voeding\r\n- vis, vers, gekoeld of bevroren\r\n- visfilet en visvlees, al dan niet fijngemalen; vers, gekoeld of bevroren\r\n\r\nExclusief:\r\n- meel, levers, kuit, vinnen, zwemblazen en andere visresten (011370).",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011320",
+              "Title": "011320 Vis, gedroogd, gezouten e.d.",
+              "Description": "011320 Vis, gedroogd, gezouten, gepekeld of gerookt (ND)\r\n\r\nVis, gedroogd, gezouten, gepekeld of gerookt.\r\n\r\nInclusief:\r\n- visfilets en -vlees, gedroogd, gezouten, gepekeld of gerookt\r\n\r\nExclusief:\r\n- meel, levers, kuit, vinnen, zwemblazen en andere visresten (011370).",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011330",
+              "Title": "011330 Visbereidingen",
+              "Description": "011330 Visbereidingen (ND)\r\n\r\nBereide voedingsmiddelen bestaande uit vis, al dan niet bevroren.\r\n\r\nInclusief:\r\n- filets, uitsluitend bedekt met beslag of paneermeel, al dan niet bevroren\r\n- vis in blik\r\n- surimi en ander imitatiekrabvlees\r\n\r\nExclusief:\r\n- levers, kuit, vinnen en andere visresten, bereid of geconserveerd (011370)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011340",
+              "Title": "011340 Schaal- en schelpdieren vers e.d.",
+              "Description": "011340 Overige schaal‑ en schelpdieren, levend, vers, gekoeld of bevroren (ND)\r\n\r\nInclusief:\r\n- krab, kreeft, rivierkreeft, krill, zeespin, garnalen, gamba's en andere schaaldieren, levend, vers, gekoeld of bevroren \r\n- inktvis, pijlinktvis, octopus, zeeslakken, zeeoor en tweekleppigen zoals oesters, sint-jakobsschelpen, mosselen, kokkels en arkschelpen en andere weekdieren, levend, vers, gekoeld of bevroren\r\n- zee-egels, zeekomkommers (bêches-de-mer), kwallen en andere ongewervelde waterdieren, levend, vers, gekoeld of bevroren\r\n\r\nExclusief:\r\n- landweekdieren, waaronder landslakken, levend, vers, gekoeld of bevroren (011210, 011220, 011230)\r\n- zeewieren en andere eetbare waterplanten (011740)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011350",
+              "Title": "011350 Schaal- en schelpdieren zout e.d.",
+              "Description": "011350 Overige schaal‑ en schelpdieren, gedroogd, gezouten, gepekeld of gerookt (ND)\r\n\r\nOverige schaal- en schelpdieren zoals vermeld in subklasse 011340, gedroogd, gezouten, gepekeld of gerookt.",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011400",
+              "Title": "011400 Melk, zuivel en eieren",
+              "Description": "011400 Melk, andere zuivelproducten en eieren (ND)",
+              "CategoryGroupID": 4
+            },
+            {
+              "Key": "CPI011410",
+              "Title": "011410 Rauwe en volle melk",
+              "Description": "011410 Rauwe en volle melk (ND)\r\n\r\nRauwe en volle melk van melkvee en buffels, schapen en geiten, kamelen en andere dieren, vers, gepasteuriseerd, gesteriliseerd (UHT) of opnieuw samengesteld.\r\n\r\nExclusief:\r\n- gestremde, gefermenteerde of aangezuurde melk en room (011460)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011420",
+              "Title": "011420 Halfvolle en magere melk",
+              "Description": "011420 Halfvolle en magere melk (ND)\r\n\r\nHalfvolle en magere melk van rundvee en buffels, schapen en geiten, kamelen en andere dieren",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011430",
+              "Title": "011430 Overige melk en room",
+              "Description": "011430 Overige melk en room (ND)\r\n\r\nOverige melk en room van alle dieren.\r\n\r\nInclusief:\r\n- melkpoeder, volle en magere melk\r\n- geëvaporeerde en gecondenseerde melk\r\n- verse, 'clotted', dikke en geslagen room\r\n\r\nOmvat ook:\r\n- gebakken melk\r\n\r\nExclusief:\r\n- dranken gearomatiseerd met cacao, koffie of andere stoffen (011470)\r\n- gecondenseerde en geëvaporeerde melk en melkpoeder als babyvoeding (011920)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011440",
+              "Title": "011440 Niet‑dierlijke melk",
+              "Description": "011440 Niet‑dierlijke melk (ND)\r\n\r\nMelk van niet-dierlijke oorsprong in alle vormen.\r\n\r\nInclusief:\r\n- amandelmelk\r\n- kokosmelk om te drinken\r\n- havermelk\r\n- rijstmelk\r\n- sojamelk\r\n- overige melk van groenten en noten\r\n\r\nExclusief:\r\n- kokosmelk om te koken (011930)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011450",
+              "Title": "011450 Kaas",
+              "Description": "011450 Kaas (ND)\r\n\r\nAlle soorten kaas (verse harde, halfharde, blauwe kaas en cottagecheese) en kwark, van dierlijke en niet-dierlijke melk.\r\n\r\nExclusief:\r\n- tofu (011790)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011460",
+              "Title": "011460 Yoghurt en soortgelijke producten",
+              "Description": "011460 Yoghurt en soortgelijke producten (ND)\r\n\r\nInclusief:\r\n- yoghurt\r\n- karnemelk en andere gefermenteerde zuivelproducten\r\n- gestremde melk en room\r\n- kefir en andere gefermenteerde of verzuurde melk en room, al dan niet ingedikt of met toegevoegde suiker of andere zoetstof, of gearomatiseerd of met toegevoegde vruchten, noten of cacao\r\n- yoghurt van niet-dierlijke melk (bv. kokosyoghurt en sojayoghurt)\r\n\r\nExclusief:\r\n- yoghurtijs (011860)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011470",
+              "Title": "011470 Desserts en dranken op melkbasis",
+              "Description": "011470 Desserts en dranken op basis van melk (ND)\r\n\r\nInclusief:\r\n- desserts die melk van dierlijke dan wel niet-dierlijke oorsprong bevatten\r\n- dranken op basis van melk van dierlijke dan wel niet-dierlijke oorsprong, gearomatiseerd met cacao, koffie of andere stoffen\r\n\r\nOmvat ook:\r\n- puddingen op basis van melk van dierlijke dan wel niet-dierlijke oorsprong; panna cotta; crème brûlée en crema catalana\r\n\r\nExclusief:\r\n- lemoncurd en andere vruchtencurds (011830)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011480",
+              "Title": "011480 Eieren",
+              "Description": "011480 Eieren (ND)\r\n\r\nInclusief:\r\n- eieren van kippen en ander gevogelte in de schaal, vers\r\n- eieren van andere dieren, inclusief schildpadeieren, in de schaal, vers\r\n- eieren al dan niet in de schaal, geconserveerd of gekookt\r\n- eierdooiers, vers of geconserveerd\r\n- ovoalbumine\r\n\r\nExclusief:\r\n- viskuit (011370)\r\n- omeletten, crêpes en andere kant-en-klare voedingsmiddelen op basis van ei (011910)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011490",
+              "Title": "011490 Overige zuivelproducten",
+              "Description": "011490 Overige zuivelproducten (ND)\r\n\r\nInclusief:\r\n- wei en caseïne\r\n- room, ingedikt of met toegevoegde suiker of andere zoetstof, en roompoeder\r\n- andere producten bestaande uit melkbestanddelen, melkeiwitconcentraten, en producten verkregen uit wei\r\n\r\nExclusief:\r\n- boter en andere vetten en oliën verkregen uit melk (011520)\r\n- roomijs (011860).",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011500",
+              "Title": "011500 Oliën en vetten",
+              "Description": "011500 Oliën en vetten (ND)",
+              "CategoryGroupID": 4
+            },
+            {
+              "Key": "CPI011510",
+              "Title": "011510 Plantaardige oliën",
+              "Description": "011510 Plantaardige oliën (ND)\r\n\r\nAlle olie van plantaardige oorsprong, met inbegrip van olie uit vruchten, noten en andere gewassen.\r\n\r\nInclusief:\r\n- zonnebloem- en saffloerolie\r\n- palm- en olijfolie\r\n- sojaolie\r\n- arachideolie\r\n- koolzaad-, raapzaad- en mosterdzaadolie\r\n- maïsolie\r\n- katoenolie\r\n- andere oliën van plantaardige oorsprong\r\n\r\nOmvat ook:\r\n- kokosolie\r\n- avocado-olie\r\n- rijstzemelolie",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011520",
+              "Title": "011520 Boter en andere vetten van melk",
+              "Description": "011520 Boter en andere van melk afkomstige oliën en vetten (ND)\r\n\r\nInclusief:\r\n- boter\r\n- boterolie\r\n- ghee (geklaarde boter)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011530",
+              "Title": "011530 Margarine, dergelijke bereidingen",
+              "Description": "011530 Margarine en dergelijke bereidingen (ND)\r\n\r\nInclusief:\r\n- margarine\r\n- dieetmargarine\r\n\r\nExclusief:\r\n- pindakaas (011840)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011600",
+              "Title": "011600 Fruit en noten",
+              "Description": "011600 Fruit en noten (ND)",
+              "CategoryGroupID": 4
+            },
+            {
+              "Key": "CPI011610",
+              "Title": "011610 Dadels, vijgen en tropisch fruit",
+              "Description": "011610 Dadels, vijgen en tropische vruchten, vers (ND)\r\n\r\nInclusief:\r\n- dadels\r\n- vijgen\r\n- avocado's\r\n- zoete/dessertbananen\r\n- mango's, guaves en mangistans\r\n- papaja's\r\n- ananassen\r\n- kokosnoten\r\n- broodvruchten\r\n- andere tropische en subtropische vruchten, vers\r\n\r\nExclusief:\r\n- bakbananen en plantains (011750)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011620",
+              "Title": "011620 Citrusvruchten",
+              "Description": "011620 Citrusvruchten, vers (ND)\r\n\r\nInclusief:\r\n- sinaasappelen\r\n- pomelo's en grapefruits\r\n- citroenen en limoenen\r\n- tangerines\r\n- mandarijnen en clementines\r\n- overige citrusvruchten, vers",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011630",
+              "Title": "011630 Steenvruchten en pitvruchten",
+              "Description": "011630 Steenvruchten en pitvruchten, vers (ND)\r\n\r\nInclusief:\r\n- appels\r\n- peren en kweeperen\r\n- abrikozen\r\n- kersen en krieken\r\n- perziken en nectarines\r\n- pruimen en sleepruimen\r\n- overige pit- en steenvruchten, vers",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011640",
+              "Title": "011640 Bessen",
+              "Description": "011640 Bessen, vers (ND)\r\n\r\nInclusief:\r\n- bessen en kruisbessen\r\n- frambozen\r\n- bramen\r\n- moerbeien en loganbessen\r\n- aardbeien\r\n- overige bessen, vers",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011650",
+              "Title": "011650 Overig fruit",
+              "Description": "011650 Overig fruit, vers (ND)\r\n\r\nInclusief:\r\n- druiven\r\n- kiwi's\r\n- cantaloupes en andere meloenen\r\n- watermeloenen\r\n- granaatappels\r\n- overige vruchten of mengsels van vruchten, vers, n.e.g.",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011670",
+              "Title": "011670 Vruchten, gedroogd",
+              "Description": "011670 Vruchten, gedroogd en gedehydrateerd (ND)\r\n\r\nInclusief:\r\n- rozijnen\r\n- pruimen\r\n- gedroogde abrikozen\r\n- gedroogde kokosnoten\r\n- overige gedroogde vruchten\r\n\r\nExclusief:\r\n- meel van vruchten (011690)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011680",
+              "Title": "011680 Noten, met of zonder dop",
+              "Description": "011680 Noten, met of zonder dop (ND)\r\n\r\nInclusief:\r\n- amandelen\r\n- cashewnoten\r\n- kastanjes\r\n- hazelnoten\r\n- pistachenoten\r\n- walnoten\r\n- paranoten\r\n- pinda's\r\n- overige noten in de dop of gedopt",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011690",
+              "Title": "011690 Vruchten en noten, gemalen e.d.",
+              "Description": "011690 Vruchten en noten, gemalen, en in andere bereidingen (ND)\r\n\r\nBereide vruchten en noten, al dan niet bevroren.\r\n\r\nInclusief:\r\n- meel van vruchten en noten\r\n- noten, pinda's en andere zaden, geroosterd, gezouten of anderszins bereid\r\n- fruit in blik\r\n- bereidingen van gehomogeniseerd fruit\r\n- ingelegd fruit\r\n\r\nExclusief:\r\n- jam, marmelade, vruchtengelei, vruchtenmoes en vruchtenpasta (011830)\r\n- notenpuree en notenpasta (011840)\r\n- gehomogeniseerde babyvoeding (011920)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011700",
+              "Title": "011700 Groenten, knollen e.d.",
+              "Description": "011700 Groenten, knollen, plantains, bakbananen en peulvruchten (ND)",
+              "CategoryGroupID": 4
+            },
+            {
+              "Key": "CPI011710",
+              "Title": "011710 Blad‑ of stengelgroenten",
+              "Description": "011710 Blad‑ of stengelgroenten, vers of gekoeld (ND)\r\n\r\nInclusief:\r\n- asperges\r\n- kolen\r\n- bloemkolen en broccoli\r\n- sla, witlof en andijvie\r\n- spinazie\r\n- artisjokken\r\n- overige bladgroenten of stengelgroenten, vers of gekoeld",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011720",
+              "Title": "011720 Vruchtdragende groenten",
+              "Description": "011720 Vruchtdragende groenten, vers of gekoeld (ND)\r\n\r\nInclusief:\r\n- chilipepers en paprika's\r\n- komkommers en augurken\r\n- aubergines\r\n- tomaten\r\n- pompoenen\r\n- courgettes en kalebassen\r\n- overige vruchtdragende groenten, vers of gekoeld",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011730",
+              "Title": "011730 Groene peulgroenten",
+              "Description": "011730 Groene peulgroenten, vers of gekoeld (ND)\r\n\r\nInclusief:\r\n- bonen\r\n- erwten\r\n- tuinbonen en veldbonen\r\n- sojabonen\r\n- overige groene peulgroenten, vers of gekoeld",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011740",
+              "Title": "011740 Overige groenten",
+              "Description": "011740 Overige groenten, vers of gekoeld (ND)\r\n\r\nInclusief:\r\n- wortelen en rapen\r\n- knoflook\r\n- uien\r\n- prei en andere lookgroenten\r\n- overige wortel-, bol- en knolgewassen, vers of gekoeld\r\n- paddenstoelen en truffels\r\n- zeewieren en andere waterplanten\r\n- olijven\r\n- overige groenten, vers of gekoeld, n.e.g.\r\n- groentemengsels, vers of gekoeld",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011750",
+              "Title": "011750 Knollen, plantains en bakbananen",
+              "Description": "011750 Knollen, plantains en bakbananen vers of gekoeld (ND)\r\n\r\nKnollen, plantains en bakbananen, vers of gekoeld.\r\n\r\nInclusief:\r\n- alle soorten aardappelen inclusief zoete aardappelen \r\n- cassave, maniok en yucca\r\n- bataten\r\n- taro\r\n- tayer\r\n- bakbananen en plantains\r\n\r\nOmvat ook:\r\n- pijlwortel, lotuswortel, aardperen (topinamboer) en tacca\r\n\r\nExclusief:\r\n- dessertbananen (011610)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011760",
+              "Title": "011760 Peulvruchten",
+              "Description": "011760 Peulvruchten (ND)\r\n\r\nGedroogde peulgroenten, al dan niet gedopt, al dan niet gebroken, maar niet verder bereid.\r\n\r\nInclusief:\r\n- gewone bonen en andere bonen\r\n- tuinbonen en veldbonen \r\n- kikkererwten\r\n- linzen\r\n- erwten\r\n- kousenband\r\n- wandoe\r\n- bambara-bonen\r\n- mengsels van peulvruchten",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011770",
+              "Title": "011770 Gedroogde groenten, knollen e.d.",
+              "Description": "011770 Overige groenten, knollen, plantains en bakbananen, gedroogd en gedehydrateerd (ND)\r\n\r\nGroenten behalve peulgroenten; knollen; bakbananen en plantains, gedroogd en gedehydrateerd.\r\n\r\nInclusief:\r\n- gedroogde sojabonen\r\n- gedroogde aardappelen\r\n- gedehydrateerde knoflook en uien\r\n\r\nExclusief:\r\n- meel van groenten (011790).",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011780",
+              "Title": "011780 Bevroren groenten, knollen e.d.",
+              "Description": "011780 Groenten, knollen, plantains en bakbananen, bevroren (ND)\r\n\r\nInclusief:\r\n- groenten vermeld in de subklassen 011710 tot en met 011740, bevroren\r\n- bevroren knollen\r\n- bevroren plantains en bakbananen\r\n\r\nExclusief:\r\n- bereidingen zoals bevroren aardappelschijfjes (011790).",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011790",
+              "Title": "011790 Gemalen en bereide groenten e.d. ",
+              "Description": "011790 Groenten, knollen, plantains, bakbananen en peulvruchten, gemalen, en in andere bereidingen (ND)\r\n\r\nBereidingen van groenten, knollen, bakbananen, plantains en peulvruchten, al dan niet bevroren.\r\n\r\nInclusief:\r\n- meel van groenten, peulvruchten, knollen, bakbananen en plantains\r\n- groenten in blik\r\n- ingemaakte olijven, groentevlokken, groentenpuree, groentefrietjes en -chips\r\n- bevroren aardappelschijfjes\r\n- groenteconcentraten\r\n- gehomogeniseerde bereidingen\r\n- ingelegde groenten\r\n\r\nOmvat ook:\r\n- sojavlees en -burgers, vegetarische hamburgers, tofu, tempeh en andere vleesvervangers gemaakt van groenten en noten\r\n- kocho (een plat brood gemaakt van zetmeel dat is verkregen door de groene schutbladen van de rode bananenplant te fermenteren)\r\n- aardappelzetmeel, tapioca, sago en ander zetmeel\r\n\r\nExclusief:\r\n- seitan en andere vleesvervangers gemaakt van granen (011190)\r\n- kant-en-klare groentebereidingen, al dan niet bevroren, inclusief andere ingrediënten zoals kaas, vlees of vis; kant-en-klare soepen (011910)\r\n- gehomogeniseerde babyvoeding (011920)\r\n- culinaire kruiden en specerijen (011940)\r\n- bouillons en fond met groenten (011990)\r\n- groentesappen (012100)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011800",
+              "Title": "011800 Suiker, suikerwerk en desserts",
+              "Description": "011800 Suiker, suikerwerk en desserts (ND)",
+              "CategoryGroupID": 4
+            },
+            {
+              "Key": "CPI011810",
+              "Title": "011810 Rietsuiker en bietsuiker",
+              "Description": "011810 Rietsuiker en bietsuiker (ND)\r\n\r\nInclusief:\r\n- riet- en bietsuiker, ruw of geraffineerd, in poedervorm, gekristalliseerd of in klontjes\r\n\r\nExclusief:\r\n- geraffineerde riet- of bietsuiker, gearomatiseerd of met toegevoegde kleurstoffen (011820)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011820",
+              "Title": "011820 Overige suikers, suikervervangers",
+              "Description": "011820 Overige suikers en suikervervangers (ND)\r\n\r\nInclusief:\r\n- suikers, andere dan riet- en bietsuiker (bv. kokossuiker)\r\n- stevia\r\n- glucose en glucosesiroop; fructose en fructosesiroop\r\n- lactose en lactosesiroop\r\n- invertsuiker\r\n- kunsthoning, sacharine en andere kunstmatige zoetstoffen\r\n- geraffineerde riet- of bietsuiker, in vaste vorm, gearomatiseerd of met toegevoegde kleurstoffen\r\n- ahornsuiker en ahornsiroop, karamel, melasse, suikers en suikersiropen n.e.g.",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011830",
+              "Title": "011830 Jam, marmelade en honing e.d.",
+              "Description": "011830 Jam, marmelade, vruchtengelei, vruchtenmoes en vruchtenpasta, en honing (ND)\r\n\r\nInclusief:\r\n- jam, marmelade, compote, vruchtengelei, -moes en -pasta\r\n- honing\r\n\r\nOmvat ook:\r\n- lemoncurd en andere vruchtencurds",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011840",
+              "Title": "011840 Puree, boter en pasta van noten",
+              "Description": "011840 Notenpuree, notenboter en notenpasta (ND)\r\n\r\nInclusief:\r\n- pindakaas\r\n- overige notenpasta's, zoals: amandelpasta, cashewnotenpasta, hazelnotenpasta, macadamiapasta, pecannotenpasta, pistachepasta en walnotenpasta",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011850",
+              "Title": "011850 Chocolade en cacao e.d.",
+              "Description": "011850 Chocolade, cacao en voedingsmiddelen op basis van cacao (ND)\r\n\r\nInclusief:\r\n- cacao (inclusief cacaobonen) en cacaopoeder voor alle doeleinden\r\n- chocolade in repen of plakken\r\n- voedingsmiddelen en desserts op basis van chocolade en cacao\r\n- room en smeersels op basis van chocolade en cacao\r\n- met chocolade omhulde voedingsmiddelen, als het product hoofdzakelijk uit chocolade bestaat\r\n\r\nExclusief:\r\n- witte chocolade (011890)\r\n- dranken op basis van cacao en chocolade (012400)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011860",
+              "Title": "011860 IJs, roomijs en sorbets",
+              "Description": "011860 IJs, roomijs en sorbets (ND)\r\n\r\nInclusief:\r\n- ijsklontjes voor dranken\r\n- roomijs en kulfi\r\n- sorbet\r\n- yoghurtijs\r\n- waterijs\r\n\r\nOmvat ook:\r\n- tofu-ijs\r\n\r\nExclusief:\r\n- ijs voor koeling (045500)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011890",
+              "Title": "011890 Overig suikerwerk n.e.g.",
+              "Description": "011890 Overig suikerwerk en desserts n.e.g. (ND)\r\n\r\nInclusief:\r\n- groenten, fruit, noten, fruitschillen en andere plantendelen, geconserveerd in suiker\r\n- kauwgom, toffees, lolly's, snoepjes, pastilles\r\n- witte chocolade\r\n- overige zoetwaren\r\n- desserts n.e.g.\r\n\r\nExclusief:\r\n- zoetwaren op basis van cacao en chocolade (011850)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011900",
+              "Title": "011900 Kant-en-klare en andere voeding",
+              "Description": "011900 Kant- en klare voeding en andere voedingsmiddelen (ND)",
+              "CategoryGroupID": 4
+            },
+            {
+              "Key": "CPI011910",
+              "Title": "011910 Kant-en-klare voeding",
+              "Description": "011910 Kant- en klare voeding (ND)\r\n\r\nKant-en-klare voeding en maaltijden die kunnen worden gegeten zoals ze zijn of na verhitting, maar die niet hoeven te worden klaargemaakt, of die zodanig zijn samengesteld en geportioneerd dat ze kunnen worden klaargemaakt. Ze kunnen gemengde ingrediënten bevatten en kunnen vers, bevroren of gedehydrateerd/instant zijn. Ze kunnen sauzen en dressings bevatten die, vooral als het vers voedsel is, in aparte zakjes kunnen worden geleverd. Soms worden ook wegwerpvorken, -messen, -lepels of -stokjes mee verpakt.\r\n\r\nInclusief:\r\n- voorgegaarde gerechten met gevulde deegwaren, rijst of andere granen, zoals couscous, met groenten, vlees, vis, kaas of andere ingrediënten; kant-en-klare knoedels, ravioli, noedels en dergelijke gerechten, met saus\r\n- kant-en-klare gerechten en maaltijden op basis van voorgegaard vlees of voorgegaarde vleesvervangers of vis\r\n- diepvriesmaaltijden\r\n- samengestelde salades en andere bereide gerechten en maaltijden op basis van groenten, peulvruchten of aardappelen, met toevoeging van andere ingrediënten zoals vlees, vis en kaas\r\n- belegde broodjes, pizza's, quiches, vlees- of vispasteien, al dan niet bevroren\r\n- omeletten, crêpes en andere voedingsmiddelen op basis van eieren, voorgegaard en opgediend als hoofdmaaltijd\r\n- kant-en-klare soepen inclusief gedehydrateerde en instant soepen en stoofschotels\r\n- overige bereide, kant-en-klare gerechten en maaltijden n.e.g.\r\n\r\nOmvat ook:\r\n- maaltijdpakketten\r\n\r\nExclusief:\r\n- brood en bakkerijproducten, taarten (011130)\r\n- macaroni, noedels, couscous en soortgelijke deegwaren, ongekookt, al dan niet gevuld (011150)\r\n- kaas (011450) en yoghurt (011460)\r\n- bevroren aardappelschijfjes (011790)\r\n- roomijs (011860) en andere desserts n.e.g. (011890)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011920",
+              "Title": "011920 Babyvoeding",
+              "Description": "011920 Babyvoeding (ND)\r\n\r\nVoeding en dranken uitsluitend bestemd voor baby's.\r\n\r\nInclusief:\r\n- babyvoeding (poedermelk, gecondenseerde en geëvaporeerde melk bestemd voor baby's)\r\n- babyrijstgranen en rijstmeel voor babymaaltijden\r\n- gehomogeniseerde babyvoeding\r\n\r\nExclusief:\r\n- granen en meel niet uitsluitend bestemd voor baby's (011110, 011120)\r\n- melkpoeder niet uitsluitend bestemd voor baby's (011430)\r\n- yoghurt voor kinderen (011460)\r\n- gehomogeniseerde bereidingen van fruit en groenten niet uitsluitend bestemd voor baby's (011690, 011790)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011930",
+              "Title": "011930 Zout, sauzen e.d.",
+              "Description": "011930 Zout, samengestelde kruiderijen en sauzen (ND)\r\n\r\nInclusief:\r\n- zout, sauzen, specerijen en smaakmakers (zoals mosterd, mayonaise, ketchup en sojasaus), azijn\r\n\r\nOmvat ook:\r\n- kokosmelk om te koken\r\n\r\nExclusief:\r\n- kokosmelk om te drinken (011440)\r\n- ingelegd fruit (011690)\r\n- ingelegde groenten (011790)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011940",
+              "Title": "011940 Specerijen, keukenkruiden, zaden",
+              "Description": "011940 Specerijen, keukenkruiden en zaden (ND)\r\n\r\nInclusief:\r\n- peper, piment, gember en andere specerijen\r\n- peterselie, rozemarijn, tijm en andere keukenkruiden\r\n- maanzaad, sesamzaad, lijnzaad en andere zaden\r\n\r\nExclusief:\r\n- plantaardige oliën (011510)\r\n- zaden voor aanplant (093120)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI011990",
+              "Title": "011990 Overige voedingsmiddelen n.e.g.",
+              "Description": "011990 Overige voedingsmiddelen n.e.g. (ND)\r\n\r\nInclusief:\r\n- suikerriet voor het winnen van sap of als snack\r\n- samengesteld bakpoeder en gist, bouillon, fond, bouillonblokjes, soepbasis, agaragar, instantdessertbereidingen;\r\n- overige kant-en-klare voeding en andere voedingsmiddelen",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI012000",
+              "Title": "012000 Alcoholvrije dranken",
+              "Description": "012000 Alcoholvrije dranken\r\n\r\nAlcoholvrije dranken die worden gekocht door huishoudens, ongeacht waar deze worden geconsumeerd, exclusief alcoholvrije dranken die worden geleverd door voorzieningen als restaurants en schoolkantines als onderdeel van een cateringdienst (afdeling 110000).\r\n\r\nInclusief:\r\n- dranken die geen alcohol bevatten\r\n\r\nExclusief:\r\n- melk (011410, 011420, 011430, 011440)\r\n- alcoholvrije wijn (021210)\r\n- alcoholvrij bier (021300)\r\n- alcoholvrije dranken voor directe consumptie, die worden geleverd door voorzieningen als restaurants en schoolkantines als onderdeel van een cateringdienst (111100)",
+              "CategoryGroupID": 3
+            },
+            {
+              "Key": "CPI012100",
+              "Title": "012100 Groente‑ en fruitsappen",
+              "Description": "012100 Groente‑ en fruitsappen (ND)\r\n\r\nInclusief:\r\n- ongegiste vruchten- en groentesappen, zonder toegevoegde alcohol, al dan niet met toegevoegde suiker of andere zoetstoffen\r\n- siropen van groenten en fruit en concentraten van groenten en fruit\r\n- sappen in poedervorm\r\n\r\nExclusief:\r\n- koolzuurhoudende sappen (012600)",
+              "CategoryGroupID": 4
+            },
+            {
+              "Key": "CPI012200",
+              "Title": "012200 Koffie en koffiesurrogaten",
+              "Description": "012200 Koffie en koffiesurrogaten (ND)\r\n\r\nInclusief:\r\n- koffie, al dan niet cafeïnevrij, gebrand of gemalen, inclusief oploskoffie\r\n- koffiesurrogaten\r\n- extracten, essences en concentraten van koffie\r\n- bereidingen voor het maken van dranken op basis van koffie\r\n\r\nOmvat ook:\r\n- gebrande cichorei en andere gebrande koffiesurrogaten, alsmede extracten, essences en concentraten daarvan\r\n\r\nExclusief:\r\n- met koffie gearomatiseerde dranken op basis van melk (011470)",
+              "CategoryGroupID": 4
+            },
+            {
+              "Key": "CPI012300",
+              "Title": "012300 Thee, maté en kruidenthee",
+              "Description": "012300 Thee, maté en andere plantaardige producten voor het maken van kruidenthee (ND)\r\n\r\nInclusief:\r\n- groene (niet gefermenteerde) thee, zwarte (gefermenteerde) thee, maté en andere (deels gefermenteerde) plantaardige producten voor het maken van kruidenthee\r\n- theesurrogaten, -extracten en -essences\r\n\r\nOmvat ook:\r\n- fruit- en kruidenthee\r\n- rooibosthee\r\n- oplosthee\r\n- ijsthee",
+              "CategoryGroupID": 4
+            },
+            {
+              "Key": "CPI012400",
+              "Title": "012400 Cacaodranken",
+              "Description": "012400 Cacaodranken (ND)\r\n\r\nInclusief:\r\n- dranken op basis van cacao en chocolade\r\n\r\nExclusief:\r\n- met chocolade of cacao gearomatiseerde melk (011470)\r\n- cacaopoeder voor alle doeleinden; chocolade in repen of plakken; voedingsmiddelen en dessertbereidingen op basis van cacao (011850)",
+              "CategoryGroupID": 4
+            },
+            {
+              "Key": "CPI012500",
+              "Title": "012500 Water",
+              "Description": "012500 Water (ND)\r\n\r\nMineraal- en bronwater, met of zonder koolzuur, zonder toegevoegde ingrediënten.\r\n\r\nExclusief:\r\n- gearomatiseerd water (012900)",
+              "CategoryGroupID": 4
+            },
+            {
+              "Key": "CPI012600",
+              "Title": "012600 Frisdranken",
+              "Description": "012600 Frisdranken (ND)\r\n\r\nInclusief:\r\n- frisdranken zoals koolzuurhoudende dranken, limonades en cola's\r\n- koolzuurhoudende sappen\r\n\r\nExclusief:\r\n- ijsthee (012300)\r\n- koolzuurhoudend water (012500)\r\n- gearomatiseerd water (012900)",
+              "CategoryGroupID": 4
+            },
+            {
+              "Key": "CPI012900",
+              "Title": "012900 Overige alcoholvrije dranken",
+              "Description": "012900 Overige alcoholvrije dranken (ND)\r\n\r\nInclusief:\r\n- gearomatiseerd water\r\n- energiedranken, energiesupplementen en eiwitpoeder voor drankbereiding\r\n- berkensap, aloë vera-sap en overige drankjes van aloë vera\r\n- siropen en concentraten die worden gebruikt voor de bereiding van dranken\r\n- andere alcoholvrije dranken\r\n\r\nExclusief:\r\n- siropen van groenten en fruit en concentraten van groenten en fruit (012100)",
+              "CategoryGroupID": 4
+            },
+            {
+              "Key": "CPI020000",
+              "Title": "020000 Alcoholhoudende dranken en tabak",
+              "Description": "020000 Alcoholhoudende dranken, tabak en verdovende en stimulerende middelen\r\n\r\nAfdeling 020000 omvat de aankoop van alcoholhoudende dranken (021000), tabaksproducten (023000) en verdovende middelen (024000), ongeacht waar deze worden geconsumeerd, exclusief de aankoop van deze producten bij voorzieningen als restaurants als onderdeel van hun cateringdiensten.\r\n \r\nAfdeling 020000 omvat ook alcoholarme dranken en alcoholvrije dranken die doorgaans alcohol bevatten, zoals alcoholvrij bier. Diensten voor de productie van alcohol voor eigen gebruik (022000) vallen ook onder deze afdeling.\r\n\r\nAfdeling 020000 omvat geen alcoholhoudende dranken die worden gekocht voor directe consumptie, bijvoorbeeld in hotels, restaurants, cafés, bars en kiosken en bij straatverkopers en verkoopautomaten (111100).",
+              "CategoryGroupID": 2
+            },
+            {
+              "Key": "CPI021000",
+              "Title": "021000 Alcoholhoudende dranken",
+              "Description": "021000 Alcoholhoudende dranken\r\n\r\nDe hier ingedeelde dranken zijn inclusief alcoholarme dranken en alcoholvrije dranken die gewoonlijk wat alcohol bevatten.",
+              "CategoryGroupID": 3
+            },
+            {
+              "Key": "CPI021100",
+              "Title": "021100 Gedistilleerde dranken, likeuren",
+              "Description": "021100 Gedistilleerde dranken en likeuren (ND)\r\n\r\nInclusief:\r\n- eau de vies, likeuren en andere dranken met een hoog alcoholpercentage\r\n- mede\r\n- brandewijnen uit pulp, zoals pisco, grappa en marc\r\n- aperitieven met uitzondering van die op basis van wijn\r\n\r\nExclusief:\r\n- aperitieven op basis van wijn (021210, 021220)",
+              "CategoryGroupID": 4
+            },
+            {
+              "Key": "CPI021200",
+              "Title": "021200 Wijn",
+              "Description": "021200 Wijn (ND)\r\n\r\nInclusief:\r\n- wijn, appel- en perencider, inclusief sake\r\n- aperitieven op basis van wijn, distillatiewijn, champagne en andere mousserende wijn\r\n- ijswijn\r\n- alcoholarme en alcoholvrije wijn",
+              "CategoryGroupID": 4
+            },
+            {
+              "Key": "CPI021210",
+              "Title": "021210 Wijn van druiven",
+              "Description": "021210 Wijn van druiven (ND)\r\n\r\nInclusief:\r\n- wijn van druiven\r\n- distillatiewijnen, zoals vermout, sherry en port\r\n- champagne en andere mousserende wijnen van druiven\r\n- ijswijn\r\n- alcoholarme en alcoholvrije wijn\r\n- aperitieven op basis van wijn",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI021300",
+              "Title": "021300 Bier",
+              "Description": "021300 Bier (ND)\r\n\r\nInclusief:\r\n- alle soorten bier, zoals ale, lager, stout en porter\r\n- alcoholarm en alcoholvrij bier",
+              "CategoryGroupID": 4
+            },
+            {
+              "Key": "CPI023000",
+              "Title": "023000 Tabak",
+              "Description": "023000 Tabak\r\n\r\nGroep 023000 omvat alle aankopen van tabak en tabaksartikelen door huishoudens, inclusief aankopen van tabak in restaurants, cafés, bars en benzinestations, omdat er in deze gelegenheden geen waarde of dienst wordt toegevoegd aan de verkochte tabaksartikelen. De consumptie van tabak door middel van shisha of waterpijp in bijvoorbeeld restaurants, cafés of bars valt onder afdeling 110000, omdat deze gelegenheden in dat geval wel een dienst verlenen. Navullingen voor elektronische sigaretten vallen onder groep 023000, ook al bevatten ze geen tabak, omdat ze een vervanging zijn voor tabaksartikelen.\r\n\r\nInclusief:\r\n- sigaretten, shag en tabaksblad\r\n- sigarettenpapier en wegwerpfilters die samen met de sigaret worden geconsumeerd\r\n- sigaren, pijptabak, pruimtabak en snuiftabak\r\n- navullingen voor elektronische sigaretten, met of zonder nicotine\r\n- tabak die thuis wordt geconsumeerd met een shisha of waterpijp\r\n- tabak die wordt aangekocht in bars en restaurants, mits er geen servicekosten in rekening worden gebracht\r\n\r\nExclusief:\r\n- tabak die wordt geconsumeerd met behulp van een shisha of waterpijp in restaurants, bars, cafés en shisha lounges (111100)\r\n- elektronische sigaretten en andere artikelen voor rokers (132910)",
+              "CategoryGroupID": 3
+            },
+            {
+              "Key": "CPI023010",
+              "Title": "023010 Sigaretten",
+              "Description": "023010 Sigaretten (ND)\r\n\r\nInclusief:\r\n- sigaretten\r\n- sigaretten aangekocht in bars en restaurants, mits er geen servicekosten in rekening worden gebracht",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI023020",
+              "Title": "023020 Sigaren",
+              "Description": "023020 Sigaren (ND)\r\n\r\nInclusief:\r\n- sigaren\r\n- sigaren aangekocht in bars en restaurants, mits er geen servicekosten in rekening worden gebracht",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI023090",
+              "Title": "023090 Andere tabaksproducten",
+              "Description": "023090 Andere tabaksproducten (ND)\r\n\r\nInclusief:\r\n- pijptabak, pruimtabak, waterpijptabak, snus en snuiftabak\r\n- shag en tabaksblad\r\n- sigarettenpapier en wegwerpfilters die met de sigaret worden geconsumeerd\r\n- navullingen voor elektronische sigaretten, met of zonder nicotine\r\n- tabak die thuis wordt geconsumeerd met een shisha of waterpijp\r\n\r\nExclusief:\r\n- tabak die wordt geconsumeerd met een shisha of waterpijp in restaurants, cafés of shisha lounges (111100)\r\n- elektronische sigaretten (132910) en andere artikelen voor rokers",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI030000",
+              "Title": "030000 Kleding en schoenen",
+              "Description": "030000 Kleding en schoenen\r\n\r\nAfdeling 030000 omvat alle kledingstoffen, kledingstukken, artikelen en accessoires (031000), schoeisel (032000) en aanverwante dienstverlening inclusief reiniging, reparatie en verhuur van kleding (031400) en schoeisel (032200). De aankoop van tweedehands kleding en schoeisel behoort inbegrepen te zijn in dezelfde klassen als de nieuwe artikelen omdat het doel hetzelfde is. Uniseks kleding en schoeisel behoort te worden geclassificeerd op basis van de gender van de persoon die het draagt. \r\n\r\nAfdeling 030000 bevat geen speciale sportkleding en schoeisel voor specifieke sporten en geen beschermende sportuitrustingen (092210).",
+              "CategoryGroupID": 2
+            },
+            {
+              "Key": "CPI031000",
+              "Title": "031000 Kleding",
+              "Description": "031000 Kleding\r\n\r\nGroep 031000 omvat kleding voor mannen, vrouwen en kinderen, overige kledingartikelen (bijv. handschoenen) en kledingaccessoires, alsmede materialen die worden gekocht voor het vervaardigen van kleding en diensten met betrekking tot kleding (bijv. reiniging, reparatie en kleermakerswerk).\r\n\r\nDe aankoop van maatkleding is ingedeeld als de aankoop van kleding (031200) als de verkoper alle materialen levert en als de aankoop van een kleermakersdienst (031400) als de klant de voornaamste materialen verstrekt.",
+              "CategoryGroupID": 3
+            },
+            {
+              "Key": "CPI031100",
+              "Title": "031100 Kledingstoffen",
+              "Description": "031100 Kledingstoffen (SD)\r\n\r\nInclusief:\r\n- kledingstoffen van natuurlijke, synthetische en gemengde weefsels\r\n- leer, bont, plakvlieseline, watteermateriaal en viltvlies voor het maken van kleding\r\n\r\nExclusief:\r\n- meubelstoffen (052110)",
+              "CategoryGroupID": 4
+            },
+            {
+              "Key": "CPI031200",
+              "Title": "031200 Kleding",
+              "Description": "031200 Kleding (SD)\r\n\r\nHeren- en jongenskleding, dames- en meisjeskleding en babykleding, confectie- of maatkleding, van alle materialen (inclusief leer, bont, plastic en rubber), voor dagelijks gebruik, voor sport of voor werk.\r\n\r\nInclusief:\r\n- capes, mantels, regenjassen, anoraks, parka’s, blousons, colbertjassen, broeken, gilets, pakken, kostuums, jurken, rokken, enz.\r\n- overhemden, blouses, pullovers, truien, vesten, korte broeken, zwemkleding, trainingspakken, joggingpakken, sweatshirts, T-shirts, turnpakken, enz.\r\n- hemden, onderbroeken, sokken, kousen, panty's, onderrokken, bustehouders, slips, gaines (step-ins), korsetten, bodystockings, enz.\r\n- pyjama's, nachthemden, nachtjaponnen, kamerjassen, ochtendjassen, badjassen, enz.\r\n- traditionele kledingstukken\r\n\r\nExclusief:\r\n- kleermakersdiensten waarbij de klant het materiaal levert (031420)\r\n- steunkousen en dergelijke kousen voor medisch gebruik (061220)\r\n- luiers van elk materiaal (132910)",
+              "CategoryGroupID": 4
+            },
+            {
+              "Key": "CPI031210",
+              "Title": "031210 Heren‑ of jongenskleding",
+              "Description": "031210 Heren‑ of jongenskleding (SD)\r\n\r\nKleding voor heren of jongens, confectie of maatkleding, ongeacht het materiaal (met inbegrip van leer, bont, plastic en rubber), voor dagelijks gebruik, sport- of werkkleding\r\n\r\nInclusief:\r\n- capes, mantels, regenjassen, anoraks, parka’s, colbertjassen, broeken, gilets, pakken, kostuums enz.\r\n- overhemden, pullovers, truien, vesten, korte broeken, zwemkleding, trainingspakken, joggingpakken, sweatshirts, T-shirts, turnpakken, enz.\r\n- traditionele kledingstukken\r\n- hemden, onderbroeken, sokken, enz.\r\n- pyjama's, kamerjassen, badjassen, enz.\r\n\r\nExclusief:\r\n- babykleding (0 tot 2 jaar) (031230)\r\n- kleermakersdiensten waarbij de klant het materiaal levert (031420)\r\n- steunkousen en dergelijke kousen voor medisch gebruik (061220)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI031220",
+              "Title": "031220 Dames‑ of meisjeskleding",
+              "Description": "031220 Dames‑ of meisjeskleding (SD)\r\n\r\nKleding voor dames of meisjes, confectie of maatkleding, ongeacht het materiaal (met inbegrip van leer, bont, plastic en rubber), voor dagelijks gebruik, sport- of werkkleding.\r\n\r\nInclusief:\r\n- capes, mantels, regenjassen, anoraks, parka’s, blousons, colbertjassen, broeken, gilets, pakken, kostuums, jurken, rokken, enz.\r\n- overhemden, blouses, pullovers, truien, vesten, korte broeken, zwemkleding, trainingspakken, joggingpakken, sweatshirts, T-shirts, turnpakken, enz.\r\n- traditionele kledingstukken\r\n- hemden, onderbroeken, sokken, kousen, panty's, onderrokken, bustehouders, slips, gaines (step-ins), korsetten, bodystockings, enz.\r\n- pyjama's, nachthemden, nachtjaponnen, kamerjassen, ochtendjassen, badjassen, enz.\r\n\r\nExclusief:\r\n- babykleding (0 tot 2 jaar) (031230)\r\n- kleermakersdiensten waarbij de klant het materiaal levert (031420)\r\n- steunkousen en dergelijke kousen voor medisch gebruik (061220)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI031230",
+              "Title": "031230 Babykleding (jonger dan 2 jaar)",
+              "Description": "031230 Babykleding (jonger dan 2 jaar) (SD)\r\n\r\nKleding voor baby's (0 tot 2 jaar), confectie of maatkleding, ongeacht het materiaal.\r\n\r\nInclusief:\r\n- regenjassen, anoraks, parka’s, blousons, colbertjassen, broeken, vesten, kostuums, kostuums, jurken, rokken, enz.\r\n- hemden, onderbroeken, sokken, kousen, panty's, enz.\r\n- pyjama's, nachthemden, nachtjaponnen, ochtendjassen, badjassen, enz.\r\n\r\nExclusief:\r\n- kleermakersdiensten waarbij de klant het materiaal levert (031420)\r\n- luiers van elk materiaal (132910)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI031300",
+              "Title": "031300 Overige kleding en fournituren",
+              "Description": "031300 Overige kledingartikelen en fournituren (SD)\r\n\r\nInclusief:\r\n- dassen, zakdoeken, sjaals, handschoenen, wanten, moffen, riemen, bretels, schorten, jasschorten, slabbetjes, mouwbeschermers, hoeden, petten, baretten, mutsen, enz.\r\n- naaigaren, breigaren en toebehoren voor het maken van kleding, zoals gespen, knopen, drukknoopjes, ritssluitingen, linten, kant, garnituren, enz.\r\n\r\nOmvat ook:\r\n- werkhandschoenen\r\n\r\nExclusief:\r\n- spelden, veiligheidsspelden, naalden, breinaalden, vingerhoeden, rubberen handschoenen en overige artikelen gemaakt van rubber, en tuinhandschoenen (056190)\r\n- beschermende helmen voor sportbeoefening en andere beschermende materialen voor sportbeoefening, zoals reddingsvesten, boks- en andere sporthandschoenen, beschermende kleding, gordels, steunen, enz. (092210)\r\n- papieren zakdoeken (131200)\r\n- horloges, sieraden, manchetknopen en dasspelden (132110)\r\n- paraplu’s en parasols, waaiers en sleutelhangers (132910)",
+              "CategoryGroupID": 4
+            },
+            {
+              "Key": "CPI031310",
+              "Title": "031310 Overige kledingartikelen",
+              "Description": "031310 Overige kledingartikelen (SD)\r\n\r\nInclusief:\r\n- dassen, zakdoeken, sjaals, handschoenen, wanten, moffen, riemen, bretels, schorten, jasschorten, slabbetjes, mouwbeschermers, hoeden, petten, baretten, mutsen, enz.\r\n\r\nOmvat ook:\r\n- werkhandschoenen\r\n\r\nExclusief:\r\n- spelden, veiligheidsspelden, naalden, breinaalden, vingerhoeden, rubberen handschoenen en overige artikelen gemaakt van rubber, en tuinhandschoenen (056190)\r\n- beschermende helmen voor sportbeoefening en andere beschermende materialen voor sportbeoefening, zoals reddingsvesten, boks- en andere sporthandschoenen, beschermende kleding, gordels, steunen, enz. (092210)\r\n- papieren zakdoeken (131200)\r\n- horloges, sieraden, manchetknopen en dasspelden (132110)\r\n- paraplu’s en parasols, waaiers en sleutelhangers (132910)",
+              "CategoryGroupID": 5
+            },
+            {
+              "Key": "CPI031400",
+              "Title": "031400 Wassen, reparatie en huur kleding",
+              "Description": "031400 Wasserijen en stomerijen, reparatie, op maat maken en huur van kleding (S)\r\n\r\nDe materiaalkosten zijn alleen inbegrepen als ze niet afzonderlijk in rekening worden gebracht.\r\n\r\nInclusief:\r\n- chemisch reinigen, wassen en verven van kleding\r\n- stoppen, verstellen, repareren en veranderen van kleding\r\n- kleermakersdiensten waarbij de klant het materiaal levert\r\n- verhuur van kleding\r\n\r\nExclusief:\r\n- aankopen van materiaal, garen en toebehoren door huishoudens met de bedoeling zelf onderhoud en reparaties uit te voeren (031100, 031320)\r\n- maatkleding (031210, 031220, 031230, 031240)\r\n- reparatie, verhuur en naaiwerk van huishoudlinnen en ander huishoudtextiel (052200)\r\n- chemisch reinigen, wassen en verven van huishoudlinnen en ander huishoudtextiel (056290)",
+              "CategoryGroupID": 4
+            }
+          ],
+          "truncated": true
+        },
+        "Perioden": {
+          "http_status": 200,
+          "row_count_returned": 5,
+          "columns": [
+            "Description",
+            "Key",
+            "Status",
+            "Title"
+          ],
+          "rows": [
+            {
+              "Key": "2009MM12",
+              "Title": "2009 december",
+              "Description": "",
+              "Status": "Definitief"
+            },
+            {
+              "Key": "2010MM01",
+              "Title": "2010 januari",
+              "Description": "",
+              "Status": "Definitief"
+            },
+            {
+              "Key": "2010MM02",
+              "Title": "2010 februari",
+              "Description": "",
+              "Status": "Definitief"
+            },
+            {
+              "Key": "2010MM03",
+              "Title": "2010 maart",
+              "Description": "",
+              "Status": "Definitief"
+            },
+            {
+              "Key": "2010MM04",
+              "Title": "2010 april",
+              "Description": "",
+              "Status": "Definitief"
+            }
+          ],
+          "truncated": true
+        }
+      },
       "sample_http_status": 200,
       "sample_row_count": 5,
       "sample_columns": [
