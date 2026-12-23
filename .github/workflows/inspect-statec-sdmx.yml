@@ -1,4 +1,4 @@
-name: Inspect STATEC Luxembourg SDMX structures
+name: Inspect STATEC Luxembourg SDMX structures and CSV values
 
 on:
   push:
