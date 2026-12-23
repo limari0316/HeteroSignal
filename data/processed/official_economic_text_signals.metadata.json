@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_official_economic_text_signals",
-  "retrieved_at_utc": "2026-12-23T12:59:28.369476+00:00",
+  "retrieved_at_utc": "2026-12-23T22:38:03.773744+00:00",
   "configured_sources": [
     "ecb_press",
     "federal_reserve_press",
@@ -20,7 +20,9 @@
     "statcan_prices",
     "cbr_english_press",
     "cbr_english_news",
-    "cbr_english_events"
+    "cbr_english_events",
+    "ons_release_calendar",
+    "destatis_press_releases"
   ],
   "successful_sources": [
     "ecb_press",
@@ -37,7 +39,121 @@
     "statcan_prices",
     "cbr_english_press",
     "cbr_english_news",
-    "cbr_english_events"
+    "cbr_english_events",
+    "ons_release_calendar",
+    "destatis_press_releases"
+  ],
+  "empty_sources": [],
+  "source_results": [
+    {
+      "source_id": "ecb_press",
+      "status": "success_with_records",
+      "documents": 14
+    },
+    {
+      "source_id": "federal_reserve_press",
+      "status": "success_with_records",
+      "documents": 20
+    },
+    {
+      "source_id": "rba_media_releases",
+      "status": "success_with_records",
+      "documents": 1
+    },
+    {
+      "source_id": "bank_of_canada_press",
+      "status": "success_with_records",
+      "documents": 10
+    },
+    {
+      "source_id": "ecb_statistical_press",
+      "status": "success_with_records",
+      "documents": 15
+    },
+    {
+      "source_id": "fed_monetary_policy",
+      "status": "success_with_records",
+      "documents": 15
+    },
+    {
+      "source_id": "rba_statement_monetary_policy",
+      "status": "success_with_records",
+      "documents": 1
+    },
+    {
+      "source_id": "rba_bulletin",
+      "status": "success_with_records",
+      "documents": 2
+    },
+    {
+      "source_id": "istat_employment_unemployment",
+      "status": "error",
+      "error_type": "URLError",
+      "message": "<urlopen error timed out>"
+    },
+    {
+      "source_id": "istat_gdp_estimate",
+      "status": "error",
+      "error_type": "URLError",
+      "message": "<urlopen error timed out>"
+    },
+    {
+      "source_id": "istat_economic_outlook",
+      "status": "error",
+      "error_type": "URLError",
+      "message": "<urlopen error timed out>"
+    },
+    {
+      "source_id": "istat_consumer_prices",
+      "status": "error",
+      "error_type": "URLError",
+      "message": "<urlopen error timed out>"
+    },
+    {
+      "source_id": "statcan_economic_accounts",
+      "status": "success_with_records",
+      "documents": 40
+    },
+    {
+      "source_id": "statcan_labour",
+      "status": "success_with_records",
+      "documents": 33
+    },
+    {
+      "source_id": "statcan_international_trade",
+      "status": "success_with_records",
+      "documents": 11
+    },
+    {
+      "source_id": "statcan_prices",
+      "status": "success_with_records",
+      "documents": 40
+    },
+    {
+      "source_id": "cbr_english_press",
+      "status": "success_with_records",
+      "documents": 20
+    },
+    {
+      "source_id": "cbr_english_news",
+      "status": "success_with_records",
+      "documents": 40
+    },
+    {
+      "source_id": "cbr_english_events",
+      "status": "success_with_records",
+      "documents": 40
+    },
+    {
+      "source_id": "ons_release_calendar",
+      "status": "success_with_records",
+      "documents": 10
+    },
+    {
+      "source_id": "destatis_press_releases",
+      "status": "success_with_records",
+      "documents": 10
+    }
   ],
   "source_errors": [
     {
@@ -61,13 +177,13 @@
       "message": "<urlopen error timed out>"
     }
   ],
-  "document_count": 284,
-  "duplicate_documents_removed": 13,
-  "signal_rows": 284,
+  "document_count": 310,
+  "duplicate_documents_removed": 12,
+  "signal_rows": 310,
   "documents_with_signal": 4,
-  "document_signal_rate": 0.014084507042253521,
+  "document_signal_rate": 0.012903225806451613,
   "documents_with_risk_signal": 4,
-  "document_risk_signal_rate": 0.014084507042253521,
+  "document_risk_signal_rate": 0.012903225806451613,
   "documents_with_resilience_signal": 0,
   "documents_with_mixed_evidence": 0,
   "category_document_counts": {
@@ -115,12 +231,21 @@
     },
     {
       "source": "Bank of Russia — English press releases",
-      "documents": 18,
+      "documents": 20,
       "documents_with_signal": 1,
       "documents_with_risk_signal": 1,
       "documents_with_resilience_signal": 0,
-      "signal_rate": 0.05555555555555555,
-      "risk_signal_rate": 0.05555555555555555
+      "signal_rate": 0.05,
+      "risk_signal_rate": 0.05
+    },
+    {
+      "source": "Destatis — official press releases",
+      "documents": 10,
+      "documents_with_signal": 0,
+      "documents_with_risk_signal": 0,
+      "documents_with_resilience_signal": 0,
+      "signal_rate": 0.0,
+      "risk_signal_rate": 0.0
     },
     {
       "source": "European Central Bank press releases",
@@ -196,7 +321,7 @@
     },
     {
       "source": "Statistics Canada — The Daily: International trade",
-      "documents": 7,
+      "documents": 9,
       "documents_with_signal": 0,
       "documents_with_risk_signal": 0,
       "documents_with_resilience_signal": 0,
@@ -205,12 +330,12 @@
     },
     {
       "source": "Statistics Canada — The Daily: Labour",
-      "documents": 30,
+      "documents": 32,
       "documents_with_signal": 2,
       "documents_with_risk_signal": 2,
       "documents_with_resilience_signal": 0,
-      "signal_rate": 0.06666666666666667,
-      "risk_signal_rate": 0.06666666666666667
+      "signal_rate": 0.0625,
+      "risk_signal_rate": 0.0625
     },
     {
       "source": "Statistics Canada — The Daily: Prices and price indexes",
@@ -220,17 +345,35 @@
       "documents_with_resilience_signal": 0,
       "signal_rate": 0.0,
       "risk_signal_rate": 0.0
+    },
+    {
+      "source": "UK Office for National Statistics — release calendar",
+      "documents": 10,
+      "documents_with_signal": 0,
+      "documents_with_risk_signal": 0,
+      "documents_with_resilience_signal": 0,
+      "signal_rate": 0.0,
+      "risk_signal_rate": 0.0
     }
   ],
   "language_coverage": [
     {
+      "language": "de",
+      "documents": 10,
+      "documents_with_signal": 0,
+      "documents_with_risk_signal": 0,
+      "documents_with_resilience_signal": 0,
+      "signal_rate": 0.0,
+      "risk_signal_rate": 0.0
+    },
+    {
       "language": "en",
-      "documents": 284,
+      "documents": 300,
       "documents_with_signal": 4,
       "documents_with_risk_signal": 4,
       "documents_with_resilience_signal": 0,
-      "signal_rate": 0.014084507042253521,
-      "risk_signal_rate": 0.014084507042253521
+      "signal_rate": 0.013333333333333334,
+      "risk_signal_rate": 0.013333333333333334
     }
   ],
   "output_file": "official_economic_text_signals.csv",
