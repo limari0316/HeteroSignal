@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_official_economic_text_signals",
-  "retrieved_at_utc": "2026-12-23T22:38:03.773744+00:00",
+  "retrieved_at_utc": "2026-12-23T22:39:16.313549+00:00",
   "configured_sources": [
     "ecb_press",
     "federal_reserve_press",
@@ -10,10 +10,6 @@
     "fed_monetary_policy",
     "rba_statement_monetary_policy",
     "rba_bulletin",
-    "istat_employment_unemployment",
-    "istat_gdp_estimate",
-    "istat_economic_outlook",
-    "istat_consumer_prices",
     "statcan_economic_accounts",
     "statcan_labour",
     "statcan_international_trade",
@@ -22,7 +18,10 @@
     "cbr_english_news",
     "cbr_english_events",
     "ons_release_calendar",
-    "destatis_press_releases"
+    "destatis_press_releases",
+    "istat_press_releases_main",
+    "insee_national_releases",
+    "ine_novedades"
   ],
   "successful_sources": [
     "ecb_press",
@@ -41,7 +40,8 @@
     "cbr_english_news",
     "cbr_english_events",
     "ons_release_calendar",
-    "destatis_press_releases"
+    "destatis_press_releases",
+    "insee_national_releases"
   ],
   "empty_sources": [],
   "source_results": [
@@ -84,30 +84,6 @@
       "source_id": "rba_bulletin",
       "status": "success_with_records",
       "documents": 2
-    },
-    {
-      "source_id": "istat_employment_unemployment",
-      "status": "error",
-      "error_type": "URLError",
-      "message": "<urlopen error timed out>"
-    },
-    {
-      "source_id": "istat_gdp_estimate",
-      "status": "error",
-      "error_type": "URLError",
-      "message": "<urlopen error timed out>"
-    },
-    {
-      "source_id": "istat_economic_outlook",
-      "status": "error",
-      "error_type": "URLError",
-      "message": "<urlopen error timed out>"
-    },
-    {
-      "source_id": "istat_consumer_prices",
-      "status": "error",
-      "error_type": "URLError",
-      "message": "<urlopen error timed out>"
     },
     {
       "source_id": "statcan_economic_accounts",
@@ -153,37 +129,44 @@
       "source_id": "destatis_press_releases",
       "status": "success_with_records",
       "documents": 10
+    },
+    {
+      "source_id": "istat_press_releases_main",
+      "status": "error",
+      "error_type": "URLError",
+      "message": "<urlopen error timed out>"
+    },
+    {
+      "source_id": "insee_national_releases",
+      "status": "success_with_records",
+      "documents": 40
+    },
+    {
+      "source_id": "ine_novedades",
+      "status": "error",
+      "error_type": "ParseError",
+      "message": "XML or text declaration not at start of entity: line 13, column 0"
     }
   ],
   "source_errors": [
     {
-      "source_id": "istat_employment_unemployment",
+      "source_id": "istat_press_releases_main",
       "error_type": "URLError",
       "message": "<urlopen error timed out>"
     },
     {
-      "source_id": "istat_gdp_estimate",
-      "error_type": "URLError",
-      "message": "<urlopen error timed out>"
-    },
-    {
-      "source_id": "istat_economic_outlook",
-      "error_type": "URLError",
-      "message": "<urlopen error timed out>"
-    },
-    {
-      "source_id": "istat_consumer_prices",
-      "error_type": "URLError",
-      "message": "<urlopen error timed out>"
+      "source_id": "ine_novedades",
+      "error_type": "ParseError",
+      "message": "XML or text declaration not at start of entity: line 13, column 0"
     }
   ],
-  "document_count": 310,
+  "document_count": 350,
   "duplicate_documents_removed": 12,
-  "signal_rows": 310,
+  "signal_rows": 350,
   "documents_with_signal": 4,
-  "document_signal_rate": 0.012903225806451613,
+  "document_signal_rate": 0.011428571428571429,
   "documents_with_risk_signal": 4,
-  "document_risk_signal_rate": 0.012903225806451613,
+  "document_risk_signal_rate": 0.011428571428571429,
   "documents_with_resilience_signal": 0,
   "documents_with_mixed_evidence": 0,
   "category_document_counts": {
@@ -284,6 +267,15 @@
       "risk_signal_rate": 0.0
     },
     {
+      "source": "Insee — national releases and updates",
+      "documents": 40,
+      "documents_with_signal": 0,
+      "documents_with_risk_signal": 0,
+      "documents_with_resilience_signal": 0,
+      "signal_rate": 0.0,
+      "risk_signal_rate": 0.0
+    },
+    {
       "source": "Reserve Bank of Australia Bulletin",
       "documents": 2,
       "documents_with_signal": 1,
@@ -374,6 +366,15 @@
       "documents_with_resilience_signal": 0,
       "signal_rate": 0.013333333333333334,
       "risk_signal_rate": 0.013333333333333334
+    },
+    {
+      "language": "fr",
+      "documents": 40,
+      "documents_with_signal": 0,
+      "documents_with_risk_signal": 0,
+      "documents_with_resilience_signal": 0,
+      "signal_rate": 0.0,
+      "risk_signal_rate": 0.0
     }
   ],
   "output_file": "official_economic_text_signals.csv",
