@@ -157,7 +157,7 @@
     {
       "source_id": "ine_novedades",
       "source_name": "Instituto Nacional de Estadística — news and press releases",
-      "feed_url": "https://www.ine.es/ss/Satellite?L=es_ES&c=Page&cid=1254735597426&p=1254735566700&pagename=INEHome%2FHOMELayoutRss&param3=rss",
+      "feed_url": "https://ine.es/dyngs/Prensa/es/rssNovedades.xml",
       "country": "ESP",
       "geography_level": "country",
       "language": "es"
@@ -172,6 +172,7 @@
     "Added four Statistics Canada The Daily Atom feeds for economic accounts, labour, international trade, and prices. These endpoints are listed in Statistics Canada's official feed directory; GitHub Actions retrieval metadata must be checked to confirm runner accessibility.",
     "Added three English-language Bank of Russia RSS v2.0 feeds (press releases, news, events/speeches) from the official RSS directory. Russian-language feeds are documented but not enabled because the current multilingual text-signal lexicons do not support Russian.",
     "Replaced four timed-out legacy Istat topic-tag URLs with Istat's current consolidated English press-release RSS endpoint (official Istat feed directory and endpoint checked in December 2026).",
-    "Added national Insee RSS feed for France and the INE RSS novelty channel for Spain; these endpoints will be monitored through per-source retrieval status before being treated as established coverage."
+    "Added national Insee RSS feed for France and the INE RSS novelty channel for Spain; these endpoints will be monitored through per-source retrieval status before being treated as established coverage.",
+    "Corrected the INE RSS endpoint to the official novedades feed linked from INE's RSS help page; the former Satellite URL returned malformed XML in GitHub Actions."
   ]
 }
