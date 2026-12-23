@@ -107,11 +107,15 @@ Future enhancement: add graph filtering and interactive exploration only when th
 
 The current dashboard has five working sections. The navigation labels are being clarified without claiming that planned features already exist. A separate composite risk index, real-time monitoring, validated NLP classification, causal graph interpretation, and production-grade early-warning alerts are not currently established capabilities.
 
-## Suggested development sequence
+## Implementation review and next priorities
 
-1. Clarify navigation and page names (current step).
-2. Improve Overview and Country Explorer hierarchy and provenance display.
-3. Separate model evaluation evidence more clearly within Forecasting.
-4. Improve document-level signal evidence and source coverage.
-5. Add graph exploration only after defining meaningful graph queries.
-6. Re-test the dashboard against the latest committed data artifacts and document any unavailable sections.
+The five-page navigation and the first dashboard redesign pass are implemented. The Overview, Country Explorer, Forecasting & Model Evaluation, News & Signals, and Data & Knowledge Graph sections now follow the analytical journey described above. The dashboard guide and README link to the deployed Streamlit application.
+
+The next development work should focus on evidence quality rather than adding decorative interface features:
+
+1. Reconcile additional official-source pilots with the WDI definitions before merging them into the canonical panel.
+2. Broaden country and language coverage in the publication collector, with explicit feed-health reporting.
+3. Improve the NLP evaluation set with independently reviewed examples and positive labels before reporting classifier metrics.
+4. Strengthen forecasting validation and uncertainty analysis; keep the modest current holdout performance visible.
+5. Add graph queries or interactive exploration only when they answer a defined analytical question.
+6. Re-test after material data or application changes and update the documentation from the actual committed artifacts.
