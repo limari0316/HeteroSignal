@@ -6,7 +6,7 @@ The Country Explorer lets users select a country and analysis period, review lat
 
 - **Overview** — international coverage, latest country values and data-pipeline summary.
 - **Country Explorer** — country profiles with latest values for all six indicators, historical trends, peer comparisons, and country-specific coverage diagnostics.
-- **Forecasting & Model Evaluation** — a five-method GDP-growth benchmark, yearly and country error diagnostics, four expanding-window validation folds, and Random Forest permutation importance.
+- **Forecasting & Model Evaluation** — target and chronological split explanation, five-method GDP-growth holdout benchmark, expanding-window validation, year/country error diagnostics, Random Forest permutation importance, and a separate rolling-origin baseline explorer.
 - **News & Signals** — rule-based signal counts, publication timeline, and matched/unmatched document coverage by official publisher and language. The lexicons support five languages, although the current 113-document snapshot is English-only.
 - **Data & Knowledge Graph** — provenance graph composition and a direct GraphML link for Gephi Lite.
 
@@ -37,9 +37,11 @@ The current text snapshot contains 113 unique records from 12 official RSS/Atom 
 
 ## Forecasting & ML interpretation
 
-The 2020–2025 chronological holdout has Extra Trees as the best aggregate method by MAE (2.528) and RMSE (3.695), but its R² is only 0.079. Gradient Boosting has the lowest mean fold MAE (1.737) across four expanding-window three-year test periods. The winning model varies by period, and the 2020–2022 fold is materially harder than the other windows. These are exploratory comparisons using revised historical data, not a real-time backtest or validated early-warning score.
+The dashboard separates two experiments. The main GDP-growth benchmark compares five methods on a chronological 2020–2025 holdout: 340 training rows through 2019 and 120 test observations. Extra Trees has the lowest holdout MAE (2.528) and RMSE (3.695), but its R² is only 0.079. The expanding-window experiment uses four successive three-year test folds; Gradient Boosting has the lowest mean fold MAE (1.737). The best method changes across test periods, so the two evaluation summaries should not be collapsed into one score.
 
-Permutation importance is calculated for Random Forest on the holdout. It is descriptive, can be affected by correlated predictors, and does not establish causality. Year- and country-level error charts use the same saved holdout predictions and are not independent validation.
+The page explains MAE, RMSE and R², displays the full benchmark table, separates temporal validation from holdout diagnostics, and labels the rolling-origin naive/moving-average results for other indicators as a distinct experiment. Year- and country-level error charts reuse the saved holdout predictions and are not independent validation.
+
+Permutation importance is calculated for Random Forest on the holdout. It is descriptive, can be affected by correlated predictors, and does not establish causality. All results use revised historical data; publication delays and real-time data availability are not reconstructed. They are exploratory comparisons, not a real-time backtest or validated early-warning score.
 
 ## Graph interpretation
 
