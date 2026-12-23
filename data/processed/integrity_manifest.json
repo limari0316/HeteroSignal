@@ -1,22 +1,22 @@
 {
   "algorithm": "sha256",
-  "generated_at_utc": "2026-12-23T21:08:06.448731Z",
-  "file_count": 32,
+  "generated_at_utc": "2026-12-23T21:22:07.104905Z",
+  "file_count": 35,
   "files": [
     {
       "path": "data/processed/cbs_nld_annual_pilot.csv",
-      "size_bytes": 7513,
-      "sha256": "ae8dbb96282f0cd29044bb03c6a5d5c4071c94cb90fe1a8c42eb55378b3295ad"
+      "size_bytes": 8899,
+      "sha256": "387b859f1097cd3395ef71437ee5c08361b5c95240583f77e397a716cadb73b2"
     },
     {
       "path": "data/processed/cbs_nld_monthly_raw.csv",
       "size_bytes": 93666,
-      "sha256": "6b8e40409ae730c4d9c4b801e22c271c6895c5a8147290ea5e2a24388ebecc6b"
+      "sha256": "569f495e3049a9d376b710d7bbf0b1800a3fb25c84ff6e76773226b72150fda7"
     },
     {
       "path": "data/processed/cbs_nld_pilot_metadata.json",
-      "size_bytes": 1942,
-      "sha256": "7b8e1fc380f5362a944511d080b7ea40d326c60b2c84ac9aa3a81914b15120fc"
+      "size_bytes": 1945,
+      "sha256": "e49963f7de9770ea637f5f227497ccdae6c4d1ff6666189033d7080f3fe390f3"
     },
     {
       "path": "data/processed/cbs_odata_schema_probe.json",
@@ -70,8 +70,8 @@
     },
     {
       "path": "data/processed/insee_fr_pilot_metadata.json",
-      "size_bytes": 4314,
-      "sha256": "57ed9e8c23b1e9394a9c1da464c7076daa81a0b546669e4707ca3f989d349dfd"
+      "size_bytes": 4328,
+      "sha256": "7ca9f1b8d93b9bddf3dbe3c60d1f2fc05c5130205f8dd3fc1fcb978e296a95f4"
     },
     {
       "path": "data/processed/insee_france_schema_probe.json",
@@ -137,6 +137,21 @@
       "path": "data/processed/public_api_probe.metadata.json",
       "size_bytes": 2754,
       "sha256": "ee806970a17f2898eb5ae332fb6f45886236b2b54726e620a4d7322ca0471eaf"
+    },
+    {
+      "path": "data/processed/statec_lu_annual_pilot.csv",
+      "size_bytes": 2359,
+      "sha256": "b49eb91b11e0232c834fbd852860fc617f3ab2a4bbe7dedcd797670edfbbdc5c"
+    },
+    {
+      "path": "data/processed/statec_lu_monthly_annual_raw.csv",
+      "size_bytes": 62606,
+      "sha256": "20730dc05f5dd600e010634638d5b09c11b4dbd9b9529f804f9e6cef95952aa2"
+    },
+    {
+      "path": "data/processed/statec_lu_pilot_metadata.json",
+      "size_bytes": 3210,
+      "sha256": "f5a6bc288ea61892054e22511b4fbb3eef58e901cdf57036a07312f89b079d3a"
     },
     {
       "path": "data/processed/statec_luxembourg_schema_probe.json",
