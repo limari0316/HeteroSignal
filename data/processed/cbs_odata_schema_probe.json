@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_cbs_odata_schema_probe",
-  "generated_at_utc": "2026-12-23T16:30:15.742083+00:00",
+  "generated_at_utc": "2026-12-23T16:30:53.032068+00:00",
   "status": "schema_discovery_only_not_harmonised_observations",
   "tables": [
     {
