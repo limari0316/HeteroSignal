@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_statec_luxembourg_schema_probe",
-  "generated_at_utc": "2026-12-23T17:28:00.631123+00:00",
+  "generated_at_utc": "2026-12-23T17:40:22.732099+00:00",
   "status": "sdmx_structure_and_series_key_inspection_only",
   "provider": "STATEC LUSTAT",
   "provider_standard": "SDMX REST",
@@ -1610,7 +1610,33 @@
           }
         ],
         "truncated": false
-      }
+      },
+      "observation_probe": [
+        {
+          "key": "C11.M",
+          "url": "https://lustat.statec.lu/rest/data/LU1,DF_B3019/C11.M?startPeriod=2000&endPeriod=2025&detail=full",
+          "http_status": 200,
+          "content_type": "application/xml; version=2.1; charset=utf-8",
+          "series": [
+            {
+              "series_attributes": {},
+              "observation_count": 312,
+              "first_observations": [
+                {},
+                {},
+                {}
+              ],
+              "last_observations": [
+                {},
+                {},
+                {}
+              ],
+              "first_period": null,
+              "last_period": null
+            }
+          ]
+        }
+      ]
     },
     {
       "dataflow_id": "DSD_ECOICOP_PRIX@DF_E5400",
@@ -30316,7 +30342,33 @@
           }
         ],
         "truncated": false
-      }
+      },
+      "observation_probe": [
+        {
+          "key": "IND.IPCH.M.CP00.2015._Z",
+          "url": "https://lustat.statec.lu/rest/data/LU1,DSD_ECOICOP_PRIX@DF_E5400/IND.IPCH.M.CP00.2015._Z?startPeriod=2000&endPeriod=2025&detail=full",
+          "http_status": 200,
+          "content_type": "application/xml; version=2.1; charset=utf-8",
+          "series": [
+            {
+              "series_attributes": {},
+              "observation_count": 312,
+              "first_observations": [
+                {},
+                {},
+                {}
+              ],
+              "last_observations": [
+                {},
+                {},
+                {}
+              ],
+              "first_period": null,
+              "last_period": null
+            }
+          ]
+        }
+      ]
     },
     {
       "dataflow_id": "DF_E2103",
@@ -32224,7 +32276,33 @@
           }
         ],
         "truncated": false
-      }
+      },
+      "observation_probe": [
+        {
+          "key": "r25.A",
+          "url": "https://lustat.statec.lu/rest/data/LU1,DF_E2103/r25.A?startPeriod=2000&endPeriod=2025&detail=full",
+          "http_status": 200,
+          "content_type": "application/xml; version=2.1; charset=utf-8",
+          "series": [
+            {
+              "series_attributes": {},
+              "observation_count": 26,
+              "first_observations": [
+                {},
+                {},
+                {}
+              ],
+              "last_observations": [
+                {},
+                {},
+                {}
+              ],
+              "first_period": null,
+              "last_period": null
+            }
+          ]
+        }
+      ]
     }
   ],
   "limitations": [
