@@ -17,7 +17,9 @@ The application provides five analytical sections:
 From the repository root:
 
 ```bash
-python -m pip install -e ".[dev,dashboard]"
+python -m pip install -r requirements.txt
+# Optional: install development tools for tests and linting
+python -m pip install -e ".[dev]"
 streamlit run app.py
 ```
 
