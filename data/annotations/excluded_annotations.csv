@@ -1,2 +1,2 @@
-document_id,country,published_at,source,title,source_url,exclusion_reason,excluded_from_evaluation
+document_id,country,geography_level,published_at,source,title,source_url,exclusion_reason,excluded_from_evaluation
 c4f49cef2d6a1e0617e6fb7414aba72d0c9bc51f38854d9aa87a38f89c3e745c,EMU,region,2026-12-21T00:00:00+00:00,European Central Bank press releases,Philip R. Lane: The December 2026 monetary policy decision,https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261221~52c73f342b.en.pdf,PDF speech title and RSS entry do not provide sufficient summary evidence under the title/summary-only protocol,true
