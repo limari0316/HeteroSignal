@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import pandas as pd
+import pytest
 
 from scripts.extract_cbs_pilot import annualise
 
@@ -36,7 +37,7 @@ def test_inflation_uses_adjacent_annual_mean_indices():
     ], ignore_index=True)
     result = annualise("hicp", frame, {"unit": "2025=100"})
     rate = result.loc[result["year"] == 2024, "annual_inflation_pct"].iloc[0]
-    assert rate == 5.0
+    assert rate == pytest.approx(5.0)
 
 
 def test_hicp_and_cpi_remain_separate_series():
