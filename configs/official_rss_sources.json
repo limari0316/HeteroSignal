@@ -97,6 +97,38 @@
       "country": "ITA",
       "geography_level": "country",
       "language": "en"
+    },
+    {
+      "source_id": "statcan_economic_accounts",
+      "source_name": "Statistics Canada — The Daily: Economic accounts",
+      "feed_url": "https://www150.statcan.gc.ca/n1/rss/dai-quo/36-eng.atom",
+      "country": "CAN",
+      "geography_level": "country",
+      "language": "en"
+    },
+    {
+      "source_id": "statcan_labour",
+      "source_name": "Statistics Canada — The Daily: Labour",
+      "feed_url": "https://www150.statcan.gc.ca/n1/rss/dai-quo/14-eng.atom",
+      "country": "CAN",
+      "geography_level": "country",
+      "language": "en"
+    },
+    {
+      "source_id": "statcan_international_trade",
+      "source_name": "Statistics Canada — The Daily: International trade",
+      "feed_url": "https://www150.statcan.gc.ca/n1/rss/dai-quo/12-eng.atom",
+      "country": "CAN",
+      "geography_level": "country",
+      "language": "en"
+    },
+    {
+      "source_id": "statcan_prices",
+      "source_name": "Statistics Canada — The Daily: Prices and price indexes",
+      "feed_url": "https://www150.statcan.gc.ca/n1/rss/dai-quo/18-eng.atom",
+      "country": "CAN",
+      "geography_level": "country",
+      "language": "en"
     }
   ],
   "notes": [
@@ -106,6 +138,7 @@
     "Feed items are rolling recent-publication windows, not complete historical archives.",
     "Sources include central-bank communications and topic-specific official statistical releases from Istat for labour markets, prices, GDP, and economic outlook.",
     "Some Istat releases may appear in more than one topic feed; exact duplicate source URLs are deduplicated during retrieval.",
-    "U.S. BLS topic feeds returned HTTP 403 from the GitHub Actions runner in the latest retrieval attempt and are excluded from the automated RSS configuration; the separate BLS monthly numeric-data pipeline remains active."
+    "U.S. BLS topic feeds returned HTTP 403 from the GitHub Actions runner in the latest retrieval attempt and are excluded from the automated RSS configuration; the separate BLS monthly numeric-data pipeline remains active.",
+    "Added four Statistics Canada The Daily Atom feeds for economic accounts, labour, international trade, and prices. These endpoints are listed in Statistics Canada's official feed directory; GitHub Actions retrieval metadata must be checked to confirm runner accessibility."
   ]
 }
