@@ -20,12 +20,15 @@ canonical observation mapping.
 
 - INSEE BDM — SDMX 2.1 dataflow catalogue.
 - STATEC LUSTAT — SDMX dataflow catalogue.
-- National Bank of Belgium — SDMX REST catalogue (currently returns HTTP 400 for
-  the configured dataflow request; not yet integrated).
+- National Bank of Belgium — SDMX REST v2 structure/dataflow catalogue (HTTP 200
+  confirmed for the configured quarterly national-accounts dataflow).
 - Statistics Netherlands — StatLine ODataCatalog table catalogue.
 
-The probe workflow checks HTTP reachability and records response metadata.
-Reachability is not proof of production ingestion. Provider-specific dataset and
+The endpoint probe confirms all four configured services are reachable (HTTP 200).
+A separate catalogue-discovery workflow now downloads their catalogue metadata,
+selects candidate macroeconomic tables/dataflows, and records the result. This is
+still catalogue discovery, not production observation ingestion. Reachability is
+not proof of production ingestion. Provider-specific dataset and
 series selection, query keys, pagination, unit harmonisation, revision handling,
 licence review and reconciliation against provider metadata remain required.
 
@@ -35,6 +38,13 @@ The adapter returns one row per provider observation. The existing core columns
 (`country`, `indicator`, `date`, `value`, `unit`, `source`) remain available
 for compatibility with HeteroSignal's existing transformation layer. Additional
 provenance columns preserve provider-specific context.
+
+## Catalogue discovery
+
+Run `python scripts/discover_official_catalogues.py --config configs/official_api_sources.json --output data/processed/official_api_catalogues.json`.
+The script searches official catalogue labels for GDP, prices, inflation, labour,
+trade and related terms. Matches are candidates only; they require manual review
+before indicator mapping and data extraction.
 
 ## Running the endpoint probe
 
