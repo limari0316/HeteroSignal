@@ -24,12 +24,12 @@
       "organization": "National Bank of Belgium",
       "country": "BEL",
       "protocol": "SDMX REST v2",
-      "discovery_url": "https://nsidisseminate-stat.nbb.be/rest/v2/dataflow/BE2/all/~",
+      "discovery_url": "https://nsidisseminate-stat.nbb.be/rest/v2/dataflow/BE2/DF_QNA_DISS/~",
       "accept": "application/vnd.sdmx.structure+xml;version=2.1",
       "headers": {
         "Origin": "https://dataexplorer.nbb.be"
       },
-      "notes": "NBB service catalogue documents REST v2. A browser-like User-Agent and data-explorer Origin header may be required by the upstream WAF; confirm route and query before production."
+      "notes": "NBB.Stat REST v2 probe uses the documented SDMX dataflow resource path and a GDP dataflow ID surfaced by the NBB.Stat ecosystem. Confirm API response before adding a production query."
     },
     {
       "source_id": "cbs_statline",
