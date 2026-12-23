@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import time
+import urllib.error
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
@@ -23,6 +25,7 @@ DATAFLOWS = {
     "IPCH-2025": "hicp_current_base_candidate",
 }
 BASE = "https://bdm.insee.fr/series/sdmx"
+MATCH_TERMS = ("chômage", "chomage", "unemployment", "taux", "pib", "gross domestic product", "gdp", "produit intérieur brut", "all items", "ensemble", "france", "indice", "index", "year-on-year", "glissement annuel", "évolution", "growth")
 
 
 def local(tag: str) -> str:
@@ -48,10 +51,21 @@ def inspect_structure(client: SDMXClient, flow_id: str, indicator: str) -> dict[
         "structure_url": url,
     }
     try:
-        root, response = client.fetch_xml(
-            url,
-            accept="application/vnd.sdmx.structure+xml;version=2.1, application/xml",
-        )
+        last_error: Exception | None = None
+        for attempt in range(3):
+            try:
+                root, response = client.fetch_xml(
+                    url,
+                    accept="application/vnd.sdmx.structure+xml;version=2.1, application/xml",
+                )
+                last_error = None
+                break
+            except (OSError, urllib.error.URLError) as exc:
+                last_error = exc
+                if attempt < 2:
+                    time.sleep(5 * (attempt + 1))
+        if last_error is not None:
+            raise last_error
         record["http_status"] = response.status_code
         record["root_element"] = local(root.tag)
 
@@ -94,12 +108,24 @@ def inspect_structure(client: SDMXClient, flow_id: str, indicator: str) -> dict[
                     if local(child.tag) == "Name" and (child.text or "").strip()
                 ]
                 codes.append({"id": code.attrib.get("id"), "names": names})
+            matched_codes = [
+                code for code in codes
+                if any(
+                    term in (
+                        code.get("id", "") + " " + " ".join(
+                            name.get("name", "") for name in code.get("names", [])
+                        )
+                    ).casefold()
+                    for term in MATCH_TERMS
+                )
+            ]
             codelists.append({
                 "id": element.attrib.get("id"),
                 "name": text_of(element),
                 "code_count": len(codes),
-                "codes": codes[:250],
-                "codes_truncated": len(codes) > 250,
+                "codes_preview": codes[:8],
+                "matched_codes": matched_codes[:250],
+                "matched_codes_truncated": len(matched_codes) > 250,
             })
         record["codelists"] = codelists
         record["codelist_count"] = len(codelists)
