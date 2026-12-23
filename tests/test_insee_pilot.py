@@ -58,7 +58,7 @@ def test_hicp_inflation_from_annual_mean_index_needs_previous_year():
     derived = [row for row in result if row["indicator"] == "hicp_inflation_from_annual_mean_index"]
     assert len(derived) == 1
     assert derived[0]["year"] == 2024
-    assert derived[0]["annual_value"] == 5.0
+    assert round(derived[0]["annual_value"], 8) == 5.0
 
 
 def test_1999_hicp_is_baseline_only_for_2000_inflation():
