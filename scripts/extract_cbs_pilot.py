@@ -196,7 +196,7 @@ def main() -> None:
         "dataset_name": "heterosignal_cbs_netherlands_pilot",
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "coverage_target": f"{START_YEAR}-{END_YEAR}",
-        "status": "raw_monthly_and_derived_annual_pilot_not_yet_merged_to_canonical_panel",
+        "status": "official_source_extracted_and_committed_not_merged_to_canonical_wdi_panel",
         "aggregation_policy": {
             "unemployment_rate": "mean of 12 monthly seasonally adjusted rates",
             "hicp_and_cpi": "annual mean index; annual inflation calculated as year-on-year percentage change in annual mean index",
