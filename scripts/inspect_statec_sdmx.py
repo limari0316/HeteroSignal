@@ -19,7 +19,8 @@ BASE = "https://lustat.statec.lu/rest"
 DATAFLOWS = {
     "DF_B3019": "unemployment_rate_candidate",
     "DSD_ECOICOP_PRIX@DF_E5400": "hicp_candidate",
-    "DF_E2103": "real_gdp_growth_candidate",
+    "DF_E2103": "real_gdp_growth_contribution_candidate",
+    "DF_E2102": "real_gdp_growth_rate_candidate",
 }
 MATCH_TERMS = (
     "unemployment", "jobless", "rate", "chômage", "chomage",
@@ -164,6 +165,7 @@ def inspect_flow(client: SDMXClient, flow_id: str, proposed: str) -> dict[str, A
         target_keys = {
             "DF_B3019": ["C11.M"],
             "DF_E2103": ["r25.A"],
+            "DF_E2102": [],
             "DSD_ECOICOP_PRIX@DF_E5400": ["IND.IPCH.M.CP00.2015._Z"],
         }.get(flow_id, [])
         observations = []
