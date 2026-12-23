@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_official_economic_text_signals",
-  "retrieved_at_utc": "2026-12-23T23:02:45.032724+00:00",
+  "retrieved_at_utc": "2026-12-23T23:04:49.276849+00:00",
   "configured_sources": [
     "ecb_press",
     "federal_reserve_press",
@@ -21,7 +21,8 @@
     "destatis_press_releases",
     "istat_press_releases_main",
     "insee_national_releases",
-    "ine_novedades"
+    "ine_novedades",
+    "cbs_all_news"
   ],
   "successful_sources": [
     "ecb_press",
@@ -41,7 +42,8 @@
     "cbr_english_events",
     "ons_release_calendar",
     "destatis_press_releases",
-    "insee_national_releases"
+    "insee_national_releases",
+    "cbs_all_news"
   ],
   "empty_sources": [
     "ine_novedades"
@@ -147,6 +149,11 @@
       "source_id": "ine_novedades",
       "status": "success_empty",
       "documents": 0
+    },
+    {
+      "source_id": "cbs_all_news",
+      "status": "success_with_records",
+      "documents": 40
     }
   ],
   "source_errors": [
@@ -156,13 +163,13 @@
       "message": "<urlopen error timed out>"
     }
   ],
-  "document_count": 350,
+  "document_count": 390,
   "duplicate_documents_removed": 12,
-  "signal_rows": 350,
+  "signal_rows": 390,
   "documents_with_signal": 4,
-  "document_signal_rate": 0.011428571428571429,
+  "document_signal_rate": 0.010256410256410256,
   "documents_with_risk_signal": 4,
-  "document_risk_signal_rate": 0.011428571428571429,
+  "document_risk_signal_rate": 0.010256410256410256,
   "documents_with_resilience_signal": 0,
   "documents_with_mixed_evidence": 0,
   "category_document_counts": {
@@ -335,6 +342,15 @@
       "risk_signal_rate": 0.0
     },
     {
+      "source": "Statistics Netherlands (CBS) — all news items",
+      "documents": 40,
+      "documents_with_signal": 0,
+      "documents_with_risk_signal": 0,
+      "documents_with_resilience_signal": 0,
+      "signal_rate": 0.0,
+      "risk_signal_rate": 0.0
+    },
+    {
       "source": "UK Office for National Statistics — release calendar",
       "documents": 10,
       "documents_with_signal": 0,
@@ -356,12 +372,12 @@
     },
     {
       "language": "en",
-      "documents": 300,
+      "documents": 340,
       "documents_with_signal": 4,
       "documents_with_risk_signal": 4,
       "documents_with_resilience_signal": 0,
-      "signal_rate": 0.013333333333333334,
-      "risk_signal_rate": 0.013333333333333334
+      "signal_rate": 0.011764705882352941,
+      "risk_signal_rate": 0.011764705882352941
     },
     {
       "language": "fr",
