@@ -1,6 +1,6 @@
 {
   "algorithm": "sha256",
-  "generated_at_utc": "2026-12-23T13:36:04.632481Z",
+  "generated_at_utc": "2026-12-23T13:56:52.937597Z",
   "file_count": 22,
   "files": [
     {
@@ -90,8 +90,8 @@
     },
     {
       "path": "data/processed/public_api_probe.metadata.json",
-      "size_bytes": 2465,
-      "sha256": "a76781fb8a0575b394a5aa34fce20aea1a5fed233aa1303ccfcaadc7f4376280"
+      "size_bytes": 2473,
+      "sha256": "b4c0b9962f05e408c1640fc7b7f375a9d00a828c54cfb84745eaa294eb97dec4"
     },
     {
       "path": "data/processed/us_monthly_indicators.csv",
