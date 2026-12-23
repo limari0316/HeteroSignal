@@ -103,3 +103,8 @@ A national-source series may enter the canonical comparison panel only after:
 - source and revision provenance are retained.
 
 Until these conditions are met, France, the Netherlands and Luxembourg remain separate official-source pilots. No national pilot is silently merged into the WDI panel by this document.
+
+
+## Admission decision register
+
+The series-by-series admission outcome, including which national series are suitable for parallel comparison and which remain blocked from replacing WDI, is maintained in [National-source series admission decision](national_series_admission_matrix.md). The decision register does not authorise silent substitution or pooled modelling; the WDI panel remains unchanged.
