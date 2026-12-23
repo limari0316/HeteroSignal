@@ -1,6 +1,6 @@
 {
   "algorithm": "sha256",
-  "generated_at_utc": "2026-12-23T19:16:07.339892Z",
+  "generated_at_utc": "2026-12-23T19:26:47.461952Z",
   "file_count": 32,
   "files": [
     {
@@ -141,7 +141,7 @@
     {
       "path": "data/processed/statec_luxembourg_schema_probe.json",
       "size_bytes": 917332,
-      "sha256": "4ff8a28956080bd8c14c5b7e0102f266c2b5d0b780ca82e56e9e3f085366cdea"
+      "sha256": "e4589080e4448271b37e7fbc7910c7e53ca2945b21acc61e0828d908fba4ce06"
     },
     {
       "path": "data/processed/us_monthly_indicators.csv",
