@@ -24,7 +24,7 @@
       "organization": "National Bank of Belgium",
       "country": "BEL",
       "protocol": "SDMX REST v2",
-      "discovery_url": "https://nsidisseminate-stat.nbb.be/rest/v2/dataflow",
+      "discovery_url": "https://nsidisseminate-stat.nbb.be/rest/v2/dataflow/BE2/all/~",
       "accept": "application/vnd.sdmx.structure+xml;version=2.1",
       "headers": {
         "Origin": "https://dataexplorer.nbb.be"
@@ -36,9 +36,9 @@
       "organization": "Statistics Netherlands (CBS)",
       "country": "NLD",
       "protocol": "OData v4",
-      "discovery_url": "https://opendata.cbs.nl/ODataApi/OData/",
+      "discovery_url": "https://opendata.cbs.nl/ODataCatalog/Tables?$format=json",
       "accept": "application/json",
-      "notes": "Catalog/service root for StatLine OData. Discover table IDs, then query individual table endpoints; standard API is limited to 10,000 cells per request."
+      "notes": "CBS OData v3 Catalog service; catalog endpoint for table IDs. The previously probed OData service root returned 404, so this catalog route is used for the next probe."
     }
   ]
 }
