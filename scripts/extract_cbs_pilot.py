@@ -208,14 +208,15 @@ def annualise(name: str, frame: pd.DataFrame, spec: dict) -> pd.DataFrame:
         # Compare only adjacent calendar years. pandas pct_change() would
         # otherwise compare consecutive rows even when a calendar year is absent.
         annual_values = dict(zip(grouped["year"].astype(int), grouped["annual_value"]))
-        grouped["annual_inflation_pct"] = grouped.apply(
-            lambda row: (
-                (row["annual_value"] / annual_values[int(row["year"]) - 1] - 1) * 100
-                if int(row["year"]) - 1 in annual_values
+        rates = []
+        for row in grouped.itertuples(index=False):
+            previous = annual_values.get(int(row.year) - 1)
+            rates.append(
+                (row.annual_value / previous - 1) * 100
+                if previous is not None
                 else pd.NA
-            ),
-            axis=1,
-        )
+            )
+        grouped["annual_inflation_pct"] = rates
         grouped["inflation_method"] = "percentage change in annual mean index; requires previous calendar year"
     return grouped.reset_index(drop=True)
 
