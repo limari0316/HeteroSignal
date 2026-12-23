@@ -1,5 +1,4 @@
 year,country_code,indicator,annual_value,unit,observations,aggregation
-1999,FRA,hicp_index_mean,61.74916666666667,index (2025=100),12,mean of 12 monthly all-items HICP index values
 2000,FRA,hicp_index_mean,62.86833333333334,index (2025=100),12,mean of 12 monthly all-items HICP index values
 2000,FRA,hicp_inflation_from_annual_mean_index,1.81244011390167,%,24,percentage change in annual mean HICP index versus previous year
 2000,FRA,hicp_inflation_yoy_mean,1.8,%,12,mean of 12 monthly year-on-year HICP rates

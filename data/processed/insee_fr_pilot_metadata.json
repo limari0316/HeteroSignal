@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_insee_france_pilot",
-  "generated_at_utc": "2026-12-23T17:19:25.796388+00:00",
+  "generated_at_utc": "2026-12-23T17:20:39.429193+00:00",
   "coverage_target": "2000-2025",
   "status": "official_series_extracted_not_yet_merged_to_canonical_panel",
   "provider": "INSEE BDM",
@@ -84,7 +84,7 @@
     "real_gdp_growth_annual",
     "unemployment_rate"
   ],
-  "annual_rows": 131,
+  "annual_rows": 130,
   "limitations": [
     "Quarterly unemployment is annualised as the mean of four seasonally adjusted quarterly rates.",
     "Quarterly GDP growth and annual GDP growth are kept as separate series.",
