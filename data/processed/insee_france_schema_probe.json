@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_insee_france_schema_probe",
-  "generated_at_utc": "2026-12-23T17:05:24.956803+00:00",
+  "generated_at_utc": "2026-12-23T17:07:38.293105+00:00",
   "status": "sdmx_structure_inspection_only_not_observation_extraction",
   "provider": "INSEE BDM",
   "provider_standard": "SDMX 2.1",
@@ -22896,4 +22896,4 @@
     "Quarterly and annual GDP series must remain separate until an aggregation policy is chosen.",
     "IPCH/HICP and national CPI are distinct measures."
   ]
-}\n
+}
