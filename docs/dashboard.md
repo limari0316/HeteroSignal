@@ -45,7 +45,9 @@ Permutation importance is calculated for Random Forest on the holdout. It is des
 
 ## Graph interpretation
 
-The international GraphML provenance graph contains 3,271 nodes and 9,585 edges, including 113 document nodes and 3,115 numeric observations. A separate U.S. monthly BLS graph contains 199 nodes and 469 edges. The dashboard displays both graphs independently; the BLS workflow cannot overwrite the international graph. It records explicit data-lineage relationships among sources, documents, geographies, indicators and observations. It is not a semantic or causal model. Raw article text is not stored in the graph.
+The latest international GraphML provenance graph metadata snapshot contains 3,444 nodes and 9,917 directed relationships: 3,115 numeric observations, 284 document records, 21 geography nodes (20 countries plus the euro-area region), six indicator nodes, 16 source nodes and two signal-category nodes. Relationships record geography-to-observation/document links, observation-to-indicator/source links, document-to-publisher links and four document-to-signal matches. The graph represents data lineage and rule-match provenance, not causal or semantic relationships.
+
+A separate U.S. monthly BLS graph contains 240 nodes and 549 relationships in its current metadata snapshot. It remains a distinct experiment and does not replace the international graph. Both graphs store metadata and derived signal matches, not raw article text. Dashboard counts are read from the corresponding graph metadata files and may change after a graph rebuild.
 
 ## Synthetic demonstration
 
