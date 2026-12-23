@@ -1,7 +1,7 @@
 {
   "algorithm": "sha256",
-  "generated_at_utc": "2026-12-23T17:02:34.973629Z",
-  "file_count": 27,
+  "generated_at_utc": "2026-12-23T17:04:47.596790Z",
+  "file_count": 28,
   "files": [
     {
       "path": "data/processed/cbs_nld_annual_pilot.csv",
@@ -57,6 +57,11 @@
       "path": "data/processed/heterosignal_us_monthly_provenance_graph.metadata.json",
       "size_bytes": 688,
       "sha256": "eb7572a582384818cf305d77355bd4075bac35e2ef6a4f74f9e48d5a88042670"
+    },
+    {
+      "path": "data/processed/insee_france_schema_probe.json",
+      "size_bytes": 1374489,
+      "sha256": "61307d066c53cf414370dc2e7c298a721edb0868968ad628e86023ef820babf8"
     },
     {
       "path": "data/processed/international_indicators.csv",
