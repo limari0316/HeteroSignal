@@ -28,9 +28,44 @@ The country panel covers 20 countries and 2000–2025. WDI is the current common
 | France / INSEE | Inflation | Monthly all-items HICP index (2025=100) and published monthly year-on-year HICP rate | Mean of 12 monthly year-on-year rates; retain annual-mean-index-derived rate separately | Extracted; HICP is not identical to WDI CPI inflation. Index level cannot be compared directly with another base year. |
 | Netherlands / CBS | Unemployment | Monthly seasonally adjusted unemployment observations, 2003–2025 | Mean of 12 monthly rates, complete years only | Extracted; reconcile population and labour-force definitions against WDI before comparison. |
 | Netherlands / CBS | Inflation | Monthly HICP and CPI index series | Annual inflation derived from percentage change in annual mean index; HICP and CPI remain separate | Extracted; use HICP for harmonised cross-country price comparison where suitable, but do not relabel it as CPI. |
-| Luxembourg / STATEC | Unemployment | Monthly seasonally adjusted rate | Mean of 12 monthly rates; retain month count and completeness flag | Series selection and extraction code implemented; generated files are awaiting persistence after a workflow fix. |
+| Luxembourg / STATEC | Unemployment | Monthly seasonally adjusted rate, 2000-01–2025-12 | Mean of 12 monthly rates; retain month count and completeness flag | Extracted and committed: 312 monthly observations; 26 annual means, all with 12 months. |
 | Luxembourg / STATEC | Inflation | Monthly all-items HICP index, ECOICOP v1, 2015=100 | Derive monthly year-on-year rate, then annual mean; keep index and rate distinct | Series selection and extraction code implemented; 2015-base index must not be compared as a level with France's 2025-base index. |
-| Luxembourg / STATEC | Real GDP growth | Direct annual percentage change in chain-linked volumes | Use direct annual observation | Series selection and extraction code implemented; generated files are awaiting persistence after a workflow fix. |
+| Luxembourg / STATEC | Real GDP growth | Direct annual percentage change in chain-linked volumes, 2000–2025 | Use direct annual observation | Extracted and committed: 26 annual observations; no substitution with nominal GDP or contributions. |
+
+## Extraction and WDI reconciliation diagnostics
+
+All three country pilots now have source-native raw files, annual comparison files and provider metadata committed under `data/processed/`. These are reproducible pilot layers, not replacements for the WDI panel. The latest extraction outputs cover:
+
+| Country | Provider | Raw observations | Annual output rows | Key coverage |
+|---|---|---:|---:|---|
+| France | INSEE BDM | 870 | 130 | 2000–2025; quarterly unemployment and GDP, monthly HICP, direct annual GDP |
+| Netherlands | CBS OData | 781 | 65 | 2003–2025 unemployment; 2000–2025 HICP; 2010–2025 complete CPI years |
+| Luxembourg | STATEC LUSTAT | 650 | 26 | 2000–2025 monthly unemployment/HICP and direct annual GDP |
+
+Counts refer to source observations and annual indicator rows, not unique country-years. Annualisation is performed only on complete calendar years for monthly and quarterly aggregates. For Luxembourg, 2000 HICP inflation is unavailable because a 12-month lag is required; the HICP index and annual GDP values remain available.
+
+A descriptive overlap check was performed against the existing WDI annual panel. Mean absolute differences below are in percentage points, except GDP growth which is also expressed in percentage points. They are diagnostics, not automatic acceptance thresholds.
+
+| Country | Measure compared | Common years | Mean absolute difference vs WDI |
+|---|---|---:|---:|
+| France | Direct annual real GDP growth | 2000–2025 (26) | 0.000 |
+| France | Annual mean quarterly SA unemployment | 2000–2025 (26) | 0.183 |
+| France | Mean monthly HICP year-on-year inflation | 2000–2025 (26) | 0.205 |
+| Netherlands | Annual mean monthly SA unemployment | 2003–2025 (23) | 0.929 |
+| Netherlands | HICP inflation from annual mean index | 2001–2025 (25) | 0.320 |
+| Netherlands | CPI inflation from annual mean index | 2011–2025 (15) | 0.000 |
+| Luxembourg | Direct annual real GDP growth | 2000–2025 (26) | 0.095 |
+| Luxembourg | Annual mean monthly SA unemployment | 2000–2025 (26) | 0.475 |
+| Luxembourg | Mean monthly HICP year-on-year inflation | 2001–2025 (25) | 0.496 |
+
+Interpretation and controls:
+
+- France annual GDP is numerically aligned with WDI in this vintage; this is a reconciliation result, not evidence that all French indicators can be substituted.
+- The Netherlands CPI comparison is numerically identical over the overlapping years, but the CBS source and WDI series may share underlying national-source inputs; do not treat this as independent validation.
+- HICP and CPI are not interchangeable. The HICP-to-WDI CPI differences are descriptive only and should not be read as extraction errors.
+- Unemployment gaps, particularly for the Netherlands in earlier years, require definition and vintage review before selection. Preserve both national and WDI values.
+- Luxembourg 2025 GDP differs more than earlier years; retain the discrepancy for revision-vintage review rather than forcing values to match.
+- No national-source observations have been merged into, or used to overwrite, the 20-country WDI panel.
 
 ## Harmonisation rules
 
