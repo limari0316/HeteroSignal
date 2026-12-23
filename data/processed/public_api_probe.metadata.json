@@ -1,9 +1,9 @@
 {
   "dataset_name": "heterosignal_public_api_probe",
-  "probed_at_utc": "2026-12-23T13:33:52.489410+00:00",
+  "probed_at_utc": "2026-12-23T13:34:58.507151+00:00",
   "configured_sources": 4,
-  "reachable_sources": 2,
-  "failed_sources": 2,
+  "reachable_sources": 3,
+  "failed_sources": 1,
   "results": [
     {
       "source_id": "insee_bdm",
@@ -34,7 +34,7 @@
       "organization": "National Bank of Belgium",
       "country": "BEL",
       "protocol": "SDMX REST v2",
-      "url": "https://nsidisseminate-stat.nbb.be/rest/v2/dataflow",
+      "url": "https://nsidisseminate-stat.nbb.be/rest/v2/dataflow/BE2/all/~",
       "status": "error",
       "error_type": "HTTPError",
       "error": "HTTP Error 400: Bad Request"
@@ -44,10 +44,12 @@
       "organization": "Statistics Netherlands (CBS)",
       "country": "NLD",
       "protocol": "OData v4",
-      "url": "https://opendata.cbs.nl/ODataApi/OData/",
-      "status": "error",
-      "error_type": "HTTPError",
-      "error": "HTTP Error 404: Not Found"
+      "url": "https://opendata.cbs.nl/ODataCatalog/Tables?$format=json",
+      "status": "reachable",
+      "http_status": 200,
+      "content_type": "application/json;odata=minimalmetadata;streaming=true;charset=utf-8",
+      "response_bytes": 18648516,
+      "response_preview": "{\"odata.metadata\":\"https://opendata.cbs.nl/ODataCatalog/$metadata#Tables\",\"value\":[{\"Updated\":\"2026-10-02T02:00:00\",\"ID\":0,\"Identifier\":\"83583NED\",\"Title\":\"Bane"
     }
   ],
   "note": "Reachability is not proof of a complete data integration. Provider-specific dataflow/table selection, pagination, schema mapping, licensing and reproducibility checks remain separate steps."
