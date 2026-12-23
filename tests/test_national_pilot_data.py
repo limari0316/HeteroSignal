@@ -36,6 +36,8 @@ def test_netherlands_pilot_has_complete_months_and_calendar_year_gates():
     assert metadata["source_observations"] == 807
     assert annual_raw["value"].notna().all()
     assert annual_raw["year"].min() == 2000 and annual_raw["year"].max() == 2025
+    status_2025 = annual_raw.loc[annual_raw["year"] == 2025, "Status"].iloc[0]
+    assert "voorlopig" in status_2025.lower()
     assert raw["value"].notna().all()
     assert not raw.duplicated(["indicator", "Perioden"]).any()
     assert annual.groupby("indicator")["year"].count().to_dict() == {
