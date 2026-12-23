@@ -1,0 +1,229 @@
+{
+  "dataset_name": "heterosignal_official_indicator_candidates",
+  "status": "candidate_shortlist_not_validated_mappings",
+  "generated_at_utc": "2026-12-23",
+  "purpose": "Select a small cross-provider pilot for schema inspection and first observation extraction. Catalogue matches are not yet validated indicator mappings.",
+  "canonical_targets": [
+    {
+      "indicator": "unemployment_rate",
+      "preferred_definition": "ILO/BIT unemployment rate, total population, seasonally adjusted where available",
+      "preferred_frequency": "quarterly or annual",
+      "unit": "percent"
+    },
+    {
+      "indicator": "consumer_price_inflation",
+      "preferred_definition": "CPI or HICP all-items index and/or annual percentage change; retain index and rate as separate series",
+      "preferred_frequency": "monthly",
+      "unit": "index or percent_change"
+    },
+    {
+      "indicator": "real_gdp_growth",
+      "preferred_definition": "Real GDP growth rate; do not substitute nominal GDP level or contribution-to-growth components",
+      "preferred_frequency": "quarterly or annual",
+      "unit": "percent_change"
+    }
+  ],
+  "candidates": [
+    {
+      "country": "FRA",
+      "provider": "INSEE",
+      "dataflow_id": "CNT-2020-PIB-EQB-RF",
+      "agency_id": "FR1",
+      "version": "1.0",
+      "proposed_indicator": "real_gdp_growth",
+      "label": "Équilibre du produit intérieur brut",
+      "frequency_hint": "quarterly",
+      "validation_needed": [
+        "inspect DSD dimensions and codelists",
+        "identify national total and real-volume growth measure",
+        "check historical coverage and revisions"
+      ],
+      "caveat": "Dataflow label alone does not establish that the desired growth-rate series is a single direct observation."
+    },
+    {
+      "country": "FRA",
+      "provider": "INSEE",
+      "dataflow_id": "CNA-2020-PIB",
+      "agency_id": "FR1",
+      "version": "1.0",
+      "proposed_indicator": "real_gdp_growth",
+      "label": "Produit intérieur brut (PIB) et ses composantes",
+      "frequency_hint": "annual",
+      "validation_needed": [
+        "inspect DSD and units",
+        "identify real GDP volume and annual growth series",
+        "check overlap with quarterly data"
+      ],
+      "caveat": "Annual national accounts candidate; do not merge with quarterly observations before frequency handling."
+    },
+    {
+      "country": "FRA",
+      "provider": "INSEE",
+      "dataflow_id": "CHOMAGE-TRIM-NATIONAL",
+      "agency_id": "FR1",
+      "version": "1.0",
+      "proposed_indicator": "unemployment_rate",
+      "label": "Chômage, taux de chômage par sexe et âge (sens BIT)",
+      "frequency_hint": "quarterly",
+      "validation_needed": [
+        "select total sex and age aggregate",
+        "confirm seasonality and unit",
+        "inspect time coverage"
+      ],
+      "caveat": "The dataflow contains demographic dimensions; exact total-population key must be identified."
+    },
+    {
+      "country": "FRA",
+      "provider": "INSEE",
+      "dataflow_id": "IPCH-2015",
+      "agency_id": "FR1",
+      "version": "1.0",
+      "proposed_indicator": "consumer_price_inflation",
+      "label": "Indices des prix à la consommation harmonisés",
+      "frequency_hint": "monthly",
+      "validation_needed": [
+        "identify all-items aggregate",
+        "select index versus annual rate explicitly",
+        "check base-year continuity and revision policy"
+      ],
+      "caveat": "HICP is preferred for cross-country comparison; CPI remains a separate national measure."
+    },
+    {
+      "country": "LUX",
+      "provider": "STATEC",
+      "dataflow_id": "DF_B3019",
+      "agency_id": "LU1",
+      "version": "1.0",
+      "proposed_indicator": "unemployment_rate",
+      "label": "Employment, unemployment and unemployment rate per month (seasonally adjusted)",
+      "frequency_hint": "monthly",
+      "validation_needed": [
+        "identify total unemployment rate series",
+        "confirm denominator and unit",
+        "inspect earliest period"
+      ],
+      "caveat": "Monthly data require a documented annual or quarterly aggregation rule before joining to annual WDI panel."
+    },
+    {
+      "country": "LUX",
+      "provider": "STATEC",
+      "dataflow_id": "DSD_ECOICOP_PRIX@DF_E5400",
+      "agency_id": "LU1",
+      "version": "1.0",
+      "proposed_indicator": "consumer_price_inflation",
+      "label": "Harmonised index of consumer prices (HICP), ECOICOP v.1",
+      "frequency_hint": "monthly",
+      "validation_needed": [
+        "inspect structure and all-items code",
+        "check base period and available annual rate"
+      ],
+      "caveat": "Candidate selected from multilingual catalogue; validate current classification and comparability."
+    },
+    {
+      "country": "LUX",
+      "provider": "STATEC",
+      "dataflow_id": "DF_E2103",
+      "agency_id": "LU1",
+      "version": "1.0",
+      "proposed_indicator": "real_gdp_growth",
+      "label": "Contribution of aggregates to the real growing of GDP (production approach)",
+      "frequency_hint": "annual_or_quarterly_to_check",
+      "validation_needed": [
+        "inspect dimensions and units",
+        "determine whether total GDP growth is present or only component contributions"
+      ],
+      "caveat": "Contribution-to-growth is not interchangeable with the GDP growth rate."
+    },
+    {
+      "country": "BEL",
+      "provider": "NBB",
+      "dataflow_id": "DF_QNA_DISS",
+      "agency_id": "BE2",
+      "version": "1.0",
+      "proposed_indicator": "real_gdp_growth",
+      "label": "GDP according to the 3 approaches – quarterly and annual data",
+      "frequency_hint": "quarterly_and_annual",
+      "validation_needed": [
+        "inspect DSD and codelists",
+        "identify chain-linked volume GDP and growth rate",
+        "select national total and annual/quarterly series"
+      ],
+      "caveat": "Dataflow catalogue exposes one candidate only; exact observation keys remain unknown."
+    },
+    {
+      "country": "NLD",
+      "provider": "CBS",
+      "table_id": "80590ned",
+      "api_url": "https://opendata.cbs.nl/ODataApi/OData/80590ned",
+      "proposed_indicator": "unemployment_rate",
+      "label": "Arbeidsdeelname en werkloosheid per maand",
+      "frequency_hint": "monthly_quarterly_annual",
+      "coverage_hint": "2003-2026",
+      "validation_needed": [
+        "inspect table metadata and dimension tables",
+        "select total unemployment rate and seasonal-adjustment category",
+        "check breaks in methodology"
+      ],
+      "caveat": "Catalog metadata reports monthly, quarterly and annual observations; methodology breaks must be documented."
+    },
+    {
+      "country": "NLD",
+      "provider": "CBS",
+      "table_id": "86144NED",
+      "api_url": "https://opendata.cbs.nl/ODataApi/OData/86144NED",
+      "proposed_indicator": "consumer_price_inflation",
+      "label": "Consumentenprijzen; HICP 2025=100, index en mutaties",
+      "frequency_hint": "monthly",
+      "coverage_hint": "1996-2026",
+      "validation_needed": [
+        "inspect Perioden and classification dimensions",
+        "select all-items index and annual rate separately",
+        "preserve provisional/final status"
+      ],
+      "caveat": "HICP supports cross-country comparison; catalogue metadata describes preliminary and definitive releases."
+    },
+    {
+      "country": "NLD",
+      "provider": "CBS",
+      "table_id": "86141NED",
+      "api_url": "https://opendata.cbs.nl/ODataApi/OData/86141NED",
+      "proposed_indicator": "consumer_price_inflation",
+      "label": "Consumentenprijzen; CPI 2025=100, index en mutaties",
+      "frequency_hint": "monthly",
+      "coverage_hint": "2009-2026",
+      "validation_needed": [
+        "inspect Perioden and classification dimensions",
+        "select all-items index and annual rate separately",
+        "preserve provisional/final status"
+      ],
+      "caveat": "National CPI is retained separately from HICP; do not combine the two measures."
+    }
+  ],
+  "pilot_scope": {
+    "countries": [
+      "FRA",
+      "LUX",
+      "BEL",
+      "NLD"
+    ],
+    "target_indicators": [
+      "unemployment_rate",
+      "consumer_price_inflation",
+      "real_gdp_growth"
+    ],
+    "initial_priority": [
+      "NLD unemployment and HICP",
+      "LUX unemployment and HICP",
+      "FRA unemployment and GDP",
+      "BEL GDP"
+    ],
+    "next_step": "Retrieve provider-specific structures/table metadata, resolve exact dimension keys, then download a small observation sample and validate period/value/unit/status fields before full extraction."
+  },
+  "harmonisation_rules": [
+    "Do not replace missing or suppressed values with zero.",
+    "Keep monthly, quarterly and annual series distinct until an explicit aggregation policy is implemented.",
+    "Keep CPI, HICP, index levels and annual inflation rates as separate indicator definitions.",
+    "Preserve raw provider dimensions, source identifiers, units, observation status and retrieval timestamp.",
+    "Do not treat component contributions to GDP growth as the GDP growth rate."
+  ]
+}
