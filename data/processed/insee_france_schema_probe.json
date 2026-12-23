@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_insee_france_schema_probe",
-  "generated_at_utc": "2026-12-23T17:07:38.293105+00:00",
+  "generated_at_utc": "2026-12-23T17:11:26.296749+00:00",
   "status": "sdmx_structure_inspection_only_not_observation_extraction",
   "provider": "INSEE BDM",
   "provider_standard": "SDMX 2.1",
@@ -4258,7 +4258,14 @@
           "matched_codes_truncated": false
         }
       ],
-      "codelist_count": 6
+      "codelist_count": 6,
+      "series_key_probe": {
+        "url": "https://bdm.insee.fr/series/sdmx/data/CHOMAGE-TRIM-NATIONAL/.CTTXC.......?detail=nodata",
+        "filters": {
+          "INDICATEUR": "CTTXC"
+        },
+        "error": "URLError: <urlopen error [Errno 104] Connection reset by peer>"
+      }
     },
     {
       "dataflow_id": "CNT-2020-PIB-EQB-RF",
@@ -9144,7 +9151,17 @@
           "matched_codes_truncated": false
         }
       ],
-      "codelist_count": 8
+      "codelist_count": 8,
+      "series_key_probe": {
+        "url": "https://bdm.insee.fr/series/sdmx/data/CNT-2020-PIB-EQB-RF/.CNT-EQUILIBRE_PIB.S1.B1GQ.D-CNT......?detail=nodata",
+        "filters": {
+          "INDICATEUR": "CNT-EQUILIBRE_PIB",
+          "SECT-INST": "S1",
+          "OPERATION": "B1GQ",
+          "CNA_PRODUIT": "D-CNT"
+        },
+        "error": "HTTPError: HTTP Error 404: "
+      }
     },
     {
       "dataflow_id": "CNA-2020-PIB",
@@ -14290,7 +14307,12 @@
           "matched_codes_truncated": false
         }
       ],
-      "codelist_count": 8
+      "codelist_count": 8,
+      "series_key_probe": {
+        "url": "https://bdm.insee.fr/series/sdmx/data/CNA-2020-PIB/..........?detail=nodata",
+        "filters": {},
+        "error": "URLError: <urlopen error [Errno 104] Connection reset by peer>"
+      }
     },
     {
       "dataflow_id": "IPCH-2015",
@@ -18621,7 +18643,98 @@
           "matched_codes_truncated": false
         }
       ],
-      "codelist_count": 6
+      "codelist_count": 6,
+      "series_key_probe": {
+        "url": "https://bdm.insee.fr/series/sdmx/data/IPCH-2015/.IPCH.00......?detail=nodata",
+        "http_status": 200,
+        "dimensions_order": [
+          "FREQ",
+          "INDICATEUR",
+          "COICOP2016",
+          "NATURE",
+          "REF_AREA",
+          "UNIT_MEASURE",
+          "CORRECTION",
+          "BASIND",
+          "SERIE_ARRETEE"
+        ],
+        "filters": {
+          "INDICATEUR": "IPCH",
+          "COICOP2016": "00"
+        },
+        "series_count": 4,
+        "series": [
+          {
+            "REF_AREA": "FE",
+            "CORRECTION": "BRUT",
+            "BASIND": "SO",
+            "COICOP2016": "00",
+            "FREQ": "A",
+            "SERIE_ARRETEE": "TRUE",
+            "INDICATEUR": "IPCH",
+            "NATURE": "POND",
+            "UNIT_MULT": "0",
+            "UNIT_MEASURE": "P10000",
+            "IDBANK": "001761317",
+            "TITLE_FR": "Pondérations de l'indice des prix à la consommation harmonisé - Base 2015 - Ensemble des ménages - France - Nomenclature Coicop : 00 - Ensemble harmonisé - Séries arrêtées",
+            "TITLE_EN": "Item's weights in the HICP - Reference year 2015=100 - All households - France - COICOP classification: 00 - Harmonised overall - Stopped series",
+            "LAST_UPDATE": "2025-02-18",
+            "DECIMALS": "0"
+          },
+          {
+            "REF_AREA": "FE",
+            "CORRECTION": "BRUT",
+            "BASIND": "2015",
+            "COICOP2016": "00",
+            "FREQ": "M",
+            "SERIE_ARRETEE": "TRUE",
+            "INDICATEUR": "IPCH",
+            "NATURE": "GLISSEMENT_ANNUEL",
+            "UNIT_MULT": "0",
+            "UNIT_MEASURE": "SO",
+            "IDBANK": "010576187",
+            "TITLE_FR": "Indice des prix à la consommation harmonisé - Base 2015 - Glissement annuel - Ensemble des ménages - France - Nomenclature Coicop : Ensemble harmonisé - Séries arrêtées",
+            "TITLE_EN": "HICP - Reference year 2015=100 - Year-on-year change - All households - France - COICOP classification: 00 - Harmonised overall - Stopped series",
+            "LAST_UPDATE": "2026-01-15",
+            "DECIMALS": "1"
+          },
+          {
+            "REF_AREA": "FE",
+            "CORRECTION": "BRUT",
+            "BASIND": "2015",
+            "COICOP2016": "00",
+            "FREQ": "M",
+            "SERIE_ARRETEE": "TRUE",
+            "INDICATEUR": "IPCH",
+            "NATURE": "INDICE",
+            "UNIT_MULT": "0",
+            "UNIT_MEASURE": "SO",
+            "IDBANK": "001759971",
+            "TITLE_FR": "Indice des prix à la consommation harmonisé - Base 2015 - Ensemble des ménages - France - Nomenclature Coicop : Ensemble harmonisé - Séries arrêtées",
+            "TITLE_EN": "HICP - Reference year 2015=100 - All households - France - COICOP classification: 00 - Harmonised overall - Stopped series",
+            "LAST_UPDATE": "2026-01-15",
+            "DECIMALS": "2"
+          },
+          {
+            "REF_AREA": "FE",
+            "CORRECTION": "BRUT",
+            "BASIND": "2015",
+            "COICOP2016": "00",
+            "FREQ": "A",
+            "SERIE_ARRETEE": "TRUE",
+            "INDICATEUR": "IPCH",
+            "NATURE": "INDICE",
+            "UNIT_MULT": "0",
+            "UNIT_MEASURE": "SO",
+            "IDBANK": "001762489",
+            "TITLE_FR": "Indice des prix à la consommation harmonisé annuel - Base 2015 - Ensemble des ménages - France - Nomenclature Coicop : Ensemble harmonisé - Séries arrêtées",
+            "TITLE_EN": "Annual HICP - Reference year 2015=100 - All households - France - COICOP classification: 00 - Harmonised overall - Stopped series",
+            "LAST_UPDATE": "2026-01-15",
+            "DECIMALS": "2"
+          }
+        ],
+        "truncated": false
+      }
     },
     {
       "dataflow_id": "IPCH-2025",
@@ -22887,7 +23000,98 @@
           "matched_codes_truncated": false
         }
       ],
-      "codelist_count": 6
+      "codelist_count": 6,
+      "series_key_probe": {
+        "url": "https://bdm.insee.fr/series/sdmx/data/IPCH-2025/.IPCH.00......?detail=nodata",
+        "http_status": 200,
+        "dimensions_order": [
+          "FREQ",
+          "INDICATEUR",
+          "COICOP2018",
+          "NATURE",
+          "REF_AREA",
+          "UNIT_MEASURE",
+          "CORRECTION",
+          "BASIND",
+          "SERIE_ARRETEE"
+        ],
+        "filters": {
+          "INDICATEUR": "IPCH",
+          "COICOP2018": "00"
+        },
+        "series_count": 4,
+        "series": [
+          {
+            "NATURE": "INDICE",
+            "REF_AREA": "FE",
+            "INDICATEUR": "IPCH",
+            "UNIT_MEASURE": "SO",
+            "UNIT_MULT": "0",
+            "FREQ": "A",
+            "COICOP2018": "00",
+            "CORRECTION": "BRUT",
+            "BASIND": "2025",
+            "SERIE_ARRETEE": "FALSE",
+            "IDBANK": "011812233",
+            "TITLE_FR": "Indice des prix à la consommation harmonisé annuel - Base 2025 - Ensemble des ménages - France - Nomenclature Coicop : 00 - Ensemble",
+            "TITLE_EN": "Annual HICP - Reference year 2025=100 - All households - France - COICOP classification: 00 - Total",
+            "LAST_UPDATE": "2026-02-27",
+            "DECIMALS": "2"
+          },
+          {
+            "NATURE": "POND",
+            "REF_AREA": "FE",
+            "INDICATEUR": "IPCH",
+            "UNIT_MEASURE": "P10000",
+            "UNIT_MULT": "0",
+            "FREQ": "A",
+            "COICOP2018": "00",
+            "CORRECTION": "BRUT",
+            "BASIND": "2025",
+            "SERIE_ARRETEE": "FALSE",
+            "IDBANK": "011812230",
+            "TITLE_FR": "Pondérations de l'indice des prix à la consommation harmonisé - Base 2025 - Ensemble des ménages - France - Nomenclature Coicop : 00 - Ensemble",
+            "TITLE_EN": "Item's weights in the HICP - Reference year 2025=100 - All households - France - COICOP classification: 00 - Total",
+            "LAST_UPDATE": "2026-02-27",
+            "DECIMALS": "0"
+          },
+          {
+            "NATURE": "INDICE",
+            "REF_AREA": "FE",
+            "INDICATEUR": "IPCH",
+            "UNIT_MEASURE": "SO",
+            "UNIT_MULT": "0",
+            "FREQ": "M",
+            "COICOP2018": "00",
+            "CORRECTION": "BRUT",
+            "BASIND": "2025",
+            "SERIE_ARRETEE": "FALSE",
+            "IDBANK": "011812231",
+            "TITLE_FR": "Indice des prix à la consommation harmonisé - Base 2025 - Ensemble des ménages - France - Nomenclature Coicop : 00 - Ensemble",
+            "TITLE_EN": "HICP - Reference year 2025=100 - All households - France - COICOP classification: 00 - Total",
+            "LAST_UPDATE": "2026-12-11",
+            "DECIMALS": "2"
+          },
+          {
+            "NATURE": "GLISSEMENT_ANNUEL",
+            "REF_AREA": "FE",
+            "INDICATEUR": "IPCH",
+            "UNIT_MEASURE": "SO",
+            "UNIT_MULT": "0",
+            "FREQ": "M",
+            "COICOP2018": "00",
+            "CORRECTION": "BRUT",
+            "BASIND": "2025",
+            "SERIE_ARRETEE": "FALSE",
+            "IDBANK": "011812232",
+            "TITLE_FR": "Indice des prix à la consommation harmonisé - Base 2025 - Glissement annuel - Ensemble des ménages - France - Nomenclature Coicop : 00 - Ensemble",
+            "TITLE_EN": "HICP - Reference year 2025=100 - Year-on-year change - All households - France - COICOP classification: 00 - Total",
+            "LAST_UPDATE": "2026-12-11",
+            "DECIMALS": "1"
+          }
+        ],
+        "truncated": false
+      }
     }
   ],
   "limitations": [
