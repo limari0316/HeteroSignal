@@ -1,11 +1,12 @@
 {
   "dataset_name": "heterosignal_cbs_netherlands_pilot",
-  "generated_at_utc": "2026-12-23T21:23:27.939956+00:00",
+  "generated_at_utc": "2026-12-23T21:27:15.589098+00:00",
   "coverage_target": "2000-2025",
   "status": "official_source_extracted_and_committed_not_merged_to_canonical_wdi_panel",
   "aggregation_policy": {
     "unemployment_rate": "mean of 12 monthly seasonally adjusted rates",
-    "hicp_and_cpi": "annual mean index; annual inflation calculated as year-on-year percentage change in annual mean index"
+    "hicp_and_cpi": "annual mean index; annual inflation calculated as year-on-year percentage change in adjacent annual mean indices",
+    "real_gdp_growth_annual": "direct annual percentage change in GDP volume from the CBS national accounts production approach"
   },
   "sources": [
     {
@@ -13,7 +14,10 @@
       "indicator": "unemployment_rate",
       "source_period_start": "2003MM01",
       "source_period_end": "2025MM12",
+      "frequency": "monthly",
+      "observations": 276,
       "monthly_rows": 276,
+      "annual_rows": 0,
       "missing_values": 0,
       "annual_aggregation": "annual arithmetic mean of seasonally adjusted monthly rate",
       "status_dictionary_error": null
@@ -23,7 +27,10 @@
       "indicator": "hicp",
       "source_period_start": "2000MM01",
       "source_period_end": "2025MM12",
+      "frequency": "monthly",
+      "observations": 312,
       "monthly_rows": 312,
+      "annual_rows": 0,
       "missing_values": 0,
       "annual_aggregation": "annual mean index; annual inflation is percentage change in annual mean index",
       "status_dictionary_error": null
@@ -33,9 +40,25 @@
       "indicator": "cpi",
       "source_period_start": "2009MM12",
       "source_period_end": "2025MM12",
+      "frequency": "monthly",
+      "observations": 193,
       "monthly_rows": 193,
+      "annual_rows": 0,
       "missing_values": 0,
       "annual_aggregation": "annual mean index; annual inflation is percentage change in annual mean index",
+      "status_dictionary_error": null
+    },
+    {
+      "table_id": "85865ENG",
+      "indicator": "real_gdp_growth_annual",
+      "source_period_start": "2000JJ00",
+      "source_period_end": "2025JJ00",
+      "frequency": "annual",
+      "observations": 26,
+      "monthly_rows": 0,
+      "annual_rows": 26,
+      "missing_values": 0,
+      "annual_aggregation": "direct annual percentage change in GDP volume, production approach",
       "status_dictionary_error": null
     }
   ],
@@ -45,5 +68,8 @@
     "HICP and CPI are separate indicators and must not be conflated.",
     "CBS status labels are preserved where the API exposes them.",
     "This pilot covers the Netherlands only and is not yet part of the canonical panel."
-  ]
+  ],
+  "monthly_observations": 781,
+  "annual_source_observations": 26,
+  "source_observations": 807
 }
