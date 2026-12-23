@@ -77,6 +77,7 @@ def build_reconciliation(data_dir: Path) -> pd.DataFrame:
         (lu, "LUX", "real_gdp_growth", "real_gdp_growth", WDI_CODES["real_gdp_growth"], "Direct annual chain-linked-volume GDP growth."),
         (lu, "LUX", "unemployment_rate_mean", "unemployment_rate_mean", WDI_CODES["unemployment_rate"], "Mean of 12 monthly seasonally adjusted rates."),
         (lu, "LUX", "hicp_inflation_yoy_mean", "hicp_inflation_yoy_mean", WDI_CODES["cpi_inflation"], "Derived HICP rate compared descriptively with WDI CPI inflation; definitions differ."),
+        (nl[nl.indicator == "real_gdp_growth_annual"], "NLD", "real_gdp_growth", "annual_value", WDI_CODES["real_gdp_growth"], "Direct annual GDP volume growth from CBS national accounts production approach."),
         (nl[nl.indicator == "unemployment_rate"], "NLD", "unemployment_rate", "annual_value", WDI_CODES["unemployment_rate"], "Mean of 12 monthly seasonally adjusted rates."),
         (nl[nl.indicator == "hicp"], "NLD", "hicp_inflation_from_annual_mean_index", "annual_inflation_pct", WDI_CODES["cpi_inflation"], "HICP rate compared descriptively with WDI CPI inflation; definitions differ."),
         (nl[nl.indicator == "cpi"], "NLD", "cpi_inflation_from_annual_mean_index", "annual_inflation_pct", WDI_CODES["cpi_inflation"], "CBS CPI rate; WDI may share underlying national-source inputs."),
