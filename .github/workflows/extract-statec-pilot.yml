@@ -29,10 +29,10 @@ jobs:
         run: python scripts/extract_statec_pilot.py
       - name: Commit pilot outputs
         run: |
-          if [[ -n "$(git status --porcelain data/processed/statec_lu_*)" ]]; then
+          git add -f data/processed/statec_lu_*
+          if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add -f data/processed/statec_lu_*
             git commit -m "Add STATEC Luxembourg pilot observations"
             git push
           else
