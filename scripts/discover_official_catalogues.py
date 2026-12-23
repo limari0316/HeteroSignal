@@ -19,6 +19,12 @@ KEYWORDS = (
     "employment", "unemployment", "labour market", "labor market",
     "industrial production", "international trade", "exports", "imports",
     "wages", "earnings", "household consumption", "business confidence",
+    "produit intérieur brut", "pib", "indice des prix", "prix à la consommation",
+    "inflation", "chômage", "emploi", "marché du travail", "production industrielle",
+    "commerce extérieur", "exportations", "importations", "salaires",
+    "consommation des ménages", "comptes nationaux", "conjoncture",
+    "arbeitslosigkeit", "beschäftigung", "verbraucherpreise", "bruttoinlandsprodukt",
+    "werkloosheid", "werkgelegenheid", "consumentenprijzen",
 )
 
 
@@ -96,6 +102,7 @@ def discover(config_path: Path, output_path: Path) -> dict[str, Any]:
         "dataset_name": "heterosignal_official_api_catalogue_discovery",
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "selection_keywords": list(KEYWORDS),
+        "catalogue_search_note": "Multilingual title matching is used for English, French, German and Dutch catalogue labels.",
         "sources": sources,
         "note": (
             "Catalogue discovery only. Selected entries are candidates, not "
