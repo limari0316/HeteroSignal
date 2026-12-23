@@ -9,7 +9,7 @@ The metadata file defines the statuses:
 - `configured_rss`: an organization already represented by at least one endpoint in `configs/official_rss_sources.json`.
 - `candidate_unverified`: the institution and its official domain are listed for discovery, but a concrete endpoint has not yet been checked.
 
-The current registry therefore has 4 national organizations already represented in the RSS configuration (Federal Reserve, Reserve Bank of Australia, Istat, Bank of Canada) and 96 candidates awaiting endpoint discovery. The ECB is a separate euro-area institution and is not counted among the 100 national organizations. Eurostat is a regional statistical provider and is also tracked separately.
+The current registry covers 100 national organizations across 20 countries. Five national organizations have at least one configured RSS/Atom channel (Federal Reserve, Reserve Bank of Australia, Istat, Bank of Canada, and Bank of Russia); 78 organizations remain endpoint-discovery candidates. The remaining organizations have documentation-backed access routes, but those routes are not necessarily production integrations. The ECB is a separate euro-area institution and is not counted among the 100 national organizations. Eurostat is a regional statistical provider and is also tracked separately. The ECB is a separate euro-area institution and is not counted among the 100 national organizations. Eurostat is a regional statistical provider and is also tracked separately.
 
 ## Why organization count is not feed count
 
@@ -48,7 +48,7 @@ The detailed machine-readable inventory is in `data/source_registry/documented_e
 - Singapore: SingStat Developer API (JSON/CSV table endpoints).
 - Austria: machine-readable open-data portal; the separate STATcube API requires a subscription.
 
-These are documentation-verified interfaces, not successful HeteroSignal runtime tests. The Canada Atom feeds have been added to the production RSS configuration so the scheduled GitHub Actions retrieval can test actual runner access. The API interfaces remain outside the RSS config and need dedicated adapters.
+These are documentation-verified interfaces, not successful HeteroSignal runtime tests. The Canada Atom feeds and Bank of Russia English RSS feeds have been added to the production RSS configuration and verified from the GitHub Actions runner. API interfaces remain separate from the RSS config; a generic SDMX/OData transport client and reachability probe are now implemented, while provider-specific dataflow/table adapters are still needed.
 
 ## Verified technical starting points
 
@@ -66,15 +66,15 @@ These are documentation-verified interfaces, not successful HeteroSignal runtime
 4. Add automated source health checks and a country/topic coverage report.
 5. Only after endpoint validation, increase the active source configuration and rerun ingestion/CI.
 
-The current RSS connector supports RSS 2.0 and Atom. It does not yet implement a generic adapter framework for SDMX, JSON-stat, or arbitrary publication pages.
+The RSS connector supports RSS 2.0 and Atom. A separate generic HTTP transport supports CSV, JSON, and XML responses from SDMX/OData-compatible statistical services; it does not yet normalize provider-specific SDMX dimensions or JSON-stat schemas.
 
 ## Current endpoint-discovery status (2026-12-23)
 
 - 9 national organizations have documentation-backed API interfaces recorded.
-- 1 national organization (Statistics Canada) has exact official Atom feed URLs recorded and those feeds have been added to the RSS configuration for a live runner test.
+- Three national organizations now have exact official RSS/Atom URLs represented in the configuration: Istat, Statistics Canada, and Bank of Russia. All four Statistics Canada feeds and all three Bank of Russia English feeds succeeded in the latest runner retrieval.
 - Statistics Austria's open-data portal is documented, but its API route still needs adapter-specific selection. The subscription-gated STATcube API is not treated as a free endpoint.
 - 0 of the newly documented API interfaces have yet been tested end-to-end by the HeteroSignal ingestion code.
-- The 4 newly configured Statistics Canada feeds are individually error-isolated by the RSS retrieval script; inspect `official_economic_text_signals.metadata.json` after the workflow completes to see which feeds succeeded.
+- The four Statistics Canada feeds all succeeded in the latest retrieval. The three Bank of Russia English feeds also succeeded. The four Istat topic feeds timed out in the same run and remain a reliability issue to investigate.
 
 
 ## Second endpoint-discovery batch (2026-12-23)
@@ -105,3 +105,10 @@ They are documented official RSS v2.0 endpoints, but their success from the GitH
 ### Current limitations
 
 Documentation verification does not mean end-to-end ingestion success. Newly found APIs require endpoint-specific query selection, credentials where applicable, pagination, schema normalization, and tests. Do not count an API directory or open-data landing page as a functioning feed. Preserve access constraints and source licences in the registry.
+
+
+### Runtime verification — 2026-12-23
+
+The latest official-feed retrieval workflow completed successfully at the workflow level. It attempted 19 configured sources: 15 succeeded and four Istat topic feeds timed out. The successful sources included all four Statistics Canada Atom feeds and all three Bank of Russia English RSS feeds. The snapshot contains 284 unique documents after 13 duplicate source URLs were removed. Four documents (1.4%) matched at least one risk-direction phrase; no resilience-direction or mixed-evidence matches were recorded. These are rule activations, not measured precision/recall or a prevalence estimate.
+
+The Python CI run passed 98 tests, and the integrated provenance graph build completed successfully with 3,444 nodes and 9,917 edges. See the workflow links in the repository Actions tab for the exact run history.
