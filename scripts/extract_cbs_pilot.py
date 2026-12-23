@@ -1,8 +1,8 @@
-"""Extract and harmonise a Netherlands CBS monthly pilot (2000-2025).
+"""Extract and harmonise Netherlands CBS monthly and annual pilot series (2000-2025).
 
-Raw monthly observations are retained separately. Annual values are derived using
-explicit aggregation rules and are NOT automatically merged into the canonical
-cross-country panel.
+Source-native monthly and direct annual observations are retained separately.
+Derived annual values use explicit aggregation rules and are NOT automatically
+merged into the canonical cross-country panel.
 """
 from __future__ import annotations
 
@@ -142,7 +142,7 @@ def extract_table(client: SDMXClient, name: str, spec: dict) -> tuple[pd.DataFra
         duplicates = frame.loc[frame.duplicated([period_col], keep=False), period_col].tolist()
         raise ValueError(f"{name}: duplicate periods returned: {duplicates[:10]}")
     if frame["value"].isna().any():
-        bad = frame.loc[frame["value"].isna(), "Perioden"].tolist()
+        bad = frame.loc[frame["value"].isna(), period_col].tolist()
         raise ValueError(f"{name}: missing values for periods: {bad[:10]}")
     if (frame["year"] > END_YEAR).any():
         raise ValueError(f"{name}: observation later than {END_YEAR} found")
@@ -169,7 +169,8 @@ def extract_table(client: SDMXClient, name: str, spec: dict) -> tuple[pd.DataFra
     else:
         status_error = None
 
-    frame = frame.sort_values(["year", "month"]).reset_index(drop=True)
+    sort_columns = ["year", "month"] if frequency == "monthly" else ["year"]
+    frame = frame.sort_values(sort_columns).reset_index(drop=True)
     metadata = {
         "table_id": table,
         "indicator": name,
