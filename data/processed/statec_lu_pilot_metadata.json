@@ -1,0 +1,68 @@
+{
+  "dataset_name": "heterosignal_statec_luxembourg_pilot",
+  "provider": "STATEC LUSTAT",
+  "provider_standard": "SDMX REST / SDMX-CSV",
+  "generated_at_utc": "2026-12-23T21:08:10.106132+00:00",
+  "coverage_target": "2000-2025",
+  "raw_observations": 650,
+  "annual_rows": 26,
+  "retrievals": {
+    "unemployment_rate": {
+      "url": "https://lustat.statec.lu/rest/data/LU1,DF_B3019/C11.M?startPeriod=2000&endPeriod=2025&detail=full",
+      "http_status": 200,
+      "content_type": "application/vnd.sdmx.data+csv; labels=both; charset=utf-8",
+      "row_count": 312,
+      "first_period": "2000-01",
+      "last_period": "2025-12",
+      "series": {
+        "dataflow": "DF_B3019",
+        "key": "C11.M",
+        "frequency": "monthly",
+        "unit": "percent",
+        "definition": "Unemployment rate, seasonally adjusted"
+      }
+    },
+    "hicp_index": {
+      "url": "https://lustat.statec.lu/rest/data/LU1,DSD_ECOICOP_PRIX@DF_E5400/IND.IPCH.M.CP00.2015._Z?startPeriod=2000&endPeriod=2025&detail=full",
+      "http_status": 200,
+      "content_type": "application/vnd.sdmx.data+csv; labels=both; charset=utf-8",
+      "row_count": 312,
+      "first_period": "2000-01",
+      "last_period": "2025-12",
+      "series": {
+        "dataflow": "DSD_ECOICOP_PRIX@DF_E5400",
+        "key": "IND.IPCH.M.CP00.2015._Z",
+        "frequency": "monthly",
+        "unit": "index_2015_100",
+        "definition": "HICP all items, ECOICOP v1, 2015=100"
+      }
+    },
+    "real_gdp_growth": {
+      "url": "https://lustat.statec.lu/rest/data/LU1,DF_E2102/A.L24?startPeriod=2000&endPeriod=2025&detail=full",
+      "http_status": 200,
+      "content_type": "application/vnd.sdmx.data+csv; labels=both; charset=utf-8",
+      "row_count": 26,
+      "first_period": "2000",
+      "last_period": "2025",
+      "series": {
+        "dataflow": "DF_E2102",
+        "key": "A.L24",
+        "frequency": "annual",
+        "unit": "percent_change_chain_linked_volumes",
+        "definition": "GDP at market prices, annual change in chain-linked volumes"
+      }
+    }
+  },
+  "aggregation": {
+    "unemployment_rate_mean": "Arithmetic mean of 12 monthly seasonally adjusted observations; incomplete years retained and flagged.",
+    "hicp_index_mean_2015_100": "Arithmetic mean of 12 monthly all-items HICP index levels; incomplete years retained and flagged.",
+    "hicp_inflation_yoy_mean": "Mean of monthly year-on-year percentage changes calculated from HICP index levels; first 12 months have no derived rate.",
+    "real_gdp_growth": "Direct annual percentage change in chain-linked volumes; never aggregated from nominal GDP or contributions."
+  },
+  "limitations": [
+    "The annual table is a provider-specific pilot, not yet merged into the canonical WDI panel.",
+    "STATEC HICP uses 2015=100 and ECOICOP v1; methodology and base-year differences must be reconciled before cross-country modelling.",
+    "Derived monthly HICP year-on-year rates are not a provider-published annual rate series.",
+    "Annual unemployment is the mean of monthly seasonally adjusted rates; retain source frequency and aggregation method."
+  ]
+}
