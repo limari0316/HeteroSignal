@@ -2,8 +2,9 @@
   "dataset_name": "heterosignal_statec_luxembourg_pilot",
   "provider": "STATEC LUSTAT",
   "provider_standard": "SDMX REST / SDMX-CSV",
-  "generated_at_utc": "2026-12-23T21:08:10.106132+00:00",
+  "generated_at_utc": "2026-12-23T21:23:22.262559+00:00",
   "coverage_target": "2000-2025",
+  "status": "official_source_extracted_and_committed_not_merged_to_canonical_wdi_panel",
   "raw_observations": 650,
   "annual_rows": 26,
   "retrievals": {
@@ -64,6 +65,5 @@
     "STATEC HICP uses 2015=100 and ECOICOP v1; methodology and base-year differences must be reconciled before cross-country modelling.",
     "Derived monthly HICP year-on-year rates are not a provider-published annual rate series.",
     "Annual unemployment is the mean of monthly seasonally adjusted rates; retain source frequency and aggregation method."
-  ],
-  "status": "official_source_extracted_and_committed_not_merged_to_canonical_wdi_panel"
+  ]
 }
