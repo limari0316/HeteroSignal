@@ -20,6 +20,8 @@ def fetch_configured_signals(
     max_items = int(config.get("max_items_per_source", 40))
     documents: list[pd.DataFrame] = []
     successful_sources: list[str] = []
+    empty_sources: list[str] = []
+    source_results: list[dict[str, object]] = []
     errors: list[dict[str, str]] = []
 
     for source in config["sources"]:
@@ -28,15 +30,33 @@ def fetch_configured_signals(
                 [source], max_items_per_source=max_items
             )
             documents.append(frame)
-            successful_sources.append(source["source_id"])
+            if frame.empty:
+                empty_sources.append(source["source_id"])
+                source_results.append({
+                    "source_id": source["source_id"],
+                    "status": "success_empty",
+                    "documents": 0,
+                })
+            else:
+                successful_sources.append(source["source_id"])
+                source_results.append({
+                    "source_id": source["source_id"],
+                    "status": "success_with_records",
+                    "documents": int(len(frame)),
+                })
         except Exception as exc:  # Keep one unavailable feed from blocking the others.
-            errors.append(
-                {
-                    "source_id": source.get("source_id", "unknown"),
-                    "error_type": type(exc).__name__,
-                    "message": str(exc)[:500],
-                }
-            )
+            error = {
+                "source_id": source.get("source_id", "unknown"),
+                "error_type": type(exc).__name__,
+                "message": str(exc)[:500],
+            }
+            errors.append(error)
+            source_results.append({
+                "source_id": error["source_id"],
+                "status": "error",
+                "error_type": error["error_type"],
+                "message": error["message"],
+            })
 
     if documents:
         all_documents = pd.concat(documents, ignore_index=True)
@@ -112,6 +132,8 @@ def fetch_configured_signals(
         "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
         "configured_sources": [source["source_id"] for source in config["sources"]],
         "successful_sources": successful_sources,
+        "empty_sources": empty_sources,
+        "source_results": source_results,
         "source_errors": errors,
         "document_count": len(all_documents),
         "duplicate_documents_removed": duplicate_documents_removed,
