@@ -75,8 +75,10 @@ def query_url(table: str, entity: str, params: dict[str, str]) -> str:
 
 def extract_table(client: SDMXClient, name: str, spec: dict) -> tuple[pd.DataFrame, dict]:
     table = spec["table"]
-    period_filter = f"Perioden ge '{spec['start']}' and Perioden le '{END_YEAR}MM12'"
-    filter_expr = f"({spec['filter']}) and ({period_filter})"
+    # CBS occasionally returns HTTP 500 for combined dimension/period filters.
+    # Filter only on the selected series at the API, then apply the period range
+    # locally after retrieving this single monthly series.
+    filter_expr = spec["filter"]
     params = {
         "$filter": filter_expr,
         "$select": ",".join(spec["select"]),
@@ -91,6 +93,12 @@ def extract_table(client: SDMXClient, name: str, spec: dict) -> tuple[pd.DataFra
     if frame.empty:
         raise ValueError(f"{name}: CBS returned no observations")
     frame["Perioden"] = frame["Perioden"].astype(str).str.strip()
+    frame = frame[
+        (frame["Perioden"] >= spec["start"])
+        & (frame["Perioden"] <= f"{END_YEAR}MM12")
+    ].copy()
+    if frame.empty:
+        raise ValueError(f"{name}: no observations within configured period range")
     frame["year"] = frame["Perioden"].str[:4].astype(int)
     frame["month"] = frame["Perioden"].str[6:8].astype(int)
     frame["value"] = pd.to_numeric(frame[spec["value"]], errors="coerce")
