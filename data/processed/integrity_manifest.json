@@ -1,7 +1,7 @@
 {
   "algorithm": "sha256",
-  "generated_at_utc": "2026-12-23T17:27:55.608418Z",
-  "file_count": 31,
+  "generated_at_utc": "2026-12-23T17:28:22.831482Z",
+  "file_count": 32,
   "files": [
     {
       "path": "data/processed/cbs_nld_annual_pilot.csv",
@@ -137,6 +137,11 @@
       "path": "data/processed/public_api_probe.metadata.json",
       "size_bytes": 2754,
       "sha256": "ee806970a17f2898eb5ae332fb6f45886236b2b54726e620a4d7322ca0471eaf"
+    },
+    {
+      "path": "data/processed/statec_luxembourg_schema_probe.json",
+      "size_bytes": 838245,
+      "sha256": "4c355a19d834d67b2f1ae3084843a8badea82e59548343a35af6f8f31b094b85"
     },
     {
       "path": "data/processed/us_monthly_indicators.csv",
