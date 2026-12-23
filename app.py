@@ -71,6 +71,10 @@ bls = read_csv("us_monthly_indicators.csv")
 monthly = read_csv("us_monthly_integrated_features.csv")
 graph = read_json("heterosignal_provenance_graph.metadata.json")
 monthly_graph = read_json("heterosignal_us_monthly_provenance_graph.metadata.json")
+france_national = read_csv("insee_fr_annual_pilot.csv")
+netherlands_national = read_csv("cbs_nld_annual_pilot.csv")
+luxembourg_national = read_csv("statec_lu_annual_pilot.csv")
+national_reconciliation = read_csv("national_wdi_reconciliation.csv")
 text_metadata = read_json("official_economic_text_signals.metadata.json")
 
 if observations.empty:
@@ -87,7 +91,7 @@ st.sidebar.title("HeteroSignal")
 st.sidebar.caption("Heterogeneous economic data integration")
 page = st.sidebar.radio(
     "Explore",
-    ["Overview", "Country Explorer", "Forecasting & Model Evaluation", "News & Signals", "Data & Knowledge Graph"],
+    ["Overview", "Country Explorer", "Forecasting & Model Evaluation", "News & Signals", "Data & Knowledge Graph", "National Data Comparison"],
 )
 st.sidebar.divider()
 st.sidebar.caption("Dataset mode")
@@ -924,6 +928,178 @@ elif page == "Data & Knowledge Graph":
         - The graph currently represents explicit provenance links only; it is not a causal model or a fully connected economic network.
         """
     )
+
+
+elif page == "National Data Comparison":
+    st.subheader("National Data Comparison")
+    st.write(
+        "Compare selected official national statistics with the corresponding World Bank WDI observations. "
+        "National-source values remain a parallel research layer and do not replace the canonical WDI panel."
+    )
+
+    country_labels = {"France": "FRA", "Netherlands": "NLD", "Luxembourg": "LUX"}
+    selected_country = st.selectbox("Country", list(country_labels))
+    country_code = country_labels[selected_country]
+    indicator_labels = {
+        "Real GDP growth": "real_gdp_growth",
+        "Unemployment rate": "unemployment_rate",
+        "HICP inflation": "hicp_inflation",
+    }
+    available_indicators = list(indicator_labels)
+    if country_code == "NLD":
+        available_indicators.append("CPI inflation")
+    selected_indicator = st.selectbox("Indicator", available_indicators)
+    indicator_key = indicator_labels.get(selected_indicator, "cpi_inflation")
+
+    national_parts = []
+    if not france_national.empty:
+        fr = france_national[["year", "indicator", "annual_value", "unit", "aggregation"]].copy()
+        fr["country_code"] = "FRA"
+        national_parts.append(fr.rename(columns={"annual_value": "national_value"}))
+    if not netherlands_national.empty:
+        nl = netherlands_national.copy()
+        nl_value = nl["annual_value"].copy()
+        price_rows = nl["indicator"].isin(["hicp", "cpi"])
+        nl.loc[price_rows, "annual_value"] = nl.loc[price_rows, "annual_inflation_pct"]
+        nl["unit"] = "%"
+        nl["aggregation"] = nl["inflation_method"].fillna(nl["aggregation"])
+        national_parts.append(nl[["year", "indicator", "annual_value", "unit", "aggregation", "country_code"]].rename(columns={"annual_value": "national_value"}))
+    if not luxembourg_national.empty:
+        lu = pd.DataFrame({
+            "year": luxembourg_national["year"],
+            "country_code": "LUX",
+            "indicator": "real_gdp_growth",
+            "national_value": luxembourg_national["real_gdp_growth"],
+            "unit": "%",
+            "aggregation": "direct annual percentage change in chain-linked volumes",
+        })
+        national_parts.append(lu)
+        lu_unemployment = pd.DataFrame({
+            "year": luxembourg_national["year"],
+            "country_code": "LUX",
+            "indicator": "unemployment_rate",
+            "national_value": luxembourg_national["unemployment_rate_mean"],
+            "unit": "%",
+            "aggregation": "mean of monthly seasonally adjusted rates",
+        })
+        national_parts.append(lu_unemployment)
+        lu_hicp = pd.DataFrame({
+            "year": luxembourg_national["year"],
+            "country_code": "LUX",
+            "indicator": "hicp_inflation",
+            "national_value": luxembourg_national["hicp_inflation_yoy_mean"],
+            "unit": "%",
+            "aggregation": "mean of monthly HICP year-on-year rates derived from index",
+        })
+        national_parts.append(lu_hicp)
+
+    national_all = pd.concat(national_parts, ignore_index=True) if national_parts else pd.DataFrame()
+    aliases = {
+        ("FRA", "real_gdp_growth_annual"): "real_gdp_growth",
+        ("FRA", "unemployment_rate"): "unemployment_rate",
+        ("FRA", "hicp_inflation_yoy_mean"): "hicp_inflation",
+        ("FRA", "hicp_inflation_from_annual_mean_index"): "hicp_inflation",
+        ("NLD", "real_gdp_growth_annual"): "real_gdp_growth",
+        ("NLD", "unemployment_rate"): "unemployment_rate",
+        ("NLD", "hicp"): "hicp_inflation",
+        ("NLD", "cpi"): "cpi_inflation",
+    }
+    if not national_all.empty:
+        national_all["indicator"] = [
+            aliases.get((row.country_code, row.indicator), row.indicator)
+            for row in national_all.itertuples()
+        ]
+    national = national_all[
+        (national_all["country_code"] == country_code)
+        & (national_all["indicator"] == indicator_key)
+    ].copy() if not national_all.empty else pd.DataFrame()
+
+    wdi_map = {
+        "real_gdp_growth": "NY.GDP.MKTP.KD.ZG",
+        "unemployment_rate": "SL.UEM.TOTL.ZS",
+        "hicp_inflation": "FP.CPI.TOTL.ZG",
+        "cpi_inflation": "FP.CPI.TOTL.ZG",
+    }
+    wdi = observations[
+        (observations["country"] == country_code)
+        & (observations["indicator"] == wdi_map[indicator_key])
+    ][["date", "value"]].copy()
+    wdi["year"] = wdi["date"].dt.year
+    wdi = wdi[["year", "value"]].rename(columns={"value": "wdi_value"})
+    comparison = national.merge(wdi, on="year", how="inner").sort_values("year")
+    comparison["difference_pp"] = comparison["national_value"] - comparison["wdi_value"]
+
+    if comparison.empty:
+        st.warning("No overlapping annual observations are available for this selection.")
+    else:
+        latest = comparison.iloc[-1]
+        m1, m2, m3 = st.columns(3)
+        m1.metric("Common years", f"{len(comparison)}")
+        m2.metric("Latest year", f"{int(latest['year'])}")
+        m3.metric("Latest difference", f"{latest['difference_pp']:+.2f} pp")
+        plot_data = comparison.melt(
+            id_vars=["year"], value_vars=["national_value", "wdi_value"],
+            var_name="series", value_name="value",
+        )
+        plot_data["series"] = plot_data["series"].map({
+            "national_value": "National source", "wdi_value": "World Bank WDI"
+        })
+        fig = px.line(
+            plot_data, x="year", y="value", color="series", markers=True,
+            title=f"{selected_indicator} · {selected_country}",
+        )
+        fig.update_layout(height=430, xaxis_title="Year", yaxis_title="Percent / percentage points")
+        st.plotly_chart(fig, use_container_width=True)
+
+        table = comparison[["year", "national_value", "wdi_value", "difference_pp", "aggregation"]].copy()
+        table = table.rename(columns={
+            "year": "Year", "national_value": "National source",
+            "wdi_value": "World Bank WDI", "difference_pp": "Difference (pp)",
+            "aggregation": "National aggregation method",
+        })
+        st.dataframe(
+            table, use_container_width=True, hide_index=True,
+            column_config={
+                "National source": st.column_config.NumberColumn(format="%.3f"),
+                "World Bank WDI": st.column_config.NumberColumn(format="%.3f"),
+                "Difference (pp)": st.column_config.NumberColumn(format="%+.3f"),
+            },
+        )
+        st.caption(
+            f"National aggregation: {latest['aggregation']}. "
+            "The annual national statistic is compared with WDI at the same calendar year."
+        )
+
+    if indicator_key in ("hicp_inflation", "cpi_inflation"):
+        st.warning(
+            "Concept warning: national HICP and WDI CPI are different price-index concepts. "
+            "This chart is a diagnostic comparison, not proof of equivalence. "
+            "Index levels are not compared because their base years differ."
+        )
+    elif indicator_key == "unemployment_rate":
+        st.info(
+            "Definition warning: labour-force population scope and survey methodology may differ. "
+            "Netherlands national coverage begins in 2003; annual values are means of monthly seasonally adjusted rates."
+        )
+    else:
+        st.info(
+            "GDP warning: the national and WDI series are direct annual real-growth measures, "
+            "but national-accounts vintages and chain-linking methods can differ."
+        )
+
+    with st.expander("Source metadata and admission policy"):
+        st.markdown(
+            "- France: INSEE BDM official series; quarterly unemployment averaged across four quarters; annual GDP growth is direct.
+"
+            "- Netherlands: CBS StatLine; monthly unemployment averaged across 12 months; 2025 GDP is provisional.
+"
+            "- Luxembourg: STATEC LUSTAT; monthly unemployment averaged across 12 months; HICP uses 2015=100 and ECOICOP v1.
+"
+            "- All national series are parallel comparators only. They do not overwrite or enter the WDI modelling panel."
+        )
+        st.markdown(
+            "[Read the national-source admission matrix](https://github.com/limari0316/HeteroSignal/blob/main/docs/national_series_admission_matrix.md)"
+        )
 
 st.divider()
 st.caption("HeteroSignal · Research prototype · Data sources and methodological limitations are documented in the GitHub repository.")
