@@ -75,3 +75,33 @@ The current RSS connector supports RSS 2.0 and Atom. It does not yet implement a
 - Statistics Austria's open-data portal is documented, but its API route still needs adapter-specific selection. The subscription-gated STATcube API is not treated as a free endpoint.
 - 0 of the newly documented API interfaces have yet been tested end-to-end by the HeteroSignal ingestion code.
 - The 4 newly configured Statistics Canada feeds are individually error-isolated by the RSS retrieval script; inspect `official_economic_text_signals.metadata.json` after the workflow completes to see which feeds succeeded.
+
+
+## Second endpoint-discovery batch (2026-12-23)
+
+The following institutions now have documentation-backed access methods recorded in `data/source_registry/documented_endpoints.csv`:
+
+- **France — INSEE:** Melodi REST API for the statistical catalogue, BDM SDMX 2.1 REST for time series, and a documented RSS feed for BDM data updates. Melodi is free without subscription, with a documented limit of 30 requests per minute. The RSS is a data-update feed, not a general press/news feed.
+- **France — Banque de France:** public statistical database with query, metadata and export features; a stable machine endpoint still needs discovery.
+- **Belgium — Statbel:** open-data catalogue with DCAT metadata and downloadable machine-readable datasets. A general API URL is not assumed.
+- **Belgium — National Bank of Belgium:** NBB.Stat .Stat REST API with SDMX outputs; dataflow identifiers and query dimensions must be selected.
+- **Netherlands — Statistics Netherlands (CBS):** StatLine OData API, catalog and bulk feed. Standard API requests are limited to 10,000 cells; the bulk feed is intended for larger retrieval.
+- **Netherlands — De Nederlandsche Bank:** official RSS directory for news/publications and a separate statistics API. Statistics API access requires My DNB registration; exact feed links still need extraction.
+- **Luxembourg — STATEC:** LUSTAT REST API based on SDMX; the official Open Data portal documents a dataflow listing request and CSV data retrieval.
+- **Luxembourg — Central Bank of Luxembourg:** official RSS directory identified; individual feed URLs still need to be extracted before activation.
+- **Russia — Bank of Russia:** official RSS v2.0 directory lists English press, news and events feeds, plus a separate statistical time-series API.
+- **Russia — Rosstat:** official open-data catalogue with more than 1,600 datasets and a downloadable CSV register; no generic API is claimed.
+
+### New active RSS candidates
+
+Three Bank of Russia English RSS feeds were added to the production RSS configuration:
+
+- `https://www.cbr.ru/rss/EngRssPress`
+- `https://www.cbr.ru/rss/EngRssNews`
+- `https://www.cbr.ru/rss/engeventrss`
+
+They are documented official RSS v2.0 endpoints, but their success from the GitHub Actions runner remains pending until the retrieval workflow finishes. Russian-language feeds are not enabled because the current text-signal lexicons do not support Russian.
+
+### Current limitations
+
+Documentation verification does not mean end-to-end ingestion success. Newly found APIs require endpoint-specific query selection, credentials where applicable, pagination, schema normalization, and tests. Do not count an API directory or open-data landing page as a functioning feed. Preserve access constraints and source licences in the registry.
