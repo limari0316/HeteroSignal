@@ -130,6 +130,7 @@ def extract_statec(client: SDMXClient | None = None) -> tuple[pd.DataFrame, dict
         "provider_standard": "SDMX REST / SDMX-CSV",
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "coverage_target": "2000-2025",
+        "status": "official_source_extracted_and_committed_not_merged_to_canonical_wdi_panel",
         "raw_observations": len(raw),
         "annual_rows": len(annual),
         "retrievals": retrievals,
