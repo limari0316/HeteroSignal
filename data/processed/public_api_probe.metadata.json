@@ -1,9 +1,9 @@
 {
   "dataset_name": "heterosignal_public_api_probe",
-  "probed_at_utc": "2026-12-23T13:36:26.201010+00:00",
+  "probed_at_utc": "2026-12-23T13:57:37.300209+00:00",
   "configured_sources": 4,
-  "reachable_sources": 3,
-  "failed_sources": 1,
+  "reachable_sources": 4,
+  "failed_sources": 0,
   "results": [
     {
       "source_id": "insee_bdm",
@@ -26,7 +26,7 @@
       "status": "reachable",
       "http_status": 200,
       "content_type": "application/vnd.sdmx.structure+xml; version=2.1; charset=utf-8",
-      "response_bytes": 2043875,
+      "response_bytes": 2043876,
       "response_preview": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!--NSI Web Service v8.19.8.1-->\n<message:Structure xmlns:message=\"http://www.sdmx.org/resources/sdmxml/schemas/v2_1/mess"
     },
     {
@@ -34,10 +34,12 @@
       "organization": "National Bank of Belgium",
       "country": "BEL",
       "protocol": "SDMX REST v2",
-      "url": "https://nsidisseminate-stat.nbb.be/rest/v2/dataflow/BE2/DF_QNA_DISS/~",
-      "status": "error",
-      "error_type": "HTTPError",
-      "error": "HTTP Error 400: Bad Request"
+      "url": "https://nsidisseminate-stat.nbb.be/rest/v2/structure/dataflow/BE2/DF_QNA_DISS/latest",
+      "status": "reachable",
+      "http_status": 200,
+      "content_type": "application/vnd.sdmx.structure+xml; charset=utf-8; version=2.1",
+      "response_bytes": 4650,
+      "response_preview": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!--NSI Web Service v10.11.8.1-->\n<message:Structure xmlns:message=\"http://www.sdmx.org/resources/sdmxml/schemas/v2_1/mes"
     },
     {
       "source_id": "cbs_statline",
