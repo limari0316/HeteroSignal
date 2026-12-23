@@ -1,0 +1,47 @@
+name: Extract CBS Netherlands pilot observations
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/extract_cbs_pilot.py"
+      - ".github/workflows/extract-cbs-pilot.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: heterosignal-cbs-pilot-extraction
+  cancel-in-progress: false
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install project
+        run: python -m pip install -e .
+      - name: Extract CBS monthly observations and derive annual pilot
+        run: |
+          python scripts/extract_cbs_pilot.py \
+            --output-dir data/processed
+      - name: Commit pilot datasets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/processed/cbs_nld_monthly_raw.csv data/processed/cbs_nld_annual_pilot.csv data/processed/cbs_nld_pilot_metadata.json
+          if git diff --cached --quiet; then
+            echo "No CBS pilot data changes."
+          else
+            git commit -m "Add CBS Netherlands monthly and annual pilot data"
+            git pull --rebase origin main
+            git push
+          fi
