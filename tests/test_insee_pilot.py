@@ -59,3 +59,20 @@ def test_hicp_inflation_from_annual_mean_index_needs_previous_year():
     assert len(derived) == 1
     assert derived[0]["year"] == 2024
     assert derived[0]["annual_value"] == 5.0
+
+
+def test_1999_hicp_is_baseline_only_for_2000_inflation():
+    rows = []
+    for year, base in ((1999, 100.0), (2000, 102.0)):
+        rows.extend(
+            make_row("hicp_index", f"{year}-{month:02d}", base)
+            for month in range(1, 13)
+        )
+    result = annualize(rows)
+    assert all(row["year"] >= 2000 for row in result)
+    assert any(
+        row["indicator"] == "hicp_inflation_from_annual_mean_index"
+        and row["year"] == 2000
+        and row["annual_value"] == 2.0
+        for row in result
+    )
