@@ -1,0 +1,484 @@
+{
+  "dataset_name": "heterosignal_cbs_odata_schema_probe",
+  "generated_at_utc": "2026-12-23T16:30:15.742083+00:00",
+  "status": "schema_discovery_only_not_harmonised_observations",
+  "tables": [
+    {
+      "table_id": "80590ned",
+      "indicator_candidate": "unemployment_rate",
+      "base_url": "https://opendata.cbs.nl/ODataApi/OData/80590ned/",
+      "service_document": {
+        "odata.metadata": "https://opendata.cbs.nl/ODataApi/OData/80590ned/$metadata",
+        "value": [
+          {
+            "name": "TableInfos",
+            "url": "https://opendata.cbs.nl/ODataApi/OData/80590ned/TableInfos"
+          },
+          {
+            "name": "UntypedDataSet",
+            "url": "https://opendata.cbs.nl/ODataApi/OData/80590ned/UntypedDataSet"
+          },
+          {
+            "name": "TypedDataSet",
+            "url": "https://opendata.cbs.nl/ODataApi/OData/80590ned/TypedDataSet"
+          },
+          {
+            "name": "DataProperties",
+            "url": "https://opendata.cbs.nl/ODataApi/OData/80590ned/DataProperties"
+          },
+          {
+            "name": "CategoryGroups",
+            "url": "https://opendata.cbs.nl/ODataApi/OData/80590ned/CategoryGroups"
+          },
+          {
+            "name": "Geslacht",
+            "url": "https://opendata.cbs.nl/ODataApi/OData/80590ned/Geslacht"
+          },
+          {
+            "name": "Leeftijd",
+            "url": "https://opendata.cbs.nl/ODataApi/OData/80590ned/Leeftijd"
+          },
+          {
+            "name": "Perioden",
+            "url": "https://opendata.cbs.nl/ODataApi/OData/80590ned/Perioden"
+          }
+        ]
+      },
+      "service_http_status": 200,
+      "metadata_http_status": 200,
+      "metadata_entities": [
+        "TableInfos",
+        "UntypedDataSet",
+        "TypedDataSet",
+        "DataProperties",
+        "CategoryGroups",
+        "Geslacht",
+        "Leeftijd",
+        "Perioden"
+      ],
+      "metadata_entity_types": [
+        "TableInfo",
+        "Category",
+        "TimeCategory",
+        "GeoDetailCategory",
+        "UData",
+        "TData",
+        "DimensionOrTopic",
+        "Dimension",
+        "GeoDimension",
+        "GeoDetail",
+        "TimeDimension",
+        "Topic",
+        "TopicGroup",
+        "CategoryGroup"
+      ],
+      "sample_http_status": 200,
+      "sample_row_count": 5,
+      "sample_columns": [
+        "Geslacht",
+        "ID",
+        "Leeftijd",
+        "NietSeizoengecorrigeerd_1",
+        "NietSeizoengecorrigeerd_11",
+        "NietSeizoengecorrigeerd_13",
+        "NietSeizoengecorrigeerd_3",
+        "NietSeizoengecorrigeerd_5",
+        "NietSeizoengecorrigeerd_7",
+        "NietSeizoengecorrigeerd_9",
+        "Perioden",
+        "Seizoengecorrigeerd_10",
+        "Seizoengecorrigeerd_12",
+        "Seizoengecorrigeerd_14",
+        "Seizoengecorrigeerd_2",
+        "Seizoengecorrigeerd_4",
+        "Seizoengecorrigeerd_6",
+        "Seizoengecorrigeerd_8"
+      ],
+      "sample_rows": [
+        {
+          "ID": 0,
+          "Geslacht": "T001038",
+          "Leeftijd": "52052   ",
+          "Perioden": "2003JJ00",
+          "NietSeizoengecorrigeerd_1": 8451.0,
+          "Seizoengecorrigeerd_2": null,
+          "NietSeizoengecorrigeerd_3": 7951.0,
+          "Seizoengecorrigeerd_4": null,
+          "NietSeizoengecorrigeerd_5": 500.0,
+          "Seizoengecorrigeerd_6": null,
+          "NietSeizoengecorrigeerd_7": 5.9,
+          "Seizoengecorrigeerd_8": null,
+          "NietSeizoengecorrigeerd_9": 3665.0,
+          "Seizoengecorrigeerd_10": null,
+          "NietSeizoengecorrigeerd_11": 69.8,
+          "Seizoengecorrigeerd_12": null,
+          "NietSeizoengecorrigeerd_13": 65.6,
+          "Seizoengecorrigeerd_14": null
+        },
+        {
+          "ID": 1,
+          "Geslacht": "T001038",
+          "Leeftijd": "52052   ",
+          "Perioden": "2004JJ00",
+          "NietSeizoengecorrigeerd_1": 8502.0,
+          "Seizoengecorrigeerd_2": null,
+          "NietSeizoengecorrigeerd_3": 7926.0,
+          "Seizoengecorrigeerd_4": null,
+          "NietSeizoengecorrigeerd_5": 576.0,
+          "Seizoengecorrigeerd_6": null,
+          "NietSeizoengecorrigeerd_7": 6.8,
+          "Seizoengecorrigeerd_8": null,
+          "NietSeizoengecorrigeerd_9": 3654.0,
+          "Seizoengecorrigeerd_10": null,
+          "NietSeizoengecorrigeerd_11": 69.9,
+          "Seizoengecorrigeerd_12": null,
+          "NietSeizoengecorrigeerd_13": 65.2,
+          "Seizoengecorrigeerd_14": null
+        },
+        {
+          "ID": 2,
+          "Geslacht": "T001038",
+          "Leeftijd": "52052   ",
+          "Perioden": "2005JJ00",
+          "NietSeizoengecorrigeerd_1": 8580.0,
+          "Seizoengecorrigeerd_2": null,
+          "NietSeizoengecorrigeerd_3": 7982.0,
+          "Seizoengecorrigeerd_4": null,
+          "NietSeizoengecorrigeerd_5": 597.0,
+          "Seizoengecorrigeerd_6": null,
+          "NietSeizoengecorrigeerd_7": 7.0,
+          "Seizoengecorrigeerd_8": null,
+          "NietSeizoengecorrigeerd_9": 3610.0,
+          "Seizoengecorrigeerd_10": null,
+          "NietSeizoengecorrigeerd_11": 70.4,
+          "Seizoengecorrigeerd_12": null,
+          "NietSeizoengecorrigeerd_13": 65.5,
+          "Seizoengecorrigeerd_14": null
+        },
+        {
+          "ID": 3,
+          "Geslacht": "T001038",
+          "Leeftijd": "52052   ",
+          "Perioden": "2006JJ00",
+          "NietSeizoengecorrigeerd_1": 8631.0,
+          "Seizoengecorrigeerd_2": null,
+          "NietSeizoengecorrigeerd_3": 8106.0,
+          "Seizoengecorrigeerd_4": null,
+          "NietSeizoengecorrigeerd_5": 525.0,
+          "Seizoengecorrigeerd_6": null,
+          "NietSeizoengecorrigeerd_7": 6.1,
+          "Seizoengecorrigeerd_8": null,
+          "NietSeizoengecorrigeerd_9": 3590.0,
+          "Seizoengecorrigeerd_10": null,
+          "NietSeizoengecorrigeerd_11": 70.6,
+          "Seizoengecorrigeerd_12": null,
+          "NietSeizoengecorrigeerd_13": 66.3,
+          "Seizoengecorrigeerd_14": null
+        },
+        {
+          "ID": 4,
+          "Geslacht": "T001038",
+          "Leeftijd": "52052   ",
+          "Perioden": "2007JJ00",
+          "NietSeizoengecorrigeerd_1": 8797.0,
+          "Seizoengecorrigeerd_2": null,
+          "NietSeizoengecorrigeerd_3": 8331.0,
+          "Seizoengecorrigeerd_4": null,
+          "NietSeizoengecorrigeerd_5": 466.0,
+          "Seizoengecorrigeerd_6": null,
+          "NietSeizoengecorrigeerd_7": 5.3,
+          "Seizoengecorrigeerd_8": null,
+          "NietSeizoengecorrigeerd_9": 3460.0,
+          "Seizoengecorrigeerd_10": null,
+          "NietSeizoengecorrigeerd_11": 71.8,
+          "Seizoengecorrigeerd_12": null,
+          "NietSeizoengecorrigeerd_13": 68.0,
+          "Seizoengecorrigeerd_14": null
+        }
+      ]
+    },
+    {
+      "table_id": "86144NED",
+      "indicator_candidate": "hicp",
+      "base_url": "https://opendata.cbs.nl/ODataApi/OData/86144NED/",
+      "service_document": {
+        "odata.metadata": "https://opendata.cbs.nl/ODataApi/OData/86144NED/$metadata",
+        "value": [
+          {
+            "name": "TableInfos",
+            "url": "https://opendata.cbs.nl/ODataApi/OData/86144NED/TableInfos"
+          },
+          {
+            "name": "UntypedDataSet",
+            "url": "https://opendata.cbs.nl/ODataApi/OData/86144NED/UntypedDataSet"
+          },
+          {
+            "name": "TypedDataSet",
+            "url": "https://opendata.cbs.nl/ODataApi/OData/86144NED/TypedDataSet"
+          },
+          {
+            "name": "DataProperties",
+            "url": "https://opendata.cbs.nl/ODataApi/OData/86144NED/DataProperties"
+          },
+          {
+            "name": "CategoryGroups",
+            "url": "https://opendata.cbs.nl/ODataApi/OData/86144NED/CategoryGroups"
+          },
+          {
+            "name": "Bestedingscategorieen",
+            "url": "https://opendata.cbs.nl/ODataApi/OData/86144NED/Bestedingscategorieen"
+          },
+          {
+            "name": "Perioden",
+            "url": "https://opendata.cbs.nl/ODataApi/OData/86144NED/Perioden"
+          }
+        ]
+      },
+      "service_http_status": 200,
+      "metadata_http_status": 200,
+      "metadata_entities": [
+        "TableInfos",
+        "UntypedDataSet",
+        "TypedDataSet",
+        "DataProperties",
+        "CategoryGroups",
+        "Bestedingscategorieen",
+        "Perioden"
+      ],
+      "metadata_entity_types": [
+        "TableInfo",
+        "Category",
+        "TimeCategory",
+        "GeoDetailCategory",
+        "UData",
+        "TData",
+        "DimensionOrTopic",
+        "Dimension",
+        "GeoDimension",
+        "GeoDetail",
+        "TimeDimension",
+        "Topic",
+        "TopicGroup",
+        "CategoryGroup"
+      ],
+      "sample_http_status": 200,
+      "sample_row_count": 5,
+      "sample_columns": [
+        "Bestedingscategorieen",
+        "HICPConstanteBelastingen_2",
+        "HICP_1",
+        "ID",
+        "JaarmutatieHICPConstanteBelastingen_6",
+        "JaarmutatieHICP_5",
+        "MaandmutatieHICPConstanteBelastingen_4",
+        "MaandmutatieHICP_3",
+        "Perioden",
+        "Wegingscoefficient_7"
+      ],
+      "sample_rows": [
+        {
+          "ID": 0,
+          "Bestedingscategorieen": "T001112  ",
+          "Perioden": "1996MM01",
+          "HICP_1": 50.01,
+          "HICPConstanteBelastingen_2": null,
+          "MaandmutatieHICP_3": null,
+          "MaandmutatieHICPConstanteBelastingen_4": null,
+          "JaarmutatieHICP_5": null,
+          "JaarmutatieHICPConstanteBelastingen_6": null,
+          "Wegingscoefficient_7": 100000
+        },
+        {
+          "ID": 1,
+          "Bestedingscategorieen": "T001112  ",
+          "Perioden": "1996MM02",
+          "HICP_1": 50.26,
+          "HICPConstanteBelastingen_2": null,
+          "MaandmutatieHICP_3": 0.5,
+          "MaandmutatieHICPConstanteBelastingen_4": null,
+          "JaarmutatieHICP_5": null,
+          "JaarmutatieHICPConstanteBelastingen_6": null,
+          "Wegingscoefficient_7": 100000
+        },
+        {
+          "ID": 2,
+          "Bestedingscategorieen": "T001112  ",
+          "Perioden": "1996MM03",
+          "HICP_1": 50.87,
+          "HICPConstanteBelastingen_2": null,
+          "MaandmutatieHICP_3": 1.2,
+          "MaandmutatieHICPConstanteBelastingen_4": null,
+          "JaarmutatieHICP_5": null,
+          "JaarmutatieHICPConstanteBelastingen_6": null,
+          "Wegingscoefficient_7": 100000
+        },
+        {
+          "ID": 3,
+          "Bestedingscategorieen": "T001112  ",
+          "Perioden": "1996MM04",
+          "HICP_1": 51.02,
+          "HICPConstanteBelastingen_2": null,
+          "MaandmutatieHICP_3": 0.3,
+          "MaandmutatieHICPConstanteBelastingen_4": null,
+          "JaarmutatieHICP_5": null,
+          "JaarmutatieHICPConstanteBelastingen_6": null,
+          "Wegingscoefficient_7": 100000
+        },
+        {
+          "ID": 4,
+          "Bestedingscategorieen": "T001112  ",
+          "Perioden": "1996MM05",
+          "HICP_1": 50.82,
+          "HICPConstanteBelastingen_2": null,
+          "MaandmutatieHICP_3": -0.4,
+          "MaandmutatieHICPConstanteBelastingen_4": null,
+          "JaarmutatieHICP_5": null,
+          "JaarmutatieHICPConstanteBelastingen_6": null,
+          "Wegingscoefficient_7": 100000
+        }
+      ]
+    },
+    {
+      "table_id": "86141NED",
+      "indicator_candidate": "cpi",
+      "base_url": "https://opendata.cbs.nl/ODataApi/OData/86141NED/",
+      "service_document": {
+        "odata.metadata": "https://opendata.cbs.nl/ODataApi/OData/86141NED/$metadata",
+        "value": [
+          {
+            "name": "TableInfos",
+            "url": "https://opendata.cbs.nl/ODataApi/OData/86141NED/TableInfos"
+          },
+          {
+            "name": "UntypedDataSet",
+            "url": "https://opendata.cbs.nl/ODataApi/OData/86141NED/UntypedDataSet"
+          },
+          {
+            "name": "TypedDataSet",
+            "url": "https://opendata.cbs.nl/ODataApi/OData/86141NED/TypedDataSet"
+          },
+          {
+            "name": "DataProperties",
+            "url": "https://opendata.cbs.nl/ODataApi/OData/86141NED/DataProperties"
+          },
+          {
+            "name": "CategoryGroups",
+            "url": "https://opendata.cbs.nl/ODataApi/OData/86141NED/CategoryGroups"
+          },
+          {
+            "name": "Bestedingscategorieen",
+            "url": "https://opendata.cbs.nl/ODataApi/OData/86141NED/Bestedingscategorieen"
+          },
+          {
+            "name": "Perioden",
+            "url": "https://opendata.cbs.nl/ODataApi/OData/86141NED/Perioden"
+          }
+        ]
+      },
+      "service_http_status": 200,
+      "metadata_http_status": 200,
+      "metadata_entities": [
+        "TableInfos",
+        "UntypedDataSet",
+        "TypedDataSet",
+        "DataProperties",
+        "CategoryGroups",
+        "Bestedingscategorieen",
+        "Perioden"
+      ],
+      "metadata_entity_types": [
+        "TableInfo",
+        "Category",
+        "TimeCategory",
+        "GeoDetailCategory",
+        "UData",
+        "TData",
+        "DimensionOrTopic",
+        "Dimension",
+        "GeoDimension",
+        "GeoDetail",
+        "TimeDimension",
+        "Topic",
+        "TopicGroup",
+        "CategoryGroup"
+      ],
+      "sample_http_status": 200,
+      "sample_row_count": 5,
+      "sample_columns": [
+        "Bestedingscategorieen",
+        "CPIAfgeleid_2",
+        "CPI_1",
+        "ID",
+        "JaarmutatieCPIAfgeleid_6",
+        "JaarmutatieCPI_5",
+        "MaandmutatieCPIAfgeleid_4",
+        "MaandmutatieCPI_3",
+        "Perioden",
+        "Wegingscoefficient_7"
+      ],
+      "sample_rows": [
+        {
+          "ID": 0,
+          "Bestedingscategorieen": "T001112  ",
+          "Perioden": "2009MM12",
+          "CPI_1": 66.98,
+          "CPIAfgeleid_2": 70.12,
+          "MaandmutatieCPI_3": null,
+          "MaandmutatieCPIAfgeleid_4": null,
+          "JaarmutatieCPI_5": null,
+          "JaarmutatieCPIAfgeleid_6": null,
+          "Wegingscoefficient_7": null
+        },
+        {
+          "ID": 1,
+          "Bestedingscategorieen": "T001112  ",
+          "Perioden": "2010MM01",
+          "CPI_1": 66.96,
+          "CPIAfgeleid_2": 69.95,
+          "MaandmutatieCPI_3": 0.0,
+          "MaandmutatieCPIAfgeleid_4": -0.2,
+          "JaarmutatieCPI_5": null,
+          "JaarmutatieCPIAfgeleid_6": null,
+          "Wegingscoefficient_7": 100000
+        },
+        {
+          "ID": 2,
+          "Bestedingscategorieen": "T001112  ",
+          "Perioden": "2010MM02",
+          "CPI_1": 67.43,
+          "CPIAfgeleid_2": 70.45,
+          "MaandmutatieCPI_3": 0.7,
+          "MaandmutatieCPIAfgeleid_4": 0.7,
+          "JaarmutatieCPI_5": null,
+          "JaarmutatieCPIAfgeleid_6": null,
+          "Wegingscoefficient_7": 100000
+        },
+        {
+          "ID": 3,
+          "Bestedingscategorieen": "T001112  ",
+          "Perioden": "2010MM03",
+          "CPI_1": 68.23,
+          "CPIAfgeleid_2": 71.28,
+          "MaandmutatieCPI_3": 1.2,
+          "MaandmutatieCPIAfgeleid_4": 1.2,
+          "JaarmutatieCPI_5": null,
+          "JaarmutatieCPIAfgeleid_6": null,
+          "Wegingscoefficient_7": 100000
+        },
+        {
+          "ID": 4,
+          "Bestedingscategorieen": "T001112  ",
+          "Perioden": "2010MM04",
+          "CPI_1": 68.47,
+          "CPIAfgeleid_2": 71.51,
+          "MaandmutatieCPI_3": 0.4,
+          "MaandmutatieCPIAfgeleid_4": 0.3,
+          "JaarmutatieCPI_5": null,
+          "JaarmutatieCPIAfgeleid_6": null,
+          "Wegingscoefficient_7": 100000
+        }
+      ]
+    }
+  ],
+  "note": "Raw sample observations are for schema inspection only. They must not be joined to the canonical panel until dimensions, units, periods, and status codes have been explicitly mapped and validated."
+}
