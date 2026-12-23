@@ -1,0 +1,54 @@
+{
+  "dataset_name": "heterosignal_public_api_probe",
+  "probed_at_utc": "2026-12-23T13:33:52.489410+00:00",
+  "configured_sources": 4,
+  "reachable_sources": 2,
+  "failed_sources": 2,
+  "results": [
+    {
+      "source_id": "insee_bdm",
+      "organization": "INSEE",
+      "country": "FRA",
+      "protocol": "SDMX 2.1",
+      "url": "https://bdm.insee.fr/series/sdmx/dataflow/",
+      "status": "reachable",
+      "http_status": 200,
+      "content_type": "application/xml;charset=UTF-8",
+      "response_bytes": 215976,
+      "response_preview": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<mes:Structure xmlns:mes=\"http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message\" xmlns:com=\"http://www.sdmx.org/resou"
+    },
+    {
+      "source_id": "statec_lustat",
+      "organization": "STATEC",
+      "country": "LUX",
+      "protocol": "SDMX / .Stat",
+      "url": "https://lustat.statec.lu/rest/dataflow/LU1/all/all",
+      "status": "reachable",
+      "http_status": 200,
+      "content_type": "application/vnd.sdmx.structure+xml; version=2.1; charset=utf-8",
+      "response_bytes": 2043876,
+      "response_preview": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!--NSI Web Service v8.19.8.1-->\n<message:Structure xmlns:message=\"http://www.sdmx.org/resources/sdmxml/schemas/v2_1/mess"
+    },
+    {
+      "source_id": "nbb_stat",
+      "organization": "National Bank of Belgium",
+      "country": "BEL",
+      "protocol": "SDMX REST v2",
+      "url": "https://nsidisseminate-stat.nbb.be/rest/v2/dataflow",
+      "status": "error",
+      "error_type": "HTTPError",
+      "error": "HTTP Error 400: Bad Request"
+    },
+    {
+      "source_id": "cbs_statline",
+      "organization": "Statistics Netherlands (CBS)",
+      "country": "NLD",
+      "protocol": "OData v4",
+      "url": "https://opendata.cbs.nl/ODataApi/OData/",
+      "status": "error",
+      "error_type": "HTTPError",
+      "error": "HTTP Error 404: Not Found"
+    }
+  ],
+  "note": "Reachability is not proof of a complete data integration. Provider-specific dataflow/table selection, pagination, schema mapping, licensing and reproducibility checks remain separate steps."
+}
