@@ -94,3 +94,28 @@ python scripts/probe_public_apis.py \
   --config configs/official_api_sources.json \
   --output data/processed/public_api_probe.metadata.json
 ```
+
+
+### Luxembourg (STATEC LUSTAT)
+
+The STATEC SDMX-CSV extraction script and aggregation tests are implemented. The selected series are:
+
+- Monthly seasonally adjusted unemployment rate: dataflow `DF_B3019`, key `C11.M`.
+- Monthly all-items HICP index: `DSD_ECOICOP_PRIX@DF_E5400`, key `IND.IPCH.M.CP00.2015._Z`; the pilot uses the 2015 reference base and ECOICOP v1.
+- Annual real GDP growth: `DF_E2102`, key `A.L24`; annual change in chain-linked volumes.
+
+The extraction workflow completed successfully, but its first version did not persist the generated files because `data/processed/*` is ignored by Git and the workflow did not force-add its outputs. The workflow has now been corrected to use `git add -f`. The Luxembourg observation files are not considered available in the repository until the corrected run commits them.
+
+The annualisation routine keeps monthly unemployment and HICP means separate from direct annual GDP growth, derives monthly year-on-year inflation from the HICP index, and records the number of monthly observations and completeness flags. Partial calendar years must not be treated as directly comparable with complete years. The HICP index level is not comparable to the French 2025-base index without rebasing; the monthly year-on-year rate is the more appropriate candidate for cross-country price comparison, subject to a definition check against WDI CPI inflation.
+
+### Cross-provider harmonisation rules
+
+The provider pilots are not automatically interchangeable with WDI merely because they share a label or percent unit. Before merging, retain the provider series and a separate canonical comparison field, and document:
+
+- concept and population coverage (for example, ILO unemployment versus a national rate);
+- price index concept (HICP versus CPI), all-items coverage and reference base;
+- GDP measure (real volume growth, not nominal growth or contribution);
+- source frequency and annual aggregation rule;
+- seasonal adjustment, revision vintage, units and missing-period treatment.
+
+Do not rebase or convert a series silently. Keep source-native values and metadata, and only create harmonised comparison variables when the transformation is explicit and tested.
