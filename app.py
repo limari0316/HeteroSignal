@@ -781,6 +781,51 @@ elif page == "News & Signals":
             fig.update_layout(height=370, xaxis_title="", yaxis_title="Documents")
             st.plotly_chart(fig, use_container_width=True)
 
+        st.markdown("### Geographic coverage")
+        country_documents = docs[docs.get("geography_level", pd.Series(index=docs.index, dtype="object")) == "country"].copy()
+        regional_documents = docs[docs.get("geography_level", pd.Series(index=docs.index, dtype="object")) == "region"].copy()
+        covered_countries = sorted(country_documents["country"].dropna().astype(str).unique())
+        panel_countries = sorted(observations["country"].dropna().astype(str).unique())
+        missing_countries = sorted(set(panel_countries) - set(covered_countries))
+        geo1, geo2, geo3 = st.columns(3)
+        geo1.metric("Countries with publications", f"{len(covered_countries)} / {len(panel_countries)}")
+        geo2.metric("National publication records", f"{len(country_documents):,}")
+        geo3.metric("Regional records (EMU etc.)", f"{len(regional_documents):,}")
+        if covered_countries:
+            country_coverage = (
+                country_documents.groupby("country", as_index=False)
+                .agg(
+                    documents=("document_id", "count"),
+                    publishers=("source", "nunique"),
+                    risk_documents=("has_risk_match", "sum"),
+                    resilience_documents=("has_resilience_match", "sum"),
+                )
+                .sort_values("documents", ascending=False)
+            )
+            st.dataframe(
+                country_coverage.rename(columns={
+                    "country": "Country (ISO-3)", "documents": "Documents",
+                    "publishers": "Publishers", "risk_documents": "Risk phrase documents",
+                    "resilience_documents": "Resilience phrase documents",
+                }),
+                use_container_width=True, hide_index=True,
+            )
+        if missing_countries:
+            with st.expander(f"Countries without national publication records ({len(missing_countries)})"):
+                st.write(", ".join(missing_countries))
+        if not regional_documents.empty:
+            regional_summary = (
+                regional_documents.groupby("country", as_index=False)
+                .agg(documents=("document_id", "count"), publishers=("source", "nunique"))
+            )
+            st.caption("Regional publications are kept separate from country coverage.")
+            st.dataframe(
+                regional_summary.rename(columns={
+                    "country": "Region", "documents": "Documents", "publishers": "Publishers",
+                }),
+                use_container_width=True, hide_index=True,
+            )
+
         st.markdown("### Coverage and collection health")
         source_coverage = pd.DataFrame(text_metadata.get("source_coverage", []))
         if not source_coverage.empty:
