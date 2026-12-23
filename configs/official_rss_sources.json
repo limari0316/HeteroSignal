@@ -153,6 +153,22 @@
       "country": "RUS",
       "geography_level": "country",
       "language": "en"
+    },
+    {
+      "source_id": "ons_release_calendar",
+      "source_name": "UK Office for National Statistics — release calendar",
+      "feed_url": "https://www.ons.gov.uk/releasecalendar?rss",
+      "country": "GBR",
+      "geography_level": "country",
+      "language": "en"
+    },
+    {
+      "source_id": "destatis_press_releases",
+      "source_name": "Destatis — official press releases",
+      "feed_url": "https://www.destatis.de/SiteGlobals/Functions/RSSFeed/DE/RSSNewsfeed/Aktuell.xml?nn=241288",
+      "country": "DEU",
+      "geography_level": "country",
+      "language": "de"
     }
   ],
   "notes": [
