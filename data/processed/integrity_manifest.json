@@ -1,12 +1,12 @@
 {
   "algorithm": "sha256",
-  "generated_at_utc": "2026-12-23T16:30:32.588377Z",
+  "generated_at_utc": "2026-12-23T16:39:43.720274Z",
   "file_count": 24,
   "files": [
     {
       "path": "data/processed/cbs_odata_schema_probe.json",
-      "size_bytes": 15746,
-      "sha256": "957538caf97e2ec1973697219dc02b62b55b26d5ca0ac300b5c97676450100c8"
+      "size_bytes": 210965,
+      "sha256": "209a727a61f6a4e14785ea72d49e47e191555cfd015e2b39fdf6817f4e010b2a"
     },
     {
       "path": "data/processed/coverage_report.csv",
