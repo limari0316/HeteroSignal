@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_official_economic_text_signals",
-  "retrieved_at_utc": "2026-12-23T23:04:49.276849+00:00",
+  "retrieved_at_utc": "2026-12-23T23:16:51.475810+00:00",
   "configured_sources": [
     "ecb_press",
     "federal_reserve_press",
@@ -22,7 +22,9 @@
     "istat_press_releases_main",
     "insee_national_releases",
     "ine_novedades",
-    "cbs_all_news"
+    "cbs_all_news",
+    "cbs_macroeconomy",
+    "cbs_prices"
   ],
   "successful_sources": [
     "ecb_press",
@@ -43,7 +45,9 @@
     "ons_release_calendar",
     "destatis_press_releases",
     "insee_national_releases",
-    "cbs_all_news"
+    "cbs_all_news",
+    "cbs_macroeconomy",
+    "cbs_prices"
   ],
   "empty_sources": [
     "ine_novedades"
@@ -154,6 +158,16 @@
       "source_id": "cbs_all_news",
       "status": "success_with_records",
       "documents": 40
+    },
+    {
+      "source_id": "cbs_macroeconomy",
+      "status": "success_with_records",
+      "documents": 40
+    },
+    {
+      "source_id": "cbs_prices",
+      "status": "success_with_records",
+      "documents": 40
     }
   ],
   "source_errors": [
@@ -163,13 +177,13 @@
       "message": "<urlopen error timed out>"
     }
   ],
-  "document_count": 390,
-  "duplicate_documents_removed": 12,
-  "signal_rows": 390,
+  "document_count": 447,
+  "duplicate_documents_removed": 35,
+  "signal_rows": 447,
   "documents_with_signal": 4,
-  "document_signal_rate": 0.010256410256410256,
+  "document_signal_rate": 0.008948545861297539,
   "documents_with_risk_signal": 4,
-  "document_risk_signal_rate": 0.010256410256410256,
+  "document_risk_signal_rate": 0.008948545861297539,
   "documents_with_resilience_signal": 0,
   "documents_with_mixed_evidence": 0,
   "category_document_counts": {
@@ -351,6 +365,24 @@
       "risk_signal_rate": 0.0
     },
     {
+      "source": "Statistics Netherlands (CBS) — macroeconomy releases",
+      "documents": 24,
+      "documents_with_signal": 0,
+      "documents_with_risk_signal": 0,
+      "documents_with_resilience_signal": 0,
+      "signal_rate": 0.0,
+      "risk_signal_rate": 0.0
+    },
+    {
+      "source": "Statistics Netherlands (CBS) — prices releases",
+      "documents": 33,
+      "documents_with_signal": 0,
+      "documents_with_risk_signal": 0,
+      "documents_with_resilience_signal": 0,
+      "signal_rate": 0.0,
+      "risk_signal_rate": 0.0
+    },
+    {
       "source": "UK Office for National Statistics — release calendar",
       "documents": 10,
       "documents_with_signal": 0,
@@ -372,12 +404,12 @@
     },
     {
       "language": "en",
-      "documents": 340,
+      "documents": 397,
       "documents_with_signal": 4,
       "documents_with_risk_signal": 4,
       "documents_with_resilience_signal": 0,
-      "signal_rate": 0.011764705882352941,
-      "risk_signal_rate": 0.011764705882352941
+      "signal_rate": 0.010075566750629723,
+      "risk_signal_rate": 0.010075566750629723
     },
     {
       "language": "fr",
