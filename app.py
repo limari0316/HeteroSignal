@@ -111,22 +111,42 @@ if not documents.empty and all(c in documents for c in SIGNALS):
     nonzero_docs = int(documents[list(SIGNALS)].fillna(0).abs().sum(axis=1).gt(0).sum())
 
 if page == "Overview":
-    st.subheader("Project at a glance")
-    a, b, c, d = st.columns(4)
-    a.metric("Countries", f"{observations['country'].nunique():,}")
-    b.metric("WDI observations", f"{total_obs:,}")
-    c.metric("Official feed items", f"{doc_count:,}")
-    d.metric("Graph structure", f"{graph.get('node_count', '—')} nodes · {graph.get('edge_count', '—')} edges")
+    st.markdown("## Global research overview")
+    st.write(
+        "HeteroSignal integrates annual macroeconomic indicators and official economic publications "
+        "to explore how economic conditions and text-based signals can be studied together."
+    )
     st.caption(
-        f"WDI annual window: {min(years)}–{latest_year} · "
-        f"{observations['country'].nunique()} countries · "
-        f"{observations['indicator'].nunique()} indicators · "
-        "latest year varies by country and indicator where observations are unavailable."
+        "Research prototype · Historical observations are not live data · Experimental signals are not validated risk alerts"
     )
 
-    st.markdown("### International economic coverage")
+    country_count = observations["country"].nunique()
+    indicator_count = observations["indicator"].nunique()
+    first_year, last_year = int(min(years)), int(max(years))
+    expected_cells = country_count * indicator_count * (last_year - first_year + 1)
+    observed_cells = observations[["country", "indicator", "date"]].drop_duplicates().shape[0]
+    completeness = 100 * observed_cells / expected_cells if expected_cells else 0
+    signal_matches = int(text_metadata.get("documents_with_signal", nonzero_docs))
+    signal_rate = float(text_metadata.get("document_signal_rate", 0)) * 100
+
+    k1, k2, k3, k4 = st.columns(4)
+    k1.metric("Countries", f"{country_count}")
+    k2.metric("Annual indicators", f"{indicator_count}")
+    k3.metric("WDI observations", f"{total_obs:,}")
+    k4.metric("Panel completeness", f"{completeness:.1f}%")
+    st.caption(
+        f"World Bank WDI panel · {first_year}–{last_year} · "
+        f"{observed_cells:,} observed country–indicator–year cells out of {expected_cells:,} expected."
+    )
+
+    st.markdown("### Global economic picture")
+    st.write(
+        "Choose an indicator to inspect its latest available value in each country. "
+        "The observation year is shown in the table because the latest year can differ across countries."
+    )
     overview_indicator = st.selectbox(
-        "Indicator", list(INDICATORS), format_func=lambda x: INDICATORS[x], key="overview_indicator"
+        "Explore an indicator", list(INDICATORS),
+        format_func=lambda x: INDICATORS[x], key="overview_indicator"
     )
     latest = observations.loc[observations["indicator"] == overview_indicator].copy()
     latest = latest.sort_values("date").groupby("country", as_index=False).tail(1)
@@ -134,25 +154,75 @@ if page == "Overview":
     with left:
         fig = px.choropleth(
             latest, locations="country", color="value", hover_name="country",
+            hover_data={"date": True, "value": ":.2f", "unit": True, "country": False},
             color_continuous_scale="Tealgrn", projection="natural earth",
             title=f"{INDICATORS[overview_indicator]} · latest available observation",
         )
-        fig.update_layout(margin=dict(l=0, r=0, t=48, b=0), height=420)
+        fig.update_layout(
+            margin=dict(l=0, r=0, t=48, b=0), height=430,
+            coloraxis_colorbar_title=latest.unit.iloc[0] if not latest.empty else "Value",
+        )
         st.plotly_chart(fig, use_container_width=True)
     with right:
-        st.markdown("#### Latest country values")
+        st.markdown("#### Country values")
         st.dataframe(
             latest[["country", "date", "value", "unit"]].sort_values("value", ascending=False),
-            use_container_width=True, hide_index=True, height=360,
+            use_container_width=True, hide_index=True, height=390,
+            column_config={
+                "country": st.column_config.TextColumn("ISO-3"),
+                "date": st.column_config.DateColumn("Observation date", format="YYYY"),
+                "value": st.column_config.NumberColumn("Value", format="%.2f"),
+            },
         )
-    st.caption(f"The WDI extract spans {min(years)}–{max(years)}. The map uses the latest available year for each country; dates can differ where coverage is incomplete. See the coverage report for country-indicator gaps.")
+    st.caption(
+        "This is an indicator map, not a composite country-risk score. "
+        "Missing observations are not treated as zero; country dates may differ."
+    )
 
-    st.markdown("### Data pipeline")
-    p1, p2, p3 = st.columns(3)
-    p1.metric("Numeric source", "World Bank WDI")
-    p2.metric("Text source", "Official RSS / Atom")
-    p3.metric("Integration", "Country + period keys")
-    st.info("The project combines structured macroeconomic observations with rule-based signals extracted from official economic publications. Missing matches are preserved rather than treated as zero.")
+    st.markdown("### What is inside the research system?")
+    c1, c2, c3 = st.columns(3)
+    with c1:
+        st.markdown("**Structured macro data**")
+        st.write(f"{country_count} countries · {indicator_count} indicators · {first_year}–{last_year}")
+        st.caption("GDP growth, inflation, unemployment, population, trade and FDI.")
+    with c2:
+        st.markdown("**Official text publications**")
+        st.write(f"{doc_count:,} documents in the current snapshot")
+        st.caption("Official central-bank and statistical-source feeds. Coverage is currently uneven.")
+    with c3:
+        st.markdown("**Provenance graph**")
+        st.write(f"{graph.get('node_count', '—'):,} nodes · {graph.get('edge_count', '—'):,} edges" if graph else "Metadata unavailable")
+        st.caption("Links observations, indicators, documents and source records; edges describe provenance, not causality.")
+
+    st.markdown("### Current evidence and limitations")
+    text_left, text_right = st.columns(2)
+    with text_left:
+        st.metric("Documents with rule matches", f"{signal_matches} / {doc_count}" if doc_count else "0")
+        st.caption(f"{signal_rate:.1f}% of documents in this snapshot contain a matched phrase.")
+        st.warning(
+            "The text-signal component is an early rule-based prototype. "
+            "A low match rate does not mean that a country has no economic risks."
+        )
+    with text_right:
+        st.metric("Successful configured text feeds", f"{len(text_metadata.get('successful_sources', []))} / {len(text_metadata.get('configured_sources', []))}" if text_metadata else "—")
+        st.caption("Feed availability can change between collection runs. Some configured sources may time out.")
+        st.info(
+            "Forecasting results are experimental and must be judged against chronological baselines. "
+            "The project does not currently provide a validated universal risk score or live early-warning alerts."
+        )
+
+    st.markdown("### Explore the platform")
+    modules = [
+        ("Country Explorer", "Inspect country-level histories, compare indicators and review coverage."),
+        ("Forecasting & Model Evaluation", "Compare forecasting experiments, baselines and temporal validation."),
+        ("News & Signals", "Inspect official publications and the phrases matched by prototype rules."),
+        ("Data & Knowledge Graph", "Explore source provenance and the structure of the integration graph."),
+    ]
+    module_cols = st.columns(4)
+    for column, (name, description) in zip(module_cols, modules):
+        with column:
+            st.markdown(f"**{name}**")
+            st.caption(description)
 
 elif page == "Country Explorer":
     st.subheader("Country Explorer")
