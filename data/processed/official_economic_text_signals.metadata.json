@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_official_economic_text_signals",
-  "retrieved_at_utc": "2026-12-23T23:16:51.475810+00:00",
+  "retrieved_at_utc": "2026-12-23T23:18:21.977130+00:00",
   "configured_sources": [
     "ecb_press",
     "federal_reserve_press",
@@ -38,7 +38,6 @@
     "statcan_economic_accounts",
     "statcan_labour",
     "statcan_international_trade",
-    "statcan_prices",
     "cbr_english_press",
     "cbr_english_news",
     "cbr_english_events",
@@ -110,8 +109,9 @@
     },
     {
       "source_id": "statcan_prices",
-      "status": "success_with_records",
-      "documents": 40
+      "status": "error",
+      "error_type": "HTTPError",
+      "message": "HTTP Error 522: <none>"
     },
     {
       "source_id": "cbr_english_press",
@@ -172,18 +172,23 @@
   ],
   "source_errors": [
     {
+      "source_id": "statcan_prices",
+      "error_type": "HTTPError",
+      "message": "HTTP Error 522: <none>"
+    },
+    {
       "source_id": "istat_press_releases_main",
       "error_type": "URLError",
       "message": "<urlopen error timed out>"
     }
   ],
-  "document_count": 447,
-  "duplicate_documents_removed": 35,
-  "signal_rows": 447,
+  "document_count": 411,
+  "duplicate_documents_removed": 31,
+  "signal_rows": 411,
   "documents_with_signal": 4,
-  "document_signal_rate": 0.008948545861297539,
+  "document_signal_rate": 0.009732360097323601,
   "documents_with_risk_signal": 4,
-  "document_risk_signal_rate": 0.008948545861297539,
+  "document_risk_signal_rate": 0.009732360097323601,
   "documents_with_resilience_signal": 0,
   "documents_with_mixed_evidence": 0,
   "category_document_counts": {
@@ -347,15 +352,6 @@
       "risk_signal_rate": 0.0625
     },
     {
-      "source": "Statistics Canada — The Daily: Prices and price indexes",
-      "documents": 36,
-      "documents_with_signal": 0,
-      "documents_with_risk_signal": 0,
-      "documents_with_resilience_signal": 0,
-      "signal_rate": 0.0,
-      "risk_signal_rate": 0.0
-    },
-    {
       "source": "Statistics Netherlands (CBS) — all news items",
       "documents": 40,
       "documents_with_signal": 0,
@@ -404,12 +400,12 @@
     },
     {
       "language": "en",
-      "documents": 397,
+      "documents": 361,
       "documents_with_signal": 4,
       "documents_with_risk_signal": 4,
       "documents_with_resilience_signal": 0,
-      "signal_rate": 0.010075566750629723,
-      "risk_signal_rate": 0.010075566750629723
+      "signal_rate": 0.0110803324099723,
+      "risk_signal_rate": 0.0110803324099723
     },
     {
       "language": "fr",
