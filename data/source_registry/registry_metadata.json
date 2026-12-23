@@ -1,6 +1,6 @@
 {
   "registry_name": "HeteroSignal official economic source registry",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "created_date": "2026-12-23",
   "target_scope": "100 national organizations across the 20 country panel; regional institutions are tracked separately",
   "organization_count": 100,
@@ -49,6 +49,64 @@
       "organization": "Eurostat RSS",
       "url": "https://ec.europa.eu/eurostat/api/dissemination/catalogue/rss/en/statistics-update.rss",
       "evidence": "Official RSS endpoint for data-product and code-list updates."
+    },
+    {
+      "organization": "Office for National Statistics",
+      "url": "https://developer.ons.gov.uk/",
+      "evidence": "Official documentation confirms open beta REST API at https://api.beta.ons.gov.uk/v1, no API key, JSON data queries."
+    },
+    {
+      "organization": "Statistics Canada",
+      "url": "https://www.statcan.gc.ca/en/sc/rss",
+      "evidence": "Official feed directory lists exact Atom feeds for economic accounts, labour, international trade and prices; feeds provide The Daily releases for 100 days."
+    },
+    {
+      "organization": "Australian Bureau of Statistics",
+      "url": "https://www.abs.gov.au/statistics/application-programming-interfaces-apis/data-api-user-guide",
+      "evidence": "Official guide documents SDMX 2.1 REST base https://data.api.abs.gov.au/rest/ and XML/JSON/CSV output; API is beta."
+    },
+    {
+      "organization": "Statistics Sweden",
+      "url": "https://www.scb.se/en/services/open-data-api",
+      "evidence": "Official documentation confirms free open-data API and states request and table-size limits."
+    },
+    {
+      "organization": "National Statistics Institute (Spain)",
+      "url": "https://www.ine.es/dyngs/DAB/es/index.htm?cid=1099",
+      "evidence": "Official documentation confirms JSON API access to all statistical information in INEbase and provides OpenAPI documentation."
+    },
+    {
+      "organization": "Destatis",
+      "url": "https://www.destatis.de/EN/Service/OpenData/api-webservice.html",
+      "evidence": "Official documentation confirms free GENESIS RESTful/JSON API; current interface uses POST."
+    },
+    {
+      "organization": "Statistics Korea / KOSIS",
+      "url": "https://kosis.kr/serviceInfo/openAPIGuide.do",
+      "evidence": "Official documentation lists statistical data and metadata APIs in JSON, SDMX, XML and XLS."
+    },
+    {
+      "organization": "Statistics Bureau of Japan / e-Stat",
+      "url": "https://www.e-stat.go.jp/api/en",
+      "evidence": "Official documentation confirms API v3.0 with XML, JSON and CSV; registration and application ID required."
+    },
+    {
+      "organization": "Singapore Department of Statistics / SingStat",
+      "url": "https://tablebuilder.singstat.gov.sg/view-api/find-apis",
+      "evidence": "Official developer API catalog exposes JSON and CSV for time-series and cross-sectional statistical tables."
+    },
+    {
+      "organization": "Statistics Austria",
+      "url": "https://www.statistik.at/services/tools/datenzugang/opendata",
+      "evidence": "Official page documents machine-readable free open-data portal; STATcube API is separately subscription-gated."
     }
-  ]
+  ],
+  "last_reviewed_date": "2026-12-23",
+  "endpoint_discovery_summary": {
+    "documented_national_organizations": 9,
+    "national_organizations_with_exact_feed_urls_listed": 1,
+    "documented_regional_providers": 2,
+    "runtime_tested_by_heterosignal": 0,
+    "note": "Documentation-backed endpoint discovery is not equivalent to a successful live ingestion test. No newly discovered endpoint has been added to the production RSS config in this pass."
+  }
 }
