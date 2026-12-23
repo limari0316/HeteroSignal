@@ -1,6 +1,6 @@
 {
   "algorithm": "sha256",
-  "generated_at_utc": "2026-12-23T16:50:55.488473Z",
+  "generated_at_utc": "2026-12-23T17:01:45.165469Z",
   "file_count": 27,
   "files": [
     {
@@ -11,12 +11,12 @@
     {
       "path": "data/processed/cbs_nld_monthly_raw.csv",
       "size_bytes": 93666,
-      "sha256": "35005c5d1098a232db269e0c6948707e413e149d23a9b4c69e723302c3931d31"
+      "sha256": "6b8e40409ae730c4d9c4b801e22c271c6895c5a8147290ea5e2a24388ebecc6b"
     },
     {
       "path": "data/processed/cbs_nld_pilot_metadata.json",
       "size_bytes": 1942,
-      "sha256": "ac3ce053c163c239fcce6c26040d65ff8e778ad187132ea05fb1c50d856a0eb3"
+      "sha256": "7b8e1fc380f5362a944511d080b7ea40d326c60b2c84ac9aa3a81914b15120fc"
     },
     {
       "path": "data/processed/cbs_odata_schema_probe.json",
