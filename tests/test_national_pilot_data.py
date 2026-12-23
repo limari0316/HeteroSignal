@@ -32,7 +32,8 @@ def test_netherlands_pilot_has_complete_months_and_calendar_year_gates():
     metadata = json.loads((DATA / "cbs_nld_pilot_metadata.json").read_text())
     assert len(raw) == sum(source["monthly_rows"] for source in metadata["sources"]) == 781
     assert len(annual_raw) == 26
-    assert len(annual) == 91
+    assert len(annual) == metadata["annual_rows"] == 91
+    assert metadata["source_observations"] == 807
     assert annual_raw["value"].notna().all()
     assert annual_raw["year"].min() == 2000 and annual_raw["year"].max() == 2025
     assert raw["value"].notna().all()
