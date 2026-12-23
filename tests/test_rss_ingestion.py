@@ -335,3 +335,38 @@ def test_fetch_configured_signals_distinguishes_empty_feed_from_error(tmp_path, 
         {"source_id": "empty", "status": "success_empty", "documents": 0},
         {"source_id": "active", "status": "success_with_records", "documents": 1},
     ]
+
+
+def test_fetch_rss_documents_supports_rdf_item_about_links(monkeypatch) -> None:
+    rdf_xml = b"""<?xml version="1.0"?>
+    <rdf:RDF
+      xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+      xmlns="http://purl.org/rss/1.0/"
+      xmlns:dc="http://purl.org/dc/elements/1.1/">
+      <channel><title>Official statistics</title></channel>
+      <item rdf:about="https://example.es/releases/1">
+        <title>Employment and unemployment update</title>
+        <dc:date>2026-12-20T09:00:00Z</dc:date>
+        <description>Employment increased during the quarter.</description>
+      </item>
+    </rdf:RDF>
+    """
+
+    def fake_urlopen(url, timeout):
+        return BytesIO(rdf_xml)
+
+    monkeypatch.setattr(rss_ingestion, "urlopen", fake_urlopen)
+    documents = rss_ingestion.fetch_rss_documents(
+        [{
+            "source_id": "ine",
+            "source_name": "Spanish Statistical Office",
+            "feed_url": "https://example.es/rss.xml",
+            "country": "ESP",
+            "geography_level": "country",
+            "language": "es",
+        }]
+    )
+
+    assert len(documents) == 1
+    assert documents.iloc[0]["source_url"] == "https://example.es/releases/1"
+    assert documents.iloc[0]["published_at"] == "2026-12-20T09:00:00+00:00"
