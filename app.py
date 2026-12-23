@@ -586,169 +586,193 @@ elif page == "Forecasting & Model Evaluation":
     st.caption("All displayed forecasts are historical back-tests. No future value is presented as an observed fact.")
 
 elif page == "News & Signals":
-    st.subheader("News & Economic Signals")
-    st.caption("Transparent multilingual keyword rules; these are not sentiment probabilities or a trained language model.")
+    st.subheader("Official Publications & Signals")
+    st.write(
+        "Explore titles and publication metadata collected from official central-bank and "
+        "statistical-institution feeds. A transparent keyword system marks a small number of "
+        "documents for further review; it does not classify the full economic situation of a country."
+    )
     if documents.empty:
-        st.warning("No official text records are available.")
+        st.warning("No official text records are available in this data snapshot.")
     else:
-        signal_cols = list(SIGNALS)
-        for col in signal_cols:
-            if col not in documents:
-                documents[col] = 0
         docs = documents.copy()
         docs["published_at"] = pd.to_datetime(docs["published_at"], errors="coerce", utc=True)
-        scores = docs[signal_cols].fillna(0)
+        signal_cols = list(SIGNALS)
+        for col in signal_cols:
+            if col not in docs:
+                docs[col] = 0
+        for col in signal_cols:
+            for direction in ("risk", "resilience"):
+                name = f"{col}_{direction}_matches"
+                if name not in docs:
+                    docs[name] = 0
+                docs[name] = pd.to_numeric(docs[name], errors="coerce").fillna(0)
         if "signal_count" in docs:
             docs["signal_total"] = pd.to_numeric(docs["signal_count"], errors="coerce").fillna(0)
         else:
-            docs["signal_total"] = scores.abs().sum(axis=1)
-        risk_counts_by_signal = pd.DataFrame({
-            column: pd.to_numeric(
-                docs.get(f"{column}_risk_matches", scores[column].clip(lower=0)),
-                errors="coerce",
-            ).fillna(0)
-            for column in signal_cols
-        }, index=docs.index)
-        resilience_counts_by_signal = pd.DataFrame({
-            column: pd.to_numeric(
-                docs.get(f"{column}_resilience_matches", scores[column].clip(upper=0).abs()),
-                errors="coerce",
-            ).fillna(0)
-            for column in signal_cols
-        }, index=docs.index)
-        risk_mask = risk_counts_by_signal.gt(0).any(axis=1)
-        resilience_mask = resilience_counts_by_signal.gt(0).any(axis=1)
-        n1, n2, n3, n4, n5 = st.columns(5)
-        n1.metric("Documents", len(docs))
-        n2.metric("With matched phrases", int(docs.signal_total.gt(0).sum()))
-        n3.metric("Risk-direction", int(risk_mask.sum()))
-        n4.metric("Resilience-direction", int(resilience_mask.sum()))
-        n5.metric("Languages", docs.language.nunique() if "language" in docs else "N/A")
-        mixed_evidence_count = int((risk_mask & resilience_mask).sum())
+            docs["signal_total"] = docs[signal_cols].apply(pd.to_numeric, errors="coerce").fillna(0).abs().sum(axis=1)
+        risk_cols = [f"{c}_risk_matches" for c in signal_cols]
+        resilience_cols = [f"{c}_resilience_matches" for c in signal_cols]
+        docs["has_risk_match"] = docs[risk_cols].gt(0).any(axis=1)
+        docs["has_resilience_match"] = docs[resilience_cols].gt(0).any(axis=1)
+        docs["has_any_match"] = docs["has_risk_match"] | docs["has_resilience_match"]
+        docs["publication_year"] = docs["published_at"].dt.year
+
+        configured = len(text_metadata.get("configured_sources", []))
+        successful = len(text_metadata.get("successful_sources", []))
+        retrieved = text_metadata.get("retrieved_at_utc")
+        total = len(docs)
+        matched = int(docs["has_any_match"].sum())
+        risk_n = int(docs["has_risk_match"].sum())
+        resilience_n = int(docs["has_resilience_match"].sum())
+        st.markdown("### Collection snapshot")
+        k1, k2, k3, k4 = st.columns(4)
+        k1.metric("Documents collected", f"{total:,}")
+        k2.metric("With phrase matches", f"{matched:,}", f"{matched / total:.1%}" if total else "0%")
+        k3.metric("Risk-direction matches", f"{risk_n:,}")
+        k4.metric("Resilience-direction matches", f"{resilience_n:,}")
         st.caption(
-            "Risk-direction evidence reflects deterioration phrases; resilience-direction evidence reflects easing or strengthening phrases. "
-            f"{mixed_evidence_count} document(s) contain both directions. These are rule activations, not validated NLP predictions."
+            f"Feed run: {retrieved[:10] if retrieved else 'date not recorded'} · "
+            f"{successful} of {configured} configured feeds succeeded · "
+            f"{docs.language.nunique() if 'language' in docs else 0} language(s) represented."
         )
-        source_coverage = pd.DataFrame(text_metadata.get("source_coverage", []))
-        if not source_coverage.empty:
-            st.markdown("### Signal coverage by publisher")
-            for column in ["documents_with_risk_signal", "documents_with_resilience_signal"]:
-                if column not in source_coverage:
-                    source_coverage[column] = 0
-            source_coverage["signal_rate_pct"] = source_coverage["signal_rate"] * 100
-            source_coverage["risk_signal_rate_pct"] = source_coverage.get(
-                "risk_signal_rate", source_coverage["documents_with_risk_signal"] / source_coverage["documents"]
-            ) * 100
-            source_coverage = source_coverage.sort_values(["signal_rate", "documents"], ascending=[False, False])
-            st.dataframe(
-                source_coverage[[
-                    "source", "documents", "documents_with_signal",
-                    "documents_with_risk_signal", "documents_with_resilience_signal",
-                    "signal_rate_pct", "risk_signal_rate_pct",
-                ]].rename(columns={
-                    "signal_rate_pct": "Matched rate (%)",
-                    "risk_signal_rate_pct": "Risk rate (%)",
-                }),
-                use_container_width=True, hide_index=True,
+        st.info(
+            "Interpretation boundary: a phrase match is a screening flag for human review, not a risk probability, "
+            "sentiment score, verified event, or prediction. A document can contain both directions. "
+            "No match does not mean that no economic risk exists."
+        )
+
+        st.markdown("### Filter the publication register")
+        f1, f2, f3 = st.columns(3)
+        country_values = sorted(docs["country"].dropna().astype(str).unique()) if "country" in docs else []
+        source_values = sorted(docs["source"].dropna().astype(str).unique()) if "source" in docs else []
+        language_values = sorted(docs["language"].dropna().astype(str).unique()) if "language" in docs else []
+        with f1:
+            selected_countries = st.multiselect("Geography / country", country_values, default=[])
+        with f2:
+            selected_sources = st.multiselect("Publisher", source_values, default=[])
+        with f3:
+            selected_languages = st.multiselect("Language", language_values, default=[])
+        f4, f5 = st.columns(2)
+        with f4:
+            direction_filter = st.selectbox(
+                "Evidence direction",
+                ["All documents", "Risk-direction match", "Resilience-direction match", "Any phrase match", "No phrase match"],
             )
-        language_coverage = pd.DataFrame(text_metadata.get("language_coverage", []))
-        if not language_coverage.empty:
-            st.markdown("### Signal coverage by language")
-            for column in ["documents_with_risk_signal", "documents_with_resilience_signal"]:
-                if column not in language_coverage:
-                    language_coverage[column] = 0
-            language_coverage["signal_rate_pct"] = language_coverage["signal_rate"] * 100
-            language_coverage["risk_signal_rate_pct"] = language_coverage.get(
-                "risk_signal_rate", language_coverage["documents_with_risk_signal"] / language_coverage["documents"]
-            ) * 100
-            st.dataframe(
-                language_coverage[[
-                    "language", "documents", "documents_with_signal",
-                    "documents_with_risk_signal", "documents_with_resilience_signal",
-                    "signal_rate_pct", "risk_signal_rate_pct",
-                ]].rename(columns={
-                    "signal_rate_pct": "Matched rate (%)",
-                    "risk_signal_rate_pct": "Risk rate (%)",
-                }),
-                use_container_width=True, hide_index=True,
+        with f5:
+            category_filter = st.selectbox(
+                "Signal category",
+                ["All categories"] + signal_cols,
+                format_func=lambda x: "All categories" if x == "All categories" else SIGNALS[x],
             )
-        signal_summary = pd.DataFrame({
-            "signal": [SIGNALS[col] for col in signal_cols],
-            "Risk-direction documents": [int(risk_counts_by_signal[col].gt(0).sum()) for col in signal_cols],
-            "Resilience-direction documents": [int(resilience_counts_by_signal[col].gt(0).sum()) for col in signal_cols],
-        })
+        search_text = st.text_input("Search publication titles", placeholder="Enter a word or phrase")
+        filtered = docs.copy()
+        if selected_countries:
+            filtered = filtered[filtered["country"].astype(str).isin(selected_countries)]
+        if selected_sources:
+            filtered = filtered[filtered["source"].astype(str).isin(selected_sources)]
+        if selected_languages:
+            filtered = filtered[filtered["language"].astype(str).isin(selected_languages)]
+        if direction_filter == "Risk-direction match":
+            filtered = filtered[filtered["has_risk_match"]]
+        elif direction_filter == "Resilience-direction match":
+            filtered = filtered[filtered["has_resilience_match"]]
+        elif direction_filter == "Any phrase match":
+            filtered = filtered[filtered["has_any_match"]]
+        elif direction_filter == "No phrase match":
+            filtered = filtered[~filtered["has_any_match"]]
+        if category_filter != "All categories":
+            category_risk = f"{category_filter}_risk_matches"
+            category_resilience = f"{category_filter}_resilience_matches"
+            filtered = filtered[(filtered[category_risk] > 0) | (filtered[category_resilience] > 0)]
+        if search_text.strip():
+            filtered = filtered[filtered["title"].fillna("").str.contains(search_text.strip(), case=False, regex=False)]
+        filtered = filtered.sort_values("published_at", ascending=False, na_position="last")
+        st.caption(f"Showing {len(filtered):,} of {total:,} collected publications.")
+        display_columns = [
+            c for c in ["published_at", "country", "geography_level", "source", "title", "language",
+                        "has_risk_match", "has_resilience_match", "source_url"] if c in filtered.columns
+        ]
+        st.dataframe(
+            filtered[display_columns].rename(columns={
+                "published_at": "Published", "country": "Geography", "geography_level": "Geography level",
+                "source": "Publisher", "title": "Publication title", "language": "Language",
+                "has_risk_match": "Risk phrase match", "has_resilience_match": "Resilience phrase match",
+                "source_url": "Official source",
+            }),
+            use_container_width=True, hide_index=True,
+            column_config={
+                "Published": st.column_config.DatetimeColumn(format="YYYY-MM-DD"),
+                "Official source": st.column_config.LinkColumn(display_text="Open publication"),
+            },
+        )
+
+        st.markdown("### What kinds of phrases were matched?")
+        category_rows = []
+        for col in signal_cols:
+            category_rows.append({
+                "Signal category": SIGNALS[col],
+                "Risk-direction documents": int(docs[f"{col}_risk_matches"].gt(0).sum()),
+                "Resilience-direction documents": int(docs[f"{col}_resilience_matches"].gt(0).sum()),
+            })
+        category_summary = pd.DataFrame(category_rows)
         fig = px.bar(
-            signal_summary, x="signal",
+            category_summary, x="Signal category",
             y=["Risk-direction documents", "Resilience-direction documents"],
-            barmode="group", title="Directional phrase matches by category",
+            barmode="group", title="Documents with matched phrases by category",
         )
         fig.update_layout(height=350, xaxis_title="", yaxis_title="Documents")
         st.plotly_chart(fig, use_container_width=True)
-        dated_risk = risk_counts_by_signal.loc[docs["published_at"].notna()].set_index(
-            docs.loc[docs["published_at"].notna(), "published_at"]
-        )
-        dated_resilience = resilience_counts_by_signal.loc[docs["published_at"].notna()].set_index(
-            docs.loc[docs["published_at"].notna(), "published_at"]
-        )
-        if not dated_risk.empty:
-            risk_timeline = dated_risk.gt(0).resample("W").sum().reset_index().melt(
-                id_vars="published_at", var_name="signal", value_name="documents"
-            )
-            risk_timeline["direction"] = "Risk"
-            resilience_timeline = dated_resilience.gt(0).resample("W").sum().reset_index().melt(
-                id_vars="published_at", var_name="signal", value_name="documents"
-            )
-            resilience_timeline["direction"] = "Resilience"
-            timeline = pd.concat([risk_timeline, resilience_timeline], ignore_index=True)
-            timeline["signal"] = timeline.signal.map(SIGNALS)
-            fig = px.line(
-                timeline, x="published_at", y="documents", color="signal",
-                line_dash="direction", title="Weekly directional signal activity",
-            )
-            fig.update_layout(height=380, xaxis_title="", yaxis_title="Documents")
-            st.plotly_chart(fig, use_container_width=True)
-        chosen_signal = st.selectbox(
-            "Filter documents by risk-direction signal",
-            ["All documents"] + signal_cols,
-            format_func=lambda x: "All documents" if x == "All documents" else SIGNALS[x],
-        )
-        filtered = docs if chosen_signal == "All documents" else docs[
-            risk_counts_by_signal[chosen_signal].gt(0)
-        ]
-        evidence_columns = [
-            f"{column}_{direction}_matches"
-            for column in signal_cols
-            for direction in ("risk", "resilience")
-        ]
-        columns = [c for c in [
-            "published_at", "country", "source", "title", "language",
-            *signal_cols, *evidence_columns, "source_url"
-        ] if c in filtered]
-        st.dataframe(filtered[columns].sort_values("published_at", ascending=False), use_container_width=True, hide_index=True)
-        if "source" in docs.columns:
-            source_plot = docs.assign(
-                has_signal=docs["signal_total"].gt(0)
-            ).groupby("source", as_index=False).agg(
+
+        dated = docs[docs["published_at"].notna()].copy()
+        if not dated.empty:
+            dated["week"] = dated["published_at"].dt.to_period("W").dt.start_time
+            timeline = dated.groupby("week", as_index=False).agg(
                 documents=("document_id", "count"),
-                matched_documents=("has_signal", "sum"),
+                risk_matches=("has_risk_match", "sum"),
+                resilience_matches=("has_resilience_match", "sum"),
             )
-            source_plot["unmatched_documents"] = (
-                source_plot["documents"] - source_plot["matched_documents"]
+            st.markdown("### Publication activity over time")
+            fig = px.line(
+                timeline, x="week", y=["documents", "risk_matches", "resilience_matches"],
+                markers=True, title="Collected publications and phrase-match counts by week",
             )
-            source_plot = source_plot.melt(
-                id_vars=["source", "documents"],
-                value_vars=["matched_documents", "unmatched_documents"],
-                var_name="match_status", value_name="count",
-            )
-            fig = px.bar(
-                source_plot, x="source", y="count", color="match_status",
-                barmode="stack", title="Matched and unmatched documents by publisher",
-            )
-            fig.update_layout(height=390, xaxis_title="", yaxis_title="Documents")
+            fig.update_layout(height=370, xaxis_title="", yaxis_title="Documents")
             st.plotly_chart(fig, use_container_width=True)
+
+        st.markdown("### Coverage and collection health")
+        source_coverage = pd.DataFrame(text_metadata.get("source_coverage", []))
+        if not source_coverage.empty:
+            st.write("Publisher coverage")
+            source_coverage = source_coverage.copy()
+            source_coverage["Matched documents (%)"] = source_coverage["signal_rate"] * 100
+            st.dataframe(
+                source_coverage[["source", "documents", "documents_with_signal", "Matched documents (%)"]].rename(columns={
+                    "source": "Publisher", "documents": "Documents", "documents_with_signal": "With phrase matches",
+                }),
+                use_container_width=True, hide_index=True,
+                column_config={"Matched documents (%)": st.column_config.NumberColumn(format="%.1f%%")},
+            )
+        language_coverage = pd.DataFrame(text_metadata.get("language_coverage", []))
+        if not language_coverage.empty:
+            st.write("Language coverage")
+            language_coverage = language_coverage.copy()
+            language_coverage["Matched documents (%)"] = language_coverage["signal_rate"] * 100
+            st.dataframe(
+                language_coverage[["language", "documents", "documents_with_signal", "Matched documents (%)"]].rename(columns={
+                    "language": "Language", "documents": "Documents", "documents_with_signal": "With phrase matches",
+                }),
+                use_container_width=True, hide_index=True,
+                column_config={"Matched documents (%)": st.column_config.NumberColumn(format="%.1f%%")},
+            )
+        errors = text_metadata.get("source_errors", [])
+        if errors:
+            with st.expander(f"Feed errors ({len(errors)})"):
+                st.dataframe(pd.DataFrame(errors), use_container_width=True, hide_index=True)
         st.caption(
-            f"Current snapshot: {int(docs.signal_total.gt(0).sum())} of {len(docs)} documents contain at least one matched phrase. "
-            "Risk and resilience counts can overlap; low match rates do not establish that no economic risks exist."
+            "The current snapshot is English-only, despite multilingual lexicons being configured. "
+            "The feed collector stores publication metadata and matched-term evidence, not full article text. "
+            "Publisher coverage and phrase-match rates depend on the feeds available in this run."
         )
 
 elif page == "Data & Knowledge Graph":
