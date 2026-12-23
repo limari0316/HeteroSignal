@@ -36,11 +36,14 @@ licence review and reconciliation against provider metadata remain required.
 
 ### Netherlands (CBS StatLine)
 
-- Monthly unemployment, HICP and CPI observations extracted for the pilot.
+- Monthly unemployment (table `80590ned`), HICP (`86144NED`) and CPI (`86141NED`) observations are extracted separately.
+- Annual real GDP volume growth is extracted directly from CBS national accounts table `85865ENG`, field `GrossDomesticProduct_63` (production approach; 2000–2025).
 - Raw monthly data: `data/processed/cbs_nld_monthly_raw.csv`.
-- Annual aggregates: `data/processed/cbs_nld_annual_pilot.csv`.
+- Raw annual GDP source data: `data/processed/cbs_nld_annual_gdp_raw.csv`.
+- Annual aggregates and direct annual GDP: `data/processed/cbs_nld_annual_pilot.csv` (91 indicator-year rows).
+- Source metadata: `data/processed/cbs_nld_pilot_metadata.json`.
 - Extraction entry point: `scripts/extract_cbs_pilot.py`.
-- CBS status labels are preserved where exposed by the table API.
+- CBS status labels are preserved where exposed by the table API; the 2025 GDP value is marked provisional.
 
 ### France (INSEE BDM)
 
@@ -104,7 +107,7 @@ The STATEC SDMX-CSV extraction script and aggregation tests are implemented. The
 - Monthly all-items HICP index: `DSD_ECOICOP_PRIX@DF_E5400`, key `IND.IPCH.M.CP00.2015._Z`; the pilot uses the 2015 reference base and ECOICOP v1.
 - Annual real GDP growth: `DF_E2102`, key `A.L24`; annual change in chain-linked volumes.
 
-The extraction workflow completed successfully, but its first version did not persist the generated files because `data/processed/*` is ignored by Git and the workflow did not force-add its outputs. The workflow has now been corrected to use `git add -f`. The Luxembourg observation files are not considered available in the repository until the corrected run commits them.
+The extraction workflow completed and the raw and annual pilot files are committed under `data/processed/`. The workflow force-adds generated files because the processed-data directory is ignored by Git. The three series remain source-native and have not been merged into the canonical WDI panel.
 
 The annualisation routine keeps monthly unemployment and HICP means separate from direct annual GDP growth, derives monthly year-on-year inflation from the HICP index, and records the number of monthly observations and completeness flags. Partial calendar years must not be treated as directly comparable with complete years. The HICP index level is not comparable to the French 2025-base index without rebasing; the monthly year-on-year rate is the more appropriate candidate for cross-country price comparison, subject to a definition check against WDI CPI inflation.
 
