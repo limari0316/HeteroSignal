@@ -67,38 +67,6 @@
       "language": "en"
     },
     {
-      "source_id": "istat_employment_unemployment",
-      "source_name": "Istat — Employment and unemployment",
-      "feed_url": "https://www.istat.it/en/tag/employment-and-unemployment/?feed=rss2",
-      "country": "ITA",
-      "geography_level": "country",
-      "language": "en"
-    },
-    {
-      "source_id": "istat_gdp_estimate",
-      "source_name": "Istat — Preliminary estimate of GDP",
-      "feed_url": "https://www.istat.it/en/tag/gdp-estimate/?feed=rss2",
-      "country": "ITA",
-      "geography_level": "country",
-      "language": "en"
-    },
-    {
-      "source_id": "istat_economic_outlook",
-      "source_name": "Istat — Italy's Economic Outlook",
-      "feed_url": "https://www.istat.it/en/tag/economic-outlook/?feed=rss2",
-      "country": "ITA",
-      "geography_level": "country",
-      "language": "en"
-    },
-    {
-      "source_id": "istat_consumer_prices",
-      "source_name": "Istat — Consumer prices",
-      "feed_url": "https://www.istat.it/en/tag/consumer-prices/?feed=rss2",
-      "country": "ITA",
-      "geography_level": "country",
-      "language": "en"
-    },
-    {
       "source_id": "statcan_economic_accounts",
       "source_name": "Statistics Canada — The Daily: Economic accounts",
       "feed_url": "https://www150.statcan.gc.ca/n1/rss/dai-quo/36-eng.atom",
@@ -169,6 +137,14 @@
       "country": "DEU",
       "geography_level": "country",
       "language": "de"
+    },
+    {
+      "source_id": "istat_press_releases_main",
+      "source_name": "Istat — official press releases (English RSS)",
+      "feed_url": "https://www.istat.it/en/documents/press-release/feed/",
+      "country": "ITA",
+      "geography_level": "country",
+      "language": "en"
     }
   ],
   "notes": [
@@ -176,10 +152,10 @@
     "EMU denotes the euro area and is a region, not a sovereign country.",
     "Only RSS/Atom titles and summaries are processed. Raw feed text is not written to the processed output.",
     "Feed items are rolling recent-publication windows, not complete historical archives.",
-    "Sources include central-bank communications and topic-specific official statistical releases from Istat for labour markets, prices, GDP, and economic outlook.",
     "Some Istat releases may appear in more than one topic feed; exact duplicate source URLs are deduplicated during retrieval.",
     "U.S. BLS topic feeds returned HTTP 403 from the GitHub Actions runner in the latest retrieval attempt and are excluded from the automated RSS configuration; the separate BLS monthly numeric-data pipeline remains active.",
     "Added four Statistics Canada The Daily Atom feeds for economic accounts, labour, international trade, and prices. These endpoints are listed in Statistics Canada's official feed directory; GitHub Actions retrieval metadata must be checked to confirm runner accessibility.",
-    "Added three English-language Bank of Russia RSS v2.0 feeds (press releases, news, events/speeches) from the official RSS directory. Russian-language feeds are documented but not enabled because the current multilingual text-signal lexicons do not support Russian."
+    "Added three English-language Bank of Russia RSS v2.0 feeds (press releases, news, events/speeches) from the official RSS directory. Russian-language feeds are documented but not enabled because the current multilingual text-signal lexicons do not support Russian.",
+    "Replaced four timed-out legacy Istat topic-tag URLs with Istat's current consolidated English press-release RSS endpoint (official Istat feed directory and endpoint checked in December 2026)."
   ]
 }
