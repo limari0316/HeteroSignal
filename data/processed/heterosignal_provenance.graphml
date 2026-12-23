@@ -28334,6 +28334,472 @@
       <data key="d14">https://www.cbs.nl/en-gb/news/2026/47/unemployment-slightly-higher-in-october</data>
       <data key="d15">en</data>
     </node>
+    <node id="source:Statistics Netherlands (CBS) — macroeconomy releases">
+      <data key="d2">source</data>
+      <data key="d5">Statistics Netherlands (CBS) — macroeconomy releases</data>
+      <data key="d6">Statistics Netherlands (CBS) — macroeconomy releases</data>
+    </node>
+    <node id="document:76d70fd63ef651a4996cf6a041e912ef7af3cb35f222d4f87e7c7c84cd10a5c8">
+      <data key="d2">document</data>
+      <data key="d5">Quarterly National Accounts Inventory 2026</data>
+      <data key="d12">76d70fd63ef651a4996cf6a041e912ef7af3cb35f222d4f87e7c7c84cd10a5c8</data>
+      <data key="d13">2026-12-14T14:45:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/custom/2026/51/quarterly-national-accounts-inventory-2026</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:d79318732ad0c4e70f77b7a14040b5f948a050fbdfcf12876841c49332ce1367">
+      <data key="d2">document</data>
+      <data key="d5">The Caribbean Netherlands in Numbers 2026</data>
+      <data key="d12">d79318732ad0c4e70f77b7a14040b5f948a050fbdfcf12876841c49332ce1367</data>
+      <data key="d13">2026-12-08T15:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/publication/2026/50/the-caribbean-netherlands-in-numbers-2026</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:3949fd8f447b7f85d344d0951bc1d02531a6c87183d804be36ed8b90f5fb6ef5">
+      <data key="d2">document</data>
+      <data key="d5">Internationalisation Monitor 2026, second edition</data>
+      <data key="d12">3949fd8f447b7f85d344d0951bc1d02531a6c87183d804be36ed8b90f5fb6ef5</data>
+      <data key="d13">2026-11-26T06:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/publication/2026/48/internationalisation-monitor-2026-second-edition</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:29a5bd8cb7c240862000b2bc0b58116084c077d793edf2d717edd9fe0831dc20">
+      <data key="d2">document</data>
+      <data key="d5">Data centres consume 5 percent of the Netherlands' electricity</data>
+      <data key="d12">29a5bd8cb7c240862000b2bc0b58116084c077d793edf2d717edd9fe0831dc20</data>
+      <data key="d13">2026-11-18T06:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/news/2026/47/data-centres-consume-5-percent-of-the-netherlands-electricity</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:518941cec0682fa7379258ba9d8923c4331bad13ff27378d6d26cd608f4daa8b">
+      <data key="d2">document</data>
+      <data key="d5">Number of SMEs has risen by more than a quarter since 2021</data>
+      <data key="d12">518941cec0682fa7379258ba9d8923c4331bad13ff27378d6d26cd608f4daa8b</data>
+      <data key="d13">2026-11-17T06:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/news/2026/47/number-of-smes-has-risen-by-more-than-a-quarter-since-2021</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:730a1063a3c5a30d2d18a5c8ea25673b21abc1744c83a21d969f51822a4217f1">
+      <data key="d2">document</data>
+      <data key="d5">Bankruptcies up by 27 percent in October, year on year</data>
+      <data key="d12">730a1063a3c5a30d2d18a5c8ea25673b21abc1744c83a21d969f51822a4217f1</data>
+      <data key="d13">2026-11-12T06:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/news/2026/46/bankruptcies-up-by-27-percent-in-october-year-on-year</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:c20b79203bedb916036d9adbbb8bc5fb25c6f8010ff3d7a343514ca1c871adda">
+      <data key="d2">document</data>
+      <data key="d5">Inflation rises to 3.7 percent in October</data>
+      <data key="d12">c20b79203bedb916036d9adbbb8bc5fb25c6f8010ff3d7a343514ca1c871adda</data>
+      <data key="d13">2026-11-10T06:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/news/2026/46/inflation-rises-to-3-7-percent-in-october</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:5a76e613b52f258bcd135cb4a3053ec146b92f5b59c2047d7afea24a184cbbec">
+      <data key="d2">document</data>
+      <data key="d5">Manufacturing output 11.1 percent higher in September, year on year</data>
+      <data key="d12">5a76e613b52f258bcd135cb4a3053ec146b92f5b59c2047d7afea24a184cbbec</data>
+      <data key="d13">2026-11-10T06:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/news/2026/46/manufacturing-output-11-1-percent-higher-in-september-year-on-year</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:b3d60b426e33bb6d9e6f7d71e15a2bb39fcd71041b3c4c23d849b879c6584799">
+      <data key="d2">document</data>
+      <data key="d5">Economic picture almost equally negative in October</data>
+      <data key="d12">b3d60b426e33bb6d9e6f7d71e15a2bb39fcd71041b3c4c23d849b879c6584799</data>
+      <data key="d13">2026-11-09T06:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/news/2026/46/economic-picture-almost-equally-negative-in-october</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:af65380dd6515e3b4d4c47aed92171fa07d62fed00ebcc942c067f9cdf60f625">
+      <data key="d2">document</data>
+      <data key="d5">Almost 25% of businesses have shelved investment plans in past 12 months</data>
+      <data key="d12">af65380dd6515e3b4d4c47aed92171fa07d62fed00ebcc942c067f9cdf60f625</data>
+      <data key="d13">2026-11-05T06:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/news/2026/45/almost-25-of-businesses-have-shelved-investment-plans-in-past-12-months</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:3156d7c4a78101a9020a64812e52dfde52db915943341e0a44fcdb1c2c91ba14">
+      <data key="d2">document</data>
+      <data key="d5">Inflation 3.7 percent in October, according to flash estimate</data>
+      <data key="d12">3156d7c4a78101a9020a64812e52dfde52db915943341e0a44fcdb1c2c91ba14</data>
+      <data key="d13">2026-11-04T06:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/news/2026/45/inflation-3-7-percent-in-october-according-to-flash-estimate</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:8220bc2f56036c3516b4a672ae193474588116d13bedd92b552db806e475ab29">
+      <data key="d2">document</data>
+      <data key="d5">Services exports are more profitable and create more jobs</data>
+      <data key="d12">8220bc2f56036c3516b4a672ae193474588116d13bedd92b552db806e475ab29</data>
+      <data key="d13">2026-11-04T06:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/news/2026/45/services-exports-are-more-profitable-and-create-more-jobs</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:7e2d341326aa8a4f19101c58ac24c6b4afa89cf3cddf3ec1c2f76ca41943462e">
+      <data key="d2">document</data>
+      <data key="d5">Harvest of potatoes and seed onions at long-term average despite drought</data>
+      <data key="d12">7e2d341326aa8a4f19101c58ac24c6b4afa89cf3cddf3ec1c2f76ca41943462e</data>
+      <data key="d13">2026-11-03T06:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/news/2026/44/harvest-of-potatoes-and-seed-onions-at-long-term-average-despite-drought</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:79485265c4569d375d7a2b2b0603560ed3a32d2a5ae118e5f87d922dcb243711">
+      <data key="d2">document</data>
+      <data key="d5">Retail turnover up by 2.7 percent in September</data>
+      <data key="d12">79485265c4569d375d7a2b2b0603560ed3a32d2a5ae118e5f87d922dcb243711</data>
+      <data key="d13">2026-11-02T06:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/news/2026/45/retail-turnover-up-by-2-7-percent-in-september</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:6b909a641deb4bd65faf78a88c41ad2fb77355be70214e7242c299f0fb68115c">
+      <data key="d2">document</data>
+      <data key="d5">Dutch economy grew by 0.6 percent in Q3 2026</data>
+      <data key="d12">6b909a641deb4bd65faf78a88c41ad2fb77355be70214e7242c299f0fb68115c</data>
+      <data key="d13">2026-10-30T09:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/news/2026/44/dutch-economy-grew-by-0-6-percent-in-q3-2026</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:2c8ecab03ebb5e0f4cd4175fa42aa8011abf6d9a424d663e2424f53b89d455d7">
+      <data key="d2">document</data>
+      <data key="d5">Dutch Trade in Facts and Figures, 2026</data>
+      <data key="d12">2c8ecab03ebb5e0f4cd4175fa42aa8011abf6d9a424d663e2424f53b89d455d7</data>
+      <data key="d13">2026-10-30T06:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/publication/2026/37/dutch-trade-in-facts-and-figures-2026</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:e27c0162600e822deac6ca9bfd6bdad1ce38140e72673970dae71cee3f6f7bbb">
+      <data key="d2">document</data>
+      <data key="d5">Goods exports to the US down by 25 percent</data>
+      <data key="d12">e27c0162600e822deac6ca9bfd6bdad1ce38140e72673970dae71cee3f6f7bbb</data>
+      <data key="d13">2026-10-30T06:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/news/2026/37/goods-exports-to-the-us-down-by-25-percent</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:c4b9fa57988e14953904de5b9217fd43efcb0be998650895c3e340fbd04704df">
+      <data key="d2">document</data>
+      <data key="d5">Manufacturing output prices nearly 8 percent higher in September</data>
+      <data key="d12">c4b9fa57988e14953904de5b9217fd43efcb0be998650895c3e340fbd04704df</data>
+      <data key="d13">2026-10-30T06:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/news/2026/44/manufacturing-output-prices-nearly-8-percent-higher-in-september</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:117175b7728d68bce4af9525378eaa4add8e6be36a4e526e1ffcf8366eb0285b">
+      <data key="d2">document</data>
+      <data key="d5">Almost a third of employees work for a family business</data>
+      <data key="d12">117175b7728d68bce4af9525378eaa4add8e6be36a4e526e1ffcf8366eb0285b</data>
+      <data key="d13">2026-10-29T06:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/news/2026/44/almost-a-third-of-employees-work-for-a-family-business</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:2d5ea37c0ed7293e658682de57bcdf3259210c78fe412928b82110f78f01c167">
+      <data key="d2">document</data>
+      <data key="d5">China is leading supplier of 7 critical raw materials to the Netherlands</data>
+      <data key="d12">2d5ea37c0ed7293e658682de57bcdf3259210c78fe412928b82110f78f01c167</data>
+      <data key="d13">2026-10-29T06:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/news/2026/44/china-is-leading-supplier-of-7-critical-raw-materials-to-the-netherlands</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:9a1890333ab3d9bed95737b08bca26bd2863cb57acf063d87ba74f903f35d1b7">
+      <data key="d2">document</data>
+      <data key="d5">Economies of Bonaire and St Eustatius grew in 2024, contraction on Saba</data>
+      <data key="d12">9a1890333ab3d9bed95737b08bca26bd2863cb57acf063d87ba74f903f35d1b7</data>
+      <data key="d13">2026-10-26T15:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/news/2026/44/economies-of-bonaire-and-st-eustatius-grew-in-2024-contraction-on-saba</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:a9261ed891eaa06fe41015ac68f08da3fc17f92a1ac3b497f4f177adfaa74f1d">
+      <data key="d2">document</data>
+      <data key="d5">Kresementu ekonómiko na Boneiru i Sint Eustatius na 2024, kremp na Saba</data>
+      <data key="d12">a9261ed891eaa06fe41015ac68f08da3fc17f92a1ac3b497f4f177adfaa74f1d</data>
+      <data key="d13">2026-10-26T15:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/background/2026/44/kresementu-ekonomiko-na-boneiru-i-sint-eustatius-na-2024-kremp-na-saba</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:ddffde0b0fcb14fda2465b22a907fbb0b5be2b7f704ef15b6c37fd56b6c6d051">
+      <data key="d2">document</data>
+      <data key="d5">Price increase of owner-occupied homes slows further in September</data>
+      <data key="d12">ddffde0b0fcb14fda2465b22a907fbb0b5be2b7f704ef15b6c37fd56b6c6d051</data>
+      <data key="d13">2026-10-22T06:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/news/2026/43/price-increase-of-owner-occupied-homes-slows-further-in-september</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:8c1fa5fac6cc91180872aa75eb8682086df8937782612da958344821f6ef70f3">
+      <data key="d2">document</data>
+      <data key="d5">Inflation up on Bonaire and Saba, down on Statia</data>
+      <data key="d12">8c1fa5fac6cc91180872aa75eb8682086df8937782612da958344821f6ef70f3</data>
+      <data key="d13">2026-10-21T15:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/news/2026/43/inflation-up-on-bonaire-and-saba-down-on-statia</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="source:Statistics Netherlands (CBS) — prices releases">
+      <data key="d2">source</data>
+      <data key="d5">Statistics Netherlands (CBS) — prices releases</data>
+      <data key="d6">Statistics Netherlands (CBS) — prices releases</data>
+    </node>
+    <node id="document:893bcafbcc5f05beffe72a214069dc9dfe82693c2c1036e89f140beb3b199a8c">
+      <data key="d2">document</data>
+      <data key="d5">Inflation increases to 3.4 percent in September</data>
+      <data key="d12">893bcafbcc5f05beffe72a214069dc9dfe82693c2c1036e89f140beb3b199a8c</data>
+      <data key="d13">2026-10-13T06:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/news/2026/42/inflation-increases-to-3-4-percent-in-september</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:3d738e8accb1837b72f09248ca4abb2715c85a28592a013e6a79c8f08ce5ba79">
+      <data key="d2">document</data>
+      <data key="d5">Inflation stood at 3.4 percent in September, according to flash estimate</data>
+      <data key="d12">3d738e8accb1837b72f09248ca4abb2715c85a28592a013e6a79c8f08ce5ba79</data>
+      <data key="d13">2026-10-02T06:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/news/2026/40/inflation-stood-at-3-4-percent-in-september-according-to-flash-estimate</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:162e5a0117d438017a91f73d69405ca805869eafa7802c421a26ec40cc9ae95c">
+      <data key="d2">document</data>
+      <data key="d5">Manufacturing output prices nearly 7 percent higher in August</data>
+      <data key="d12">162e5a0117d438017a91f73d69405ca805869eafa7802c421a26ec40cc9ae95c</data>
+      <data key="d13">2026-09-30T06:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/news/2026/40/manufacturing-output-prices-nearly-7-percent-higher-in-august</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:cdcfe6379d76cb77c0ba86761e65559ff0c89446a6cc4d7d0dc4b37f4af44de4">
+      <data key="d2">document</data>
+      <data key="d5">Price increase of existing owner-occupied homes slows further in August</data>
+      <data key="d12">cdcfe6379d76cb77c0ba86761e65559ff0c89446a6cc4d7d0dc4b37f4af44de4</data>
+      <data key="d13">2026-09-22T06:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/news/2026/39/price-increase-of-existing-owner-occupied-homes-slows-further-in-august</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:31bbc10c2263a3d9f5a30ee40b5740856ff3ab91022a70afa7e49ce8f5ebc9b2">
+      <data key="d2">document</data>
+      <data key="d5">Inflation increases to 3.3 percent in August</data>
+      <data key="d12">31bbc10c2263a3d9f5a30ee40b5740856ff3ab91022a70afa7e49ce8f5ebc9b2</data>
+      <data key="d13">2026-09-08T06:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/news/2026/37/inflation-increases-to-3-3-percent-in-august</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:8e941e396618def72b27de1df77bb2746a68f7e815617594aa9dce563a381a2f">
+      <data key="d2">document</data>
+      <data key="d5">Housing rents up by an average of 4.4 percent</data>
+      <data key="d12">8e941e396618def72b27de1df77bb2746a68f7e815617594aa9dce563a381a2f</data>
+      <data key="d13">2026-09-04T06:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/news/2026/36/housing-rents-up-by-an-average-of-4-4-percent</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:31fc2453f42f353fffbb92bcb00d9f926776adf2d112d8de9950b2ad3718c801">
+      <data key="d2">document</data>
+      <data key="d5">Inflation 3.3 percent in August, according to flash estimate</data>
+      <data key="d12">31fc2453f42f353fffbb92bcb00d9f926776adf2d112d8de9950b2ad3718c801</data>
+      <data key="d13">2026-09-01T06:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/news/2026/36/inflation-3-3-percent-in-august-according-to-flash-estimate</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:c79ca07d9491969ce7a10571fa6a09a8e73ee83b99fd9c8a69ba7e6ae230b19d">
+      <data key="d2">document</data>
+      <data key="d5">Manufacturing output prices over 5 percent higher in July</data>
+      <data key="d12">c79ca07d9491969ce7a10571fa6a09a8e73ee83b99fd9c8a69ba7e6ae230b19d</data>
+      <data key="d13">2026-08-28T06:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/news/2026/35/manufacturing-output-prices-over-5-percent-higher-in-july</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:a2909a28181823998a441f10c403a0ff1a2f3e143dc498f356986b17077fa70f">
+      <data key="d2">document</data>
+      <data key="d5">House prices up by nearly 4 percent in July, year on year</data>
+      <data key="d12">a2909a28181823998a441f10c403a0ff1a2f3e143dc498f356986b17077fa70f</data>
+      <data key="d13">2026-08-21T06:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/news/2026/34/house-prices-up-by-nearly-4-percent-in-july-year-on-year</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:fa3db014662b34f458798de2d6d117e126cea3845b24abad78f73d415507e5ab">
+      <data key="d2">document</data>
+      <data key="d5">Agricultural sale prices are down, particularly for livestock</data>
+      <data key="d12">fa3db014662b34f458798de2d6d117e126cea3845b24abad78f73d415507e5ab</data>
+      <data key="d13">2026-08-17T06:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/news/2026/34/agricultural-sale-prices-are-down-particularly-for-livestock</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:4548c218d36ed44d6e427177184e0375bde5fb8ccb5e35e9c52b5811eeabeaaf">
+      <data key="d2">document</data>
+      <data key="d5">Inflation increases to 3.2 percent in July</data>
+      <data key="d12">4548c218d36ed44d6e427177184e0375bde5fb8ccb5e35e9c52b5811eeabeaaf</data>
+      <data key="d13">2026-08-11T06:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/news/2026/33/inflation-increases-to-3-2-percent-in-july</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:998c0bd75ee0731121d3b3f0f0a53b928d3d0b18b6b02b2886cc10b965679619">
+      <data key="d2">document</data>
+      <data key="d5">Inflation was 3.1 percent in July, according to flash estimate</data>
+      <data key="d12">998c0bd75ee0731121d3b3f0f0a53b928d3d0b18b6b02b2886cc10b965679619</data>
+      <data key="d13">2026-07-31T06:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/news/2026/31/inflation-was-3-1-percent-in-july-according-to-flash-estimate</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:0db87045b5b32f8dee57374b4ed7c180f5e58fb9e25777bb27e31719feb14ffe">
+      <data key="d2">document</data>
+      <data key="d5">Manufacturing output prices over 4 percent higher in June</data>
+      <data key="d12">0db87045b5b32f8dee57374b4ed7c180f5e58fb9e25777bb27e31719feb14ffe</data>
+      <data key="d13">2026-07-30T06:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/news/2026/31/manufacturing-output-prices-over-4-percent-higher-in-june</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:780fe69687467c78518f6aba33c15338c60fe3f38a697dca3fbcb82bfa7099d7">
+      <data key="d2">document</data>
+      <data key="d5">Inflashon na Hulanda Karibense ta sigui subi den e di dos kuartal di 2026</data>
+      <data key="d12">780fe69687467c78518f6aba33c15338c60fe3f38a697dca3fbcb82bfa7099d7</data>
+      <data key="d13">2026-07-22T15:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/background/2026/30/inflashon-na-hulanda-karibense-ta-sigui-subi-den-e-di-dos-kuartal-di-2026</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:e21ac441eef642eb1c32943e9a2f8683e0afece47a0d1aeb3b143f189971ce80">
+      <data key="d2">document</data>
+      <data key="d5">Inflation in the Caribbean Netherlands up again in Q2 2026</data>
+      <data key="d12">e21ac441eef642eb1c32943e9a2f8683e0afece47a0d1aeb3b143f189971ce80</data>
+      <data key="d13">2026-07-22T15:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/news/2026/30/inflation-in-the-caribbean-netherlands-up-again-in-q2-2026</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:fa23d6a6cacbc195cc050335e923a886259dc5ad5b025a67a9a326c387455a38">
+      <data key="d2">document</data>
+      <data key="d5">House prices up by over 4 percent in June, year on year</data>
+      <data key="d12">fa23d6a6cacbc195cc050335e923a886259dc5ad5b025a67a9a326c387455a38</data>
+      <data key="d13">2026-07-22T06:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/news/2026/30/house-prices-up-by-over-4-percent-in-june-year-on-year</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:b08665005201530273e33e34dfc8b60ac2a094fcd2d86a3356c15bcacfc9e124">
+      <data key="d2">document</data>
+      <data key="d5">Inflation decreases to 2.9 percent in June</data>
+      <data key="d12">b08665005201530273e33e34dfc8b60ac2a094fcd2d86a3356c15bcacfc9e124</data>
+      <data key="d13">2026-07-07T06:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/news/2026/28/inflation-decreases-to-2-9-percent-in-june</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:7d31e460b5e942d80bd7b44bbf4c6c1525c7bede346f0837486421ed8fef9284">
+      <data key="d2">document</data>
+      <data key="d5">Inflation at 2.9 percent in June according to flash estimate</data>
+      <data key="d12">7d31e460b5e942d80bd7b44bbf4c6c1525c7bede346f0837486421ed8fef9284</data>
+      <data key="d13">2026-07-01T12:02:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/news/2026/27/inflation-at-2-9-percent-in-june-according-to-flash-estimate</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:19ab740830096a7d2d7d6b3f34ce94de1a2620bf25f7ac1ffe8c1c289635d652">
+      <data key="d2">document</data>
+      <data key="d5">Manufacturing output prices almost 6 percent higher in May</data>
+      <data key="d12">19ab740830096a7d2d7d6b3f34ce94de1a2620bf25f7ac1ffe8c1c289635d652</data>
+      <data key="d13">2026-06-30T06:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/news/2026/27/manufacturing-output-prices-almost-6-percent-higher-in-may</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:7ed8518332d4dc66b921dcd22b0f510e89be5b3c423f2fc14db7e27cbc919b23">
+      <data key="d2">document</data>
+      <data key="d5">House prices up by over 4 percent in May, year on year</data>
+      <data key="d12">7ed8518332d4dc66b921dcd22b0f510e89be5b3c423f2fc14db7e27cbc919b23</data>
+      <data key="d13">2026-06-22T06:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/news/2026/26/house-prices-up-by-over-4-percent-in-may-year-on-year</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:49b461931dc81baad006c967a15149404b050b0e4ed97e1c7ea470e14dfb5e48">
+      <data key="d2">document</data>
+      <data key="d5">Inflation at 3.5 percent in May</data>
+      <data key="d12">49b461931dc81baad006c967a15149404b050b0e4ed97e1c7ea470e14dfb5e48</data>
+      <data key="d13">2026-06-09T06:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/news/2026/24/inflation-at-3-5-percent-in-may</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:50165ed89bf84d90226baf2fdf3bb050e9b0df64e987e3fac543614103eee0ed">
+      <data key="d2">document</data>
+      <data key="d5">Inflation at 3.5 percent in May, according to flash estimate</data>
+      <data key="d12">50165ed89bf84d90226baf2fdf3bb050e9b0df64e987e3fac543614103eee0ed</data>
+      <data key="d13">2026-06-02T06:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/news/2026/23/inflation-at-3-5-percent-in-may-according-to-flash-estimate</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:1cc483a974b753edf01b74c4849d544394bf36a8c0fe262dfc0123463a5b57f5">
+      <data key="d2">document</data>
+      <data key="d5">Manufacturing output prices almost 5 percent higher in April</data>
+      <data key="d12">1cc483a974b753edf01b74c4849d544394bf36a8c0fe262dfc0123463a5b57f5</data>
+      <data key="d13">2026-05-29T06:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/news/2026/22/manufacturing-output-prices-almost-5-percent-higher-in-april</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:922ee58fb1adc14e00d8ecbe5af1081843117e0b0c38f0560b546429c48b0fee">
+      <data key="d2">document</data>
+      <data key="d5">House prices up by over 4 percent in April, year on year</data>
+      <data key="d12">922ee58fb1adc14e00d8ecbe5af1081843117e0b0c38f0560b546429c48b0fee</data>
+      <data key="d13">2026-05-22T06:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/news/2026/21/house-prices-up-by-over-4-percent-in-april-year-on-year</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:2d475fbb67a146acf02f6c941137d0475016961b6aad3ebd5a14bc0d6337c1eb">
+      <data key="d2">document</data>
+      <data key="d5">Inflation rises to 2.8 percent in April</data>
+      <data key="d12">2d475fbb67a146acf02f6c941137d0475016961b6aad3ebd5a14bc0d6337c1eb</data>
+      <data key="d13">2026-05-20T06:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/news/2026/21/inflation-rises-to-2-8-percent-in-april</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:5e0b7bac7f9f6a5f0ad2b98e09ac55386084f036cacea8130f461bff405af6a3">
+      <data key="d2">document</data>
+      <data key="d5">Inflation at 2.8 percent in April, according to flash estimate</data>
+      <data key="d12">5e0b7bac7f9f6a5f0ad2b98e09ac55386084f036cacea8130f461bff405af6a3</data>
+      <data key="d13">2026-04-30T06:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/news/2026/18/inflation-at-2-8-percent-in-april-according-to-flash-estimate</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:aab488adc5bebe62040af16f692778c7841e0c7cf7aea1e777fe6b4097b444b0">
+      <data key="d2">document</data>
+      <data key="d5">Manufacturing output prices over 1 percent higher in March</data>
+      <data key="d12">aab488adc5bebe62040af16f692778c7841e0c7cf7aea1e777fe6b4097b444b0</data>
+      <data key="d13">2026-04-30T06:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/news/2026/18/manufacturing-output-prices-over-1-percent-higher-in-march</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:00ecee53f1ebf228998098052916f5a688609a4fbe48649c3e2d37c68538facc">
+      <data key="d2">document</data>
+      <data key="d5">Inflashon ta subi na Hulanda Karibense</data>
+      <data key="d12">00ecee53f1ebf228998098052916f5a688609a4fbe48649c3e2d37c68538facc</data>
+      <data key="d13">2026-04-24T08:36:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/background/2026/17/inflashon-ta-subi-na-hulanda-karibense</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:3dd0b16355ae2c46059d144030d08ed99daaae4f5c25e7b8a704466522f3fba2">
+      <data key="d2">document</data>
+      <data key="d5">Inflation up in the Caribbean Netherlands</data>
+      <data key="d12">3dd0b16355ae2c46059d144030d08ed99daaae4f5c25e7b8a704466522f3fba2</data>
+      <data key="d13">2026-04-22T15:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/news/2026/17/inflation-up-in-the-caribbean-netherlands</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:667b2739bfbb0dbb6d064f1911437e86318bce3a9c069ec7979435ab203f9907">
+      <data key="d2">document</data>
+      <data key="d5">House prices up by 5 percent in March, year on year</data>
+      <data key="d12">667b2739bfbb0dbb6d064f1911437e86318bce3a9c069ec7979435ab203f9907</data>
+      <data key="d13">2026-04-22T06:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/news/2026/17/house-prices-up-by-5-percent-in-march-year-on-year</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:0e3f3c6186ee4f689ab2a3c415a41514bd7277990a4126024c6a47c37cf734fb">
+      <data key="d2">document</data>
+      <data key="d5">Inflation at 2.7 percent in March</data>
+      <data key="d12">0e3f3c6186ee4f689ab2a3c415a41514bd7277990a4126024c6a47c37cf734fb</data>
+      <data key="d13">2026-04-09T06:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/news/2026/15/inflation-at-2-7-percent-in-march</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:293ddf0ee5e9f2a1cc87fd99658b49e188772377d5d3cceafee0dbb082104667">
+      <data key="d2">document</data>
+      <data key="d5">Inflation at 2.7 percent in March, according to flash estimate</data>
+      <data key="d12">293ddf0ee5e9f2a1cc87fd99658b49e188772377d5d3cceafee0dbb082104667</data>
+      <data key="d13">2026-03-31T06:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/news/2026/14/inflation-at-2-7-percent-in-march-according-to-flash-estimate</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:d90cbc2edea389fcd843df1dede761b3ee846ea1d81e74ef49cccc50298dcd8f">
+      <data key="d2">document</data>
+      <data key="d5">Manufacturing output prices over 2 percent lower in February</data>
+      <data key="d12">d90cbc2edea389fcd843df1dede761b3ee846ea1d81e74ef49cccc50298dcd8f</data>
+      <data key="d13">2026-03-30T06:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/news/2026/14/manufacturing-output-prices-over-2-percent-lower-in-february</data>
+      <data key="d15">en</data>
+    </node>
     <edge source="geography:AUS" target="observation:AUS:BX.KLT.DINV.WD.GD.ZS:2000-01-01">
       <data key="d17">has_observation</data>
     </edge>
@@ -50528,6 +50994,177 @@
     <edge source="geography:NLD" target="document:e1831987c96d0c99758fab52bc592e8f7fd930cb558aba45963082289ecce371">
       <data key="d17">has_document</data>
     </edge>
+    <edge source="geography:NLD" target="document:76d70fd63ef651a4996cf6a041e912ef7af3cb35f222d4f87e7c7c84cd10a5c8">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:d79318732ad0c4e70f77b7a14040b5f948a050fbdfcf12876841c49332ce1367">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:3949fd8f447b7f85d344d0951bc1d02531a6c87183d804be36ed8b90f5fb6ef5">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:29a5bd8cb7c240862000b2bc0b58116084c077d793edf2d717edd9fe0831dc20">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:518941cec0682fa7379258ba9d8923c4331bad13ff27378d6d26cd608f4daa8b">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:730a1063a3c5a30d2d18a5c8ea25673b21abc1744c83a21d969f51822a4217f1">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:c20b79203bedb916036d9adbbb8bc5fb25c6f8010ff3d7a343514ca1c871adda">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:5a76e613b52f258bcd135cb4a3053ec146b92f5b59c2047d7afea24a184cbbec">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:b3d60b426e33bb6d9e6f7d71e15a2bb39fcd71041b3c4c23d849b879c6584799">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:af65380dd6515e3b4d4c47aed92171fa07d62fed00ebcc942c067f9cdf60f625">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:3156d7c4a78101a9020a64812e52dfde52db915943341e0a44fcdb1c2c91ba14">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:8220bc2f56036c3516b4a672ae193474588116d13bedd92b552db806e475ab29">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:7e2d341326aa8a4f19101c58ac24c6b4afa89cf3cddf3ec1c2f76ca41943462e">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:79485265c4569d375d7a2b2b0603560ed3a32d2a5ae118e5f87d922dcb243711">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:6b909a641deb4bd65faf78a88c41ad2fb77355be70214e7242c299f0fb68115c">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:2c8ecab03ebb5e0f4cd4175fa42aa8011abf6d9a424d663e2424f53b89d455d7">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:e27c0162600e822deac6ca9bfd6bdad1ce38140e72673970dae71cee3f6f7bbb">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:c4b9fa57988e14953904de5b9217fd43efcb0be998650895c3e340fbd04704df">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:117175b7728d68bce4af9525378eaa4add8e6be36a4e526e1ffcf8366eb0285b">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:2d5ea37c0ed7293e658682de57bcdf3259210c78fe412928b82110f78f01c167">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:9a1890333ab3d9bed95737b08bca26bd2863cb57acf063d87ba74f903f35d1b7">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:a9261ed891eaa06fe41015ac68f08da3fc17f92a1ac3b497f4f177adfaa74f1d">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:ddffde0b0fcb14fda2465b22a907fbb0b5be2b7f704ef15b6c37fd56b6c6d051">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:8c1fa5fac6cc91180872aa75eb8682086df8937782612da958344821f6ef70f3">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:893bcafbcc5f05beffe72a214069dc9dfe82693c2c1036e89f140beb3b199a8c">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:3d738e8accb1837b72f09248ca4abb2715c85a28592a013e6a79c8f08ce5ba79">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:162e5a0117d438017a91f73d69405ca805869eafa7802c421a26ec40cc9ae95c">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:cdcfe6379d76cb77c0ba86761e65559ff0c89446a6cc4d7d0dc4b37f4af44de4">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:31bbc10c2263a3d9f5a30ee40b5740856ff3ab91022a70afa7e49ce8f5ebc9b2">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:8e941e396618def72b27de1df77bb2746a68f7e815617594aa9dce563a381a2f">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:31fc2453f42f353fffbb92bcb00d9f926776adf2d112d8de9950b2ad3718c801">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:c79ca07d9491969ce7a10571fa6a09a8e73ee83b99fd9c8a69ba7e6ae230b19d">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:a2909a28181823998a441f10c403a0ff1a2f3e143dc498f356986b17077fa70f">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:fa3db014662b34f458798de2d6d117e126cea3845b24abad78f73d415507e5ab">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:4548c218d36ed44d6e427177184e0375bde5fb8ccb5e35e9c52b5811eeabeaaf">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:998c0bd75ee0731121d3b3f0f0a53b928d3d0b18b6b02b2886cc10b965679619">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:0db87045b5b32f8dee57374b4ed7c180f5e58fb9e25777bb27e31719feb14ffe">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:780fe69687467c78518f6aba33c15338c60fe3f38a697dca3fbcb82bfa7099d7">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:e21ac441eef642eb1c32943e9a2f8683e0afece47a0d1aeb3b143f189971ce80">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:fa23d6a6cacbc195cc050335e923a886259dc5ad5b025a67a9a326c387455a38">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:b08665005201530273e33e34dfc8b60ac2a094fcd2d86a3356c15bcacfc9e124">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:7d31e460b5e942d80bd7b44bbf4c6c1525c7bede346f0837486421ed8fef9284">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:19ab740830096a7d2d7d6b3f34ce94de1a2620bf25f7ac1ffe8c1c289635d652">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:7ed8518332d4dc66b921dcd22b0f510e89be5b3c423f2fc14db7e27cbc919b23">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:49b461931dc81baad006c967a15149404b050b0e4ed97e1c7ea470e14dfb5e48">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:50165ed89bf84d90226baf2fdf3bb050e9b0df64e987e3fac543614103eee0ed">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:1cc483a974b753edf01b74c4849d544394bf36a8c0fe262dfc0123463a5b57f5">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:922ee58fb1adc14e00d8ecbe5af1081843117e0b0c38f0560b546429c48b0fee">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:2d475fbb67a146acf02f6c941137d0475016961b6aad3ebd5a14bc0d6337c1eb">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:5e0b7bac7f9f6a5f0ad2b98e09ac55386084f036cacea8130f461bff405af6a3">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:aab488adc5bebe62040af16f692778c7841e0c7cf7aea1e777fe6b4097b444b0">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:00ecee53f1ebf228998098052916f5a688609a4fbe48649c3e2d37c68538facc">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:3dd0b16355ae2c46059d144030d08ed99daaae4f5c25e7b8a704466522f3fba2">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:667b2739bfbb0dbb6d064f1911437e86318bce3a9c069ec7979435ab203f9907">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:0e3f3c6186ee4f689ab2a3c415a41514bd7277990a4126024c6a47c37cf734fb">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:293ddf0ee5e9f2a1cc87fd99658b49e188772377d5d3cceafee0dbb082104667">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:d90cbc2edea389fcd843df1dede761b3ee846ea1d81e74ef49cccc50298dcd8f">
+      <data key="d17">has_document</data>
+    </edge>
     <edge source="observation:NLD:BX.KLT.DINV.WD.GD.ZS:2000-01-01" target="indicator:BX.KLT.DINV.WD.GD.ZS">
       <data key="d17">measures</data>
     </edge>
@@ -58731,6 +59368,177 @@
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:e1831987c96d0c99758fab52bc592e8f7fd930cb558aba45963082289ecce371" target="source:Statistics Netherlands (CBS) — all news items">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:76d70fd63ef651a4996cf6a041e912ef7af3cb35f222d4f87e7c7c84cd10a5c8" target="source:Statistics Netherlands (CBS) — macroeconomy releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:d79318732ad0c4e70f77b7a14040b5f948a050fbdfcf12876841c49332ce1367" target="source:Statistics Netherlands (CBS) — macroeconomy releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:3949fd8f447b7f85d344d0951bc1d02531a6c87183d804be36ed8b90f5fb6ef5" target="source:Statistics Netherlands (CBS) — macroeconomy releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:29a5bd8cb7c240862000b2bc0b58116084c077d793edf2d717edd9fe0831dc20" target="source:Statistics Netherlands (CBS) — macroeconomy releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:518941cec0682fa7379258ba9d8923c4331bad13ff27378d6d26cd608f4daa8b" target="source:Statistics Netherlands (CBS) — macroeconomy releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:730a1063a3c5a30d2d18a5c8ea25673b21abc1744c83a21d969f51822a4217f1" target="source:Statistics Netherlands (CBS) — macroeconomy releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:c20b79203bedb916036d9adbbb8bc5fb25c6f8010ff3d7a343514ca1c871adda" target="source:Statistics Netherlands (CBS) — macroeconomy releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:5a76e613b52f258bcd135cb4a3053ec146b92f5b59c2047d7afea24a184cbbec" target="source:Statistics Netherlands (CBS) — macroeconomy releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:b3d60b426e33bb6d9e6f7d71e15a2bb39fcd71041b3c4c23d849b879c6584799" target="source:Statistics Netherlands (CBS) — macroeconomy releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:af65380dd6515e3b4d4c47aed92171fa07d62fed00ebcc942c067f9cdf60f625" target="source:Statistics Netherlands (CBS) — macroeconomy releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:3156d7c4a78101a9020a64812e52dfde52db915943341e0a44fcdb1c2c91ba14" target="source:Statistics Netherlands (CBS) — macroeconomy releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:8220bc2f56036c3516b4a672ae193474588116d13bedd92b552db806e475ab29" target="source:Statistics Netherlands (CBS) — macroeconomy releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:7e2d341326aa8a4f19101c58ac24c6b4afa89cf3cddf3ec1c2f76ca41943462e" target="source:Statistics Netherlands (CBS) — macroeconomy releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:79485265c4569d375d7a2b2b0603560ed3a32d2a5ae118e5f87d922dcb243711" target="source:Statistics Netherlands (CBS) — macroeconomy releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:6b909a641deb4bd65faf78a88c41ad2fb77355be70214e7242c299f0fb68115c" target="source:Statistics Netherlands (CBS) — macroeconomy releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:2c8ecab03ebb5e0f4cd4175fa42aa8011abf6d9a424d663e2424f53b89d455d7" target="source:Statistics Netherlands (CBS) — macroeconomy releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:e27c0162600e822deac6ca9bfd6bdad1ce38140e72673970dae71cee3f6f7bbb" target="source:Statistics Netherlands (CBS) — macroeconomy releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:c4b9fa57988e14953904de5b9217fd43efcb0be998650895c3e340fbd04704df" target="source:Statistics Netherlands (CBS) — macroeconomy releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:117175b7728d68bce4af9525378eaa4add8e6be36a4e526e1ffcf8366eb0285b" target="source:Statistics Netherlands (CBS) — macroeconomy releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:2d5ea37c0ed7293e658682de57bcdf3259210c78fe412928b82110f78f01c167" target="source:Statistics Netherlands (CBS) — macroeconomy releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:9a1890333ab3d9bed95737b08bca26bd2863cb57acf063d87ba74f903f35d1b7" target="source:Statistics Netherlands (CBS) — macroeconomy releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:a9261ed891eaa06fe41015ac68f08da3fc17f92a1ac3b497f4f177adfaa74f1d" target="source:Statistics Netherlands (CBS) — macroeconomy releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:ddffde0b0fcb14fda2465b22a907fbb0b5be2b7f704ef15b6c37fd56b6c6d051" target="source:Statistics Netherlands (CBS) — macroeconomy releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:8c1fa5fac6cc91180872aa75eb8682086df8937782612da958344821f6ef70f3" target="source:Statistics Netherlands (CBS) — macroeconomy releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:893bcafbcc5f05beffe72a214069dc9dfe82693c2c1036e89f140beb3b199a8c" target="source:Statistics Netherlands (CBS) — prices releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:3d738e8accb1837b72f09248ca4abb2715c85a28592a013e6a79c8f08ce5ba79" target="source:Statistics Netherlands (CBS) — prices releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:162e5a0117d438017a91f73d69405ca805869eafa7802c421a26ec40cc9ae95c" target="source:Statistics Netherlands (CBS) — prices releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:cdcfe6379d76cb77c0ba86761e65559ff0c89446a6cc4d7d0dc4b37f4af44de4" target="source:Statistics Netherlands (CBS) — prices releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:31bbc10c2263a3d9f5a30ee40b5740856ff3ab91022a70afa7e49ce8f5ebc9b2" target="source:Statistics Netherlands (CBS) — prices releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:8e941e396618def72b27de1df77bb2746a68f7e815617594aa9dce563a381a2f" target="source:Statistics Netherlands (CBS) — prices releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:31fc2453f42f353fffbb92bcb00d9f926776adf2d112d8de9950b2ad3718c801" target="source:Statistics Netherlands (CBS) — prices releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:c79ca07d9491969ce7a10571fa6a09a8e73ee83b99fd9c8a69ba7e6ae230b19d" target="source:Statistics Netherlands (CBS) — prices releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:a2909a28181823998a441f10c403a0ff1a2f3e143dc498f356986b17077fa70f" target="source:Statistics Netherlands (CBS) — prices releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:fa3db014662b34f458798de2d6d117e126cea3845b24abad78f73d415507e5ab" target="source:Statistics Netherlands (CBS) — prices releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:4548c218d36ed44d6e427177184e0375bde5fb8ccb5e35e9c52b5811eeabeaaf" target="source:Statistics Netherlands (CBS) — prices releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:998c0bd75ee0731121d3b3f0f0a53b928d3d0b18b6b02b2886cc10b965679619" target="source:Statistics Netherlands (CBS) — prices releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:0db87045b5b32f8dee57374b4ed7c180f5e58fb9e25777bb27e31719feb14ffe" target="source:Statistics Netherlands (CBS) — prices releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:780fe69687467c78518f6aba33c15338c60fe3f38a697dca3fbcb82bfa7099d7" target="source:Statistics Netherlands (CBS) — prices releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:e21ac441eef642eb1c32943e9a2f8683e0afece47a0d1aeb3b143f189971ce80" target="source:Statistics Netherlands (CBS) — prices releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:fa23d6a6cacbc195cc050335e923a886259dc5ad5b025a67a9a326c387455a38" target="source:Statistics Netherlands (CBS) — prices releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:b08665005201530273e33e34dfc8b60ac2a094fcd2d86a3356c15bcacfc9e124" target="source:Statistics Netherlands (CBS) — prices releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:7d31e460b5e942d80bd7b44bbf4c6c1525c7bede346f0837486421ed8fef9284" target="source:Statistics Netherlands (CBS) — prices releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:19ab740830096a7d2d7d6b3f34ce94de1a2620bf25f7ac1ffe8c1c289635d652" target="source:Statistics Netherlands (CBS) — prices releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:7ed8518332d4dc66b921dcd22b0f510e89be5b3c423f2fc14db7e27cbc919b23" target="source:Statistics Netherlands (CBS) — prices releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:49b461931dc81baad006c967a15149404b050b0e4ed97e1c7ea470e14dfb5e48" target="source:Statistics Netherlands (CBS) — prices releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:50165ed89bf84d90226baf2fdf3bb050e9b0df64e987e3fac543614103eee0ed" target="source:Statistics Netherlands (CBS) — prices releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:1cc483a974b753edf01b74c4849d544394bf36a8c0fe262dfc0123463a5b57f5" target="source:Statistics Netherlands (CBS) — prices releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:922ee58fb1adc14e00d8ecbe5af1081843117e0b0c38f0560b546429c48b0fee" target="source:Statistics Netherlands (CBS) — prices releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:2d475fbb67a146acf02f6c941137d0475016961b6aad3ebd5a14bc0d6337c1eb" target="source:Statistics Netherlands (CBS) — prices releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:5e0b7bac7f9f6a5f0ad2b98e09ac55386084f036cacea8130f461bff405af6a3" target="source:Statistics Netherlands (CBS) — prices releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:aab488adc5bebe62040af16f692778c7841e0c7cf7aea1e777fe6b4097b444b0" target="source:Statistics Netherlands (CBS) — prices releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:00ecee53f1ebf228998098052916f5a688609a4fbe48649c3e2d37c68538facc" target="source:Statistics Netherlands (CBS) — prices releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:3dd0b16355ae2c46059d144030d08ed99daaae4f5c25e7b8a704466522f3fba2" target="source:Statistics Netherlands (CBS) — prices releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:667b2739bfbb0dbb6d064f1911437e86318bce3a9c069ec7979435ab203f9907" target="source:Statistics Netherlands (CBS) — prices releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:0e3f3c6186ee4f689ab2a3c415a41514bd7277990a4126024c6a47c37cf734fb" target="source:Statistics Netherlands (CBS) — prices releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:293ddf0ee5e9f2a1cc87fd99658b49e188772377d5d3cceafee0dbb082104667" target="source:Statistics Netherlands (CBS) — prices releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:d90cbc2edea389fcd843df1dede761b3ee846ea1d81e74ef49cccc50298dcd8f" target="source:Statistics Netherlands (CBS) — prices releases">
       <data key="d17">published_by</data>
     </edge>
     <data key="d0">HeteroSignal provenance graph</data>
