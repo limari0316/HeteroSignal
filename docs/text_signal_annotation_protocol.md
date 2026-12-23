@@ -86,11 +86,28 @@ The evaluator requires unique document IDs, all three binary label columns,
 and matching rule-based prediction rows. It fails on missing IDs or invalid
 labels rather than silently dropping them.
 
-## Current status
+## Pilot annotation status (23 December 2026)
 
-The protocol, blank template, prefilled blind annotation queue, evaluation function, CLI, and synthetic unit tests are
-implemented. The repository does not yet contain human-labelled records, so
-real-world NLP performance remains unevaluated.
+The first pilot review contains nine human-confirmed rows in
+`data/annotations/reviewed_annotations.csv`. All nine received `0` for each
+of the three categories because the available titles/summaries did not contain
+explicit evidence under the definitions above. One additional item (an ECB
+PDF speech entry) was excluded because its queue title/summary was insufficient
+to judge under the title/summary-only protocol; the exclusion is recorded in
+`data/annotations/excluded_annotations.csv`.
+
+A separate source-diverse supplementary review queue is available at
+`data/annotations/supplementary_review_queue.csv`. It contains three statistical
+releases from Statistics Finland (inflation), Destatis (employment), and the
+Central Statistics Office Ireland (GDP). These are candidates, not yet
+human-labelled observations. In particular, the Irish GDP release contains
+both a strong quarterly increase and a year-to-date decline, so its slowdown
+label requires careful application of the protocol.
+
+The nine-row pilot is too small and contains no positive labels; it is not a
+representative evaluation set and cannot support precision, recall, F1, or
+claims about model performance. The rule-based NLP baseline therefore remains
+unevaluated on a meaningful human-labelled sample.
 
 The rule-based lexicons are intentionally directional and conservative. Generic mentions such as “inflation”, “unemployment”, or “economic growth” are not sufficient by themselves to trigger a risk flag. A match should identify an explicit pressure, deterioration, easing, or recovery phrase. This reduces obvious topic-mention false positives but may lower recall; the resulting coverage rate must be reported rather than optimized in isolation.
 
