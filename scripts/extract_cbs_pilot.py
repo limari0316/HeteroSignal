@@ -169,8 +169,18 @@ def annualise(name: str, frame: pd.DataFrame, spec: dict) -> pd.DataFrame:
     grouped["unit"] = spec["unit"] if name == "unemployment_rate" else "2025=100"
     grouped["aggregation"] = "mean of 12 monthly observations"
     if name in {"hicp", "cpi"}:
-        grouped["annual_inflation_pct"] = grouped["annual_value"].pct_change() * 100
-        grouped["inflation_method"] = "percentage change in annual mean index"
+        # Compare only adjacent calendar years. pandas pct_change() would
+        # otherwise compare consecutive rows even when a calendar year is absent.
+        annual_values = dict(zip(grouped["year"].astype(int), grouped["annual_value"]))
+        grouped["annual_inflation_pct"] = grouped.apply(
+            lambda row: (
+                (row["annual_value"] / annual_values[int(row["year"]) - 1] - 1) * 100
+                if int(row["year"]) - 1 in annual_values
+                else pd.NA
+            ),
+            axis=1,
+        )
+        grouped["inflation_method"] = "percentage change in annual mean index; requires previous calendar year"
     return grouped.reset_index(drop=True)
 
 
