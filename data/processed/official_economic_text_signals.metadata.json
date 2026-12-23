@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_official_economic_text_signals",
-  "retrieved_at_utc": "2026-12-23T22:39:16.313549+00:00",
+  "retrieved_at_utc": "2026-12-23T23:02:45.032724+00:00",
   "configured_sources": [
     "ecb_press",
     "federal_reserve_press",
@@ -43,7 +43,9 @@
     "destatis_press_releases",
     "insee_national_releases"
   ],
-  "empty_sources": [],
+  "empty_sources": [
+    "ine_novedades"
+  ],
   "source_results": [
     {
       "source_id": "ecb_press",
@@ -143,9 +145,8 @@
     },
     {
       "source_id": "ine_novedades",
-      "status": "error",
-      "error_type": "ParseError",
-      "message": "XML or text declaration not at start of entity: line 13, column 0"
+      "status": "success_empty",
+      "documents": 0
     }
   ],
   "source_errors": [
@@ -153,11 +154,6 @@
       "source_id": "istat_press_releases_main",
       "error_type": "URLError",
       "message": "<urlopen error timed out>"
-    },
-    {
-      "source_id": "ine_novedades",
-      "error_type": "ParseError",
-      "message": "XML or text declaration not at start of entity: line 13, column 0"
     }
   ],
   "document_count": 350,
