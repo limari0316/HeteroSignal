@@ -1,27 +1,27 @@
 {
   "algorithm": "sha256",
-  "generated_at_utc": "2026-12-23T21:25:25.619892Z",
+  "generated_at_utc": "2026-12-23T21:27:25.697167Z",
   "file_count": 36,
   "files": [
     {
       "path": "data/processed/cbs_nld_annual_pilot.csv",
-      "size_bytes": 8899,
-      "sha256": "387b859f1097cd3395ef71437ee5c08361b5c95240583f77e397a716cadb73b2"
+      "size_bytes": 11788,
+      "sha256": "680c683016943526a6b5e68ddbffd4f802d4b23427bd4b764eebb503f6ede62d"
     },
     {
       "path": "data/processed/cbs_nld_monthly_raw.csv",
       "size_bytes": 93666,
-      "sha256": "ae42ff9c8fb6ad6ed8fdd00895ffef694c77a4d33350ec41e05bfe88a0c924b7"
+      "sha256": "19a4802af4688d142d9f4146529bfcef1bd46692bee0c8741ed64971c93a2fd5"
     },
     {
       "path": "data/processed/cbs_nld_pilot_metadata.json",
-      "size_bytes": 1945,
-      "sha256": "5d738fa0d0c34a3c56f2a2c62f99609fea6f8fd97bada4e246d038dc64eab3d9"
+      "size_bytes": 2862,
+      "sha256": "7bf021f0f59da5d193f2beebf6bdef88c259d809565e6f1a92147a0c3c0f63b0"
     },
     {
       "path": "data/processed/cbs_odata_schema_probe.json",
-      "size_bytes": 210965,
-      "sha256": "209a727a61f6a4e14785ea72d49e47e191555cfd015e2b39fdf6817f4e010b2a"
+      "size_bytes": 342137,
+      "sha256": "a0ec9117a258384b3ad802397ad09deb8498253342a0904347fa0f79fa47fc35"
     },
     {
       "path": "data/processed/coverage_report.csv",
@@ -120,8 +120,8 @@
     },
     {
       "path": "data/processed/national_wdi_reconciliation.csv",
-      "size_bytes": 50196,
-      "sha256": "971f2e18ebdc6333a83a98310a15d5bf78b9f7c74d6dd747b37e990810727a5c"
+      "size_bytes": 55447,
+      "sha256": "a391fb81a7db65b947195601148d870ec206966f7962529af7cf51b960dcb353"
     },
     {
       "path": "data/processed/official_api_catalogues.json",
