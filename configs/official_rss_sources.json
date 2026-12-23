@@ -129,6 +129,30 @@
       "country": "CAN",
       "geography_level": "country",
       "language": "en"
+    },
+    {
+      "source_id": "cbr_english_press",
+      "source_name": "Bank of Russia — English press releases",
+      "feed_url": "https://www.cbr.ru/rss/EngRssPress",
+      "country": "RUS",
+      "geography_level": "country",
+      "language": "en"
+    },
+    {
+      "source_id": "cbr_english_news",
+      "source_name": "Bank of Russia — English news",
+      "feed_url": "https://www.cbr.ru/rss/EngRssNews",
+      "country": "RUS",
+      "geography_level": "country",
+      "language": "en"
+    },
+    {
+      "source_id": "cbr_english_events",
+      "source_name": "Bank of Russia — English news, speeches and events",
+      "feed_url": "https://www.cbr.ru/rss/engeventrss",
+      "country": "RUS",
+      "geography_level": "country",
+      "language": "en"
     }
   ],
   "notes": [
@@ -139,6 +163,7 @@
     "Sources include central-bank communications and topic-specific official statistical releases from Istat for labour markets, prices, GDP, and economic outlook.",
     "Some Istat releases may appear in more than one topic feed; exact duplicate source URLs are deduplicated during retrieval.",
     "U.S. BLS topic feeds returned HTTP 403 from the GitHub Actions runner in the latest retrieval attempt and are excluded from the automated RSS configuration; the separate BLS monthly numeric-data pipeline remains active.",
-    "Added four Statistics Canada The Daily Atom feeds for economic accounts, labour, international trade, and prices. These endpoints are listed in Statistics Canada's official feed directory; GitHub Actions retrieval metadata must be checked to confirm runner accessibility."
+    "Added four Statistics Canada The Daily Atom feeds for economic accounts, labour, international trade, and prices. These endpoints are listed in Statistics Canada's official feed directory; GitHub Actions retrieval metadata must be checked to confirm runner accessibility.",
+    "Added three English-language Bank of Russia RSS v2.0 feeds (press releases, news, events/speeches) from the official RSS directory. Russian-language feeds are documented but not enabled because the current multilingual text-signal lexicons do not support Russian."
   ]
 }
