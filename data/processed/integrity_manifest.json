@@ -1,7 +1,7 @@
 {
   "algorithm": "sha256",
-  "generated_at_utc": "2026-12-23T21:23:05.676696Z",
-  "file_count": 35,
+  "generated_at_utc": "2026-12-23T21:23:38.807716Z",
+  "file_count": 36,
   "files": [
     {
       "path": "data/processed/cbs_nld_annual_pilot.csv",
@@ -11,12 +11,12 @@
     {
       "path": "data/processed/cbs_nld_monthly_raw.csv",
       "size_bytes": 93666,
-      "sha256": "569f495e3049a9d376b710d7bbf0b1800a3fb25c84ff6e76773226b72150fda7"
+      "sha256": "ae42ff9c8fb6ad6ed8fdd00895ffef694c77a4d33350ec41e05bfe88a0c924b7"
     },
     {
       "path": "data/processed/cbs_nld_pilot_metadata.json",
       "size_bytes": 1945,
-      "sha256": "e49963f7de9770ea637f5f227497ccdae6c4d1ff6666189033d7080f3fe390f3"
+      "sha256": "5d738fa0d0c34a3c56f2a2c62f99609fea6f8fd97bada4e246d038dc64eab3d9"
     },
     {
       "path": "data/processed/cbs_odata_schema_probe.json",
@@ -119,6 +119,11 @@
       "sha256": "c5f9f548a8349639cd89286e257e8d8165e55846651736ed179c5dc20f8357f8"
     },
     {
+      "path": "data/processed/national_wdi_reconciliation.csv",
+      "size_bytes": 50196,
+      "sha256": "971f2e18ebdc6333a83a98310a15d5bf78b9f7c74d6dd747b37e990810727a5c"
+    },
+    {
       "path": "data/processed/official_api_catalogues.json",
       "size_bytes": 207768,
       "sha256": "7d2791c62ac815a9ae2f92dbb9c18437b82fd0810d9973e65383e491f7301435"
@@ -151,7 +156,7 @@
     {
       "path": "data/processed/statec_lu_pilot_metadata.json",
       "size_bytes": 3210,
-      "sha256": "f5a6bc288ea61892054e22511b4fbb3eef58e901cdf57036a07312f89b079d3a"
+      "sha256": "aa4bbdc0b441e4f83f9e17ba284df736a553f06f811e59459c5f6204056ea087"
     },
     {
       "path": "data/processed/statec_luxembourg_schema_probe.json",
