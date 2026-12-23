@@ -34,9 +34,10 @@ jobs:
           for attempt in 1 2 3; do
             git fetch origin main
             git reset --hard origin/main
+            python scripts/build_national_wdi_reconciliation.py
             python scripts/build_integrity_manifest.py
             python scripts/verify_integrity_manifest.py
-            git add -f data/processed/integrity_manifest.json
+            git add -f data/processed/national_wdi_reconciliation.csv data/processed/integrity_manifest.json
             if git diff --cached --quiet; then
               echo "Integrity manifest is already up to date."
               exit 0
