@@ -1,7 +1,7 @@
 {
   "algorithm": "sha256",
-  "generated_at_utc": "2026-12-24T07:18:34.367289Z",
-  "file_count": 38,
+  "generated_at_utc": "2026-12-24T07:19:03.174231Z",
+  "file_count": 39,
   "files": [
     {
       "path": "data/processed/cbs_nld_annual_gdp_raw.csv",
@@ -97,6 +97,11 @@
       "path": "data/processed/istat_rss_catalogue.json",
       "size_bytes": 1465,
       "sha256": "60dd4889c12bd963dc3a5aa0f3aede773edc529792141301a22f3b8d326cd82a"
+    },
+    {
+      "path": "data/processed/istat_sdmx_dataflow_discovery.json",
+      "size_bytes": 982,
+      "sha256": "a63a9d21217508385fafb82651e55245957a07a914d0b159c75c9b5dd09a91ad"
     },
     {
       "path": "data/processed/ml_gdp_growth_diagnostics.csv",
