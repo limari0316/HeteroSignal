@@ -1,0 +1,27 @@
+{
+  "dataset_name": "heterosignal_istat_sdmx_dataflow_discovery",
+  "generated_at_utc": "2026-12-24T07:18:54.446110+00:00",
+  "provider": "Istat",
+  "protocol": "SDMX REST",
+  "agency_id": "IT1",
+  "status": "metadata_discovery_only",
+  "endpoints": [
+    {
+      "url": "https://esploradati.istat.it/SDMXWS/rest/v2/structure/dataflow/IT1/all/latest",
+      "status": "error",
+      "error_type": "HTTPError",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "url": "https://esploradati.istat.it/SDMXWS/rest/v1/structure/dataflow/IT1/all/latest",
+      "status": "error",
+      "error_type": "HTTPError",
+      "error": "HTTP Error 500: Internal Server Error"
+    }
+  ],
+  "limitations": [
+    "A reachable dataflow catalogue is not observation-level data ingestion.",
+    "Relevant dataflows require DSD inspection, exact dimension keys, units, frequency and time coverage validation.",
+    "No canonical indicator mapping is asserted by this discovery script."
+  ]
+}
