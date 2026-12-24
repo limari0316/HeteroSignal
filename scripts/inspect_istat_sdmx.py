@@ -18,8 +18,8 @@ from heterosignal.sdmx import SDMXClient
 
 BASE = "https://esploradati.istat.it/SDMXWS"
 ENDPOINTS = [
-    f"{BASE}/rest/v2/structure/dataflow/IT1/all/latest",
-    f"{BASE}/rest/v1/structure/dataflow/IT1/all/latest",
+    f"{BASE}/rest/dataflow/IT1/all/latest",
+    f"{BASE}/rest/v1/dataflow/IT1/all/latest",
 ]
 MATCH_TERMS = {
     "gdp_national_accounts": (
