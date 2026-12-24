@@ -219,6 +219,8 @@ def fetch_rss_documents(
                         for child in entry.iter()
                         if _local_name(child.tag) in {"pubdate", "published", "updated", "date", "created"}
                     })
+                if len(entry_tag_samples) < 3:
+                    entry_tag_samples.append(sorted({_local_name(child.tag) for child in entry.iter()}))
                 continue
 
             guid = _child_text(entry, {"guid", "id"}) or link
