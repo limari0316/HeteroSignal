@@ -12,6 +12,7 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlencode
+from urllib.error import HTTPError
 
 from heterosignal.sdmx import SDMXClient
 
@@ -33,7 +34,7 @@ def main() -> None:
     args = parser.parse_args()
 
     url = (
-        f"{BASE}/rest/v1/data/{FLOW_REF}/{SERIES_KEY}/IT1?"
+        f"{BASE}/rest/data/{FLOW_REF}/{SERIES_KEY}/IT1?"
         f"{urlencode(PARAMS)}"
     )
     client = SDMXClient(timeout=90)
@@ -71,6 +72,14 @@ def main() -> None:
             "row_count": len(rows),
             "preview": rows[:12],
             "raw_preview": text[:1800] if not rows else "",
+        })
+    except HTTPError as exc:
+        error_body = exc.read().decode("utf-8", errors="replace")
+        result.update({
+            "error_type": type(exc).__name__,
+            "error": str(exc)[:1000],
+            "http_status": exc.code,
+            "response_body": error_body[:3000],
         })
     except Exception as exc:
         result.update({
