@@ -42,13 +42,13 @@ SERIES_SPECS = {
 def _period_date(period: str, frequency: str) -> date:
     """Convert SDMX quarterly or annual period labels to ISO period-start dates."""
     if frequency == "quarterly":
-        match = re.fullmatch(r"(\\d{4})-Q([1-4])", period)
+        match = re.fullmatch(r"(\d{4})-Q([1-4])", period)
         if not match:
             raise ValueError(f"Invalid quarterly period: {period}")
         year, quarter = int(match.group(1)), int(match.group(2))
         return date(year, (quarter - 1) * 3 + 1, 1)
     if frequency == "annual":
-        if not re.fullmatch(r"\\d{4}", period):
+        if not re.fullmatch(r"\d{4}", period):
             raise ValueError(f"Invalid annual period: {period}")
         return date(int(period), 1, 1)
     raise ValueError(f"Unsupported frequency: {frequency}")
