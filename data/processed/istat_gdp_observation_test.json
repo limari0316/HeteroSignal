@@ -1,10 +1,10 @@
 {
   "dataset_name": "heterosignal_istat_gdp_observation_test",
-  "generated_at_utc": "2026-12-24T12:34:31.368433+00:00",
+  "generated_at_utc": "2026-12-24T12:58:56.405396+00:00",
   "provider": "Istat",
   "status": "reachable",
   "query": {
-    "flow_ref": "IT1,163_184_DF_DCCN_PILQ_1,1.0",
+    "flow_ref": "IT1,163_184,1.0",
     "series_key": "Q.IT.B1GQ_B_W2_S1.L_2020.Y..",
     "query_strategy": "Italy quarterly GDP aggregate; 2020 chain-linked prices; seasonally adjusted; edition and time wildcarded; latest 12 observations",
     "provider_ref": "IT1",
