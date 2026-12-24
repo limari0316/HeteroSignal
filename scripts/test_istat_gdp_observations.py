@@ -1,7 +1,7 @@
-"""Run a narrowly scoped observation-level test against Istat's SDMX API.
+"""Probe alternative official Istat GDP dataflows at observation level.
 
-The query is deliberately limited to Italy's quarterly GDP aggregate for 2024-2025.
-It is an exploratory ingestion test, not yet a canonical project data adapter.
+Requests are spaced to remain below Istat's documented rate limit. This remains
+an exploratory diagnostic and does not populate the canonical indicator panel.
 """
 from __future__ import annotations
 
@@ -9,6 +9,7 @@ import argparse
 import csv
 import io
 import json
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlencode
@@ -17,9 +18,26 @@ from urllib.error import HTTPError
 from heterosignal.sdmx import SDMXClient
 
 BASE = "https://esploradati.istat.it/SDMXWS"
-FLOW_REF = "IT1,163_184,1.0"
-# DSD order: FREQ.REF_AREA.DATA_TYPE_AGGR.VALUATION.ADJUSTMENT.EDITION.TIME_PERIOD.\n# SDMX series key has seven positions; TIME_PERIOD is supplied by the period filter.
-SERIES_KEY = "Q.IT....."
+CANDIDATES = [
+    {
+        "name": "gdp_expenditure_components",
+        "flow_ref": "IT1,163_156_DF_DCCN_SQCQ_1,1.0",
+        "series_key": "Q.IT.....",
+        "dsd": "DCCN_SQCQ",
+    },
+    {
+        "name": "gdp_growth_contributions",
+        "flow_ref": "IT1,163_156_DF_DCCN_SQCQ_2,1.0",
+        "series_key": "Q.IT.....",
+        "dsd": "DCCN_SQCQ",
+    },
+    {
+        "name": "quarterly_national_accounts",
+        "flow_ref": "IT1,163_1226,1.0",
+        "series_key": "Q.IT.........",
+        "dsd": "DCCN_QNA1",
+    },
+]
 PARAMS = {
     "startPeriod": "2024-Q1",
     "endPeriod": "2026-Q3",
@@ -29,81 +47,81 @@ PARAMS = {
 }
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description="Test a restricted Istat GDP data query.")
-    parser.add_argument("--output", type=Path, required=True)
-    args = parser.parse_args()
-
+def query_candidate(client: SDMXClient, candidate: dict[str, str]) -> dict[str, object]:
     url = (
-        f"{BASE}/rest/v1/data/{FLOW_REF}/{SERIES_KEY}/IT1?"
+        f"{BASE}/rest/v1/data/{candidate['flow_ref']}/{candidate['series_key']}/IT1?"
         f"{urlencode(PARAMS)}"
     )
-    client = SDMXClient(timeout=90)
     result: dict[str, object] = {
-        "dataset_name": "heterosignal_istat_gdp_observation_test",
-        "generated_at_utc": datetime.now(timezone.utc).isoformat(),
-        "provider": "Istat",
+        **candidate,
+        "request_url": url,
         "status": "query_failed",
-        "query": {
-            "flow_ref": FLOW_REF,
-            "series_key": SERIES_KEY,
-            "query_strategy": "Versioned REST v1 endpoint; all quarterly GDP series for Italy; remaining five dimensions wildcarded; period 2024-Q1 to 2026-Q3",
-            "provider_ref": "IT1",
-            "start_period": PARAMS["startPeriod"],
-            "end_period": PARAMS["endPeriod"],
-            "dimension_at_observation": PARAMS["dimensionAtObservation"],
-            "detail": PARAMS["detail"],
-        },
-        "limitations": [
-            "This is a restricted technical test, not yet a production ingestion adapter.",
-            "Series dimensions and units must be checked before mapping to the project's canonical indicators.",
-        ],
     }
     try:
         response = client.get(
             url,
             accept="text/csv, application/vnd.sdmx.data+csv;version=2.0.0, application/octet-stream",
         )
-        text = response.body.decode("utf-8-sig", errors="replace")
-        rows = list(csv.DictReader(io.StringIO(text))) if text.strip() else []
+        body = response.body.decode("utf-8-sig", errors="replace")
+        rows = list(csv.DictReader(io.StringIO(body))) if body.strip() else []
         result.update({
-            "status": "reachable",
+            "status": "retrieved" if rows else "empty",
             "http_status": response.status_code,
             "content_type": response.content_type,
             "response_bytes": len(response.body),
             "columns": list(rows[0].keys()) if rows else [],
             "row_count": len(rows),
-            "preview": rows[:12],
-            "raw_preview": text[:1800] if not rows else "",
+            "preview": rows[:8],
+            "raw_preview": body[:1600] if not rows else "",
         })
     except HTTPError as exc:
-        error_body = exc.read().decode("utf-8", errors="replace")
         result.update({
-            "error_type": type(exc).__name__,
-            "error": str(exc)[:1000],
             "http_status": exc.code,
-            "response_body": error_body[:3000],
+            "error_type": type(exc).__name__,
+            "error": exc.read().decode("utf-8", errors="replace")[:2500],
         })
     except Exception as exc:
-        result.update({
-            "error_type": type(exc).__name__,
-            "error": str(exc)[:1000],
-        })
+        result.update({"error_type": type(exc).__name__, "error": str(exc)[:1200]})
+    return result
 
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Probe alternative Istat GDP dataflows.")
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    client = SDMXClient(timeout=90)
+    results = []
+    for index, candidate in enumerate(CANDIDATES):
+        if index:
+            # Three requests, spaced 16 seconds apart, stay within Istat's rate limit.
+            time.sleep(16)
+        results.append(query_candidate(client, candidate))
+
+    payload = {
+        "dataset_name": "heterosignal_istat_gdp_alternative_observation_tests",
+        "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+        "provider": "Istat",
+        "protocol": "SDMX REST v1",
+        "period": {"start": PARAMS["startPeriod"], "end": PARAMS["endPeriod"]},
+        "status": "retrieved_with_records" if any(x.get("row_count", 0) for x in results) else "no_observations",
+        "results": results,
+        "limitations": [
+            "The tested dataflows are exploratory; series metadata and units require validation.",
+            "No values are added to the canonical panel until the selected series is verified.",
+        ],
+    }
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(
-        json.dumps(result, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
+    args.output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({
-        "status": result["status"],
-        "http_status": result.get("http_status"),
-        "content_type": result.get("content_type"),
-        "row_count": result.get("row_count"),
-        "columns": result.get("columns"),
-        "error": result.get("error"),
-        "preview": result.get("preview", [])[:3],
-        "raw_preview": result.get("raw_preview", ""),
+        "status": payload["status"],
+        "results": [{
+            "name": x["name"],
+            "status": x["status"],
+            "http_status": x.get("http_status"),
+            "row_count": x.get("row_count"),
+            "columns": x.get("columns"),
+            "error": x.get("error"),
+        } for x in results],
     }, ensure_ascii=False, indent=2))
 
 
