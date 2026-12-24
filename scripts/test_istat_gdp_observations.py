@@ -19,7 +19,7 @@ from heterosignal.sdmx import SDMXClient
 BASE = "https://esploradati.istat.it/SDMXWS"
 FLOW_REF = "IT1,163_184,1.0"
 # DSD order: FREQ.REF_AREA.DATA_TYPE_AGGR.VALUATION.ADJUSTMENT.EDITION.TIME_PERIOD.\n# SDMX series key has seven positions; TIME_PERIOD is supplied by the period filter.
-SERIES_KEY = "Q.IT.B1GQ_B_W2_S1..."
+SERIES_KEY = "Q.IT.B1GQ_B_W2_S1.L_2020.Y.."
 PARAMS = {
     "lastNObservations": "12",
     "detail": "full",
