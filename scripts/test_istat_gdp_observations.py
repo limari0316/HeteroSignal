@@ -19,7 +19,7 @@ from heterosignal.sdmx import SDMXClient
 BASE = "https://esploradati.istat.it/SDMXWS"
 FLOW_REF = "IT1,163_184,1.0"
 # DSD order: FREQ.REF_AREA.DATA_TYPE_AGGR.VALUATION.ADJUSTMENT.EDITION.TIME_PERIOD.\n# SDMX series key has seven positions; TIME_PERIOD is supplied by the period filter.
-SERIES_KEY = "*.*.*.*.*.*.*"
+SERIES_KEY = "Q.IT....."
 PARAMS = {
     "startPeriod": "2024-Q1",
     "endPeriod": "2025-Q4",
@@ -46,7 +46,7 @@ def main() -> None:
         "query": {
             "flow_ref": FLOW_REF,
             "series_key": SERIES_KEY,
-            "query_strategy": "all-dimensions wildcard diagnostic for the selected GDP dataflow",
+            "query_strategy": "Istat-compatible blank-segment wildcard; quarterly Italy with remaining dimensions omitted",
             "provider_ref": "IT1",
             "start_period": PARAMS["startPeriod"],
             "end_period": PARAMS["endPeriod"],
