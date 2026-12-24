@@ -5,12 +5,19 @@ import json
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.error import URLError
+from time import sleep
 from urllib.parse import urljoin
 from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
 
-CATALOGUE_URL = "https://www.istat.it/en/announcement-and-analisys/press-releases/"
+CATALOGUE_URLS = [
+    "https://www.istat.it/en/announcement-and-analisys/press-releases/",
+    "https://www.istat.it/comunicati-e-analisi/comunicati-stampa/",
+]
+SEED_FEEDS = [
+    {"label": "Istat general RSS feed", "url": "https://www.istat.it/feed/", "marker": "official-domain fallback candidate"},
+    {"label": "Istat English press releases", "url": "https://www.istat.it/en/documents/press-release/feed/", "marker": "configured project source"},
+]
 
 
 class RSSLinkParser(HTMLParser):
@@ -51,20 +58,46 @@ class RSSLinkParser(HTMLParser):
             self._current = None
 
 
-def fetch(url: str, timeout: int = 35) -> tuple[bytes, str]:
-    request = Request(url, headers={"User-Agent": "HeteroSignal/0.1 (+https://github.com/limari0316/HeteroSignal)"})
-    with urlopen(request, timeout=timeout) as response:
-        return response.read(), response.headers.get("Content-Type", "")
+def fetch(url: str, timeout: int = 25, attempts: int = 2) -> tuple[bytes, str]:
+    last_error: Exception | None = None
+    for attempt in range(attempts):
+        try:
+            request = Request(
+                url,
+                headers={"User-Agent": "Mozilla/5.0 (compatible; HeteroSignal/0.1; +https://github.com/limari0316/HeteroSignal)"},
+            )
+            with urlopen(request, timeout=timeout) as response:
+                return response.read(), response.headers.get("Content-Type", "")
+        except Exception as exc:
+            last_error = exc
+            if attempt + 1 < attempts:
+                sleep(2 * (attempt + 1))
+    assert last_error is not None
+    raise last_error
 
 
 def discover(output: Path) -> dict[str, object]:
-    page, content_type = fetch(CATALOGUE_URL)
-    parser = RSSLinkParser()
-    parser.feed(page.decode("utf-8", errors="replace"))
+    catalogue_results: list[dict[str, str]] = []
+    catalogue_errors: list[dict[str, str]] = []
     unique: dict[str, dict[str, str]] = {}
-    for item in parser.links:
-        absolute = urljoin(CATALOGUE_URL, item["url"])
-        unique.setdefault(absolute, {**item, "url": absolute})
+    for catalogue_url in CATALOGUE_URLS:
+        try:
+            page, content_type = fetch(catalogue_url)
+            parser = RSSLinkParser()
+            parser.feed(page.decode("utf-8", errors="replace"))
+            catalogue_results.append({"url": catalogue_url, "status": "fetched", "content_type": content_type})
+            for item in parser.links:
+                absolute = urljoin(catalogue_url, item["url"])
+                unique.setdefault(absolute, {**item, "url": absolute, "discovery_method": "official_catalogue"})
+        except Exception as exc:
+            catalogue_errors.append({
+                "url": catalogue_url,
+                "error_type": type(exc).__name__,
+                "error": str(exc)[:300],
+            })
+
+    for item in SEED_FEEDS:
+        unique.setdefault(item["url"], {**item, "discovery_method": "seed_candidate"})
 
     results = []
     for item in unique.values():
