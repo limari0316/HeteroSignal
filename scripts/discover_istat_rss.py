@@ -58,7 +58,7 @@ class RSSLinkParser(HTMLParser):
             self._current = None
 
 
-def fetch(url: str, timeout: int = 12, attempts: int = 2) -> tuple[bytes, str]:
+def fetch(url: str, timeout: int = 8, attempts: int = 1) -> tuple[bytes, str]:
     last_error: Exception | None = None
     for attempt in range(attempts):
         try:
