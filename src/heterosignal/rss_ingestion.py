@@ -126,11 +126,11 @@ def _parse_datetime(value: str) -> str | None:
 
 def _parse_spanish_title_date(value: str) -> str | None:
     """Parse dates used as a prefix in INE Spanish RSS titles."""
-    normalized = html.unescape(value).replace("\\xa0", " ")
+    normalized = html.unescape(value)
     match = re.search(
-        r"\\b(\\d{1,2})\\s+"
+        r"\b(\d{1,2})\s+"
         r"(enero|febrero|marzo|abril|mayo|junio|julio|agosto|"
-        r"septiembre|octubre|noviembre|diciembre)\\s+(\\d{2,4})\\b",
+        r"septiembre|octubre|noviembre|diciembre)\s+(\d{2,4})\b",
         normalized,
         flags=re.IGNORECASE,
     )
@@ -151,7 +151,6 @@ def _parse_spanish_title_date(value: str) -> str | None:
     except ValueError:
         return None
     return parsed.isoformat()
-
 
 def _feed_entries(root: ET.Element) -> list[ET.Element]:
     entries = [
