@@ -5,7 +5,9 @@ on:
     branches: [main]
     paths:
       - "scripts/test_nbb_gdp_observations.py"
+      - "scripts/build_nbb_belgium_pilot.py"
       - "src/heterosignal/sdmx.py"
+      - "src/heterosignal/nbb_pilot.py"
       - ".github/workflows/test-nbb-gdp-observations.yml"
   workflow_dispatch:
 
@@ -34,11 +36,19 @@ jobs:
         run: |
           python scripts/test_nbb_gdp_observations.py \
             --output data/processed/nbb_belgium_gdp_observation_probe.json
-      - name: Commit NBB GDP probe results
+      - name: Build tidy NBB GDP pilot
+        run: |
+          python scripts/build_nbb_belgium_pilot.py \\
+            --input data/processed/nbb_belgium_gdp_observation_probe.json \\
+            --output data/processed/nbb_belgium_gdp_pilot.csv \\
+            --metadata-output data/processed/nbb_belgium_gdp_pilot_metadata.json
+      - name: Commit NBB GDP pilot outputs
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f data/processed/nbb_belgium_gdp_observation_probe.json
+          git add -f data/processed/nbb_belgium_gdp_pilot.csv
+          git add -f data/processed/nbb_belgium_gdp_pilot_metadata.json
           if git diff --cached --quiet; then
             echo "No NBB GDP probe result changes."
           else
