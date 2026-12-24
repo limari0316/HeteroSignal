@@ -48,8 +48,8 @@ jobs:
             --output data/processed/statbel_belgium_unemployment_api_probe.json
       - name: Build Statbel unemployment dataset
         run: |
-          python scripts/build_statbel_belgium_unemployment.py \\
-            --output data/processed/statbel_belgium_unemployment.csv \\
+          python scripts/build_statbel_belgium_unemployment.py \
+            --output data/processed/statbel_belgium_unemployment.csv \
             --metadata-output data/processed/statbel_belgium_unemployment_metadata.json
       - name: Commit NBB and Statbel discovery metadata
         run: |
