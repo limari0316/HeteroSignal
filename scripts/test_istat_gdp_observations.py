@@ -45,7 +45,8 @@ def main() -> None:
         "status": "query_failed",
         "query": {
             "flow_ref": FLOW_REF,
-            "series_key": SERIES_KEY,\n            "query_strategy": "broad Italy quarterly GDP-flow diagnostic; aggregate dimensions wildcarded",
+            "series_key": SERIES_KEY,
+            "query_strategy": "broad Italy quarterly GDP-flow diagnostic; aggregate dimensions wildcarded",
             "provider_ref": "IT1",
             "start_period": PARAMS["startPeriod"],
             "end_period": PARAMS["endPeriod"],
