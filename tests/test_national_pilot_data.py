@@ -70,6 +70,14 @@ def test_luxembourg_pilot_has_26_complete_annual_rows():
 def test_reconciliation_is_diagnostic_and_has_unique_country_concept_years():
     result = build_reconciliation(DATA)
     assert not result.duplicated(["country", "concept", "year"]).any()
-    assert set(result["country"]) == {"FRA", "NLD", "LUX"}
+    assert set(result["country"]) == {"FRA", "NLD", "LUX", "BEL"}
     assert result["difference"].notna().all()
     assert result["comparison_note"].str.len().gt(0).all()
+
+    belgium = result.loc[
+        (result["country"] == "BEL")
+        & (result["concept"] == "real_gdp_growth_derived_from_nbb_chain_linked_level")
+    ]
+    assert len(belgium) == 25
+    assert belgium["year"].min() == 2001 and belgium["year"].max() == 2025
+    assert belgium["comparison_note"].str.contains("diagnostic").all()
