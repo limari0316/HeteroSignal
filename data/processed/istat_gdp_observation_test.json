@@ -1,12 +1,12 @@
 {
   "dataset_name": "heterosignal_istat_gdp_observation_test",
-  "generated_at_utc": "2026-12-24T11:29:19.454274+00:00",
+  "generated_at_utc": "2026-12-24T11:30:14.727687+00:00",
   "provider": "Istat",
   "status": "query_failed",
   "query": {
     "flow_ref": "IT1,163_184,1.0",
-    "series_key": "Q.IT.*.*.*.*.*",
-    "query_strategy": "broad Italy quarterly GDP-flow diagnostic; aggregate dimensions wildcarded",
+    "series_key": "*.*.*.*.*.*.*",
+    "query_strategy": "all-dimensions wildcard diagnostic for the selected GDP dataflow",
     "provider_ref": "IT1",
     "start_period": "2024-Q1",
     "end_period": "2025-Q4",
@@ -17,7 +17,7 @@
     "Series dimensions and units must be checked before mapping to the project's canonical indicators."
   ],
   "error_type": "HTTPError",
-  "error": "HTTP Error 404: Not Found",
-  "http_status": 404,
-  "response_body": "NoRecordsFound"
+  "error": "HTTP Error 422: Unprocessable Entity",
+  "http_status": 422,
+  "response_body": "Unable to generate SQL"
 }
