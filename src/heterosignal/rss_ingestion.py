@@ -194,9 +194,13 @@ def fetch_rss_documents(
                     missing_link_field_samples.append(tags)
                 if len(entry_tag_samples) < 3:
                     entry_tag_samples.append(tags)
-                descriptions = _child_texts(entry, {"description", "summary", "content", "encoded"})
+                descriptions = [
+                    "".join(child.itertext()).strip()
+                    for child in entry.iter()
+                    if child is not entry and _local_name(child.tag) in {"description", "summary", "content", "encoded"}
+                ]
                 if descriptions:
-                    raw_description = " ".join(descriptions)
+                    raw_description = " ".join(value for value in descriptions if value)
                     hrefs = re.findall(r"""href=["']([^"']+)["']""", raw_description, flags=re.IGNORECASE)
                     if len(description_link_samples) < 3:
                         description_link_samples.append([urljoin(source["feed_url"], href) for href in hrefs[:5]])
