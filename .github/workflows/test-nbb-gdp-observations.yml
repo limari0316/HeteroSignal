@@ -38,9 +38,9 @@ jobs:
             --output data/processed/nbb_belgium_gdp_observation_probe.json
       - name: Build tidy NBB GDP pilot
         run: |
-          python scripts/build_nbb_belgium_pilot.py \\
-            --input data/processed/nbb_belgium_gdp_observation_probe.json \\
-            --output data/processed/nbb_belgium_gdp_pilot.csv \\
+          python scripts/build_nbb_belgium_pilot.py \
+            --input data/processed/nbb_belgium_gdp_observation_probe.json \
+            --output data/processed/nbb_belgium_gdp_pilot.csv \
             --metadata-output data/processed/nbb_belgium_gdp_pilot_metadata.json
       - name: Commit NBB GDP pilot outputs
         run: |
