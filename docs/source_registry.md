@@ -2,13 +2,13 @@
 
 ## Current operational snapshot — 2026-12-24
 
-The latest committed text-ingestion metadata snapshot (retrieved 2026-12-24 06:17 UTC) records 489 unique publication records from 23 successful RSS/Atom feeds. Ten national countries are represented (CAN, RUS, USA, AUS, GBR, DEU, FRA, ESP, NLD and ITA), alongside separate EMU regional records.
+The latest committed text-ingestion metadata snapshot (retrieved 2026-12-24 15:50 UTC) records 490 unique publication records from all 23 configured RSS/Atom feeds; all 23 returned records. Ten national countries are represented (CAN, RUS, USA, AUS, GBR, DEU, FRA, ESP, NLD and ITA), alongside separate EMU regional records.
 
 - Istat's RSS endpoint timed out in the runner and has been removed from active ingestion. Its SDMX service remains documented as an exploratory interface; the tested GDP dataflow queries returned no observations or timed out. No Istat observations have been added to the canonical panel.
 - Banca d'Italia's official English press RSS returned 3 records.
 - INE's official novedades RSS returned 40 records after the parser correction.
-- The latest snapshot recorded 23 successful feeds out of 24 before Istat was removed from the configuration. The active configuration now contains 23 feeds; a fresh retrieval run is required to establish the post-removal snapshot.
-- The 489-record snapshot includes four rule-based risk-direction matches. These are screening flags, not measured NLP accuracy or evidence of economic risk prevalence.
+- The post-removal retrieval run confirmed 23 successful feeds out of 23 configured feeds, with no errors or empty sources.
+- The 490-record snapshot includes four rule-based risk-direction matches. These are screening flags, not measured NLP accuracy or evidence of economic risk prevalence.
 
 ## Scope
 
