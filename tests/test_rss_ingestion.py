@@ -413,6 +413,28 @@ def test_fetch_rss_documents_reports_feed_parse_diagnostics(monkeypatch) -> None
     }]
 
 
+def test_fetch_rss_documents_parses_spanish_date_from_ine_title(monkeypatch) -> None:
+    xml = """<?xml version='1.0'?>
+    <rss><channel><item>
+      <title>23&amp;nbsp;Diciembre&amp;nbsp;26. Contabilidad Nacional Trimestral</title>
+      <link>https://www.ine.es/dyngs/Prensa/CNTR3T26.htm</link>
+      <description>El PIB registró una variación trimestral.</description>
+    </item></channel></rss>""".encode("utf-8")
+    monkeypatch.setattr(rss_ingestion, "urlopen", lambda url, timeout: BytesIO(xml))
+    documents = rss_ingestion.fetch_rss_documents([{
+        "source_id": "ine",
+        "source_name": "Instituto Nacional de Estadística",
+        "feed_url": "https://ine.es/dyngs/Prensa/es/rssNovedades.xml",
+        "country": "ESP",
+        "geography_level": "country",
+        "language": "es",
+    }])
+
+    assert len(documents) == 1
+    assert documents.iloc[0]["published_at"] == "2026-12-23T00:00:00+00:00"
+    assert documents.iloc[0]["source_url"] == "https://www.ine.es/dyngs/Prensa/CNTR3T26.htm"
+
+
 def test_fetch_rss_documents_diagnoses_links_and_dates_in_description(monkeypatch) -> None:
     xml = """<?xml version='1.0'?>
     <rss><channel><item>
