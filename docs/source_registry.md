@@ -57,6 +57,7 @@ The detailed machine-readable inventory is in `data/source_registry/documented_e
 - Japan: e-Stat API v3.0 (XML/JSON/CSV; registration and application ID required).
 - Singapore: SingStat Developer API (JSON/CSV table endpoints).
 - Austria: machine-readable open-data portal; the separate STATcube API requires a subscription.
+- Sweden: Statistics Sweden's official statistical-news RSS feed (`https://www.scb.se/Feed/statistiknyheter/`); the Swedish lexicon is now supported, while feed runtime validation is pending.
 
 These are documentation-verified interfaces, not successful HeteroSignal runtime tests. The Canada Atom feeds and Bank of Russia English RSS feeds have been added to the production RSS configuration and verified from the GitHub Actions runner. API interfaces remain separate from the RSS config; a generic SDMX/OData transport client and reachability probe are now implemented, while provider-specific dataflow/table adapters are still needed.
 
@@ -122,3 +123,8 @@ Documentation verification does not mean end-to-end ingestion success. Newly fou
 The latest official-feed retrieval workflow completed successfully at the workflow level. It attempted 19 configured sources: 15 succeeded and four Istat topic feeds timed out. The successful sources included all four Statistics Canada Atom feeds and all three Bank of Russia English RSS feeds. The snapshot contains 284 unique documents after 13 duplicate source URLs were removed. Four documents (1.4%) matched at least one risk-direction phrase; no resilience-direction or mixed-evidence matches were recorded. These are rule activations, not measured precision/recall or a prevalence estimate.
 
 The Python CI run passed 98 tests, and the integrated provenance graph build completed successfully with 3,444 nodes and 9,917 edges. See the workflow links in the repository Actions tab for the exact run history.
+
+
+## Swedish-language expansion — 2026-12-24
+
+Statistics Sweden's official monitoring page links a dedicated RSS feed for newly published statistical news: https://www.scb.se/Feed/statistiknyheter/. The feed is configured as a Swedish-language national source. A transparent Swedish rule lexicon has been added for inflation pressure, labour-market weakness and economic slowdown. The endpoint remains provisional until the next GitHub Actions retrieval confirms parsed records; no Swedish documents are counted before that check. Official feed directory: https://www.scb.se/om-scb/nyheter-och-press/bevaka-nyheter/.
