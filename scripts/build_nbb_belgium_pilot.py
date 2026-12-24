@@ -27,7 +27,7 @@ def main() -> None:
     args.metadata_output.parent.mkdir(parents=True, exist_ok=True)
     frame.to_csv(args.output, index=False)
     args.metadata_output.write_text(
-        json.dumps(metadata, ensure_ascii=False, indent=2) + "\\n",
+        json.dumps(metadata, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
     print(json.dumps({
