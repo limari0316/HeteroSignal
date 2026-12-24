@@ -1,7 +1,7 @@
 {
   "algorithm": "sha256",
-  "generated_at_utc": "2026-12-24T16:23:33.537736Z",
-  "file_count": 42,
+  "generated_at_utc": "2026-12-24T16:24:01.105592Z",
+  "file_count": 43,
   "files": [
     {
       "path": "data/processed/cbs_nld_annual_gdp_raw.csv",
@@ -152,6 +152,11 @@
       "path": "data/processed/national_wdi_reconciliation.csv",
       "size_bytes": 55447,
       "sha256": "a391fb81a7db65b947195601148d870ec206966f7962529af7cf51b960dcb353"
+    },
+    {
+      "path": "data/processed/nbb_belgium_schema_probe.json",
+      "size_bytes": 155225,
+      "sha256": "1022300ea94c5669c6894766c9d8c0b8e75cc56b420a8fc82a5043810e08263d"
     },
     {
       "path": "data/processed/official_api_catalogues.json",
