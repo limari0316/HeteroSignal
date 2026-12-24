@@ -26869,6 +26869,14 @@
       <data key="d5">Bank of Russia — English news</data>
       <data key="d6">Bank of Russia — English news</data>
     </node>
+    <node id="document:e69820e34fa2ca8595360f320370e412f02bf0827ac17c7e1595c8e6e876cb50">
+      <data key="d2">document</data>
+      <data key="d5">Bank deposits with Bank of Russia</data>
+      <data key="d12">e69820e34fa2ca8595360f320370e412f02bf0827ac17c7e1595c8e6e876cb50</data>
+      <data key="d13">2026-12-24T06:09:16+00:00</data>
+      <data key="d14">https://www.cbr.ru/eng/hd_base/ostat_depo_new/</data>
+      <data key="d15">en</data>
+    </node>
     <node id="document:a55772dddbde621f9544428a1c5a64fd2279fb64028d74fb202ce88a8fb54079">
       <data key="d2">document</data>
       <data key="d5">Terms and Conditions of lending standing facilities</data>
@@ -26979,14 +26987,6 @@
       <data key="d12">14f50b404c88461cdbfdff24ba11e863b6760b055f19c8d792077b5762aa4167</data>
       <data key="d13">2026-12-23T06:26:10+00:00</data>
       <data key="d14">https://www.cbr.ru/eng/hd_base/swap_info/sell/</data>
-      <data key="d15">en</data>
-    </node>
-    <node id="document:e69820e34fa2ca8595360f320370e412f02bf0827ac17c7e1595c8e6e876cb50">
-      <data key="d2">document</data>
-      <data key="d5">Bank deposits with Bank of Russia</data>
-      <data key="d12">e69820e34fa2ca8595360f320370e412f02bf0827ac17c7e1595c8e6e876cb50</data>
-      <data key="d13">2026-12-23T06:15:36+00:00</data>
-      <data key="d14">https://www.cbr.ru/eng/hd_base/ostat_depo_new/</data>
       <data key="d15">en</data>
     </node>
     <node id="document:9fad28c239f9443313adbb348392ff53ad07e5bd73c9fda9ae2081afb504b8c4">
@@ -29115,6 +29115,35 @@
       <data key="d12">d90cbc2edea389fcd843df1dede761b3ee846ea1d81e74ef49cccc50298dcd8f</data>
       <data key="d13">2026-03-30T06:30:00+00:00</data>
       <data key="d14">https://www.cbs.nl/en-gb/news/2026/14/manufacturing-output-prices-over-2-percent-lower-in-february</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="source:Banca d'Italia — official press releases">
+      <data key="d2">source</data>
+      <data key="d5">Banca d'Italia — official press releases</data>
+      <data key="d6">Banca d'Italia — official press releases</data>
+    </node>
+    <node id="document:a67f0837f1110712188f2f4df9e22521934eccf1590e45aa1bb161926bc5d02d">
+      <data key="d2">document</data>
+      <data key="d5">Protocollo d'intesa per la vigilanza sulle sedi di negoziazione all'ingrosso [pdf, 171.3 KB]</data>
+      <data key="d12">a67f0837f1110712188f2f4df9e22521934eccf1590e45aa1bb161926bc5d02d</data>
+      <data key="d13">2026-12-22T17:00:00+00:00</data>
+      <data key="d14">https://www.bancaditalia.it/media/comunicati/documenti/2026-02/cs-protocollo-intesa-BdI-CONSOB-negoziazione-ingrosso.pdf?language_id=1</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:3918ba0deeba722c4b6aeb21bbf084283eef84e6deee4309bedc87edb83cf09a">
+      <data key="d2">document</data>
+      <data key="d5">The Countercyclical Capital Buffer (CCyB) rate for the first quarter of 2027 remains unchanged at zero per cent [pdf, 454.9 KB]</data>
+      <data key="d12">3918ba0deeba722c4b6aeb21bbf084283eef84e6deee4309bedc87edb83cf09a</data>
+      <data key="d13">2026-12-18T17:30:00+00:00</data>
+      <data key="d14">https://www.bancaditalia.it/media/comunicati/documenti/2026-02/cs-CCyB-2027Q1-EN.pdf?language_id=1</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:b10b3414cabaa7222c666f594b17b4c034e77617cc92d9659bc470755cccee19">
+      <data key="d2">document</data>
+      <data key="d5">Decision not to reciprocate a macroprudential measure adopted by Denmark pursuant to Recommendation ESRB/2026/4 [pdf, 170.4 KB]</data>
+      <data key="d12">b10b3414cabaa7222c666f594b17b4c034e77617cc92d9659bc470755cccee19</data>
+      <data key="d13">2026-12-17T17:00:00+00:00</data>
+      <data key="d14">https://www.bancaditalia.it/media/comunicati/documenti/2026-02/cs-dec-macro-DK-17122026_en.pdf?language_id=1</data>
       <data key="d15">en</data>
     </node>
     <edge source="geography:AUS" target="observation:AUS:BX.KLT.DINV.WD.GD.ZS:2000-01-01">
@@ -45722,6 +45751,15 @@
     <edge source="geography:ITA" target="observation:ITA:SP.POP.TOTL:2025-01-01">
       <data key="d17">has_observation</data>
     </edge>
+    <edge source="geography:ITA" target="document:a67f0837f1110712188f2f4df9e22521934eccf1590e45aa1bb161926bc5d02d">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:ITA" target="document:3918ba0deeba722c4b6aeb21bbf084283eef84e6deee4309bedc87edb83cf09a">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:ITA" target="document:b10b3414cabaa7222c666f594b17b4c034e77617cc92d9659bc470755cccee19">
+      <data key="d17">has_document</data>
+    </edge>
     <edge source="observation:ITA:BX.KLT.DINV.WD.GD.ZS:2000-01-01" target="indicator:BX.KLT.DINV.WD.GD.ZS">
       <data key="d17">measures</data>
     </edge>
@@ -53063,6 +53101,9 @@
     <edge source="geography:RUS" target="document:48b0e95523fe4ad84ce76fa6da6815bdd19c0a0c4cab0f9670a6a163599e2b64">
       <data key="d17">has_document</data>
     </edge>
+    <edge source="geography:RUS" target="document:e69820e34fa2ca8595360f320370e412f02bf0827ac17c7e1595c8e6e876cb50">
+      <data key="d17">has_document</data>
+    </edge>
     <edge source="geography:RUS" target="document:a55772dddbde621f9544428a1c5a64fd2279fb64028d74fb202ce88a8fb54079">
       <data key="d17">has_document</data>
     </edge>
@@ -53103,9 +53144,6 @@
       <data key="d17">has_document</data>
     </edge>
     <edge source="geography:RUS" target="document:14f50b404c88461cdbfdff24ba11e863b6760b055f19c8d792077b5762aa4167">
-      <data key="d17">has_document</data>
-    </edge>
-    <edge source="geography:RUS" target="document:e69820e34fa2ca8595360f320370e412f02bf0827ac17c7e1595c8e6e876cb50">
       <data key="d17">has_document</data>
     </edge>
     <edge source="geography:RUS" target="document:9fad28c239f9443313adbb348392ff53ad07e5bd73c9fda9ae2081afb504b8c4">
@@ -59264,6 +59302,9 @@
     <edge source="document:48b0e95523fe4ad84ce76fa6da6815bdd19c0a0c4cab0f9670a6a163599e2b64" target="source:Bank of Russia — English press releases">
       <data key="d17">published_by</data>
     </edge>
+    <edge source="document:e69820e34fa2ca8595360f320370e412f02bf0827ac17c7e1595c8e6e876cb50" target="source:Bank of Russia — English news">
+      <data key="d17">published_by</data>
+    </edge>
     <edge source="document:a55772dddbde621f9544428a1c5a64fd2279fb64028d74fb202ce88a8fb54079" target="source:Bank of Russia — English news">
       <data key="d17">published_by</data>
     </edge>
@@ -59304,9 +59345,6 @@
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:14f50b404c88461cdbfdff24ba11e863b6760b055f19c8d792077b5762aa4167" target="source:Bank of Russia — English news">
-      <data key="d17">published_by</data>
-    </edge>
-    <edge source="document:e69820e34fa2ca8595360f320370e412f02bf0827ac17c7e1595c8e6e876cb50" target="source:Bank of Russia — English news">
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:9fad28c239f9443313adbb348392ff53ad07e5bd73c9fda9ae2081afb504b8c4" target="source:Bank of Russia — English news">
@@ -60090,6 +60128,15 @@
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:d90cbc2edea389fcd843df1dede761b3ee846ea1d81e74ef49cccc50298dcd8f" target="source:Statistics Netherlands (CBS) — prices releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:a67f0837f1110712188f2f4df9e22521934eccf1590e45aa1bb161926bc5d02d" target="source:Banca d'Italia — official press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:3918ba0deeba722c4b6aeb21bbf084283eef84e6deee4309bedc87edb83cf09a" target="source:Banca d'Italia — official press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:b10b3414cabaa7222c666f594b17b4c034e77617cc92d9659bc470755cccee19" target="source:Banca d'Italia — official press releases">
       <data key="d17">published_by</data>
     </edge>
     <data key="d0">HeteroSignal provenance graph</data>
