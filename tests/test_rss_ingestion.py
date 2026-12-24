@@ -402,6 +402,7 @@ def test_fetch_rss_documents_reports_feed_parse_diagnostics(monkeypatch) -> None
         "skipped_missing_or_unparseable_date": 1,
         "missing_link_field_samples": [],
         "missing_date_field_samples": [{}],
+        "missing_date_content_samples": [[{"tag": "title", "text": "Missing date"}]],
         "entry_tag_samples": [["item", "link", "title"]],
         "entry_attribute_samples": [[]],
         "description_link_samples": [],
