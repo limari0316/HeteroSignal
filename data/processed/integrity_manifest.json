@@ -1,6 +1,6 @@
 {
   "algorithm": "sha256",
-  "generated_at_utc": "2026-12-24T15:50:33.356866Z",
+  "generated_at_utc": "2026-12-24T15:51:58.190033Z",
   "file_count": 42,
   "files": [
     {
@@ -45,13 +45,13 @@
     },
     {
       "path": "data/processed/heterosignal_provenance.graphml",
-      "size_bytes": 2942283,
-      "sha256": "6e62e0a37bf3bdeb9b32ae791ddd4b9e2bf2fe89f76f8809e21cfde15a33afe8"
+      "size_bytes": 2943205,
+      "sha256": "e9468be512c9c3b7dda4b941e924d68e41dccdab4a2099dcb579f4975fc63eb5"
     },
     {
       "path": "data/processed/heterosignal_provenance_graph.metadata.json",
       "size_bytes": 687,
-      "sha256": "5e85db6f8a002b1a89143ea282a7e38094ca6deac338a599fad005293aaa426e"
+      "sha256": "0f3ac46a0f21f2b89d674fad033bf4076f6bc43c319e0754befa6bd006c6d530"
     },
     {
       "path": "data/processed/heterosignal_us_monthly_provenance.graphml",
