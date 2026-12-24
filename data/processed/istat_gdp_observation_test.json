@@ -1,12 +1,12 @@
 {
   "dataset_name": "heterosignal_istat_gdp_observation_test",
-  "generated_at_utc": "2026-12-24T11:30:14.727687+00:00",
+  "generated_at_utc": "2026-12-24T11:45:08.052952+00:00",
   "provider": "Istat",
-  "status": "query_failed",
+  "status": "reachable",
   "query": {
     "flow_ref": "IT1,163_184,1.0",
-    "series_key": "*.*.*.*.*.*.*",
-    "query_strategy": "all-dimensions wildcard diagnostic for the selected GDP dataflow",
+    "series_key": "Q.IT.....",
+    "query_strategy": "Istat-compatible blank-segment wildcard; quarterly Italy with remaining dimensions omitted",
     "provider_ref": "IT1",
     "start_period": "2024-Q1",
     "end_period": "2025-Q4",
@@ -16,8 +16,11 @@
     "This is a restricted technical test, not yet a production ingestion adapter.",
     "Series dimensions and units must be checked before mapping to the project's canonical indicators."
   ],
-  "error_type": "HTTPError",
-  "error": "HTTP Error 422: Unprocessable Entity",
-  "http_status": 422,
-  "response_body": "Unable to generate SQL"
+  "http_status": 200,
+  "content_type": "application/vnd.sdmx.data+csv; version=2.0.0; charset=utf-8",
+  "response_bytes": 237,
+  "columns": [],
+  "row_count": 0,
+  "preview": [],
+  "raw_preview": "STRUCTURE,STRUCTURE_ID,ACTION,FREQ,REF_AREA,DATA_TYPE_AGGR,VALUATION,ADJUSTMENT,EDITION,TIME_PERIOD,OBS_VALUE,OBS_STATUS,NOTE_DS,NOTE_REF_AREA,NOTE_DATA_TYPE_AGGR,NOTE_VALUATION,NOTE_ADJUSTMENT,NOTE_EDITION,BASE_PER,UNIT_MEAS,UNIT_MULT\r\n"
 }
