@@ -409,11 +409,11 @@ def test_fetch_rss_documents_reports_feed_parse_diagnostics(monkeypatch) -> None
 
 
 def test_fetch_rss_documents_diagnoses_links_and_dates_in_description(monkeypatch) -> None:
-    xml = b"""<?xml version='1.0'?>
+    xml = """<?xml version='1.0'?>
     <rss><channel><item>
       <title>Nota de prensa</title>
       <description><![CDATA[<p>Publicada el 23/12/2026</p><a href="/dyngs/Prensa/es/nota.htm">Leer más</a>]]></description>
-    </item></channel></rss>"""
+    </item></channel></rss>""".encode("utf-8")
     monkeypatch.setattr(rss_ingestion, "urlopen", lambda url, timeout: BytesIO(xml))
     diagnostics = []
     documents = rss_ingestion.fetch_rss_documents([{
