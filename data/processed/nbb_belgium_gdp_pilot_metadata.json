@@ -50,7 +50,7 @@
     "NBB levels in million EUR are not directly comparable to WDI growth rates or GDP levels in another currency.",
     "The source may revise historical observations; retrieval timestamps and series keys should be retained when refreshing."
   ],
-  "generated_at_utc": "2026-12-24T20:07:51.740613+00:00",
+  "generated_at_utc": "2026-12-24T20:08:38.942918+00:00",
   "input_file": "nbb_belgium_gdp_observation_probe.json",
   "output_file": "nbb_belgium_gdp_pilot.csv"
 }
