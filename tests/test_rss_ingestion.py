@@ -403,6 +403,7 @@ def test_fetch_rss_documents_reports_feed_parse_diagnostics(monkeypatch) -> None
         "missing_link_field_samples": [],
         "missing_date_field_samples": [{}],
         "entry_tag_samples": [["item", "link", "title"]],
+        "entry_attribute_samples": [[]],
         "description_link_samples": [],
         "description_date_samples": [],
     }]
