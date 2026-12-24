@@ -1,0 +1,43 @@
+{
+  "dataset_name": "heterosignal_istat_rss_catalogue_discovery",
+  "catalogue_urls": [
+    "https://www.istat.it/en/announcement-and-analisys/press-releases/",
+    "https://www.istat.it/comunicati-e-analisi/comunicati-stampa/"
+  ],
+  "catalogue_results": [],
+  "catalogue_errors": [
+    {
+      "url": "https://www.istat.it/en/announcement-and-analisys/press-releases/",
+      "error_type": "URLError",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "url": "https://www.istat.it/comunicati-e-analisi/comunicati-stampa/",
+      "error_type": "URLError",
+      "error": "<urlopen error timed out>"
+    }
+  ],
+  "generated_at_utc": "2026-12-24T06:03:17.142888+00:00",
+  "candidate_count": 2,
+  "feeds": [
+    {
+      "label": "Istat general RSS feed",
+      "url": "https://www.istat.it/feed/",
+      "marker": "official-domain fallback candidate",
+      "discovery_method": "seed_candidate",
+      "status": "error",
+      "error_type": "URLError",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "label": "Istat English press releases",
+      "url": "https://www.istat.it/en/documents/press-release/feed/",
+      "marker": "configured project source",
+      "discovery_method": "seed_candidate",
+      "status": "error",
+      "error_type": "URLError",
+      "error": "<urlopen error timed out>"
+    }
+  ],
+  "note": "Official RSS link discovery and XML endpoint validation only; feeds are not yet ingested into the project dataset."
+}
