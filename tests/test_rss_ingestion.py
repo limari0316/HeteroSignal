@@ -370,3 +370,34 @@ def test_fetch_rss_documents_supports_rdf_item_about_links(monkeypatch) -> None:
     assert len(documents) == 1
     assert documents.iloc[0]["source_url"] == "https://example.es/releases/1"
     assert documents.iloc[0]["published_at"] == "2026-12-20T09:00:00+00:00"
+
+
+
+def test_fetch_rss_documents_reports_feed_parse_diagnostics(monkeypatch) -> None:
+    xml = b"""<?xml version='1.0'?>
+    <rss><channel>
+      <item><title>Valid release</title><link>https://example.org/1</link><pubDate>Tue, 01 Jan 2024 00:00:00 GMT</pubDate></item>
+      <item><title>Missing date</title><link>https://example.org/2</link></item>
+      <item><link>https://example.org/3</link><pubDate>Tue, 01 Jan 2024 00:00:00 GMT</pubDate></item>
+    </channel></rss>"""
+    monkeypatch.setattr(rss_ingestion, "urlopen", lambda url, timeout: BytesIO(xml))
+    diagnostics = []
+    documents = rss_ingestion.fetch_rss_documents([{
+        "source_id": "diagnostic-feed",
+        "source_name": "Diagnostic feed",
+        "feed_url": "https://example.org/feed.xml",
+        "country": "ESP",
+        "geography_level": "country",
+        "language": "es",
+    }], diagnostics=diagnostics)
+
+    assert len(documents) == 1
+    assert diagnostics == [{
+        "source_id": "diagnostic-feed",
+        "root_element": "rss",
+        "entry_elements_found": 3,
+        "documents_accepted": 1,
+        "skipped_missing_title": 1,
+        "skipped_missing_link": 0,
+        "skipped_missing_or_unparseable_date": 1,
+    }]
