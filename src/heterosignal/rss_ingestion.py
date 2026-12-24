@@ -176,6 +176,7 @@ def fetch_rss_documents(
         skipped_missing_date = 0
         missing_link_field_samples: list[list[str]] = []
         missing_date_field_samples: list[dict[str, str]] = []
+        missing_date_content_samples: list[list[dict[str, str]]] = []
         description_link_samples: list[list[str]] = []
         description_date_samples: list[list[str]] = []
         entry_tag_samples: list[list[str]] = []
@@ -229,6 +230,14 @@ def fetch_rss_documents(
                         for child in entry.iter()
                         if _local_name(child.tag) in {"pubdate", "published", "updated", "date", "created"}
                     })
+                if len(missing_date_content_samples) < 3:
+                    missing_date_content_samples.append([
+                        {
+                            "tag": _local_name(child.tag),
+                            "text": " ".join(" ".join(child.itertext()).split())[:160],
+                        }
+                        for child in list(entry)[:12]
+                    ])
                 if len(entry_tag_samples) < 3:
                     entry_tag_samples.append(sorted({_local_name(child.tag) for child in entry.iter()}))
                 if len(entry_attribute_samples) < 3:
@@ -278,6 +287,7 @@ def fetch_rss_documents(
                 "skipped_missing_or_unparseable_date": skipped_missing_date,
                 "missing_link_field_samples": missing_link_field_samples,
                 "missing_date_field_samples": missing_date_field_samples,
+                "missing_date_content_samples": missing_date_content_samples,
                 "entry_tag_samples": entry_tag_samples,
                 "entry_attribute_samples": entry_attribute_samples,
                 "description_link_samples": description_link_samples,
