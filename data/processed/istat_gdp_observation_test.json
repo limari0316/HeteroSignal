@@ -1,15 +1,17 @@
 {
   "dataset_name": "heterosignal_istat_gdp_observation_test",
-  "generated_at_utc": "2026-12-24T12:58:56.405396+00:00",
+  "generated_at_utc": "2026-12-24T13:11:58.399345+00:00",
   "provider": "Istat",
   "status": "reachable",
   "query": {
-    "flow_ref": "IT1,163_184,1.0",
-    "series_key": "Q.IT.B1GQ_B_W2_S1.L_2020.Y..",
-    "query_strategy": "Italy quarterly GDP aggregate; 2020 chain-linked prices; seasonally adjusted; edition and time wildcarded; latest 12 observations",
+    "flow_ref": "163_184",
+    "series_key": "Q.IT.....",
+    "query_strategy": "All quarterly GDP series for Italy; remaining five dimensions wildcarded; period 2024-Q1 to 2026-Q3",
     "provider_ref": "IT1",
-    "last_n_observations": "12",
-    "detail": "full"
+    "start_period": "2024-Q1",
+    "end_period": "2026-Q3",
+    "dimension_at_observation": "AllDimensions",
+    "detail": "dataonly"
   },
   "limitations": [
     "This is a restricted technical test, not yet a production ingestion adapter.",
@@ -17,9 +19,9 @@
   ],
   "http_status": 200,
   "content_type": "application/vnd.sdmx.data+csv; version=2.0.0; charset=utf-8",
-  "response_bytes": 237,
+  "response_bytes": 111,
   "columns": [],
   "row_count": 0,
   "preview": [],
-  "raw_preview": "STRUCTURE,STRUCTURE_ID,ACTION,FREQ,REF_AREA,DATA_TYPE_AGGR,VALUATION,ADJUSTMENT,EDITION,TIME_PERIOD,OBS_VALUE,OBS_STATUS,NOTE_DS,NOTE_REF_AREA,NOTE_DATA_TYPE_AGGR,NOTE_VALUATION,NOTE_ADJUSTMENT,NOTE_EDITION,BASE_PER,UNIT_MEAS,UNIT_MULT\r\n"
+  "raw_preview": "STRUCTURE,STRUCTURE_ID,ACTION,FREQ,REF_AREA,DATA_TYPE_AGGR,VALUATION,ADJUSTMENT,EDITION,TIME_PERIOD,OBS_VALUE\r\n"
 }
