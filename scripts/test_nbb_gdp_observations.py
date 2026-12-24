@@ -15,7 +15,7 @@ BASE = "https://nsidisseminate-stat.nbb.be/rest/v2"
 FLOW = "DF_QNA_DISS"
 AGENCY = "BE2"
 HEADERS = {"Origin": "https://dataexplorer.nbb.be"}
-ACCEPT = "text/csv, application/vnd.sdmx.data+csv;version=2.0.0"
+ACCEPT = "application/vnd.sdmx.genericdata+xml;version=2.1"
 
 
 def main() -> None:
@@ -26,19 +26,19 @@ def main() -> None:
     probes = [
         {
             "label": "quarterly_real_gdp_chain_linked",
-            "key": "Q.2.B1GM..L.Y.",
+            "key": "Q.2.B1GM.TOTN.L.Y.",
             "startPeriod": "2000-Q1",
             "endPeriod": "2025-Q4",
         },
         {
             "label": "quarterly_nominal_gdp",
-            "key": "Q.2.B1GM..V.Y.",
+            "key": "Q.2.B1GM.TOTN.V.Y.",
             "startPeriod": "2000-Q1",
             "endPeriod": "2025-Q4",
         },
         {
             "label": "annual_real_gdp_chain_linked",
-            "key": "A.2.B1GM..L.Y.",
+            "key": "A.2.B1GM.TOTN.L.Y.",
             "startPeriod": "2000",
             "endPeriod": "2025",
         },
@@ -48,7 +48,7 @@ def main() -> None:
         if index:
             time.sleep(3)
         url = (
-            f"{BASE}/data/{FLOW}/{probe['key']}/{AGENCY}"
+            f"https://nsidisseminate-stat.nbb.be/rest/data/{FLOW}/{probe['key']}"
             f"?startPeriod={probe['startPeriod']}&endPeriod={probe['endPeriod']}"
         )
         record: dict[str, Any] = {
@@ -58,28 +58,37 @@ def main() -> None:
             "status": "not_retrieved",
         }
         try:
-            frame, response = client.fetch_csv(url, accept=ACCEPT, headers=HEADERS)
+            root, response = client.fetch_xml(url, accept=ACCEPT, headers=HEADERS)
+            series_nodes = [node for node in root.iter() if node.tag.rsplit("}", 1)[-1] == "Series"]
+            observations = []
+            for series in series_nodes:
+                series_key = {}
+                for child in series:
+                    if child.tag.rsplit("}", 1)[-1] == "SeriesKey":
+                        for value in child:
+                            if value.tag.rsplit("}", 1)[-1] == "Value":
+                                series_key[value.attrib.get("id", "")] = value.attrib.get("value", "")
+                for obs in series:
+                    if obs.tag.rsplit("}", 1)[-1] != "Obs":
+                        continue
+                    item = dict(series_key)
+                    for value in obs:
+                        tag = value.tag.rsplit("}", 1)[-1]
+                        if tag == "ObsDimension":
+                            item["TIME_PERIOD"] = value.attrib.get("value")
+                        elif tag == "ObsValue":
+                            item["OBS_VALUE"] = value.attrib.get("value")
+                    if "OBS_VALUE" in item:
+                        observations.append(item)
             record.update({
                 "http_status": response.status_code,
                 "content_type": response.content_type,
                 "final_url": response.url,
+                "series_count": len(series_nodes),
+                "row_count": len(observations),
+                "preview": observations[:5],
+                "status": "retrieved_with_records" if observations else "no_observations",
             })
-            if "csv" not in response.content_type.lower():
-                record.update({
-                    "status": "provider_error",
-                    "error": (
-                        "Expected a CSV response, but the provider returned "
-                        f"{response.content_type!r}. Response preview: "
-                        f"{response.body[:500].decode('utf-8', errors='replace')}"
-                    ),
-                })
-            else:
-                record.update({
-                    "row_count": int(len(frame)),
-                    "columns": [str(c) for c in frame.columns],
-                    "preview": frame.head(5).where(frame.notna(), None).to_dict(orient="records"),
-                    "status": "retrieved_with_records" if len(frame) else "no_observations",
-                })
         except Exception as exc:
             record.update({
                 "status": "error",
@@ -99,7 +108,7 @@ def main() -> None:
             "retrieved_with_records"
             if any(item.get("status") == "retrieved_with_records" for item in results)
             else "provider_error"
-            if any(item.get("status") == "provider_error" for item in results)
+            if any(item.get("status") == "error" for item in results)
             else "no_observations"
         ),
         "probes": results,
