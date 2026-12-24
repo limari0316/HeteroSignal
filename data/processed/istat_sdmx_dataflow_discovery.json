@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_istat_sdmx_dataflow_discovery",
-  "generated_at_utc": "2026-12-24T08:39:59.594570+00:00",
+  "generated_at_utc": "2026-12-24T15:34:30.448637+00:00",
   "provider": "Istat",
   "protocol": "SDMX REST",
   "agency_id": "IT1",
@@ -11,7 +11,7 @@
     "http_status": 200,
     "content_type": "application/vnd.sdmx.structure+xml; version=2.1; charset=utf-8",
     "root_element": "Structure",
-    "response_bytes": 14241212,
+    "response_bytes": 14241213,
     "dataflow_count": 5099,
     "relevant_dataflows": [
       {
@@ -5345,162 +5345,6 @@
         ]
       },
       {
-        "id": "158_150_DF_DCIS_PRIMARIA_1",
-        "agency_id": "IT1",
-        "version": "1.0",
-        "names": [
-          {
-            "language": "en",
-            "text": "Schools, classes and pupils"
-          },
-          {
-            "language": "it",
-            "text": "Scuole, classi e alunni"
-          }
-        ],
-        "matched_topics": [
-          "gdp_national_accounts"
-        ],
-        "structure_references": [
-          {
-            "id": "DCIS_PRIMARIA",
-            "version": "1.0",
-            "agencyID": "IT1",
-            "class": "DataStructure"
-          }
-        ]
-      },
-      {
-        "id": "158_151_DF_DICIS_SCUOLSEC1_1",
-        "agency_id": "IT1",
-        "version": "1.0",
-        "names": [
-          {
-            "language": "en",
-            "text": "Schools, classes and pupils"
-          },
-          {
-            "language": "it",
-            "text": "Scuole, classi e alunni"
-          }
-        ],
-        "matched_topics": [
-          "gdp_national_accounts"
-        ],
-        "structure_references": [
-          {
-            "id": "DICIS_SCUOLSEC1",
-            "version": "1.0",
-            "agencyID": "IT1",
-            "class": "DataStructure"
-          }
-        ]
-      },
-      {
-        "id": "159_17",
-        "agency_id": "IT1",
-        "version": "1.0",
-        "names": [
-          {
-            "language": "en",
-            "text": "Disabled pupils"
-          },
-          {
-            "language": "it",
-            "text": "Alunni con disabilità"
-          }
-        ],
-        "matched_topics": [
-          "gdp_national_accounts"
-        ],
-        "structure_references": [
-          {
-            "id": "DCIS_ALUNNIDIS",
-            "version": "1.0",
-            "agencyID": "IT1",
-            "class": "DataStructure"
-          }
-        ]
-      },
-      {
-        "id": "159_17_DF_DCIS_ALUNNIDIS_1",
-        "agency_id": "IT1",
-        "version": "1.0",
-        "names": [
-          {
-            "language": "en",
-            "text": "Disabled pupils"
-          },
-          {
-            "language": "it",
-            "text": "Alunni con disabilità"
-          }
-        ],
-        "matched_topics": [
-          "gdp_national_accounts"
-        ],
-        "structure_references": [
-          {
-            "id": "DCIS_ALUNNIDIS",
-            "version": "1.0",
-            "agencyID": "IT1",
-            "class": "DataStructure"
-          }
-        ]
-      },
-      {
-        "id": "159_18",
-        "agency_id": "IT1",
-        "version": "1.0",
-        "names": [
-          {
-            "language": "en",
-            "text": "Schools with pupils with disabilities and figures for integration"
-          },
-          {
-            "language": "it",
-            "text": "Scuole con alunni con disabilità e figure per l'integrazione"
-          }
-        ],
-        "matched_topics": [
-          "gdp_national_accounts"
-        ],
-        "structure_references": [
-          {
-            "id": "DCIS_SCUOLEDIS",
-            "version": "1.0",
-            "agencyID": "IT1",
-            "class": "DataStructure"
-          }
-        ]
-      },
-      {
-        "id": "159_18_DF_DCIS_SCUOLEDIS_1",
-        "agency_id": "IT1",
-        "version": "1.0",
-        "names": [
-          {
-            "language": "en",
-            "text": "Schools with pupils with disabilities and figures for integration"
-          },
-          {
-            "language": "it",
-            "text": "Scuole con alunni con disabilità e figure per l'integrazione"
-          }
-        ],
-        "matched_topics": [
-          "gdp_national_accounts"
-        ],
-        "structure_references": [
-          {
-            "id": "DCIS_SCUOLEDIS",
-            "version": "1.0",
-            "agencyID": "IT1",
-            "class": "DataStructure"
-          }
-        ]
-      },
-      {
         "id": "159_19",
         "agency_id": "IT1",
         "version": "1.0",
@@ -5515,7 +5359,6 @@
           }
         ],
         "matched_topics": [
-          "gdp_national_accounts",
           "prices"
         ],
         "structure_references": [
@@ -5542,7 +5385,6 @@
           }
         ],
         "matched_topics": [
-          "gdp_national_accounts",
           "prices"
         ],
         "structure_references": [
@@ -12783,32 +12625,6 @@
         ]
       },
       {
-        "id": "56_77",
-        "agency_id": "IT1",
-        "version": "1.0",
-        "names": [
-          {
-            "language": "en",
-            "text": "Services for pupils with disabilities"
-          },
-          {
-            "language": "it",
-            "text": "Servizi per gli alunni con disabilità"
-          }
-        ],
-        "matched_topics": [
-          "gdp_national_accounts"
-        ],
-        "structure_references": [
-          {
-            "id": "DCIS_SANSCUOLE",
-            "version": "1.0",
-            "agencyID": "IT1",
-            "class": "DataStructure"
-          }
-        ]
-      },
-      {
         "id": "56_77_DF_DCIS_SANSCUOLE_1",
         "agency_id": "IT1",
         "version": "1.0",
@@ -12824,32 +12640,6 @@
         ],
         "matched_topics": [
           "prices"
-        ],
-        "structure_references": [
-          {
-            "id": "DCIS_SANSCUOLE",
-            "version": "1.0",
-            "agencyID": "IT1",
-            "class": "DataStructure"
-          }
-        ]
-      },
-      {
-        "id": "56_77_DF_DCIS_SANSCUOLE_2",
-        "agency_id": "IT1",
-        "version": "1.0",
-        "names": [
-          {
-            "language": "en",
-            "text": "Schools with pupils with disabilities and adapted computer stations"
-          },
-          {
-            "language": "it",
-            "text": "Scuole con alunni con disabilità e postazioni informatiche adattate"
-          }
-        ],
-        "matched_topics": [
-          "gdp_national_accounts"
         ],
         "structure_references": [
           {
@@ -27117,6 +26907,1152 @@
           "codelist_references": [
             {
               "id": "CL_TIPO_DATO_PIL_SEC2010",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ]
+        },
+        {
+          "component_type": "Dimension",
+          "id": "VALUATION",
+          "concept_references": [
+            {
+              "id": "VALUATION",
+              "agencyID": "IT1",
+              "class": "Concept"
+            },
+            {
+              "id": "CL_VAL",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ],
+          "codelist_references": [
+            {
+              "id": "CL_VAL",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ]
+        },
+        {
+          "component_type": "Dimension",
+          "id": "ADJUSTMENT",
+          "concept_references": [
+            {
+              "id": "ADJUSTMENT",
+              "agencyID": "IT1",
+              "class": "Concept"
+            },
+            {
+              "id": "CL_CORREZ",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ],
+          "codelist_references": [
+            {
+              "id": "CL_CORREZ",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ]
+        },
+        {
+          "component_type": "Dimension",
+          "id": "EDITION",
+          "concept_references": [
+            {
+              "id": "EDITION",
+              "agencyID": "IT1",
+              "class": "Concept"
+            },
+            {
+              "id": "CL_T_BIS",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ],
+          "codelist_references": [
+            {
+              "id": "CL_T_BIS",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ]
+        },
+        {
+          "component_type": "TimeDimension",
+          "id": "TIME_PERIOD",
+          "concept_references": [
+            {
+              "id": "TIME_PERIOD",
+              "agencyID": "IT1",
+              "class": "Concept"
+            }
+          ],
+          "codelist_references": []
+        }
+      ],
+      "attributes": [
+        {
+          "component_type": "Attribute",
+          "id": "OBS_STATUS",
+          "concept_references": [
+            {
+              "id": "OBS_STATUS",
+              "agencyID": "IT1",
+              "class": "Concept"
+            },
+            {
+              "id": "CL_FLAG",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            },
+            {
+              "id": "OBS_VALUE"
+            }
+          ],
+          "codelist_references": [
+            {
+              "id": "CL_FLAG",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ]
+        },
+        {
+          "component_type": "Attribute",
+          "id": "NOTE_DS",
+          "concept_references": [
+            {
+              "id": "NOTE_DS",
+              "agencyID": "IT1",
+              "class": "Concept"
+            },
+            {
+              "id": "CL_DS_NOTE",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ],
+          "codelist_references": [
+            {
+              "id": "CL_DS_NOTE",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ]
+        },
+        {
+          "component_type": "Attribute",
+          "id": "NOTE_REF_AREA",
+          "concept_references": [
+            {
+              "id": "NOTE_REF_AREA",
+              "agencyID": "IT1",
+              "class": "Concept"
+            },
+            {
+              "id": "CL_CONTAB_NOTE",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            },
+            {
+              "id": "REF_AREA"
+            }
+          ],
+          "codelist_references": [
+            {
+              "id": "CL_CONTAB_NOTE",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ]
+        },
+        {
+          "component_type": "Attribute",
+          "id": "NOTE_DATA_TYPE_AGGR",
+          "concept_references": [
+            {
+              "id": "NOTE_DATA_TYPE_AGGR",
+              "agencyID": "IT1",
+              "class": "Concept"
+            },
+            {
+              "id": "CL_CONTAB_NOTE",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            },
+            {
+              "id": "DATA_TYPE_AGGR"
+            }
+          ],
+          "codelist_references": [
+            {
+              "id": "CL_CONTAB_NOTE",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ]
+        },
+        {
+          "component_type": "Attribute",
+          "id": "NOTE_VALUATION",
+          "concept_references": [
+            {
+              "id": "NOTE_VALUATION",
+              "agencyID": "IT1",
+              "class": "Concept"
+            },
+            {
+              "id": "CL_CONTAB_NOTE",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            },
+            {
+              "id": "VALUATION"
+            }
+          ],
+          "codelist_references": [
+            {
+              "id": "CL_CONTAB_NOTE",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ]
+        },
+        {
+          "component_type": "Attribute",
+          "id": "NOTE_ADJUSTMENT",
+          "concept_references": [
+            {
+              "id": "NOTE_ADJUSTMENT",
+              "agencyID": "IT1",
+              "class": "Concept"
+            },
+            {
+              "id": "CL_CONTAB_NOTE",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            },
+            {
+              "id": "ADJUSTMENT"
+            }
+          ],
+          "codelist_references": [
+            {
+              "id": "CL_CONTAB_NOTE",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ]
+        },
+        {
+          "component_type": "Attribute",
+          "id": "NOTE_EDITION",
+          "concept_references": [
+            {
+              "id": "NOTE_EDITION",
+              "agencyID": "IT1",
+              "class": "Concept"
+            },
+            {
+              "id": "CL_CONTAB_NOTE",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            },
+            {
+              "id": "EDITION"
+            }
+          ],
+          "codelist_references": [
+            {
+              "id": "CL_CONTAB_NOTE",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ]
+        },
+        {
+          "component_type": "Attribute",
+          "id": "BASE_PER",
+          "concept_references": [
+            {
+              "id": "BASE_PER",
+              "agencyID": "IT1",
+              "class": "Concept"
+            },
+            {
+              "id": "CL_BASE_YEAR",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            },
+            {
+              "id": "DATA_TYPE_AGGR"
+            }
+          ],
+          "codelist_references": [
+            {
+              "id": "CL_BASE_YEAR",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ]
+        },
+        {
+          "component_type": "Attribute",
+          "id": "UNIT_MEAS",
+          "concept_references": [
+            {
+              "id": "UNIT_MEAS",
+              "agencyID": "IT1",
+              "class": "Concept"
+            },
+            {
+              "id": "CL_UNIT_MEASURE",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            },
+            {
+              "id": "DATA_TYPE_AGGR"
+            }
+          ],
+          "codelist_references": [
+            {
+              "id": "CL_UNIT_MEASURE",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ]
+        },
+        {
+          "component_type": "Attribute",
+          "id": "UNIT_MULT",
+          "concept_references": [
+            {
+              "id": "UNIT_MULT",
+              "agencyID": "IT1",
+              "class": "Concept"
+            },
+            {
+              "id": "CL_UNIT_MULT",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            },
+            {
+              "id": "DATA_TYPE_AGGR"
+            }
+          ],
+          "codelist_references": [
+            {
+              "id": "CL_UNIT_MULT",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ]
+        }
+      ],
+      "measures": [
+        {
+          "component_type": "PrimaryMeasure",
+          "id": "OBS_VALUE",
+          "concept_references": [
+            {
+              "id": "OBS_VALUE",
+              "agencyID": "IT1",
+              "class": "Concept"
+            }
+          ],
+          "codelist_references": []
+        }
+      ]
+    },
+    {
+      "domain": "gdp_quarterly_aggregates",
+      "resource_id": "DCCN_QNA1",
+      "url": "https://esploradati.istat.it/SDMXWS/rest/datastructure/IT1/DCCN_QNA1/latest",
+      "status": "reachable",
+      "http_status": 200,
+      "content_type": "application/vnd.sdmx.structure+xml; version=2.1; charset=utf-8",
+      "structure_id": "DCCN_QNA1",
+      "structure_version": "1.0",
+      "dimensions_in_order": [
+        {
+          "component_type": "Dimension",
+          "id": "FREQ",
+          "concept_references": [
+            {
+              "id": "FREQ",
+              "agencyID": "IT1",
+              "class": "Concept"
+            },
+            {
+              "id": "CL_FREQ",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ],
+          "codelist_references": [
+            {
+              "id": "CL_FREQ",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ]
+        },
+        {
+          "component_type": "Dimension",
+          "id": "REF_AREA",
+          "concept_references": [
+            {
+              "id": "REF_AREA",
+              "agencyID": "IT1",
+              "class": "Concept"
+            },
+            {
+              "id": "CL_ITTER107",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ],
+          "codelist_references": [
+            {
+              "id": "CL_ITTER107",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ]
+        },
+        {
+          "component_type": "Dimension",
+          "id": "DATA_TYPE_AGGR",
+          "concept_references": [
+            {
+              "id": "DATA_TYPE_AGGR",
+              "agencyID": "IT1",
+              "class": "Concept"
+            },
+            {
+              "id": "CL_TIPO_DATO_CN1",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ],
+          "codelist_references": [
+            {
+              "id": "CL_TIPO_DATO_CN1",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ]
+        },
+        {
+          "component_type": "Dimension",
+          "id": "BRKDW_INDUSTRY_NACE_REV2",
+          "concept_references": [
+            {
+              "id": "BRKDW_INDUSTRY_NACE_REV2",
+              "agencyID": "IT1",
+              "class": "Concept"
+            },
+            {
+              "id": "CL_BRANCA_ATTIVITAREV2",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ],
+          "codelist_references": [
+            {
+              "id": "CL_BRANCA_ATTIVITAREV2",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ]
+        },
+        {
+          "component_type": "Dimension",
+          "id": "NONFIN_ASSETS",
+          "concept_references": [
+            {
+              "id": "NONFIN_ASSETS",
+              "agencyID": "IT1",
+              "class": "Concept"
+            },
+            {
+              "id": "CL_PRODOTTI1",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ],
+          "codelist_references": [
+            {
+              "id": "CL_PRODOTTI1",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ]
+        },
+        {
+          "component_type": "Dimension",
+          "id": "EXPEND_PURPOSE_COICOPCOFOG",
+          "concept_references": [
+            {
+              "id": "EXPEND_PURPOSE_COICOPCOFOG",
+              "agencyID": "IT1",
+              "class": "Concept"
+            },
+            {
+              "id": "CL_DCCN_COICOP2018_COFOG",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ],
+          "codelist_references": [
+            {
+              "id": "CL_DCCN_COICOP2018_COFOG",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ]
+        },
+        {
+          "component_type": "Dimension",
+          "id": "VALUATION",
+          "concept_references": [
+            {
+              "id": "VALUATION",
+              "agencyID": "IT1",
+              "class": "Concept"
+            },
+            {
+              "id": "CL_VAL",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ],
+          "codelist_references": [
+            {
+              "id": "CL_VAL",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ]
+        },
+        {
+          "component_type": "Dimension",
+          "id": "ADJUSTMENT",
+          "concept_references": [
+            {
+              "id": "ADJUSTMENT",
+              "agencyID": "IT1",
+              "class": "Concept"
+            },
+            {
+              "id": "CL_CORREZ",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ],
+          "codelist_references": [
+            {
+              "id": "CL_CORREZ",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ]
+        },
+        {
+          "component_type": "Dimension",
+          "id": "PRICE",
+          "concept_references": [
+            {
+              "id": "PRICE",
+              "agencyID": "IT1",
+              "class": "Concept"
+            },
+            {
+              "id": "CL_TIPOLOG_PREZZO",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ],
+          "codelist_references": [
+            {
+              "id": "CL_TIPOLOG_PREZZO",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ]
+        },
+        {
+          "component_type": "Dimension",
+          "id": "EDITION",
+          "concept_references": [
+            {
+              "id": "EDITION",
+              "agencyID": "IT1",
+              "class": "Concept"
+            },
+            {
+              "id": "CL_T_BIS",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ],
+          "codelist_references": [
+            {
+              "id": "CL_T_BIS",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ]
+        },
+        {
+          "component_type": "TimeDimension",
+          "id": "TIME_PERIOD",
+          "concept_references": [
+            {
+              "id": "TIME_PERIOD",
+              "agencyID": "IT1",
+              "class": "Concept"
+            }
+          ],
+          "codelist_references": []
+        }
+      ],
+      "attributes": [
+        {
+          "component_type": "Attribute",
+          "id": "OBS_STATUS",
+          "concept_references": [
+            {
+              "id": "OBS_STATUS",
+              "agencyID": "IT1",
+              "class": "Concept"
+            },
+            {
+              "id": "CL_FLAG",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            },
+            {
+              "id": "OBS_VALUE"
+            }
+          ],
+          "codelist_references": [
+            {
+              "id": "CL_FLAG",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ]
+        },
+        {
+          "component_type": "Attribute",
+          "id": "NOTE_DS",
+          "concept_references": [
+            {
+              "id": "NOTE_DS",
+              "agencyID": "IT1",
+              "class": "Concept"
+            },
+            {
+              "id": "CL_DS_NOTE",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ],
+          "codelist_references": [
+            {
+              "id": "CL_DS_NOTE",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ]
+        },
+        {
+          "component_type": "Attribute",
+          "id": "NOTE_REF_AREA",
+          "concept_references": [
+            {
+              "id": "NOTE_REF_AREA",
+              "agencyID": "IT1",
+              "class": "Concept"
+            },
+            {
+              "id": "CL_CONTAB_NOTE",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            },
+            {
+              "id": "REF_AREA"
+            }
+          ],
+          "codelist_references": [
+            {
+              "id": "CL_CONTAB_NOTE",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ]
+        },
+        {
+          "component_type": "Attribute",
+          "id": "NOTE_DATA_TYPE_AGGR",
+          "concept_references": [
+            {
+              "id": "NOTE_DATA_TYPE_AGGR",
+              "agencyID": "IT1",
+              "class": "Concept"
+            },
+            {
+              "id": "CL_CONTAB_NOTE",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            },
+            {
+              "id": "DATA_TYPE_AGGR"
+            }
+          ],
+          "codelist_references": [
+            {
+              "id": "CL_CONTAB_NOTE",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ]
+        },
+        {
+          "component_type": "Attribute",
+          "id": "NOTE_BRKDW_INDUSTRY_NACE_REV2",
+          "concept_references": [
+            {
+              "id": "NOTE_BRKDW_INDUSTRY_NACE_REV2",
+              "agencyID": "IT1",
+              "class": "Concept"
+            },
+            {
+              "id": "CL_CONTAB_NOTE",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            },
+            {
+              "id": "BRKDW_INDUSTRY_NACE_REV2"
+            }
+          ],
+          "codelist_references": [
+            {
+              "id": "CL_CONTAB_NOTE",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ]
+        },
+        {
+          "component_type": "Attribute",
+          "id": "NOTE_NONFIN_ASSETS",
+          "concept_references": [
+            {
+              "id": "NOTE_NONFIN_ASSETS",
+              "agencyID": "IT1",
+              "class": "Concept"
+            },
+            {
+              "id": "CL_CONTAB_NOTE",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            },
+            {
+              "id": "NONFIN_ASSETS"
+            }
+          ],
+          "codelist_references": [
+            {
+              "id": "CL_CONTAB_NOTE",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ]
+        },
+        {
+          "component_type": "Attribute",
+          "id": "NOTE_EXPEND_PURPOSE_COICOPCOFOG",
+          "concept_references": [
+            {
+              "id": "NOTE_EXPEND_PURPOSE_COICOPCOFOG",
+              "agencyID": "IT1",
+              "class": "Concept"
+            },
+            {
+              "id": "CL_CONTAB_NOTE",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            },
+            {
+              "id": "EXPEND_PURPOSE_COICOPCOFOG"
+            }
+          ],
+          "codelist_references": [
+            {
+              "id": "CL_CONTAB_NOTE",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ]
+        },
+        {
+          "component_type": "Attribute",
+          "id": "NOTE_VALUATION",
+          "concept_references": [
+            {
+              "id": "NOTE_VALUATION",
+              "agencyID": "IT1",
+              "class": "Concept"
+            },
+            {
+              "id": "CL_CONTAB_NOTE",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            },
+            {
+              "id": "VALUATION"
+            }
+          ],
+          "codelist_references": [
+            {
+              "id": "CL_CONTAB_NOTE",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ]
+        },
+        {
+          "component_type": "Attribute",
+          "id": "NOTE_ADJUSTMENT",
+          "concept_references": [
+            {
+              "id": "NOTE_ADJUSTMENT",
+              "agencyID": "IT1",
+              "class": "Concept"
+            },
+            {
+              "id": "CL_CONTAB_NOTE",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            },
+            {
+              "id": "ADJUSTMENT"
+            }
+          ],
+          "codelist_references": [
+            {
+              "id": "CL_CONTAB_NOTE",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ]
+        },
+        {
+          "component_type": "Attribute",
+          "id": "NOTE_PRICE",
+          "concept_references": [
+            {
+              "id": "NOTE_PRICE",
+              "agencyID": "IT1",
+              "class": "Concept"
+            },
+            {
+              "id": "CL_CONTAB_NOTE",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            },
+            {
+              "id": "PRICE"
+            }
+          ],
+          "codelist_references": [
+            {
+              "id": "CL_CONTAB_NOTE",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ]
+        },
+        {
+          "component_type": "Attribute",
+          "id": "NOTE_EDITION",
+          "concept_references": [
+            {
+              "id": "NOTE_EDITION",
+              "agencyID": "IT1",
+              "class": "Concept"
+            },
+            {
+              "id": "CL_CONTAB_NOTE",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            },
+            {
+              "id": "EDITION"
+            }
+          ],
+          "codelist_references": [
+            {
+              "id": "CL_CONTAB_NOTE",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ]
+        },
+        {
+          "component_type": "Attribute",
+          "id": "BASE_PER",
+          "concept_references": [
+            {
+              "id": "BASE_PER",
+              "agencyID": "IT1",
+              "class": "Concept"
+            },
+            {
+              "id": "CL_BASE_YEAR",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            },
+            {
+              "id": "DATA_TYPE_AGGR"
+            }
+          ],
+          "codelist_references": [
+            {
+              "id": "CL_BASE_YEAR",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ]
+        },
+        {
+          "component_type": "Attribute",
+          "id": "UNIT_MEAS",
+          "concept_references": [
+            {
+              "id": "UNIT_MEAS",
+              "agencyID": "IT1",
+              "class": "Concept"
+            },
+            {
+              "id": "CL_UNIT_MEASURE",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            },
+            {
+              "id": "DATA_TYPE_AGGR"
+            }
+          ],
+          "codelist_references": [
+            {
+              "id": "CL_UNIT_MEASURE",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ]
+        },
+        {
+          "component_type": "Attribute",
+          "id": "UNIT_MULT",
+          "concept_references": [
+            {
+              "id": "UNIT_MULT",
+              "agencyID": "IT1",
+              "class": "Concept"
+            },
+            {
+              "id": "CL_UNIT_MULT",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            },
+            {
+              "id": "DATA_TYPE_AGGR"
+            }
+          ],
+          "codelist_references": [
+            {
+              "id": "CL_UNIT_MULT",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ]
+        }
+      ],
+      "measures": [
+        {
+          "component_type": "PrimaryMeasure",
+          "id": "OBS_VALUE",
+          "concept_references": [
+            {
+              "id": "OBS_VALUE",
+              "agencyID": "IT1",
+              "class": "Concept"
+            }
+          ],
+          "codelist_references": []
+        }
+      ]
+    },
+    {
+      "domain": "gdp_expenditure_components",
+      "resource_id": "DCCN_SQCQ",
+      "url": "https://esploradati.istat.it/SDMXWS/rest/datastructure/IT1/DCCN_SQCQ/latest",
+      "status": "reachable",
+      "http_status": 200,
+      "content_type": "application/vnd.sdmx.structure+xml; version=2.1; charset=utf-8",
+      "structure_id": "DCCN_SQCQ",
+      "structure_version": "1.0",
+      "dimensions_in_order": [
+        {
+          "component_type": "Dimension",
+          "id": "FREQ",
+          "concept_references": [
+            {
+              "id": "FREQ",
+              "agencyID": "IT1",
+              "class": "Concept"
+            },
+            {
+              "id": "CL_FREQ",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ],
+          "codelist_references": [
+            {
+              "id": "CL_FREQ",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ]
+        },
+        {
+          "component_type": "Dimension",
+          "id": "REF_AREA",
+          "concept_references": [
+            {
+              "id": "REF_AREA",
+              "agencyID": "IT1",
+              "class": "Concept"
+            },
+            {
+              "id": "CL_ITTER107",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ],
+          "codelist_references": [
+            {
+              "id": "CL_ITTER107",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ]
+        },
+        {
+          "component_type": "Dimension",
+          "id": "DATA_TYPE_AGGR",
+          "concept_references": [
+            {
+              "id": "DATA_TYPE_AGGR",
+              "agencyID": "IT1",
+              "class": "Concept"
+            },
+            {
+              "id": "CL_TIPO_DATO_SEQNZCONTI1",
+              "version": "1.0",
+              "agencyID": "IT1",
+              "class": "Codelist"
+            }
+          ],
+          "codelist_references": [
+            {
+              "id": "CL_TIPO_DATO_SEQNZCONTI1",
               "version": "1.0",
               "agencyID": "IT1",
               "class": "Codelist"
