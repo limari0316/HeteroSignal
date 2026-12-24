@@ -185,6 +185,14 @@
       "country": "NLD",
       "geography_level": "country",
       "language": "en"
+    },
+    {
+      "source_id": "banca_italia_press",
+      "source_name": "Banca d'Italia — official press releases",
+      "feed_url": "https://www.bancaditalia.it/util/index.rss.html?lingua=en&sezione=%2Fmedia%2Fcomunicati",
+      "country": "ITA",
+      "geography_level": "country",
+      "language": "en"
     }
   ],
   "notes": [
@@ -199,6 +207,7 @@
     "Added national Insee RSS feed for France and the INE RSS novelty channel for Spain; these endpoints will be monitored through per-source retrieval status before being treated as established coverage.",
     "Corrected the INE RSS endpoint to the official novedades feed linked from INE's RSS help page; the former Satellite URL returned malformed XML in GitHub Actions.",
     "Added the official Statistics Netherlands (CBS) all-news RSS endpoint. It is configured for validation; national coverage is counted only after a retrieval run returns records.",
-    "Added the official CBS macroeconomy and prices RSS channels to complement the all-news feed. Their records will be counted only after a retrieval run confirms successful parsing; duplicate source URLs are deduplicated across feeds."
+    "Added the official CBS macroeconomy and prices RSS channels to complement the all-news feed. Their records will be counted only after a retrieval run confirms successful parsing; duplicate source URLs are deduplicated across feeds.",
+    "Added Banca d'Italia's official press-release RSS endpoint, discovered through the Bank's own RSS directory; inclusion is provisional until GitHub Actions confirms successful XML retrieval and parsed records."
   ]
 }
