@@ -1,5 +1,15 @@
 # National economic source registry
 
+## Current operational snapshot — 2026-12-24
+
+The latest committed text-ingestion metadata snapshot (retrieved 2026-12-24 06:17 UTC) records 489 unique publication records from 23 successful RSS/Atom feeds. Ten national countries are represented (CAN, RUS, USA, AUS, GBR, DEU, FRA, ESP, NLD and ITA), alongside separate EMU regional records.
+
+- Istat's RSS endpoint timed out in the runner and has been removed from active ingestion. Its SDMX service remains documented as an exploratory interface; the tested GDP dataflow queries returned no observations or timed out. No Istat observations have been added to the canonical panel.
+- Banca d'Italia's official English press RSS returned 3 records.
+- INE's official novedades RSS returned 40 records after the parser correction.
+- The latest snapshot recorded 23 successful feeds out of 24 before Istat was removed from the configuration. The active configuration now contains 23 feeds; a fresh retrieval run is required to establish the post-removal snapshot.
+- The 489-record snapshot includes four rule-based risk-direction matches. These are screening flags, not measured NLP accuracy or evidence of economic risk prevalence.
+
 ## Scope
 
 The registry in `data/source_registry/national_organization_registry.csv` contains **100 organization-level candidates across the project's 20-country panel (five per country)**. It is a discovery backlog, not a claim that 100 feeds are already operational.
@@ -71,10 +81,10 @@ The RSS connector supports RSS 2.0 and Atom. A separate generic HTTP transport s
 ## Current endpoint-discovery status (2026-12-23)
 
 - 9 national organizations have documentation-backed API interfaces recorded.
-- Three national organizations now have exact official RSS/Atom URLs represented in the configuration: Istat, Statistics Canada, and Bank of Russia. All four Statistics Canada feeds and all three Bank of Russia English feeds succeeded in the latest runner retrieval.
+- Istat is no longer active after repeated timeouts; the active configuration includes Statistics Canada, Bank of Russia, INE, INSEE, CBS, ONS, Destatis, Banca d’Italia and other official providers. All four Statistics Canada feeds and all three Bank of Russia English feeds succeeded in the latest runner retrieval.
 - Statistics Austria's open-data portal is documented, but its API route still needs adapter-specific selection. The subscription-gated STATcube API is not treated as a free endpoint.
 - 0 of the newly documented API interfaces have yet been tested end-to-end by the HeteroSignal ingestion code.
-- The four Statistics Canada feeds all succeeded in the latest retrieval. The three Bank of Russia English feeds also succeeded. The four Istat topic feeds timed out in the same run and remain a reliability issue to investigate.
+- The four Statistics Canada feeds and three Bank of Russia English feeds succeeded in the latest retrieval. Istat timed out and has been removed from active ingestion; its SDMX exploration is archived rather than pursued further.
 
 
 ## Second endpoint-discovery batch (2026-12-23)
