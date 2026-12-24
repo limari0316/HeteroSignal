@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_official_economic_text_signals",
-  "retrieved_at_utc": "2026-12-24T06:02:49.689627+00:00",
+  "retrieved_at_utc": "2026-12-24T06:04:45.328616+00:00",
   "configured_sources": [
     "ecb_press",
     "federal_reserve_press",
@@ -45,13 +45,12 @@
     "ons_release_calendar",
     "destatis_press_releases",
     "insee_national_releases",
+    "ine_novedades",
     "cbs_all_news",
     "cbs_macroeconomy",
     "cbs_prices"
   ],
-  "empty_sources": [
-    "ine_novedades"
-  ],
+  "empty_sources": [],
   "source_results": [
     {
       "source_id": "ecb_press",
@@ -151,8 +150,8 @@
     },
     {
       "source_id": "ine_novedades",
-      "status": "success_empty",
-      "documents": 0
+      "status": "success_with_records",
+      "documents": 40
     },
     {
       "source_id": "cbs_all_news",
@@ -463,10 +462,10 @@
       "source_id": "ine_novedades",
       "root_element": "rss",
       "entry_elements_found": 177,
-      "documents_accepted": 0,
+      "documents_accepted": 40,
       "skipped_missing_title": 0,
-      "skipped_missing_link": 57,
-      "skipped_missing_or_unparseable_date": 120,
+      "skipped_missing_link": 19,
+      "skipped_missing_or_unparseable_date": 0,
       "missing_link_field_samples": [
         [
           "description",
@@ -484,60 +483,12 @@
           "title"
         ]
       ],
-      "missing_date_field_samples": [
-        {},
-        {},
-        {}
-      ],
-      "missing_date_content_samples": [
-        [
-          {
-            "tag": "title",
-            "text": "23&nbsp;Diciembre&nbsp;26. Contabilidad Nacional Trimestral de España"
-          },
-          {
-            "tag": "link",
-            "text": "https://www.ine.es/dyngs/Prensa/CNTR3T26.htm"
-          },
-          {
-            "tag": "description",
-            "text": "El PIB registró una variación del 0,7% en el tercer trimestre respecto al trimestre anterior en términos de volumen. Esta tasa fue similar a la del segundo trim"
-          }
-        ],
-        [
-          {
-            "tag": "title",
-            "text": "23&nbsp;Diciembre&nbsp;26. Índice de Precios Industriales. Base 2021"
-          },
-          {
-            "tag": "link",
-            "text": "https://www.ine.es/dyngs/Prensa/IPRI1126.htm"
-          },
-          {
-            "tag": "description",
-            "text": "La variación anual del Índice de Precios Industriales descendió cinco décimas en noviembre, hasta el 19,6%. La tasa mensual de los precios industriales fue del "
-          }
-        ],
-        [
-          {
-            "tag": "title",
-            "text": "22&nbsp;Diciembre&nbsp;26. Tabla de Pensiones"
-          },
-          {
-            "tag": "link",
-            "text": "https://www.ine.es/dyngs/Prensa/TP2024.htm"
-          },
-          {
-            "tag": "description",
-            "text": "El total estimado de derechos de pensiones de seguros sociales devengados en España a 31 de diciembre de 2024 ascendió, en el escenario base (tipo de descuento "
-          }
-        ]
-      ],
+      "missing_date_field_samples": [],
+      "missing_date_content_samples": [],
       "entry_tag_samples": [
         [
           "description",
           "item",
-          "link",
           "title"
         ],
         [
@@ -630,13 +581,13 @@
       "message": "<urlopen error timed out>"
     }
   ],
-  "document_count": 446,
+  "document_count": 486,
   "duplicate_documents_removed": 36,
-  "signal_rows": 446,
+  "signal_rows": 486,
   "documents_with_signal": 4,
-  "document_signal_rate": 0.008968609865470852,
+  "document_signal_rate": 0.00823045267489712,
   "documents_with_risk_signal": 4,
-  "document_risk_signal_rate": 0.008968609865470852,
+  "document_risk_signal_rate": 0.00823045267489712,
   "documents_with_resilience_signal": 0,
   "documents_with_mixed_evidence": 0,
   "category_document_counts": {
@@ -738,6 +689,15 @@
     },
     {
       "source": "Insee — national releases and updates",
+      "documents": 40,
+      "documents_with_signal": 0,
+      "documents_with_risk_signal": 0,
+      "documents_with_resilience_signal": 0,
+      "signal_rate": 0.0,
+      "risk_signal_rate": 0.0
+    },
+    {
+      "source": "Instituto Nacional de Estadística — news and press releases",
       "documents": 40,
       "documents_with_signal": 0,
       "documents_with_risk_signal": 0,
@@ -863,6 +823,15 @@
       "documents_with_resilience_signal": 0,
       "signal_rate": 0.010101010101010102,
       "risk_signal_rate": 0.010101010101010102
+    },
+    {
+      "language": "es",
+      "documents": 40,
+      "documents_with_signal": 0,
+      "documents_with_risk_signal": 0,
+      "documents_with_resilience_signal": 0,
+      "signal_rate": 0.0,
+      "risk_signal_rate": 0.0
     },
     {
       "language": "fr",
