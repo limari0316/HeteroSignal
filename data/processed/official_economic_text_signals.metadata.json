@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_official_economic_text_signals",
-  "retrieved_at_utc": "2026-12-24T06:04:45.328616+00:00",
+  "retrieved_at_utc": "2026-12-24T06:17:24.591713+00:00",
   "configured_sources": [
     "ecb_press",
     "federal_reserve_press",
@@ -24,7 +24,8 @@
     "ine_novedades",
     "cbs_all_news",
     "cbs_macroeconomy",
-    "cbs_prices"
+    "cbs_prices",
+    "banca_italia_press"
   ],
   "successful_sources": [
     "ecb_press",
@@ -48,7 +49,8 @@
     "ine_novedades",
     "cbs_all_news",
     "cbs_macroeconomy",
-    "cbs_prices"
+    "cbs_prices",
+    "banca_italia_press"
   ],
   "empty_sources": [],
   "source_results": [
@@ -167,6 +169,11 @@
       "source_id": "cbs_prices",
       "status": "success_with_records",
       "documents": 40
+    },
+    {
+      "source_id": "banca_italia_press",
+      "status": "success_with_records",
+      "documents": 3
     }
   ],
   "feed_parse_diagnostics": [
@@ -572,6 +579,22 @@
       "entry_attribute_samples": [],
       "description_link_samples": [],
       "description_date_samples": []
+    },
+    {
+      "source_id": "banca_italia_press",
+      "root_element": "rss",
+      "entry_elements_found": 3,
+      "documents_accepted": 3,
+      "skipped_missing_title": 0,
+      "skipped_missing_link": 0,
+      "skipped_missing_or_unparseable_date": 0,
+      "missing_link_field_samples": [],
+      "missing_date_field_samples": [],
+      "missing_date_content_samples": [],
+      "entry_tag_samples": [],
+      "entry_attribute_samples": [],
+      "description_link_samples": [],
+      "description_date_samples": []
     }
   ],
   "source_errors": [
@@ -581,13 +604,13 @@
       "message": "<urlopen error timed out>"
     }
   ],
-  "document_count": 486,
+  "document_count": 489,
   "duplicate_documents_removed": 36,
-  "signal_rows": 486,
+  "signal_rows": 489,
   "documents_with_signal": 4,
-  "document_signal_rate": 0.00823045267489712,
+  "document_signal_rate": 0.0081799591002045,
   "documents_with_risk_signal": 4,
-  "document_risk_signal_rate": 0.00823045267489712,
+  "document_risk_signal_rate": 0.0081799591002045,
   "documents_with_resilience_signal": 0,
   "documents_with_mixed_evidence": 0,
   "category_document_counts": {
@@ -606,6 +629,15 @@
     "economic_slowdown": 0
   },
   "source_coverage": [
+    {
+      "source": "Banca d'Italia — official press releases",
+      "documents": 3,
+      "documents_with_signal": 0,
+      "documents_with_risk_signal": 0,
+      "documents_with_resilience_signal": 0,
+      "signal_rate": 0.0,
+      "risk_signal_rate": 0.0
+    },
     {
       "source": "Bank of Canada press releases",
       "documents": 10,
@@ -817,12 +849,12 @@
     },
     {
       "language": "en",
-      "documents": 396,
+      "documents": 399,
       "documents_with_signal": 4,
       "documents_with_risk_signal": 4,
       "documents_with_resilience_signal": 0,
-      "signal_rate": 0.010101010101010102,
-      "risk_signal_rate": 0.010101010101010102
+      "signal_rate": 0.010025062656641603,
+      "risk_signal_rate": 0.010025062656641603
     },
     {
       "language": "es",
