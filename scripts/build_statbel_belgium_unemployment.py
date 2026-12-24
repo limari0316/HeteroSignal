@@ -1,4 +1,4 @@
-"""Download and build the official Statbel quarterly unemployment dataset."""
+"""Download and build the official Statbel quarterly unemployment breakdown dataset."""
 
 from __future__ import annotations
 
@@ -8,9 +8,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
 
-import pandas as pd
-
-from heterosignal.statbel_belgium import SOURCE_URL, normalise_unemployment_rows
+from heterosignal.statbel_belgium import (
+    QUARTERLY_BREAKDOWN_CUBE_ID,
+    SOURCE_URL,
+    normalise_unemployment_rows,
+)
 
 
 def main() -> None:
@@ -19,9 +21,13 @@ def main() -> None:
     parser.add_argument("--metadata-output", type=Path, required=True)
     args = parser.parse_args()
 
+    query = f"{SOURCE_URL}?ID_CUBE=eq.{QUARTERLY_BREAKDOWN_CUBE_ID}"
     request = Request(
-        f"{SOURCE_URL}?ID_CUBE=eq.12",
-        headers={"User-Agent": "Mozilla/5.0 (compatible; HeteroSignal/0.1)", "Accept": "application/json"},
+        query,
+        headers={
+            "User-Agent": "Mozilla/5.0 (compatible; HeteroSignal/0.1)",
+            "Accept": "application/json",
+        },
     )
     with urlopen(request, timeout=90) as response:
         if response.status != 200:
@@ -33,11 +39,14 @@ def main() -> None:
     frame, metadata = normalise_unemployment_rows(rows)
     metadata["generated_at_utc"] = datetime.now(timezone.utc).isoformat()
     metadata["api_rows_retrieved"] = len(rows)
-    metadata["api_query"] = "ID_CUBE=eq.12"
+    metadata["api_query"] = f"ID_CUBE=eq.{QUARTERLY_BREAKDOWN_CUBE_ID}"
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.metadata_output.parent.mkdir(parents=True, exist_ok=True)
     frame.to_csv(args.output, index=False)
-    args.metadata_output.write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    args.metadata_output.write_text(
+        json.dumps(metadata, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
     print(json.dumps(metadata, ensure_ascii=False, indent=2))
 
 
