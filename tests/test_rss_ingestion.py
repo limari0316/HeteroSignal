@@ -168,7 +168,7 @@ def test_fetch_configured_signals_saves_only_derived_output(tmp_path, monkeypatc
     monkeypatch.setattr(
         fetch_rss_signals,
         "fetch_rss_documents",
-        lambda sources, max_items_per_source: documents,
+        lambda sources, max_items_per_source, diagnostics=None: documents,
     )
 
     output = tmp_path / "signals.csv"
@@ -215,7 +215,7 @@ def test_fetch_configured_signals_deduplicates_same_source_url(tmp_path, monkeyp
     ])
     monkeypatch.setattr(
         fetch_rss_signals, "fetch_rss_documents",
-        lambda sources, max_items_per_source: next(frames),
+        lambda sources, max_items_per_source, diagnostics=None: next(frames),
     )
 
     signals, metadata = fetch_rss_signals.fetch_configured_signals(
@@ -284,7 +284,7 @@ def test_fetch_configured_signals_separates_risk_and_resilience(tmp_path, monkey
     ])
     monkeypatch.setattr(
         fetch_rss_signals, "fetch_rss_documents",
-        lambda sources, max_items_per_source: documents,
+        lambda sources, max_items_per_source, diagnostics=None: documents,
     )
 
     _, metadata = fetch_rss_signals.fetch_configured_signals(
@@ -322,7 +322,7 @@ def test_fetch_configured_signals_distinguishes_empty_feed_from_error(tmp_path, 
     frames = iter([pd.DataFrame(columns=active_documents.columns), active_documents])
     monkeypatch.setattr(
         fetch_rss_signals, "fetch_rss_documents",
-        lambda sources, max_items_per_source: next(frames),
+        lambda sources, max_items_per_source, diagnostics=None: next(frames),
     )
 
     _, metadata = fetch_rss_signals.fetch_configured_signals(
