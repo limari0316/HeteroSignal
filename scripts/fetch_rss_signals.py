@@ -22,12 +22,14 @@ def fetch_configured_signals(
     successful_sources: list[str] = []
     empty_sources: list[str] = []
     source_results: list[dict[str, object]] = []
+    feed_parse_diagnostics: list[dict[str, object]] = []
     errors: list[dict[str, str]] = []
 
     for source in config["sources"]:
         try:
             frame = fetch_rss_documents(
-                [source], max_items_per_source=max_items
+                [source], max_items_per_source=max_items,
+                diagnostics=feed_parse_diagnostics,
             )
             documents.append(frame)
             if frame.empty:
@@ -134,6 +136,7 @@ def fetch_configured_signals(
         "successful_sources": successful_sources,
         "empty_sources": empty_sources,
         "source_results": source_results,
+        "feed_parse_diagnostics": feed_parse_diagnostics,
         "source_errors": errors,
         "document_count": len(all_documents),
         "duplicate_documents_removed": duplicate_documents_removed,
