@@ -20,7 +20,7 @@ def test_extract_multilingual_text_signals_uses_explicit_language_lexicons() -> 
 
     result = extract_multilingual_text_signals(documents)
 
-    assert result["document_id"].tolist() == ["it", "fr", "es", "de", "en"]
+    assert result["document_id"].tolist() == ["it", "fr", "es", "de", "en", "sv"]
     by_id = result.set_index("document_id")
     assert by_id.loc["it", "economic_slowdown"] == 1
     assert by_id.loc["fr", "inflation_pressure"] == 1
