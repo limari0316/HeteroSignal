@@ -154,28 +154,33 @@
       "organization": "Rosstat",
       "url": "https://rosstat.gov.ru/opendata/",
       "evidence": "Official open-data catalogue lists more than 1,600 datasets and downloadable CSV register; reuse requires source attribution."
+    },
+    {
+      "organization": "Statistics Sweden RSS",
+      "url": "https://www.scb.se/om-scb/nyheter-och-press/bevaka-nyheter/",
+      "evidence": "Official SCB monitoring page links the statistical-news RSS feed at https://www.scb.se/Feed/statistiknyheter/; HeteroSignal retrieved 10 Swedish-language records on 2026-12-24."
     }
   ],
   "last_reviewed_date": "2026-12-24",
   "endpoint_discovery_summary": {
-    "documented_national_organizations": 9,
-    "national_organizations_with_exact_feed_urls_listed": 1,
-    "documented_regional_providers": 2,
-    "runtime_tested_by_heterosignal": 0,
-    "note": "Operational counts are based on retrieved records, not registry candidates. Istat RSS was retired on 2026-12-24 after repeated timeouts; Istat SDMX exploration is archived without importing observations.",
-    "additional_documented_national_organizations": 9,
-    "additional_exact_rss_urls_discovered": 4,
-    "active_rss_feed_count_after_istat_retirement": 23,
+    "registry_organization_count": 100,
+    "registry_country_count": 20,
+    "active_national_organizations_with_configured_feeds": 12,
+    "active_rss_atom_feed_count": 24,
     "successful_feed_count_in_last_snapshot": 23,
-    "national_countries_with_retrieved_publications": 10,
-    "last_verified_snapshot_utc": "2026-12-24T15:50:27.024818+00:00"
+    "failed_feed_count_in_last_snapshot": 1,
+    "national_countries_with_retrieved_publications": 11,
+    "regional_providers": 2,
+    "last_verified_snapshot_utc": "2026-12-24T15:54:41.417507+00:00",
+    "note": "Counts distinguish organizations, configured endpoints, successful feeds and retrieved records. Istat RSS was retired after repeated timeouts; Statistics Sweden RSS was added and verified with 10 records. Statistics Canada prices had a transient HTTP 522."
   },
   "operational_snapshot": {
-    "retrieved_at_utc": "2026-12-24T15:50:27.024818+00:00",
-    "unique_publication_records": 490,
-    "successful_feeds_before_istat_retirement": 23,
-    "configured_feeds_before_istat_retirement": 24,
-    "active_configured_feeds_after_istat_retirement": 23,
+    "retrieved_at_utc": "2026-12-24T15:54:41.417507+00:00",
+    "unique_publication_records": 464,
+    "configured_rss_atom_feeds": 24,
+    "successful_feeds": 23,
+    "failed_feeds": 1,
+    "empty_feeds": 0,
     "national_countries_with_publication_records": [
       "CAN",
       "RUS",
@@ -186,19 +191,35 @@
       "FRA",
       "ESP",
       "NLD",
-      "ITA"
+      "ITA",
+      "SWE"
     ],
     "regional_geographies": [
       "EMU"
     ],
+    "language_coverage": {
+      "de": 10,
+      "en": 364,
+      "es": 40,
+      "fr": 40,
+      "sv": 10
+    },
     "documents_with_rule_based_risk_direction_matches": 4,
     "retired_feed": {
       "source_id": "istat_press_releases_main",
       "reason": "Repeated runner timeout; no observations from exploratory SDMX GDP queries."
     },
-    "note": "Post-retirement retrieval confirmed all 23 active feeds returned records; 490 unique publication records were committed.",
-    "successful_feeds_after_istat_retirement": 23,
-    "feed_errors_after_istat_retirement": 0,
-    "empty_feeds_after_istat_retirement": 0
+    "newly_verified_feed": {
+      "source_id": "scb_statistical_news",
+      "country": "SWE",
+      "documents": 10,
+      "language": "sv"
+    },
+    "transient_feed_error": {
+      "source_id": "statcan_prices",
+      "error_type": "HTTPError",
+      "message": "HTTP Error 522: <none>"
+    },
+    "note": "The latest snapshot confirms 10 Swedish-language records from Statistics Sweden. The Statistics Canada prices feed returned a transient HTTP 522; all other 23 configured feeds returned records."
   }
 }
