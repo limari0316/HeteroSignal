@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_official_economic_text_signals",
-  "retrieved_at_utc": "2026-12-24T05:14:14.659560+00:00",
+  "retrieved_at_utc": "2026-12-24T06:02:49.689627+00:00",
   "configured_sources": [
     "ecb_press",
     "federal_reserve_press",
@@ -630,13 +630,13 @@
       "message": "<urlopen error timed out>"
     }
   ],
-  "document_count": 447,
-  "duplicate_documents_removed": 35,
-  "signal_rows": 447,
+  "document_count": 446,
+  "duplicate_documents_removed": 36,
+  "signal_rows": 446,
   "documents_with_signal": 4,
-  "document_signal_rate": 0.008948545861297539,
+  "document_signal_rate": 0.008968609865470852,
   "documents_with_risk_signal": 4,
-  "document_risk_signal_rate": 0.008948545861297539,
+  "document_risk_signal_rate": 0.008968609865470852,
   "documents_with_resilience_signal": 0,
   "documents_with_mixed_evidence": 0,
   "category_document_counts": {
@@ -819,7 +819,7 @@
     },
     {
       "source": "Statistics Netherlands (CBS) — macroeconomy releases",
-      "documents": 24,
+      "documents": 22,
       "documents_with_signal": 0,
       "documents_with_risk_signal": 0,
       "documents_with_resilience_signal": 0,
@@ -828,7 +828,7 @@
     },
     {
       "source": "Statistics Netherlands (CBS) — prices releases",
-      "documents": 33,
+      "documents": 34,
       "documents_with_signal": 0,
       "documents_with_risk_signal": 0,
       "documents_with_resilience_signal": 0,
@@ -857,12 +857,12 @@
     },
     {
       "language": "en",
-      "documents": 397,
+      "documents": 396,
       "documents_with_signal": 4,
       "documents_with_risk_signal": 4,
       "documents_with_resilience_signal": 0,
-      "signal_rate": 0.010075566750629723,
-      "risk_signal_rate": 0.010075566750629723
+      "signal_rate": 0.010101010101010102,
+      "risk_signal_rate": 0.010101010101010102
     },
     {
       "language": "fr",
