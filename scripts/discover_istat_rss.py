@@ -58,7 +58,7 @@ class RSSLinkParser(HTMLParser):
             self._current = None
 
 
-def fetch(url: str, timeout: int = 25, attempts: int = 2) -> tuple[bytes, str]:
+def fetch(url: str, timeout: int = 12, attempts: int = 2) -> tuple[bytes, str]:
     last_error: Exception | None = None
     for attempt in range(attempts):
         try:
@@ -126,8 +126,9 @@ def discover(output: Path) -> dict[str, object]:
 
     document: dict[str, object] = {
         "dataset_name": "heterosignal_istat_rss_catalogue_discovery",
-        "catalogue_url": CATALOGUE_URL,
-        "catalogue_http_content_type": content_type,
+        "catalogue_urls": CATALOGUE_URLS,
+        "catalogue_results": catalogue_results,
+        "catalogue_errors": catalogue_errors,
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "candidate_count": len(results),
         "feeds": results,
