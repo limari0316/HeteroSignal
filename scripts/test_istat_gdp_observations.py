@@ -45,7 +45,7 @@ def main() -> None:
         "query": {
             "flow_ref": FLOW_REF,
             "series_key": SERIES_KEY,
-            "query_strategy": "Italy quarterly GDP aggregate; valuation, adjustment and edition wildcarded; latest 12 observations",
+            "query_strategy": "Italy quarterly GDP aggregate; 2020 chain-linked prices; seasonally adjusted; edition and time wildcarded; latest 12 observations",
             "provider_ref": "IT1",
             "last_n_observations": PARAMS["lastNObservations"],
             "detail": PARAMS["detail"],
