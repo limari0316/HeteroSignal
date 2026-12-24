@@ -37,7 +37,7 @@ jobs:
             --output data/processed/nbb_belgium_schema_probe.json
       - name: Discover NBB dataflow catalogue
         run: |
-          python scripts/discover_nbb_dataflows.py \\
+          python scripts/discover_nbb_dataflows.py \
             --output data/processed/nbb_belgium_dataflow_catalogue.json
       - name: Commit NBB schema metadata
         run: |
