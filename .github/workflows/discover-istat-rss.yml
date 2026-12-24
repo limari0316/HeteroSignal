@@ -1,0 +1,43 @@
+name: Discover and validate official Istat RSS feeds
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/discover_istat_rss.py"
+      - ".github/workflows/discover-istat-rss.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: heterosignal-istat-rss-discovery
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Discover and validate official Istat feeds
+        run: python scripts/discover_istat_rss.py
+      - name: Commit discovery metadata
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/processed/istat_rss_catalogue.json
+          if git diff --cached --quiet; then
+            echo "No Istat RSS catalogue changes."
+          else
+            git commit -m "Discover official Istat thematic RSS feeds"
+            git pull --rebase origin main
+            git push
+          fi
