@@ -69,6 +69,20 @@ DEFAULT_MULTILINGUAL_LEXICONS: dict[str, dict[str, dict[str, tuple[str, ...]]]] 
             "negative": ("wirtschaftliche erholung", "anstieg der produktion"),
         },
     },
+    "sv": {
+        "inflation_pressure": {
+            "positive": ("inflationstryck", "stigande priser", "ökande priser", "prisökningar"),
+            "negative": ("lägre inflation", "fallande inflation", "prisstabilitet", "disinflation"),
+        },
+        "labour_weakness": {
+            "positive": ("ökad arbetslöshet", "stigande arbetslöshet", "förlorade arbetstillfällen", "varsel", "svag arbetsmarknad"),
+            "negative": ("ökad sysselsättning", "minskad arbetslöshet", "fler arbetstillfällen"),
+        },
+        "economic_slowdown": {
+            "positive": ("ekonomisk avmattning", "ekonomisk nedgång", "minskad produktion", "svag efterfrågan"),
+            "negative": ("ekonomisk återhämtning", "ökad produktion"),
+        },
+    },
 }
 
 
