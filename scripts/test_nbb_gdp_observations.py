@@ -89,7 +89,11 @@ def main() -> None:
                 "final_url": response.url,
                 "series_count": len(series_nodes),
                 "row_count": len(observations),
+                "first_period": min((item.get("TIME_PERIOD", "") for item in observations), default=None),
+                "last_period": max((item.get("TIME_PERIOD", "") for item in observations), default=None),
+                "unique_period_count": len({item.get("TIME_PERIOD") for item in observations}),
                 "preview": observations[:5],
+                "observations": observations,
                 "status": "retrieved_with_records" if observations else "no_observations",
             })
         except Exception as exc:
