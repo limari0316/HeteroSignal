@@ -25114,6 +25114,14 @@
       <data key="d5">European Central Bank press releases</data>
       <data key="d6">European Central Bank press releases</data>
     </node>
+    <node id="document:95044244732e1f7c5800b87b4b9ab4628a98209fd2f2ce7c7b0f846aad26a842">
+      <data key="d2">document</data>
+      <data key="d5">Isabel Schnabel: Interview with Frankfurter Allgemeine Zeitung</data>
+      <data key="d12">95044244732e1f7c5800b87b4b9ab4628a98209fd2f2ce7c7b0f846aad26a842</data>
+      <data key="d13">2026-12-24T07:00:00+00:00</data>
+      <data key="d14">https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261224~e2c981aef6.en.html</data>
+      <data key="d15">en</data>
+    </node>
     <node id="document:7d9280e919746aa035a506f66da949638661bd9e1819e5df3d02714c7fe8c738">
       <data key="d2">document</data>
       <data key="d5">ECB updates macroprudential policy strategy for banking sector focusing on build-up of releasable capital buffers</data>
@@ -25216,14 +25224,6 @@
       <data key="d12">062789cb88f640bf9b502738a0c530371550424695c51e1bd3ffd99651a508cc</data>
       <data key="d13">2026-12-04T08:15:00+00:00</data>
       <data key="d14">https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261204~b7cc128979.en.html</data>
-      <data key="d15">en</data>
-    </node>
-    <node id="document:c9b77dd360c4a21418dfb4ea1abbb66a06c591bb92854897891269108240375a">
-      <data key="d2">document</data>
-      <data key="d5">Boris Vujčić: Effective macroprudential policy in an uncertain world</data>
-      <data key="d12">c9b77dd360c4a21418dfb4ea1abbb66a06c591bb92854897891269108240375a</data>
-      <data key="d13">2026-12-02T17:30:00+00:00</data>
-      <data key="d14">https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261202_2~0eb24b6429.en.html</data>
       <data key="d15">en</data>
     </node>
     <node id="source:Federal Reserve press releases">
@@ -26411,6 +26411,14 @@
       <data key="d5">Statistics Canada — The Daily: Prices and price indexes</data>
       <data key="d6">Statistics Canada — The Daily: Prices and price indexes</data>
     </node>
+    <node id="document:9940f78b22de0153273050215dbfa8618a17d25c20f718272797c5e86f03d4e9">
+      <data key="d2">document</data>
+      <data key="d5">Freight Rail Services Price Index, December 2026</data>
+      <data key="d12">9940f78b22de0153273050215dbfa8618a17d25c20f718272797c5e86f03d4e9</data>
+      <data key="d13">2026-12-24T13:30:00+00:00</data>
+      <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261224/dq261224d-eng.htm</data>
+      <data key="d15">en</data>
+    </node>
     <node id="document:48e50fbe25c59aa8eee0b15e414c787a3cca161510039384cc43e3067adf3da5">
       <data key="d2">document</data>
       <data key="d5">Couriers and Messengers Services Price Index, November 2026</data>
@@ -26691,18 +26699,18 @@
       <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261021/dq261021g-eng.htm</data>
       <data key="d15">en</data>
     </node>
-    <node id="document:a313c72a1561aa4126e952491e21d6e8e22a8b57337b453ee3a113fe1cfdf25c">
-      <data key="d2">document</data>
-      <data key="d5">Consumer Price Index, September 2026</data>
-      <data key="d12">a313c72a1561aa4126e952491e21d6e8e22a8b57337b453ee3a113fe1cfdf25c</data>
-      <data key="d13">2026-10-19T12:30:00+00:00</data>
-      <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261019/dq261019a-eng.htm</data>
-      <data key="d15">en</data>
-    </node>
     <node id="source:Bank of Russia — English press releases">
       <data key="d2">source</data>
       <data key="d5">Bank of Russia — English press releases</data>
       <data key="d6">Bank of Russia — English press releases</data>
+    </node>
+    <node id="document:be0611e1bd90896a85604a45876caa19110fb8155a6c7363984d71b58bd76dda">
+      <data key="d2">document</data>
+      <data key="d5">Bank of Russia further suspends publication of data on certain participants in payment services market (23.12.2026)</data>
+      <data key="d12">be0611e1bd90896a85604a45876caa19110fb8155a6c7363984d71b58bd76dda</data>
+      <data key="d13">2026-12-23T13:06:00+00:00</data>
+      <data key="d14">https://www.cbr.ru/eng/press/PR/?file=639337069819189265ENG_NPS.htm</data>
+      <data key="d15">en</data>
     </node>
     <node id="document:e02184dde4a1271e125a3929adefd4c611a532dd8c5b52616c272026d74ee973">
       <data key="d2">document</data>
@@ -26869,6 +26877,54 @@
       <data key="d5">Bank of Russia — English news</data>
       <data key="d6">Bank of Russia — English news</data>
     </node>
+    <node id="document:8ca0010ab78f91cc052d2193796b95fa1b1b6fa714e00169ec1926dab0d26aa5">
+      <data key="d2">document</data>
+      <data key="d5">International Reserves of the Russian Federation (Weekly values as of the end of accounting date)</data>
+      <data key="d12">8ca0010ab78f91cc052d2193796b95fa1b1b6fa714e00169ec1926dab0d26aa5</data>
+      <data key="d13">2026-12-24T13:00:00+00:00</data>
+      <data key="d14">https://www.cbr.ru/eng/hd_base/mrrf/mrrf_7d/</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:d46ff563edc11369fbb9ede578c8da573b81d7378c158868a78819ed14dee79f">
+      <data key="d2">document</data>
+      <data key="d5">Weather Extremes and Firm Performance: Seasonal Evidence from Russia</data>
+      <data key="d12">d46ff563edc11369fbb9ede578c8da573b81d7378c158868a78819ed14dee79f</data>
+      <data key="d13">2026-12-24T12:39:27+00:00</data>
+      <data key="d14">https://www.cbr.ru/eng/ec_research/ser/#a_201069page</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:bbcce33fa1a67e1c28b4740481d9e0d30706c2a8354dd7afee8dbce2ee4e53fb">
+      <data key="d2">document</data>
+      <data key="d5">Interbank lending rates</data>
+      <data key="d12">bbcce33fa1a67e1c28b4740481d9e0d30706c2a8354dd7afee8dbce2ee4e53fb</data>
+      <data key="d13">2026-12-24T12:02:27+00:00</data>
+      <data key="d14">https://www.cbr.ru/eng/hd_base/mkr/mkr_base/</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:9d5db6b2c8742ace51ab2fb5765e911ebff74634df733a47cdb2af6ee5c74229">
+      <data key="d2">document</data>
+      <data key="d5">Implied Rate on CNY/RUB Overnight FX Swaps</data>
+      <data key="d12">9d5db6b2c8742ace51ab2fb5765e911ebff74634df733a47cdb2af6ee5c74229</data>
+      <data key="d13">2026-12-24T11:55:07+00:00</data>
+      <data key="d14">https://www.cbr.ru/eng/hd_base/ImpliedRateCNY/</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:b135679dacad66e0ffdda59015125e2bd5e33d133f54c057ed37b575a80b4379">
+      <data key="d2">document</data>
+      <data key="d5">RUONIA</data>
+      <data key="d12">b135679dacad66e0ffdda59015125e2bd5e33d133f54c057ed37b575a80b4379</data>
+      <data key="d13">2026-12-24T11:15:57+00:00</data>
+      <data key="d14">https://www.cbr.ru/eng/hd_base/ruonia/</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:14f50b404c88461cdbfdff24ba11e863b6760b055f19c8d792077b5762aa4167">
+      <data key="d2">document</data>
+      <data key="d5">Terms of Foreign Currency/RUB sell/buy FX Swaps</data>
+      <data key="d12">14f50b404c88461cdbfdff24ba11e863b6760b055f19c8d792077b5762aa4167</data>
+      <data key="d13">2026-12-24T06:34:39+00:00</data>
+      <data key="d14">https://www.cbr.ru/eng/hd_base/swap_info/sell/</data>
+      <data key="d15">en</data>
+    </node>
     <node id="document:e69820e34fa2ca8595360f320370e412f02bf0827ac17c7e1595c8e6e876cb50">
       <data key="d2">document</data>
       <data key="d5">Bank deposits with Bank of Russia</data>
@@ -26955,38 +27011,6 @@
       <data key="d12">0b224e7a5848c9419293df2dd75947a06d2b014178109fbbffd50c6e045d359b</data>
       <data key="d13">2026-12-23T14:45:45+00:00</data>
       <data key="d14">https://www.cbr.ru/eng/cash_circulation/memorable_coins/list_org_coins/</data>
-      <data key="d15">en</data>
-    </node>
-    <node id="document:9d5db6b2c8742ace51ab2fb5765e911ebff74634df733a47cdb2af6ee5c74229">
-      <data key="d2">document</data>
-      <data key="d5">Implied Rate on CNY/RUB Overnight FX Swaps</data>
-      <data key="d12">9d5db6b2c8742ace51ab2fb5765e911ebff74634df733a47cdb2af6ee5c74229</data>
-      <data key="d13">2026-12-23T12:22:25+00:00</data>
-      <data key="d14">https://www.cbr.ru/eng/hd_base/ImpliedRateCNY/</data>
-      <data key="d15">en</data>
-    </node>
-    <node id="document:bbcce33fa1a67e1c28b4740481d9e0d30706c2a8354dd7afee8dbce2ee4e53fb">
-      <data key="d2">document</data>
-      <data key="d5">Interbank lending rates</data>
-      <data key="d12">bbcce33fa1a67e1c28b4740481d9e0d30706c2a8354dd7afee8dbce2ee4e53fb</data>
-      <data key="d13">2026-12-23T12:02:32+00:00</data>
-      <data key="d14">https://www.cbr.ru/eng/hd_base/mkr/mkr_base/</data>
-      <data key="d15">en</data>
-    </node>
-    <node id="document:b135679dacad66e0ffdda59015125e2bd5e33d133f54c057ed37b575a80b4379">
-      <data key="d2">document</data>
-      <data key="d5">RUONIA</data>
-      <data key="d12">b135679dacad66e0ffdda59015125e2bd5e33d133f54c057ed37b575a80b4379</data>
-      <data key="d13">2026-12-23T11:27:15+00:00</data>
-      <data key="d14">https://www.cbr.ru/eng/hd_base/ruonia/</data>
-      <data key="d15">en</data>
-    </node>
-    <node id="document:14f50b404c88461cdbfdff24ba11e863b6760b055f19c8d792077b5762aa4167">
-      <data key="d2">document</data>
-      <data key="d5">Terms of Foreign Currency/RUB sell/buy FX Swaps</data>
-      <data key="d12">14f50b404c88461cdbfdff24ba11e863b6760b055f19c8d792077b5762aa4167</data>
-      <data key="d13">2026-12-23T06:26:10+00:00</data>
-      <data key="d14">https://www.cbr.ru/eng/hd_base/swap_info/sell/</data>
       <data key="d15">en</data>
     </node>
     <node id="document:9fad28c239f9443313adbb348392ff53ad07e5bd73c9fda9ae2081afb504b8c4">
@@ -27125,14 +27149,6 @@
       <data key="d14">https://www.cbr.ru/eng/statistics/ddkp/aipd/#a_112040file</data>
       <data key="d15">en</data>
     </node>
-    <node id="document:8ca0010ab78f91cc052d2193796b95fa1b1b6fa714e00169ec1926dab0d26aa5">
-      <data key="d2">document</data>
-      <data key="d5">International Reserves of the Russian Federation (Weekly values as of the end of accounting date)</data>
-      <data key="d12">8ca0010ab78f91cc052d2193796b95fa1b1b6fa714e00169ec1926dab0d26aa5</data>
-      <data key="d13">2026-12-17T13:00:00+00:00</data>
-      <data key="d14">https://www.cbr.ru/eng/hd_base/mrrf/mrrf_7d/</data>
-      <data key="d15">en</data>
-    </node>
     <node id="document:739db8747ce7bc32d4c7ffd440190d91259148c4317ee40813a7a72044681ac0">
       <data key="d2">document</data>
       <data key="d5">'Bank of Russia Statistical Bulletin' No. 11 (402), 2026</data>
@@ -27181,18 +27197,26 @@
       <data key="d14">https://www.cbr.ru/eng/statistics/macro_itm/external_sector/ets/#a_71654</data>
       <data key="d15">en</data>
     </node>
-    <node id="document:fc38d20bf5b6932d61be360e37cf97f37470b856b7c8464a555465b736ca370c">
-      <data key="d2">document</data>
-      <data key="d5">Comments: Balance of Payments – Estimate in October 2026</data>
-      <data key="d12">fc38d20bf5b6932d61be360e37cf97f37470b856b7c8464a555465b736ca370c</data>
-      <data key="d13">2026-12-15T13:00:00+00:00</data>
-      <data key="d14">https://www.cbr.ru/eng/statistics/macro_itm/external_sector/pb/#a_132823page</data>
-      <data key="d15">en</data>
-    </node>
     <node id="source:Bank of Russia — English news, speeches and events">
       <data key="d2">source</data>
       <data key="d5">Bank of Russia — English news, speeches and events</data>
       <data key="d6">Bank of Russia — English news, speeches and events</data>
+    </node>
+    <node id="document:0ba1b577496b012cc68bcbf304c03f33c2ba009d887ccec980331c84d780fad1">
+      <data key="d2">document</data>
+      <data key="d5">Corporate lending continues to grow fast in November</data>
+      <data key="d12">0ba1b577496b012cc68bcbf304c03f33c2ba009d887ccec980331c84d780fad1</data>
+      <data key="d13">2026-12-24T10:40:00+00:00</data>
+      <data key="d14">https://www.cbr.ru/eng/press/event/?id=33106</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:c5f437424357829db261d851554e76844f0675aee3a183d2e5351758fff9eca2">
+      <data key="d2">document</data>
+      <data key="d5">Monthly price growth decelerates in most regions in November</data>
+      <data key="d12">c5f437424357829db261d851554e76844f0675aee3a183d2e5351758fff9eca2</data>
+      <data key="d13">2026-12-23T15:04:00+00:00</data>
+      <data key="d14">https://www.cbr.ru/eng/press/event/?id=33103</data>
+      <data key="d15">en</data>
     </node>
     <node id="document:fffdfdf695ec582fc4447610ff102d13d32ddc728cf8a4a1e9c999bdedc100e8">
       <data key="d2">document</data>
@@ -27498,22 +27522,6 @@
       <data key="d14">https://www.cbr.ru/eng/press/event/?id=33023</data>
       <data key="d15">en</data>
     </node>
-    <node id="document:6037ec48b12834df5d1e8bbc8f13c90c48c5224dbbdd7a11803e3ea039274518">
-      <data key="d2">document</data>
-      <data key="d5">Annual growth in money supply continues to slow in October</data>
-      <data key="d12">6037ec48b12834df5d1e8bbc8f13c90c48c5224dbbdd7a11803e3ea039274518</data>
-      <data key="d13">2026-11-26T14:30:00+00:00</data>
-      <data key="d14">https://www.cbr.ru/eng/press/event/?id=33022</data>
-      <data key="d15">en</data>
-    </node>
-    <node id="document:cb3edd25edcf1f7669026bc356d44a1a1e9c44dd4d4c387b5f6b98ee222dd7a1">
-      <data key="d2">document</data>
-      <data key="d5">Households’ inflation expectations rise in November, while businesses’ price expectations decline</data>
-      <data key="d12">cb3edd25edcf1f7669026bc356d44a1a1e9c44dd4d4c387b5f6b98ee222dd7a1</data>
-      <data key="d13">2026-11-26T14:00:00+00:00</data>
-      <data key="d14">https://www.cbr.ru/eng/press/event/?id=33020</data>
-      <data key="d15">en</data>
-    </node>
     <node id="source:UK Office for National Statistics — release calendar">
       <data key="d2">source</data>
       <data key="d5">UK Office for National Statistics — release calendar</data>
@@ -27689,12 +27697,28 @@
       <data key="d5">Insee — national releases and updates</data>
       <data key="d6">Insee — national releases and updates</data>
     </node>
-    <node id="document:feef2230fe24e495dfe45734d7ec3a6e340c538dfd04c135ef498307187ddad1">
+    <node id="document:491140f5814c851a94103c2dab6031995b9f4e3cd7280e98d4ecf6575c68eb8b">
       <data key="d2">document</data>
-      <data key="d5">Commerce – tableau de bord de l’économie française</data>
-      <data key="d12">feef2230fe24e495dfe45734d7ec3a6e340c538dfd04c135ef498307187ddad1</data>
-      <data key="d13">2026-12-22T11:02:20+00:00</data>
-      <data key="d14">https://www.insee.fr/fr/statistiques/5368167</data>
+      <data key="d5">Agriculture – tableau de bord de l’économie française</data>
+      <data key="d12">491140f5814c851a94103c2dab6031995b9f4e3cd7280e98d4ecf6575c68eb8b</data>
+      <data key="d13">2026-12-24T11:02:21+00:00</data>
+      <data key="d14">https://www.insee.fr/fr/statistiques/5368165</data>
+      <data key="d15">fr</data>
+    </node>
+    <node id="document:38017d118b407a548cc72d8f8bfbc5aece2721596fb6711c412e06aafd479853">
+      <data key="d2">document</data>
+      <data key="d5">Education – formation – compétences – tableau de bord de l’économie française</data>
+      <data key="d12">38017d118b407a548cc72d8f8bfbc5aece2721596fb6711c412e06aafd479853</data>
+      <data key="d13">2026-12-24T11:02:21+00:00</data>
+      <data key="d14">https://www.insee.fr/fr/statistiques/5368126</data>
+      <data key="d15">fr</data>
+    </node>
+    <node id="document:72ddc896826a259e7863f60d5f3aa9ee82ed1939c419c3c681d29a4f4dc8baec">
+      <data key="d2">document</data>
+      <data key="d5">Production et valeur ajoutée de l’agriculture</data>
+      <data key="d12">72ddc896826a259e7863f60d5f3aa9ee82ed1939c419c3c681d29a4f4dc8baec</data>
+      <data key="d13">2026-12-24T11:00:22+00:00</data>
+      <data key="d14">https://www.insee.fr/fr/statistiques/2389169</data>
       <data key="d15">fr</data>
     </node>
     <node id="document:3564b75a879fe6eb9fef7582d13606bbf82f0b899ca09e395083b6aa2e148c88">
@@ -27705,20 +27729,28 @@
       <data key="d14">https://www.insee.fr/fr/statistiques/5368174</data>
       <data key="d15">fr</data>
     </node>
-    <node id="document:d8240afba076f7ecd7174c6295a6c57387c47111b4fa4783cc51652b72fd4341">
-      <data key="d2">document</data>
-      <data key="d5">Dépenses des administrations publiques ventilées par fonction en 2025</data>
-      <data key="d12">d8240afba076f7ecd7174c6295a6c57387c47111b4fa4783cc51652b72fd4341</data>
-      <data key="d13">2026-12-22T11:02:20+00:00</data>
-      <data key="d14">https://www.insee.fr/fr/statistiques/8988847</data>
-      <data key="d15">fr</data>
-    </node>
     <node id="document:f1c6f571c9068f4a45432d5511283af08f5948a5d0e35d1a74750e394e004126">
       <data key="d2">document</data>
       <data key="d5">Transports – tableau de bord de l’économie française</data>
       <data key="d12">f1c6f571c9068f4a45432d5511283af08f5948a5d0e35d1a74750e394e004126</data>
       <data key="d13">2026-12-22T11:02:20+00:00</data>
       <data key="d14">https://www.insee.fr/fr/statistiques/5368190</data>
+      <data key="d15">fr</data>
+    </node>
+    <node id="document:feef2230fe24e495dfe45734d7ec3a6e340c538dfd04c135ef498307187ddad1">
+      <data key="d2">document</data>
+      <data key="d5">Commerce – tableau de bord de l’économie française</data>
+      <data key="d12">feef2230fe24e495dfe45734d7ec3a6e340c538dfd04c135ef498307187ddad1</data>
+      <data key="d13">2026-12-22T11:02:20+00:00</data>
+      <data key="d14">https://www.insee.fr/fr/statistiques/5368167</data>
+      <data key="d15">fr</data>
+    </node>
+    <node id="document:d8240afba076f7ecd7174c6295a6c57387c47111b4fa4783cc51652b72fd4341">
+      <data key="d2">document</data>
+      <data key="d5">Dépenses des administrations publiques ventilées par fonction en 2025</data>
+      <data key="d12">d8240afba076f7ecd7174c6295a6c57387c47111b4fa4783cc51652b72fd4341</data>
+      <data key="d13">2026-12-22T11:02:20+00:00</data>
+      <data key="d14">https://www.insee.fr/fr/statistiques/8988847</data>
       <data key="d15">fr</data>
     </node>
     <node id="document:3ae60d4fd1fdd0f471a8ba59247b70cccac58e9585733ce0605f88bc0fc2f7ab">
@@ -27737,14 +27769,6 @@
       <data key="d14">https://www.insee.fr/fr/statistiques/5368128</data>
       <data key="d15">fr</data>
     </node>
-    <node id="document:491140f5814c851a94103c2dab6031995b9f4e3cd7280e98d4ecf6575c68eb8b">
-      <data key="d2">document</data>
-      <data key="d5">Agriculture – tableau de bord de l’économie française</data>
-      <data key="d12">491140f5814c851a94103c2dab6031995b9f4e3cd7280e98d4ecf6575c68eb8b</data>
-      <data key="d13">2026-12-22T11:02:20+00:00</data>
-      <data key="d14">https://www.insee.fr/fr/statistiques/5368165</data>
-      <data key="d15">fr</data>
-    </node>
     <node id="document:ff833a677f4571ab24037f2c6aa8d1528c0fd06997fd7088c7cee01cd3aeb109">
       <data key="d2">document</data>
       <data key="d5">Construction – tableau de bord de l’économie française</data>
@@ -27761,12 +27785,20 @@
       <data key="d14">https://www.insee.fr/fr/statistiques/5368183</data>
       <data key="d15">fr</data>
     </node>
-    <node id="document:d5d198378ae6269ffc28302d4d1f5efd501a2900df2ffd1bfc9ab5f39f7b27e0">
+    <node id="document:c98ca42a448c32af9715a29496a8cb1a587da177649ec2d0d67bb7a88d5984e8">
       <data key="d2">document</data>
-      <data key="d5">Maisons et appartements dans l'Union européenne</data>
-      <data key="d12">d5d198378ae6269ffc28302d4d1f5efd501a2900df2ffd1bfc9ab5f39f7b27e0</data>
+      <data key="d5">Part de la valeur ajoutée dans le produit intérieur brut de l'agriculture, de la sylviculture et de la pêche dans l'Union européenne</data>
+      <data key="d12">c98ca42a448c32af9715a29496a8cb1a587da177649ec2d0d67bb7a88d5984e8</data>
       <data key="d13">2026-12-22T11:00:22+00:00</data>
-      <data key="d14">https://www.insee.fr/fr/statistiques/2491626</data>
+      <data key="d14">https://www.insee.fr/fr/statistiques/2399682</data>
+      <data key="d15">fr</data>
+    </node>
+    <node id="document:37d47fe745276d59d4ef48a06bce742cce4eaa15be40a195ead845e1352b3bb6">
+      <data key="d2">document</data>
+      <data key="d5">Valeur ajoutée de l'industrie automobile dans l'Union européenne</data>
+      <data key="d12">37d47fe745276d59d4ef48a06bce742cce4eaa15be40a195ead845e1352b3bb6</data>
+      <data key="d13">2026-12-22T11:00:22+00:00</data>
+      <data key="d14">https://www.insee.fr/fr/statistiques/2045091</data>
       <data key="d15">fr</data>
     </node>
     <node id="document:218ffc84fe2f5eff2e39cec8a995988750727a56bf24c7d994d27e2993e5d986">
@@ -27777,36 +27809,12 @@
       <data key="d14">https://www.insee.fr/fr/statistiques/2045089</data>
       <data key="d15">fr</data>
     </node>
-    <node id="document:2252ecf549ec573a8ec3b40413c3e49329a82cd21d2b381c6a1b52fe6cc0545c">
+    <node id="document:d5d198378ae6269ffc28302d4d1f5efd501a2900df2ffd1bfc9ab5f39f7b27e0">
       <data key="d2">document</data>
-      <data key="d5">Valeur ajoutée brute de l'industrie dans l'Union européenne</data>
-      <data key="d12">2252ecf549ec573a8ec3b40413c3e49329a82cd21d2b381c6a1b52fe6cc0545c</data>
+      <data key="d5">Maisons et appartements dans l'Union européenne</data>
+      <data key="d12">d5d198378ae6269ffc28302d4d1f5efd501a2900df2ffd1bfc9ab5f39f7b27e0</data>
       <data key="d13">2026-12-22T11:00:22+00:00</data>
-      <data key="d14">https://www.insee.fr/fr/statistiques/2132005</data>
-      <data key="d15">fr</data>
-    </node>
-    <node id="document:c98ca42a448c32af9715a29496a8cb1a587da177649ec2d0d67bb7a88d5984e8">
-      <data key="d2">document</data>
-      <data key="d5">Part de la valeur ajoutée dans le produit intérieur brut de l'agriculture, de la sylviculture et de la pêche dans l'Union européenne</data>
-      <data key="d12">c98ca42a448c32af9715a29496a8cb1a587da177649ec2d0d67bb7a88d5984e8</data>
-      <data key="d13">2026-12-22T11:00:22+00:00</data>
-      <data key="d14">https://www.insee.fr/fr/statistiques/2399682</data>
-      <data key="d15">fr</data>
-    </node>
-    <node id="document:8ffac26e46eae7e402c8660f72ae5b2d5fdbf1c79c94e313bcaa19072e47382b">
-      <data key="d2">document</data>
-      <data key="d5">Valeur ajoutée brute par activité de services dans l’Union européenne</data>
-      <data key="d12">8ffac26e46eae7e402c8660f72ae5b2d5fdbf1c79c94e313bcaa19072e47382b</data>
-      <data key="d13">2026-12-22T11:00:22+00:00</data>
-      <data key="d14">https://www.insee.fr/fr/statistiques/8728835</data>
-      <data key="d15">fr</data>
-    </node>
-    <node id="document:3aea38ab636e517caf71a3f3ca1b7fde0b9b17cde19de5bcb270c522d43fb404">
-      <data key="d2">document</data>
-      <data key="d5">Dépenses de pensions dans l'Union européenne</data>
-      <data key="d12">3aea38ab636e517caf71a3f3ca1b7fde0b9b17cde19de5bcb270c522d43fb404</data>
-      <data key="d13">2026-12-22T11:00:22+00:00</data>
-      <data key="d14">https://www.insee.fr/fr/statistiques/2417714</data>
+      <data key="d14">https://www.insee.fr/fr/statistiques/2491626</data>
       <data key="d15">fr</data>
     </node>
     <node id="document:29ac306d0255620ab8297cb2fc5e234e7e1e0f98b8e708c7bc6cdd3906ec92a6">
@@ -27825,12 +27833,28 @@
       <data key="d14">https://www.insee.fr/fr/statistiques/2045087</data>
       <data key="d15">fr</data>
     </node>
-    <node id="document:37d47fe745276d59d4ef48a06bce742cce4eaa15be40a195ead845e1352b3bb6">
+    <node id="document:2252ecf549ec573a8ec3b40413c3e49329a82cd21d2b381c6a1b52fe6cc0545c">
       <data key="d2">document</data>
-      <data key="d5">Valeur ajoutée de l'industrie automobile dans l'Union européenne</data>
-      <data key="d12">37d47fe745276d59d4ef48a06bce742cce4eaa15be40a195ead845e1352b3bb6</data>
+      <data key="d5">Valeur ajoutée brute de l'industrie dans l'Union européenne</data>
+      <data key="d12">2252ecf549ec573a8ec3b40413c3e49329a82cd21d2b381c6a1b52fe6cc0545c</data>
       <data key="d13">2026-12-22T11:00:22+00:00</data>
-      <data key="d14">https://www.insee.fr/fr/statistiques/2045091</data>
+      <data key="d14">https://www.insee.fr/fr/statistiques/2132005</data>
+      <data key="d15">fr</data>
+    </node>
+    <node id="document:8ffac26e46eae7e402c8660f72ae5b2d5fdbf1c79c94e313bcaa19072e47382b">
+      <data key="d2">document</data>
+      <data key="d5">Valeur ajoutée brute par activité de services dans l’Union européenne</data>
+      <data key="d12">8ffac26e46eae7e402c8660f72ae5b2d5fdbf1c79c94e313bcaa19072e47382b</data>
+      <data key="d13">2026-12-22T11:00:22+00:00</data>
+      <data key="d14">https://www.insee.fr/fr/statistiques/8728835</data>
+      <data key="d15">fr</data>
+    </node>
+    <node id="document:89a217bbc923c5df8db97e58adeb6ad59a0a18f8d8ffd44e366dc6edd6256068">
+      <data key="d2">document</data>
+      <data key="d5">Dépenses de protection sociale dans l’Union européenne</data>
+      <data key="d12">89a217bbc923c5df8db97e58adeb6ad59a0a18f8d8ffd44e366dc6edd6256068</data>
+      <data key="d13">2026-12-22T11:00:22+00:00</data>
+      <data key="d14">https://www.insee.fr/fr/statistiques/5347777</data>
       <data key="d15">fr</data>
     </node>
     <node id="document:7c6d19ee7cbc223da30fe44d860c1db313f493f09f0a2fcf0c2d42e356d47282">
@@ -27841,12 +27865,12 @@
       <data key="d14">https://www.insee.fr/fr/statistiques/2045095</data>
       <data key="d15">fr</data>
     </node>
-    <node id="document:89a217bbc923c5df8db97e58adeb6ad59a0a18f8d8ffd44e366dc6edd6256068">
+    <node id="document:3aea38ab636e517caf71a3f3ca1b7fde0b9b17cde19de5bcb270c522d43fb404">
       <data key="d2">document</data>
-      <data key="d5">Dépenses de protection sociale dans l’Union européenne</data>
-      <data key="d12">89a217bbc923c5df8db97e58adeb6ad59a0a18f8d8ffd44e366dc6edd6256068</data>
+      <data key="d5">Dépenses de pensions dans l'Union européenne</data>
+      <data key="d12">3aea38ab636e517caf71a3f3ca1b7fde0b9b17cde19de5bcb270c522d43fb404</data>
       <data key="d13">2026-12-22T11:00:22+00:00</data>
-      <data key="d14">https://www.insee.fr/fr/statistiques/5347777</data>
+      <data key="d14">https://www.insee.fr/fr/statistiques/2417714</data>
       <data key="d15">fr</data>
     </node>
     <node id="document:c76a418bff651e048ea8f969e26fac282641433fa35e5ff6b220a22da55f4f6b">
@@ -27865,20 +27889,20 @@
       <data key="d14">https://www.insee.fr/fr/statistiques/2015366</data>
       <data key="d15">fr</data>
     </node>
-    <node id="document:a2e8286a4ec60332e6727eb22421907302e063d9db0dece71492752d138b6a59">
-      <data key="d2">document</data>
-      <data key="d5">Évolution des ventes du commerce</data>
-      <data key="d12">a2e8286a4ec60332e6727eb22421907302e063d9db0dece71492752d138b6a59</data>
-      <data key="d13">2026-12-18T14:01:20+00:00</data>
-      <data key="d14">https://www.insee.fr/fr/statistiques/2016224</data>
-      <data key="d15">fr</data>
-    </node>
     <node id="document:65abae2564c51a67574ca28b64bccfe8372aece29cfe50999e64a4d251809ce4">
       <data key="d2">document</data>
       <data key="d5">Activité des formes de vente du commerce de détail</data>
       <data key="d12">65abae2564c51a67574ca28b64bccfe8372aece29cfe50999e64a4d251809ce4</data>
       <data key="d13">2026-12-18T14:01:20+00:00</data>
       <data key="d14">https://www.insee.fr/fr/statistiques/2015073</data>
+      <data key="d15">fr</data>
+    </node>
+    <node id="document:a2e8286a4ec60332e6727eb22421907302e063d9db0dece71492752d138b6a59">
+      <data key="d2">document</data>
+      <data key="d5">Évolution des ventes du commerce</data>
+      <data key="d12">a2e8286a4ec60332e6727eb22421907302e063d9db0dece71492752d138b6a59</data>
+      <data key="d13">2026-12-18T14:01:20+00:00</data>
+      <data key="d14">https://www.insee.fr/fr/statistiques/2016224</data>
       <data key="d15">fr</data>
     </node>
     <node id="document:6f370f654511c401144b17b1585a7a6ccc1397ddeb57b90e94e12eb21a021ad0">
@@ -27897,6 +27921,14 @@
       <data key="d14">https://www.insee.fr/fr/statistiques/9195859</data>
       <data key="d15">fr</data>
     </node>
+    <node id="document:95f3a1bf50ee29141f5e484ce63ed911e36b5a8c74f738789f1e01a8d8491efb">
+      <data key="d2">document</data>
+      <data key="d5">Estimations trimestrielles d'emploi salarié au 3ᵉ trimestre 2026 et évolutions par grand secteur d'activité</data>
+      <data key="d12">95f3a1bf50ee29141f5e484ce63ed911e36b5a8c74f738789f1e01a8d8491efb</data>
+      <data key="d13">2026-12-18T11:00:21+00:00</data>
+      <data key="d14">https://www.insee.fr/fr/statistiques/2134435</data>
+      <data key="d15">fr</data>
+    </node>
     <node id="document:0362ccdb0e66f997efee108d694a753ad2c8a91a6b5340c4e04b6a96b74a90d0">
       <data key="d2">document</data>
       <data key="d5">Taux de chômage localisés au 3ᵉ trimestre 2026</data>
@@ -27905,12 +27937,12 @@
       <data key="d14">https://www.insee.fr/fr/statistiques/2012804</data>
       <data key="d15">fr</data>
     </node>
-    <node id="document:95f3a1bf50ee29141f5e484ce63ed911e36b5a8c74f738789f1e01a8d8491efb">
+    <node id="document:fc1c2d4e7646633a7c9dee90a3293d8f414124df21694f7fa8484e5dc145af72">
       <data key="d2">document</data>
-      <data key="d5">Estimations trimestrielles d'emploi salarié au 3ᵉ trimestre 2026 et évolutions par grand secteur d'activité</data>
-      <data key="d12">95f3a1bf50ee29141f5e484ce63ed911e36b5a8c74f738789f1e01a8d8491efb</data>
-      <data key="d13">2026-12-18T11:00:21+00:00</data>
-      <data key="d14">https://www.insee.fr/fr/statistiques/2134435</data>
+      <data key="d5">Au troisième trimestre 2026, les prix des logements reculent de 0,3 %</data>
+      <data key="d12">fc1c2d4e7646633a7c9dee90a3293d8f414124df21694f7fa8484e5dc145af72</data>
+      <data key="d13">2026-12-18T11:00:00+00:00</data>
+      <data key="d14">https://www.insee.fr/fr/statistiques/9177960</data>
       <data key="d15">fr</data>
     </node>
     <node id="document:e561d05d272cb6bff7a73f0a26216bc2316151b156622dcd0631de7e5e67cc05">
@@ -27929,28 +27961,12 @@
       <data key="d14">https://www.insee.fr/fr/statistiques/9201499</data>
       <data key="d15">fr</data>
     </node>
-    <node id="document:fc1c2d4e7646633a7c9dee90a3293d8f414124df21694f7fa8484e5dc145af72">
-      <data key="d2">document</data>
-      <data key="d5">Au troisième trimestre 2026, les prix des logements reculent de 0,3 %</data>
-      <data key="d12">fc1c2d4e7646633a7c9dee90a3293d8f414124df21694f7fa8484e5dc145af72</data>
-      <data key="d13">2026-12-18T11:00:00+00:00</data>
-      <data key="d14">https://www.insee.fr/fr/statistiques/9177960</data>
-      <data key="d15">fr</data>
-    </node>
     <node id="document:f9a28f23176820e17257bbd6c30dcaaca8c2361e7f9a570394e3cd1fcda9479c">
       <data key="d2">document</data>
       <data key="d5">Dette des administrations publiques au sens de Maastricht</data>
       <data key="d12">f9a28f23176820e17257bbd6c30dcaaca8c2361e7f9a570394e3cd1fcda9479c</data>
       <data key="d13">2026-12-18T09:35:17+00:00</data>
       <data key="d14">https://www.insee.fr/fr/statistiques/2830301</data>
-      <data key="d15">fr</data>
-    </node>
-    <node id="document:1cee9127972a67be1e69bae757d5eaf0be586f84929080c4edd25955bc3b9759">
-      <data key="d2">document</data>
-      <data key="d5">Forte hausse en glissement annuel des créations d’entreprises de septembre à novembre 2026</data>
-      <data key="d12">1cee9127972a67be1e69bae757d5eaf0be586f84929080c4edd25955bc3b9759</data>
-      <data key="d13">2026-12-18T07:45:00+00:00</data>
-      <data key="d14">https://www.insee.fr/fr/statistiques/9193578</data>
       <data key="d15">fr</data>
     </node>
     <node id="document:c41c3f4131c167d6538a12c0a92480f81b14d5d8ef876b04451a97422cfac96a">
@@ -27961,20 +27977,20 @@
       <data key="d14">https://www.insee.fr/fr/statistiques/9203481</data>
       <data key="d15">fr</data>
     </node>
+    <node id="document:1cee9127972a67be1e69bae757d5eaf0be586f84929080c4edd25955bc3b9759">
+      <data key="d2">document</data>
+      <data key="d5">Forte hausse en glissement annuel des créations d’entreprises de septembre à novembre 2026</data>
+      <data key="d12">1cee9127972a67be1e69bae757d5eaf0be586f84929080c4edd25955bc3b9759</data>
+      <data key="d13">2026-12-18T07:45:00+00:00</data>
+      <data key="d14">https://www.insee.fr/fr/statistiques/9193578</data>
+      <data key="d15">fr</data>
+    </node>
     <node id="document:39f05438becf2a4de47c6437bff117abec31ae8756693f2415ab37fde9c6b55b">
       <data key="d2">document</data>
       <data key="d5">En novembre 2026, les prix de production de l’industrie française augmentent de 2,4 % sur un mois et de 9,6 % sur un an</data>
       <data key="d12">39f05438becf2a4de47c6437bff117abec31ae8756693f2415ab37fde9c6b55b</data>
       <data key="d13">2026-12-18T07:45:00+00:00</data>
       <data key="d14">https://www.insee.fr/fr/statistiques/9207874</data>
-      <data key="d15">fr</data>
-    </node>
-    <node id="document:6a3627cf162fa46358288c7fb96aa9f2ac442f9d19d4d362babc49367676c4c2">
-      <data key="d2">document</data>
-      <data key="d5">En octobre 2026, le volume des ventes dans le commerce recule (‑0,5 %)</data>
-      <data key="d12">6a3627cf162fa46358288c7fb96aa9f2ac442f9d19d4d362babc49367676c4c2</data>
-      <data key="d13">2026-12-18T07:45:00+00:00</data>
-      <data key="d14">https://www.insee.fr/fr/statistiques/9207222</data>
       <data key="d15">fr</data>
     </node>
     <node id="document:a1cdb1987961cb0a32bdfb028df1a6654af5ae49a777511cda133c60a1c7f35e">
@@ -27985,28 +28001,20 @@
       <data key="d14">https://www.insee.fr/fr/statistiques/9208911</data>
       <data key="d15">fr</data>
     </node>
+    <node id="document:6a3627cf162fa46358288c7fb96aa9f2ac442f9d19d4d362babc49367676c4c2">
+      <data key="d2">document</data>
+      <data key="d5">En octobre 2026, le volume des ventes dans le commerce recule (‑0,5 %)</data>
+      <data key="d12">6a3627cf162fa46358288c7fb96aa9f2ac442f9d19d4d362babc49367676c4c2</data>
+      <data key="d13">2026-12-18T07:45:00+00:00</data>
+      <data key="d14">https://www.insee.fr/fr/statistiques/9207222</data>
+      <data key="d15">fr</data>
+    </node>
     <node id="document:449f576041774e4fd91b5d4534e4248bbaa9bd413dc57d003adb23a2c417ed2c">
       <data key="d2">document</data>
       <data key="d5">Comptes nationaux</data>
       <data key="d12">449f576041774e4fd91b5d4534e4248bbaa9bd413dc57d003adb23a2c417ed2c</data>
       <data key="d13">2026-12-17T16:11:18+00:00</data>
       <data key="d14">https://www.insee.fr/fr/statistiques/8071406</data>
-      <data key="d15">fr</data>
-    </node>
-    <node id="document:91d559efe6ecdeb8224af13d0effd7162622046068ede4623f7eb4c4ae296ddd">
-      <data key="d2">document</data>
-      <data key="d5">Les entreprises en France</data>
-      <data key="d12">91d559efe6ecdeb8224af13d0effd7162622046068ede4623f7eb4c4ae296ddd</data>
-      <data key="d13">2026-12-17T16:06:46+00:00</data>
-      <data key="d14">https://www.insee.fr/fr/statistiques/7667330</data>
-      <data key="d15">fr</data>
-    </node>
-    <node id="document:ea27a1c68c418a5cd0e060e43796ff6a65c385620d23808a6ca4310589873f0c">
-      <data key="d2">document</data>
-      <data key="d5">Patrimoine national par secteur institutionnel et grand type d’actif</data>
-      <data key="d12">ea27a1c68c418a5cd0e060e43796ff6a65c385620d23808a6ca4310589873f0c</data>
-      <data key="d13">2026-12-17T16:00:17+00:00</data>
-      <data key="d14">https://www.insee.fr/fr/statistiques/2830290</data>
       <data key="d15">fr</data>
     </node>
     <node id="source:Instituto Nacional de Estadística — news and press releases">
@@ -35515,6 +35523,9 @@
     <edge source="geography:CAN" target="document:fadd4044618ee3c0f3b30bc5f975d8611e09a917c9fe726fe864856e05c2483f">
       <data key="d17">has_document</data>
     </edge>
+    <edge source="geography:CAN" target="document:9940f78b22de0153273050215dbfa8618a17d25c20f718272797c5e86f03d4e9">
+      <data key="d17">has_document</data>
+    </edge>
     <edge source="geography:CAN" target="document:48e50fbe25c59aa8eee0b15e414c787a3cca161510039384cc43e3067adf3da5">
       <data key="d17">has_document</data>
     </edge>
@@ -35618,9 +35629,6 @@
       <data key="d17">has_document</data>
     </edge>
     <edge source="geography:CAN" target="document:0f6d0bff7a2ed03046f21e1123c24ecf67de05d9f4a0dfb3373c9d7360107df2">
-      <data key="d17">has_document</data>
-    </edge>
-    <edge source="geography:CAN" target="document:a313c72a1561aa4126e952491e21d6e8e22a8b57337b453ee3a113fe1cfdf25c">
       <data key="d17">has_document</data>
     </edge>
     <edge source="observation:CAN:BX.KLT.DINV.WD.GD.ZS:2000-01-01" target="indicator:BX.KLT.DINV.WD.GD.ZS">
@@ -41389,16 +41397,25 @@
     <edge source="geography:FRA" target="observation:FRA:SP.POP.TOTL:2025-01-01">
       <data key="d17">has_observation</data>
     </edge>
-    <edge source="geography:FRA" target="document:feef2230fe24e495dfe45734d7ec3a6e340c538dfd04c135ef498307187ddad1">
+    <edge source="geography:FRA" target="document:491140f5814c851a94103c2dab6031995b9f4e3cd7280e98d4ecf6575c68eb8b">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:FRA" target="document:38017d118b407a548cc72d8f8bfbc5aece2721596fb6711c412e06aafd479853">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:FRA" target="document:72ddc896826a259e7863f60d5f3aa9ee82ed1939c419c3c681d29a4f4dc8baec">
       <data key="d17">has_document</data>
     </edge>
     <edge source="geography:FRA" target="document:3564b75a879fe6eb9fef7582d13606bbf82f0b899ca09e395083b6aa2e148c88">
       <data key="d17">has_document</data>
     </edge>
-    <edge source="geography:FRA" target="document:d8240afba076f7ecd7174c6295a6c57387c47111b4fa4783cc51652b72fd4341">
+    <edge source="geography:FRA" target="document:f1c6f571c9068f4a45432d5511283af08f5948a5d0e35d1a74750e394e004126">
       <data key="d17">has_document</data>
     </edge>
-    <edge source="geography:FRA" target="document:f1c6f571c9068f4a45432d5511283af08f5948a5d0e35d1a74750e394e004126">
+    <edge source="geography:FRA" target="document:feef2230fe24e495dfe45734d7ec3a6e340c538dfd04c135ef498307187ddad1">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:FRA" target="document:d8240afba076f7ecd7174c6295a6c57387c47111b4fa4783cc51652b72fd4341">
       <data key="d17">has_document</data>
     </edge>
     <edge source="geography:FRA" target="document:3ae60d4fd1fdd0f471a8ba59247b70cccac58e9585733ce0605f88bc0fc2f7ab">
@@ -41407,31 +41424,22 @@
     <edge source="geography:FRA" target="document:d02cac98e75a115840464a7df941ec99905f6851222d6d708258e81d926ffb8a">
       <data key="d17">has_document</data>
     </edge>
-    <edge source="geography:FRA" target="document:491140f5814c851a94103c2dab6031995b9f4e3cd7280e98d4ecf6575c68eb8b">
-      <data key="d17">has_document</data>
-    </edge>
     <edge source="geography:FRA" target="document:ff833a677f4571ab24037f2c6aa8d1528c0fd06997fd7088c7cee01cd3aeb109">
       <data key="d17">has_document</data>
     </edge>
     <edge source="geography:FRA" target="document:d260dba4dd7362d0a22fd8137b9de40165132c199e5c8d97a00926000b4d93e6">
       <data key="d17">has_document</data>
     </edge>
-    <edge source="geography:FRA" target="document:d5d198378ae6269ffc28302d4d1f5efd501a2900df2ffd1bfc9ab5f39f7b27e0">
+    <edge source="geography:FRA" target="document:c98ca42a448c32af9715a29496a8cb1a587da177649ec2d0d67bb7a88d5984e8">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:FRA" target="document:37d47fe745276d59d4ef48a06bce742cce4eaa15be40a195ead845e1352b3bb6">
       <data key="d17">has_document</data>
     </edge>
     <edge source="geography:FRA" target="document:218ffc84fe2f5eff2e39cec8a995988750727a56bf24c7d994d27e2993e5d986">
       <data key="d17">has_document</data>
     </edge>
-    <edge source="geography:FRA" target="document:2252ecf549ec573a8ec3b40413c3e49329a82cd21d2b381c6a1b52fe6cc0545c">
-      <data key="d17">has_document</data>
-    </edge>
-    <edge source="geography:FRA" target="document:c98ca42a448c32af9715a29496a8cb1a587da177649ec2d0d67bb7a88d5984e8">
-      <data key="d17">has_document</data>
-    </edge>
-    <edge source="geography:FRA" target="document:8ffac26e46eae7e402c8660f72ae5b2d5fdbf1c79c94e313bcaa19072e47382b">
-      <data key="d17">has_document</data>
-    </edge>
-    <edge source="geography:FRA" target="document:3aea38ab636e517caf71a3f3ca1b7fde0b9b17cde19de5bcb270c522d43fb404">
+    <edge source="geography:FRA" target="document:d5d198378ae6269ffc28302d4d1f5efd501a2900df2ffd1bfc9ab5f39f7b27e0">
       <data key="d17">has_document</data>
     </edge>
     <edge source="geography:FRA" target="document:29ac306d0255620ab8297cb2fc5e234e7e1e0f98b8e708c7bc6cdd3906ec92a6">
@@ -41440,13 +41448,19 @@
     <edge source="geography:FRA" target="document:faaa9788fa5d37fe8891ffb97cc562bfc9dc6aaab34240dcdc57532908490b8b">
       <data key="d17">has_document</data>
     </edge>
-    <edge source="geography:FRA" target="document:37d47fe745276d59d4ef48a06bce742cce4eaa15be40a195ead845e1352b3bb6">
+    <edge source="geography:FRA" target="document:2252ecf549ec573a8ec3b40413c3e49329a82cd21d2b381c6a1b52fe6cc0545c">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:FRA" target="document:8ffac26e46eae7e402c8660f72ae5b2d5fdbf1c79c94e313bcaa19072e47382b">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:FRA" target="document:89a217bbc923c5df8db97e58adeb6ad59a0a18f8d8ffd44e366dc6edd6256068">
       <data key="d17">has_document</data>
     </edge>
     <edge source="geography:FRA" target="document:7c6d19ee7cbc223da30fe44d860c1db313f493f09f0a2fcf0c2d42e356d47282">
       <data key="d17">has_document</data>
     </edge>
-    <edge source="geography:FRA" target="document:89a217bbc923c5df8db97e58adeb6ad59a0a18f8d8ffd44e366dc6edd6256068">
+    <edge source="geography:FRA" target="document:3aea38ab636e517caf71a3f3ca1b7fde0b9b17cde19de5bcb270c522d43fb404">
       <data key="d17">has_document</data>
     </edge>
     <edge source="geography:FRA" target="document:c76a418bff651e048ea8f969e26fac282641433fa35e5ff6b220a22da55f4f6b">
@@ -41455,10 +41469,10 @@
     <edge source="geography:FRA" target="document:32fc2c33803515246a9d33a978ecc24bc245a40a051b72c23961edfcf6a57881">
       <data key="d17">has_document</data>
     </edge>
-    <edge source="geography:FRA" target="document:a2e8286a4ec60332e6727eb22421907302e063d9db0dece71492752d138b6a59">
+    <edge source="geography:FRA" target="document:65abae2564c51a67574ca28b64bccfe8372aece29cfe50999e64a4d251809ce4">
       <data key="d17">has_document</data>
     </edge>
-    <edge source="geography:FRA" target="document:65abae2564c51a67574ca28b64bccfe8372aece29cfe50999e64a4d251809ce4">
+    <edge source="geography:FRA" target="document:a2e8286a4ec60332e6727eb22421907302e063d9db0dece71492752d138b6a59">
       <data key="d17">has_document</data>
     </edge>
     <edge source="geography:FRA" target="document:6f370f654511c401144b17b1585a7a6ccc1397ddeb57b90e94e12eb21a021ad0">
@@ -41467,10 +41481,13 @@
     <edge source="geography:FRA" target="document:4c13b582457dcd056d0b4e1ef0e8351972e51e98dd94bc19ffcc1398f082ab38">
       <data key="d17">has_document</data>
     </edge>
+    <edge source="geography:FRA" target="document:95f3a1bf50ee29141f5e484ce63ed911e36b5a8c74f738789f1e01a8d8491efb">
+      <data key="d17">has_document</data>
+    </edge>
     <edge source="geography:FRA" target="document:0362ccdb0e66f997efee108d694a753ad2c8a91a6b5340c4e04b6a96b74a90d0">
       <data key="d17">has_document</data>
     </edge>
-    <edge source="geography:FRA" target="document:95f3a1bf50ee29141f5e484ce63ed911e36b5a8c74f738789f1e01a8d8491efb">
+    <edge source="geography:FRA" target="document:fc1c2d4e7646633a7c9dee90a3293d8f414124df21694f7fa8484e5dc145af72">
       <data key="d17">has_document</data>
     </edge>
     <edge source="geography:FRA" target="document:e561d05d272cb6bff7a73f0a26216bc2316151b156622dcd0631de7e5e67cc05">
@@ -41479,34 +41496,25 @@
     <edge source="geography:FRA" target="document:9dc187f3f44c031d11144cfc4b54fa1c4176651047bf7578232609dfe83c27a9">
       <data key="d17">has_document</data>
     </edge>
-    <edge source="geography:FRA" target="document:fc1c2d4e7646633a7c9dee90a3293d8f414124df21694f7fa8484e5dc145af72">
-      <data key="d17">has_document</data>
-    </edge>
     <edge source="geography:FRA" target="document:f9a28f23176820e17257bbd6c30dcaaca8c2361e7f9a570394e3cd1fcda9479c">
-      <data key="d17">has_document</data>
-    </edge>
-    <edge source="geography:FRA" target="document:1cee9127972a67be1e69bae757d5eaf0be586f84929080c4edd25955bc3b9759">
       <data key="d17">has_document</data>
     </edge>
     <edge source="geography:FRA" target="document:c41c3f4131c167d6538a12c0a92480f81b14d5d8ef876b04451a97422cfac96a">
       <data key="d17">has_document</data>
     </edge>
-    <edge source="geography:FRA" target="document:39f05438becf2a4de47c6437bff117abec31ae8756693f2415ab37fde9c6b55b">
+    <edge source="geography:FRA" target="document:1cee9127972a67be1e69bae757d5eaf0be586f84929080c4edd25955bc3b9759">
       <data key="d17">has_document</data>
     </edge>
-    <edge source="geography:FRA" target="document:6a3627cf162fa46358288c7fb96aa9f2ac442f9d19d4d362babc49367676c4c2">
+    <edge source="geography:FRA" target="document:39f05438becf2a4de47c6437bff117abec31ae8756693f2415ab37fde9c6b55b">
       <data key="d17">has_document</data>
     </edge>
     <edge source="geography:FRA" target="document:a1cdb1987961cb0a32bdfb028df1a6654af5ae49a777511cda133c60a1c7f35e">
       <data key="d17">has_document</data>
     </edge>
+    <edge source="geography:FRA" target="document:6a3627cf162fa46358288c7fb96aa9f2ac442f9d19d4d362babc49367676c4c2">
+      <data key="d17">has_document</data>
+    </edge>
     <edge source="geography:FRA" target="document:449f576041774e4fd91b5d4534e4248bbaa9bd413dc57d003adb23a2c417ed2c">
-      <data key="d17">has_document</data>
-    </edge>
-    <edge source="geography:FRA" target="document:91d559efe6ecdeb8224af13d0effd7162622046068ede4623f7eb4c4ae296ddd">
-      <data key="d17">has_document</data>
-    </edge>
-    <edge source="geography:FRA" target="document:ea27a1c68c418a5cd0e060e43796ff6a65c385620d23808a6ca4310589873f0c">
       <data key="d17">has_document</data>
     </edge>
     <edge source="observation:FRA:BX.KLT.DINV.WD.GD.ZS:2000-01-01" target="indicator:BX.KLT.DINV.WD.GD.ZS">
@@ -53041,6 +53049,9 @@
     <edge source="geography:RUS" target="observation:RUS:SP.POP.TOTL:2025-01-01">
       <data key="d17">has_observation</data>
     </edge>
+    <edge source="geography:RUS" target="document:be0611e1bd90896a85604a45876caa19110fb8155a6c7363984d71b58bd76dda">
+      <data key="d17">has_document</data>
+    </edge>
     <edge source="geography:RUS" target="document:e02184dde4a1271e125a3929adefd4c611a532dd8c5b52616c272026d74ee973">
       <data key="d17">has_document</data>
     </edge>
@@ -53101,6 +53112,24 @@
     <edge source="geography:RUS" target="document:48b0e95523fe4ad84ce76fa6da6815bdd19c0a0c4cab0f9670a6a163599e2b64">
       <data key="d17">has_document</data>
     </edge>
+    <edge source="geography:RUS" target="document:8ca0010ab78f91cc052d2193796b95fa1b1b6fa714e00169ec1926dab0d26aa5">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:RUS" target="document:d46ff563edc11369fbb9ede578c8da573b81d7378c158868a78819ed14dee79f">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:RUS" target="document:bbcce33fa1a67e1c28b4740481d9e0d30706c2a8354dd7afee8dbce2ee4e53fb">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:RUS" target="document:9d5db6b2c8742ace51ab2fb5765e911ebff74634df733a47cdb2af6ee5c74229">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:RUS" target="document:b135679dacad66e0ffdda59015125e2bd5e33d133f54c057ed37b575a80b4379">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:RUS" target="document:14f50b404c88461cdbfdff24ba11e863b6760b055f19c8d792077b5762aa4167">
+      <data key="d17">has_document</data>
+    </edge>
     <edge source="geography:RUS" target="document:e69820e34fa2ca8595360f320370e412f02bf0827ac17c7e1595c8e6e876cb50">
       <data key="d17">has_document</data>
     </edge>
@@ -53132,18 +53161,6 @@
       <data key="d17">has_document</data>
     </edge>
     <edge source="geography:RUS" target="document:0b224e7a5848c9419293df2dd75947a06d2b014178109fbbffd50c6e045d359b">
-      <data key="d17">has_document</data>
-    </edge>
-    <edge source="geography:RUS" target="document:9d5db6b2c8742ace51ab2fb5765e911ebff74634df733a47cdb2af6ee5c74229">
-      <data key="d17">has_document</data>
-    </edge>
-    <edge source="geography:RUS" target="document:bbcce33fa1a67e1c28b4740481d9e0d30706c2a8354dd7afee8dbce2ee4e53fb">
-      <data key="d17">has_document</data>
-    </edge>
-    <edge source="geography:RUS" target="document:b135679dacad66e0ffdda59015125e2bd5e33d133f54c057ed37b575a80b4379">
-      <data key="d17">has_document</data>
-    </edge>
-    <edge source="geography:RUS" target="document:14f50b404c88461cdbfdff24ba11e863b6760b055f19c8d792077b5762aa4167">
       <data key="d17">has_document</data>
     </edge>
     <edge source="geography:RUS" target="document:9fad28c239f9443313adbb348392ff53ad07e5bd73c9fda9ae2081afb504b8c4">
@@ -53197,9 +53214,6 @@
     <edge source="geography:RUS" target="document:66f02d3540078f8ef659446ad220d292a073a1b4afd47b8b31e23d7972783000">
       <data key="d17">has_document</data>
     </edge>
-    <edge source="geography:RUS" target="document:8ca0010ab78f91cc052d2193796b95fa1b1b6fa714e00169ec1926dab0d26aa5">
-      <data key="d17">has_document</data>
-    </edge>
     <edge source="geography:RUS" target="document:739db8747ce7bc32d4c7ffd440190d91259148c4317ee40813a7a72044681ac0">
       <data key="d17">has_document</data>
     </edge>
@@ -53218,7 +53232,10 @@
     <edge source="geography:RUS" target="document:e78ee1f259f510a0488c4a2242017b2eaea871300dccb7e9ff00dfe4f140cfae">
       <data key="d17">has_document</data>
     </edge>
-    <edge source="geography:RUS" target="document:fc38d20bf5b6932d61be360e37cf97f37470b856b7c8464a555465b736ca370c">
+    <edge source="geography:RUS" target="document:0ba1b577496b012cc68bcbf304c03f33c2ba009d887ccec980331c84d780fad1">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:RUS" target="document:c5f437424357829db261d851554e76844f0675aee3a183d2e5351758fff9eca2">
       <data key="d17">has_document</data>
     </edge>
     <edge source="geography:RUS" target="document:fffdfdf695ec582fc4447610ff102d13d32ddc728cf8a4a1e9c999bdedc100e8">
@@ -53333,12 +53350,6 @@
       <data key="d17">has_document</data>
     </edge>
     <edge source="geography:RUS" target="document:a6b67e346096c705c7245fcf230ea1e603593aadaae3f05e95925d6dbb368555">
-      <data key="d17">has_document</data>
-    </edge>
-    <edge source="geography:RUS" target="document:6037ec48b12834df5d1e8bbc8f13c90c48c5224dbbdd7a11803e3ea039274518">
-      <data key="d17">has_document</data>
-    </edge>
-    <edge source="geography:RUS" target="document:cb3edd25edcf1f7669026bc356d44a1a1e9c44dd4d4c387b5f6b98ee222dd7a1">
       <data key="d17">has_document</data>
     </edge>
     <edge source="observation:RUS:BX.KLT.DINV.WD.GD.ZS:2000-01-01" target="indicator:BX.KLT.DINV.WD.GD.ZS">
@@ -58561,6 +58572,9 @@
     <edge source="observation:USA:SP.POP.TOTL:2025-01-01" target="source:World Bank: World Development Indicators (WDI)">
       <data key="d17">provided_by</data>
     </edge>
+    <edge source="geography:EMU" target="document:95044244732e1f7c5800b87b4b9ab4628a98209fd2f2ce7c7b0f846aad26a842">
+      <data key="d17">has_document</data>
+    </edge>
     <edge source="geography:EMU" target="document:7d9280e919746aa035a506f66da949638661bd9e1819e5df3d02714c7fe8c738">
       <data key="d17">has_document</data>
     </edge>
@@ -58598,9 +58612,6 @@
       <data key="d17">has_document</data>
     </edge>
     <edge source="geography:EMU" target="document:062789cb88f640bf9b502738a0c530371550424695c51e1bd3ffd99651a508cc">
-      <data key="d17">has_document</data>
-    </edge>
-    <edge source="geography:EMU" target="document:c9b77dd360c4a21418dfb4ea1abbb66a06c591bb92854897891269108240375a">
       <data key="d17">has_document</data>
     </edge>
     <edge source="geography:EMU" target="document:0d71ef22872270b6ae720c4d8b9dc65b54cbd5bf549579409f091668a12c8164">
@@ -58648,6 +58659,9 @@
     <edge source="geography:EMU" target="document:b213faf6c22e75833d084cdf115060f74d0ee15a54342d83a79b1cc3ccac52d3">
       <data key="d17">has_document</data>
     </edge>
+    <edge source="document:95044244732e1f7c5800b87b4b9ab4628a98209fd2f2ce7c7b0f846aad26a842" target="source:European Central Bank press releases">
+      <data key="d17">published_by</data>
+    </edge>
     <edge source="document:7d9280e919746aa035a506f66da949638661bd9e1819e5df3d02714c7fe8c738" target="source:European Central Bank press releases">
       <data key="d17">published_by</data>
     </edge>
@@ -58685,9 +58699,6 @@
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:062789cb88f640bf9b502738a0c530371550424695c51e1bd3ffd99651a508cc" target="source:European Central Bank press releases">
-      <data key="d17">published_by</data>
-    </edge>
-    <edge source="document:c9b77dd360c4a21418dfb4ea1abbb66a06c591bb92854897891269108240375a" target="source:European Central Bank press releases">
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:d8eb23ec51675ca5d705c62ca53336642b91961b58080f3cf8471f976a0f6dcc" target="source:Federal Reserve press releases">
@@ -59128,6 +59139,9 @@
     <edge source="document:fadd4044618ee3c0f3b30bc5f975d8611e09a917c9fe726fe864856e05c2483f" target="source:Statistics Canada — The Daily: International trade">
       <data key="d17">published_by</data>
     </edge>
+    <edge source="document:9940f78b22de0153273050215dbfa8618a17d25c20f718272797c5e86f03d4e9" target="source:Statistics Canada — The Daily: Prices and price indexes">
+      <data key="d17">published_by</data>
+    </edge>
     <edge source="document:48e50fbe25c59aa8eee0b15e414c787a3cca161510039384cc43e3067adf3da5" target="source:Statistics Canada — The Daily: Prices and price indexes">
       <data key="d17">published_by</data>
     </edge>
@@ -59233,7 +59247,7 @@
     <edge source="document:0f6d0bff7a2ed03046f21e1123c24ecf67de05d9f4a0dfb3373c9d7360107df2" target="source:Statistics Canada — The Daily: Prices and price indexes">
       <data key="d17">published_by</data>
     </edge>
-    <edge source="document:a313c72a1561aa4126e952491e21d6e8e22a8b57337b453ee3a113fe1cfdf25c" target="source:Statistics Canada — The Daily: Prices and price indexes">
+    <edge source="document:be0611e1bd90896a85604a45876caa19110fb8155a6c7363984d71b58bd76dda" target="source:Bank of Russia — English press releases">
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:e02184dde4a1271e125a3929adefd4c611a532dd8c5b52616c272026d74ee973" target="source:Bank of Russia — English press releases">
@@ -59302,6 +59316,24 @@
     <edge source="document:48b0e95523fe4ad84ce76fa6da6815bdd19c0a0c4cab0f9670a6a163599e2b64" target="source:Bank of Russia — English press releases">
       <data key="d17">published_by</data>
     </edge>
+    <edge source="document:8ca0010ab78f91cc052d2193796b95fa1b1b6fa714e00169ec1926dab0d26aa5" target="source:Bank of Russia — English news">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:d46ff563edc11369fbb9ede578c8da573b81d7378c158868a78819ed14dee79f" target="source:Bank of Russia — English news">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:bbcce33fa1a67e1c28b4740481d9e0d30706c2a8354dd7afee8dbce2ee4e53fb" target="source:Bank of Russia — English news">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:9d5db6b2c8742ace51ab2fb5765e911ebff74634df733a47cdb2af6ee5c74229" target="source:Bank of Russia — English news">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:b135679dacad66e0ffdda59015125e2bd5e33d133f54c057ed37b575a80b4379" target="source:Bank of Russia — English news">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:14f50b404c88461cdbfdff24ba11e863b6760b055f19c8d792077b5762aa4167" target="source:Bank of Russia — English news">
+      <data key="d17">published_by</data>
+    </edge>
     <edge source="document:e69820e34fa2ca8595360f320370e412f02bf0827ac17c7e1595c8e6e876cb50" target="source:Bank of Russia — English news">
       <data key="d17">published_by</data>
     </edge>
@@ -59333,18 +59365,6 @@
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:0b224e7a5848c9419293df2dd75947a06d2b014178109fbbffd50c6e045d359b" target="source:Bank of Russia — English news">
-      <data key="d17">published_by</data>
-    </edge>
-    <edge source="document:9d5db6b2c8742ace51ab2fb5765e911ebff74634df733a47cdb2af6ee5c74229" target="source:Bank of Russia — English news">
-      <data key="d17">published_by</data>
-    </edge>
-    <edge source="document:bbcce33fa1a67e1c28b4740481d9e0d30706c2a8354dd7afee8dbce2ee4e53fb" target="source:Bank of Russia — English news">
-      <data key="d17">published_by</data>
-    </edge>
-    <edge source="document:b135679dacad66e0ffdda59015125e2bd5e33d133f54c057ed37b575a80b4379" target="source:Bank of Russia — English news">
-      <data key="d17">published_by</data>
-    </edge>
-    <edge source="document:14f50b404c88461cdbfdff24ba11e863b6760b055f19c8d792077b5762aa4167" target="source:Bank of Russia — English news">
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:9fad28c239f9443313adbb348392ff53ad07e5bd73c9fda9ae2081afb504b8c4" target="source:Bank of Russia — English news">
@@ -59398,9 +59418,6 @@
     <edge source="document:66f02d3540078f8ef659446ad220d292a073a1b4afd47b8b31e23d7972783000" target="source:Bank of Russia — English news">
       <data key="d17">published_by</data>
     </edge>
-    <edge source="document:8ca0010ab78f91cc052d2193796b95fa1b1b6fa714e00169ec1926dab0d26aa5" target="source:Bank of Russia — English news">
-      <data key="d17">published_by</data>
-    </edge>
     <edge source="document:739db8747ce7bc32d4c7ffd440190d91259148c4317ee40813a7a72044681ac0" target="source:Bank of Russia — English news">
       <data key="d17">published_by</data>
     </edge>
@@ -59419,7 +59436,10 @@
     <edge source="document:e78ee1f259f510a0488c4a2242017b2eaea871300dccb7e9ff00dfe4f140cfae" target="source:Bank of Russia — English news">
       <data key="d17">published_by</data>
     </edge>
-    <edge source="document:fc38d20bf5b6932d61be360e37cf97f37470b856b7c8464a555465b736ca370c" target="source:Bank of Russia — English news">
+    <edge source="document:0ba1b577496b012cc68bcbf304c03f33c2ba009d887ccec980331c84d780fad1" target="source:Bank of Russia — English news, speeches and events">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:c5f437424357829db261d851554e76844f0675aee3a183d2e5351758fff9eca2" target="source:Bank of Russia — English news, speeches and events">
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:fffdfdf695ec582fc4447610ff102d13d32ddc728cf8a4a1e9c999bdedc100e8" target="source:Bank of Russia — English news, speeches and events">
@@ -59536,12 +59556,6 @@
     <edge source="document:a6b67e346096c705c7245fcf230ea1e603593aadaae3f05e95925d6dbb368555" target="source:Bank of Russia — English news, speeches and events">
       <data key="d17">published_by</data>
     </edge>
-    <edge source="document:6037ec48b12834df5d1e8bbc8f13c90c48c5224dbbdd7a11803e3ea039274518" target="source:Bank of Russia — English news, speeches and events">
-      <data key="d17">published_by</data>
-    </edge>
-    <edge source="document:cb3edd25edcf1f7669026bc356d44a1a1e9c44dd4d4c387b5f6b98ee222dd7a1" target="source:Bank of Russia — English news, speeches and events">
-      <data key="d17">published_by</data>
-    </edge>
     <edge source="document:58605f0121db3363365614983771f804cb6cc747f53d23c0f5383a38b5d5ab39" target="source:UK Office for National Statistics — release calendar">
       <data key="d17">published_by</data>
     </edge>
@@ -59602,16 +59616,25 @@
     <edge source="document:adafd8d41d81e6025a068f5f6ee4d486a4fe3ecb60c8d66415447831e50d797d" target="source:Destatis — official press releases">
       <data key="d17">published_by</data>
     </edge>
-    <edge source="document:feef2230fe24e495dfe45734d7ec3a6e340c538dfd04c135ef498307187ddad1" target="source:Insee — national releases and updates">
+    <edge source="document:491140f5814c851a94103c2dab6031995b9f4e3cd7280e98d4ecf6575c68eb8b" target="source:Insee — national releases and updates">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:38017d118b407a548cc72d8f8bfbc5aece2721596fb6711c412e06aafd479853" target="source:Insee — national releases and updates">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:72ddc896826a259e7863f60d5f3aa9ee82ed1939c419c3c681d29a4f4dc8baec" target="source:Insee — national releases and updates">
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:3564b75a879fe6eb9fef7582d13606bbf82f0b899ca09e395083b6aa2e148c88" target="source:Insee — national releases and updates">
       <data key="d17">published_by</data>
     </edge>
-    <edge source="document:d8240afba076f7ecd7174c6295a6c57387c47111b4fa4783cc51652b72fd4341" target="source:Insee — national releases and updates">
+    <edge source="document:f1c6f571c9068f4a45432d5511283af08f5948a5d0e35d1a74750e394e004126" target="source:Insee — national releases and updates">
       <data key="d17">published_by</data>
     </edge>
-    <edge source="document:f1c6f571c9068f4a45432d5511283af08f5948a5d0e35d1a74750e394e004126" target="source:Insee — national releases and updates">
+    <edge source="document:feef2230fe24e495dfe45734d7ec3a6e340c538dfd04c135ef498307187ddad1" target="source:Insee — national releases and updates">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:d8240afba076f7ecd7174c6295a6c57387c47111b4fa4783cc51652b72fd4341" target="source:Insee — national releases and updates">
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:3ae60d4fd1fdd0f471a8ba59247b70cccac58e9585733ce0605f88bc0fc2f7ab" target="source:Insee — national releases and updates">
@@ -59620,31 +59643,22 @@
     <edge source="document:d02cac98e75a115840464a7df941ec99905f6851222d6d708258e81d926ffb8a" target="source:Insee — national releases and updates">
       <data key="d17">published_by</data>
     </edge>
-    <edge source="document:491140f5814c851a94103c2dab6031995b9f4e3cd7280e98d4ecf6575c68eb8b" target="source:Insee — national releases and updates">
-      <data key="d17">published_by</data>
-    </edge>
     <edge source="document:ff833a677f4571ab24037f2c6aa8d1528c0fd06997fd7088c7cee01cd3aeb109" target="source:Insee — national releases and updates">
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:d260dba4dd7362d0a22fd8137b9de40165132c199e5c8d97a00926000b4d93e6" target="source:Insee — national releases and updates">
       <data key="d17">published_by</data>
     </edge>
-    <edge source="document:d5d198378ae6269ffc28302d4d1f5efd501a2900df2ffd1bfc9ab5f39f7b27e0" target="source:Insee — national releases and updates">
+    <edge source="document:c98ca42a448c32af9715a29496a8cb1a587da177649ec2d0d67bb7a88d5984e8" target="source:Insee — national releases and updates">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:37d47fe745276d59d4ef48a06bce742cce4eaa15be40a195ead845e1352b3bb6" target="source:Insee — national releases and updates">
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:218ffc84fe2f5eff2e39cec8a995988750727a56bf24c7d994d27e2993e5d986" target="source:Insee — national releases and updates">
       <data key="d17">published_by</data>
     </edge>
-    <edge source="document:2252ecf549ec573a8ec3b40413c3e49329a82cd21d2b381c6a1b52fe6cc0545c" target="source:Insee — national releases and updates">
-      <data key="d17">published_by</data>
-    </edge>
-    <edge source="document:c98ca42a448c32af9715a29496a8cb1a587da177649ec2d0d67bb7a88d5984e8" target="source:Insee — national releases and updates">
-      <data key="d17">published_by</data>
-    </edge>
-    <edge source="document:8ffac26e46eae7e402c8660f72ae5b2d5fdbf1c79c94e313bcaa19072e47382b" target="source:Insee — national releases and updates">
-      <data key="d17">published_by</data>
-    </edge>
-    <edge source="document:3aea38ab636e517caf71a3f3ca1b7fde0b9b17cde19de5bcb270c522d43fb404" target="source:Insee — national releases and updates">
+    <edge source="document:d5d198378ae6269ffc28302d4d1f5efd501a2900df2ffd1bfc9ab5f39f7b27e0" target="source:Insee — national releases and updates">
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:29ac306d0255620ab8297cb2fc5e234e7e1e0f98b8e708c7bc6cdd3906ec92a6" target="source:Insee — national releases and updates">
@@ -59653,13 +59667,19 @@
     <edge source="document:faaa9788fa5d37fe8891ffb97cc562bfc9dc6aaab34240dcdc57532908490b8b" target="source:Insee — national releases and updates">
       <data key="d17">published_by</data>
     </edge>
-    <edge source="document:37d47fe745276d59d4ef48a06bce742cce4eaa15be40a195ead845e1352b3bb6" target="source:Insee — national releases and updates">
+    <edge source="document:2252ecf549ec573a8ec3b40413c3e49329a82cd21d2b381c6a1b52fe6cc0545c" target="source:Insee — national releases and updates">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:8ffac26e46eae7e402c8660f72ae5b2d5fdbf1c79c94e313bcaa19072e47382b" target="source:Insee — national releases and updates">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:89a217bbc923c5df8db97e58adeb6ad59a0a18f8d8ffd44e366dc6edd6256068" target="source:Insee — national releases and updates">
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:7c6d19ee7cbc223da30fe44d860c1db313f493f09f0a2fcf0c2d42e356d47282" target="source:Insee — national releases and updates">
       <data key="d17">published_by</data>
     </edge>
-    <edge source="document:89a217bbc923c5df8db97e58adeb6ad59a0a18f8d8ffd44e366dc6edd6256068" target="source:Insee — national releases and updates">
+    <edge source="document:3aea38ab636e517caf71a3f3ca1b7fde0b9b17cde19de5bcb270c522d43fb404" target="source:Insee — national releases and updates">
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:c76a418bff651e048ea8f969e26fac282641433fa35e5ff6b220a22da55f4f6b" target="source:Insee — national releases and updates">
@@ -59668,10 +59688,10 @@
     <edge source="document:32fc2c33803515246a9d33a978ecc24bc245a40a051b72c23961edfcf6a57881" target="source:Insee — national releases and updates">
       <data key="d17">published_by</data>
     </edge>
-    <edge source="document:a2e8286a4ec60332e6727eb22421907302e063d9db0dece71492752d138b6a59" target="source:Insee — national releases and updates">
+    <edge source="document:65abae2564c51a67574ca28b64bccfe8372aece29cfe50999e64a4d251809ce4" target="source:Insee — national releases and updates">
       <data key="d17">published_by</data>
     </edge>
-    <edge source="document:65abae2564c51a67574ca28b64bccfe8372aece29cfe50999e64a4d251809ce4" target="source:Insee — national releases and updates">
+    <edge source="document:a2e8286a4ec60332e6727eb22421907302e063d9db0dece71492752d138b6a59" target="source:Insee — national releases and updates">
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:6f370f654511c401144b17b1585a7a6ccc1397ddeb57b90e94e12eb21a021ad0" target="source:Insee — national releases and updates">
@@ -59680,10 +59700,13 @@
     <edge source="document:4c13b582457dcd056d0b4e1ef0e8351972e51e98dd94bc19ffcc1398f082ab38" target="source:Insee — national releases and updates">
       <data key="d17">published_by</data>
     </edge>
+    <edge source="document:95f3a1bf50ee29141f5e484ce63ed911e36b5a8c74f738789f1e01a8d8491efb" target="source:Insee — national releases and updates">
+      <data key="d17">published_by</data>
+    </edge>
     <edge source="document:0362ccdb0e66f997efee108d694a753ad2c8a91a6b5340c4e04b6a96b74a90d0" target="source:Insee — national releases and updates">
       <data key="d17">published_by</data>
     </edge>
-    <edge source="document:95f3a1bf50ee29141f5e484ce63ed911e36b5a8c74f738789f1e01a8d8491efb" target="source:Insee — national releases and updates">
+    <edge source="document:fc1c2d4e7646633a7c9dee90a3293d8f414124df21694f7fa8484e5dc145af72" target="source:Insee — national releases and updates">
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:e561d05d272cb6bff7a73f0a26216bc2316151b156622dcd0631de7e5e67cc05" target="source:Insee — national releases and updates">
@@ -59692,34 +59715,25 @@
     <edge source="document:9dc187f3f44c031d11144cfc4b54fa1c4176651047bf7578232609dfe83c27a9" target="source:Insee — national releases and updates">
       <data key="d17">published_by</data>
     </edge>
-    <edge source="document:fc1c2d4e7646633a7c9dee90a3293d8f414124df21694f7fa8484e5dc145af72" target="source:Insee — national releases and updates">
-      <data key="d17">published_by</data>
-    </edge>
     <edge source="document:f9a28f23176820e17257bbd6c30dcaaca8c2361e7f9a570394e3cd1fcda9479c" target="source:Insee — national releases and updates">
-      <data key="d17">published_by</data>
-    </edge>
-    <edge source="document:1cee9127972a67be1e69bae757d5eaf0be586f84929080c4edd25955bc3b9759" target="source:Insee — national releases and updates">
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:c41c3f4131c167d6538a12c0a92480f81b14d5d8ef876b04451a97422cfac96a" target="source:Insee — national releases and updates">
       <data key="d17">published_by</data>
     </edge>
-    <edge source="document:39f05438becf2a4de47c6437bff117abec31ae8756693f2415ab37fde9c6b55b" target="source:Insee — national releases and updates">
+    <edge source="document:1cee9127972a67be1e69bae757d5eaf0be586f84929080c4edd25955bc3b9759" target="source:Insee — national releases and updates">
       <data key="d17">published_by</data>
     </edge>
-    <edge source="document:6a3627cf162fa46358288c7fb96aa9f2ac442f9d19d4d362babc49367676c4c2" target="source:Insee — national releases and updates">
+    <edge source="document:39f05438becf2a4de47c6437bff117abec31ae8756693f2415ab37fde9c6b55b" target="source:Insee — national releases and updates">
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:a1cdb1987961cb0a32bdfb028df1a6654af5ae49a777511cda133c60a1c7f35e" target="source:Insee — national releases and updates">
       <data key="d17">published_by</data>
     </edge>
+    <edge source="document:6a3627cf162fa46358288c7fb96aa9f2ac442f9d19d4d362babc49367676c4c2" target="source:Insee — national releases and updates">
+      <data key="d17">published_by</data>
+    </edge>
     <edge source="document:449f576041774e4fd91b5d4534e4248bbaa9bd413dc57d003adb23a2c417ed2c" target="source:Insee — national releases and updates">
-      <data key="d17">published_by</data>
-    </edge>
-    <edge source="document:91d559efe6ecdeb8224af13d0effd7162622046068ede4623f7eb4c4ae296ddd" target="source:Insee — national releases and updates">
-      <data key="d17">published_by</data>
-    </edge>
-    <edge source="document:ea27a1c68c418a5cd0e060e43796ff6a65c385620d23808a6ca4310589873f0c" target="source:Insee — national releases and updates">
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:5b49062f6abff2cd15d78092f86e0352216cfc7bd5e692a818a2ac195ceb67b2" target="source:Instituto Nacional de Estadística — news and press releases">
