@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_official_economic_text_signals",
-  "retrieved_at_utc": "2026-12-24T05:05:26.505985+00:00",
+  "retrieved_at_utc": "2026-12-24T05:06:44.496518+00:00",
   "configured_sources": [
     "ecb_press",
     "federal_reserve_press",
@@ -182,6 +182,7 @@
       "missing_link_field_samples": [],
       "missing_date_field_samples": [],
       "entry_tag_samples": [],
+      "entry_attribute_samples": [],
       "description_link_samples": [],
       "description_date_samples": []
     },
@@ -196,6 +197,7 @@
       "missing_link_field_samples": [],
       "missing_date_field_samples": [],
       "entry_tag_samples": [],
+      "entry_attribute_samples": [],
       "description_link_samples": [],
       "description_date_samples": []
     },
@@ -210,6 +212,7 @@
       "missing_link_field_samples": [],
       "missing_date_field_samples": [],
       "entry_tag_samples": [],
+      "entry_attribute_samples": [],
       "description_link_samples": [],
       "description_date_samples": []
     },
@@ -224,6 +227,7 @@
       "missing_link_field_samples": [],
       "missing_date_field_samples": [],
       "entry_tag_samples": [],
+      "entry_attribute_samples": [],
       "description_link_samples": [],
       "description_date_samples": []
     },
@@ -238,6 +242,7 @@
       "missing_link_field_samples": [],
       "missing_date_field_samples": [],
       "entry_tag_samples": [],
+      "entry_attribute_samples": [],
       "description_link_samples": [],
       "description_date_samples": []
     },
@@ -252,6 +257,7 @@
       "missing_link_field_samples": [],
       "missing_date_field_samples": [],
       "entry_tag_samples": [],
+      "entry_attribute_samples": [],
       "description_link_samples": [],
       "description_date_samples": []
     },
@@ -266,6 +272,7 @@
       "missing_link_field_samples": [],
       "missing_date_field_samples": [],
       "entry_tag_samples": [],
+      "entry_attribute_samples": [],
       "description_link_samples": [],
       "description_date_samples": []
     },
@@ -280,6 +287,7 @@
       "missing_link_field_samples": [],
       "missing_date_field_samples": [],
       "entry_tag_samples": [],
+      "entry_attribute_samples": [],
       "description_link_samples": [],
       "description_date_samples": []
     },
@@ -294,6 +302,7 @@
       "missing_link_field_samples": [],
       "missing_date_field_samples": [],
       "entry_tag_samples": [],
+      "entry_attribute_samples": [],
       "description_link_samples": [],
       "description_date_samples": []
     },
@@ -308,6 +317,7 @@
       "missing_link_field_samples": [],
       "missing_date_field_samples": [],
       "entry_tag_samples": [],
+      "entry_attribute_samples": [],
       "description_link_samples": [],
       "description_date_samples": []
     },
@@ -322,6 +332,7 @@
       "missing_link_field_samples": [],
       "missing_date_field_samples": [],
       "entry_tag_samples": [],
+      "entry_attribute_samples": [],
       "description_link_samples": [],
       "description_date_samples": []
     },
@@ -336,6 +347,7 @@
       "missing_link_field_samples": [],
       "missing_date_field_samples": [],
       "entry_tag_samples": [],
+      "entry_attribute_samples": [],
       "description_link_samples": [],
       "description_date_samples": []
     },
@@ -350,6 +362,7 @@
       "missing_link_field_samples": [],
       "missing_date_field_samples": [],
       "entry_tag_samples": [],
+      "entry_attribute_samples": [],
       "description_link_samples": [],
       "description_date_samples": []
     },
@@ -364,6 +377,7 @@
       "missing_link_field_samples": [],
       "missing_date_field_samples": [],
       "entry_tag_samples": [],
+      "entry_attribute_samples": [],
       "description_link_samples": [],
       "description_date_samples": []
     },
@@ -378,6 +392,7 @@
       "missing_link_field_samples": [],
       "missing_date_field_samples": [],
       "entry_tag_samples": [],
+      "entry_attribute_samples": [],
       "description_link_samples": [],
       "description_date_samples": []
     },
@@ -392,6 +407,7 @@
       "missing_link_field_samples": [],
       "missing_date_field_samples": [],
       "entry_tag_samples": [],
+      "entry_attribute_samples": [],
       "description_link_samples": [],
       "description_date_samples": []
     },
@@ -406,6 +422,7 @@
       "missing_link_field_samples": [],
       "missing_date_field_samples": [],
       "entry_tag_samples": [],
+      "entry_attribute_samples": [],
       "description_link_samples": [],
       "description_date_samples": []
     },
@@ -420,6 +437,7 @@
       "missing_link_field_samples": [],
       "missing_date_field_samples": [],
       "entry_tag_samples": [],
+      "entry_attribute_samples": [],
       "description_link_samples": [],
       "description_date_samples": []
     },
@@ -471,6 +489,11 @@
           "title"
         ]
       ],
+      "entry_attribute_samples": [
+        [],
+        [],
+        []
+      ],
       "description_link_samples": [
         [
           "https://ine.es/dyngs/masINE/noticia.htm?cid=25",
@@ -500,6 +523,7 @@
       "missing_link_field_samples": [],
       "missing_date_field_samples": [],
       "entry_tag_samples": [],
+      "entry_attribute_samples": [],
       "description_link_samples": [],
       "description_date_samples": []
     },
@@ -514,6 +538,7 @@
       "missing_link_field_samples": [],
       "missing_date_field_samples": [],
       "entry_tag_samples": [],
+      "entry_attribute_samples": [],
       "description_link_samples": [],
       "description_date_samples": []
     },
@@ -528,6 +553,7 @@
       "missing_link_field_samples": [],
       "missing_date_field_samples": [],
       "entry_tag_samples": [],
+      "entry_attribute_samples": [],
       "description_link_samples": [],
       "description_date_samples": []
     }
