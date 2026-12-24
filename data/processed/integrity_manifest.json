@@ -1,6 +1,6 @@
 {
   "algorithm": "sha256",
-  "generated_at_utc": "2026-12-24T17:05:29.268827Z",
+  "generated_at_utc": "2026-12-24T19:28:32.563785Z",
   "file_count": 44,
   "files": [
     {
@@ -155,8 +155,8 @@
     },
     {
       "path": "data/processed/nbb_belgium_gdp_observation_probe.json",
-      "size_bytes": 2789,
-      "sha256": "046749d7a76eb605a51a28f376bb5fc47895fcf69118be8ed119ff51d2458b82"
+      "size_bytes": 1235,
+      "sha256": "a68e7cdf5d88532125d51aa6724ecfe3c8518c5bd4d785f4efa499be2352c577"
     },
     {
       "path": "data/processed/nbb_belgium_schema_probe.json",
