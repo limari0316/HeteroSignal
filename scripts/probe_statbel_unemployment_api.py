@@ -88,7 +88,8 @@ def main() -> None:
     print(json.dumps({
         key: payload.get(key)
         for key in ("status", "http_status", "content_type", "response_format",
-                    "json_type", "json_keys", "body_length", "error")
+                    "json_type", "json_keys", "body_length", "dimension_values",
+                    "cube_counts", "candidate_national_totals", "error")
     }, ensure_ascii=False, indent=2))
 
 
