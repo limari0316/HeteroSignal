@@ -1,12 +1,12 @@
 {
   "dataset_name": "heterosignal_istat_gdp_observation_test",
-  "generated_at_utc": "2026-12-24T13:11:58.399345+00:00",
+  "generated_at_utc": "2026-12-24T13:35:21.922923+00:00",
   "provider": "Istat",
   "status": "reachable",
   "query": {
-    "flow_ref": "163_184",
+    "flow_ref": "IT1,163_184,1.0",
     "series_key": "Q.IT.....",
-    "query_strategy": "All quarterly GDP series for Italy; remaining five dimensions wildcarded; period 2024-Q1 to 2026-Q3",
+    "query_strategy": "Versioned REST v1 endpoint; all quarterly GDP series for Italy; remaining five dimensions wildcarded; period 2024-Q1 to 2026-Q3",
     "provider_ref": "IT1",
     "start_period": "2024-Q1",
     "end_period": "2026-Q3",
