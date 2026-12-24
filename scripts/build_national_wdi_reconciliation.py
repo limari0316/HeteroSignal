@@ -69,6 +69,17 @@ def build_reconciliation(data_dir: Path) -> pd.DataFrame:
     fr = pd.read_csv(data_dir / "insee_fr_annual_pilot.csv")
     lu = pd.read_csv(data_dir / "statec_lu_annual_pilot.csv")
     nl = pd.read_csv(data_dir / "cbs_nld_annual_pilot.csv")
+    nbb = pd.read_csv(data_dir / "nbb_belgium_gdp_pilot.csv")
+    nbb_annual = nbb.loc[
+        (nbb["indicator"] == "real_gdp_level_chain_linked")
+        & (nbb["frequency"] == "annual"),
+        ["date", "value"],
+    ].copy()
+    nbb_annual["year"] = pd.to_datetime(nbb_annual["date"], errors="raise").dt.year
+    nbb_annual = nbb_annual.sort_values("year")
+    nbb_annual["real_gdp_growth_derived"] = (
+        pd.to_numeric(nbb_annual["value"], errors="raise").pct_change() * 100
+    )
 
     jobs = [
         (fr[fr.indicator == "real_gdp_growth_annual"], "FRA", "real_gdp_growth", "annual_value", WDI_CODES["real_gdp_growth"], "Direct annual GDP growth; compare source vintage."),
@@ -82,6 +93,7 @@ def build_reconciliation(data_dir: Path) -> pd.DataFrame:
         (nl[nl.indicator == "unemployment_rate"], "NLD", "unemployment_rate", "annual_value", WDI_CODES["unemployment_rate"], "Mean of 12 monthly seasonally adjusted rates."),
         (nl[nl.indicator == "hicp"], "NLD", "hicp_inflation_from_annual_mean_index", "annual_inflation_pct", WDI_CODES["cpi_inflation"], "HICP rate compared descriptively with WDI CPI inflation; definitions differ."),
         (nl[nl.indicator == "cpi"], "NLD", "cpi_inflation_from_annual_mean_index", "annual_inflation_pct", WDI_CODES["cpi_inflation"], "CBS CPI rate; WDI may share underlying national-source inputs."),
+        (nbb_annual.dropna(subset=["real_gdp_growth_derived"]), "BEL", "real_gdp_growth_derived_from_nbb_chain_linked_level", "real_gdp_growth_derived", WDI_CODES["real_gdp_growth"], "Derived year-on-year change in NBB annual chain-linked-volume GDP level; WDI comparison is diagnostic and may differ by source vintage."),
     ]
     outputs = []
     for frame, country, concept, value_col, wdi_code, note in jobs:
