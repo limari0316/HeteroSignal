@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_nbb_belgium_gdp_observation_probe",
-  "generated_at_utc": "2026-12-24T19:54:52.357242+00:00",
+  "generated_at_utc": "2026-12-24T20:06:58.694014+00:00",
   "provider": "National Bank of Belgium",
   "country": "BEL",
   "dataflow_id": "DF_QNA_DISS",
@@ -18,6 +18,9 @@
       "final_url": "https://nsidisseminate-stat.nbb.be/rest/data/DF_QNA_DISS/Q.2.B1GM.VZ.L.Y?startPeriod=2000-Q1&endPeriod=2025-Q4",
       "series_count": 1,
       "row_count": 104,
+      "first_period": "2000-Q1",
+      "last_period": "2025-Q4",
+      "unique_period_count": 104,
       "preview": [
         {
           "FREQ": "Q",
@@ -69,6 +72,1048 @@
           "TIME_PERIOD": "2014-Q3",
           "OBS_VALUE": "112302.1"
         }
+      ],
+      "observations": [
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2003-Q1",
+          "OBS_VALUE": "93661.8"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2025-Q3",
+          "OBS_VALUE": "132798.3"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2015-Q1",
+          "OBS_VALUE": "113055.9"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2014-Q4",
+          "OBS_VALUE": "112754.3"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2014-Q3",
+          "OBS_VALUE": "112302.1"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2008-Q1",
+          "OBS_VALUE": "107422.4"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2008-Q2",
+          "OBS_VALUE": "107474.5"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2001-Q3",
+          "OBS_VALUE": "91597.5"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2007-Q3",
+          "OBS_VALUE": "106550.3"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2000-Q3",
+          "OBS_VALUE": "90808.5"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2000-Q2",
+          "OBS_VALUE": "90355.5"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2000-Q1",
+          "OBS_VALUE": "89724.8"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2005-Q3",
+          "OBS_VALUE": "99970.6"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2005-Q2",
+          "OBS_VALUE": "99541"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2005-Q1",
+          "OBS_VALUE": "98963.8"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2004-Q4",
+          "OBS_VALUE": "98467.8"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2004-Q3",
+          "OBS_VALUE": "98121.5"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2004-Q2",
+          "OBS_VALUE": "97237"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2004-Q1",
+          "OBS_VALUE": "96325.4"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2003-Q4",
+          "OBS_VALUE": "94922.2"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2002-Q4",
+          "OBS_VALUE": "93928.8"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2002-Q3",
+          "OBS_VALUE": "93580.5"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2025-Q2",
+          "OBS_VALUE": "132451.7"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2025-Q1",
+          "OBS_VALUE": "132113.1"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2002-Q2",
+          "OBS_VALUE": "93047.9"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2002-Q1",
+          "OBS_VALUE": "92272"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2001-Q4",
+          "OBS_VALUE": "91505"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2014-Q2",
+          "OBS_VALUE": "111554.5"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2014-Q1",
+          "OBS_VALUE": "111297.1"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2013-Q4",
+          "OBS_VALUE": "110658.3"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2013-Q3",
+          "OBS_VALUE": "110359.3"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2013-Q2",
+          "OBS_VALUE": "109917.9"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2013-Q1",
+          "OBS_VALUE": "109201.8"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2012-Q4",
+          "OBS_VALUE": "109635.2"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2012-Q3",
+          "OBS_VALUE": "109767.4"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2012-Q2",
+          "OBS_VALUE": "109579.5"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2012-Q1",
+          "OBS_VALUE": "109814.6"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2011-Q4",
+          "OBS_VALUE": "109825.7"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2011-Q3",
+          "OBS_VALUE": "109642.2"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2011-Q2",
+          "OBS_VALUE": "109329.7"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2011-Q1",
+          "OBS_VALUE": "109054.3"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2010-Q4",
+          "OBS_VALUE": "108310.5"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2010-Q3",
+          "OBS_VALUE": "107688.8"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2010-Q2",
+          "OBS_VALUE": "107263.6"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2010-Q1",
+          "OBS_VALUE": "106293.5"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2009-Q4",
+          "OBS_VALUE": "105882.6"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2009-Q3",
+          "OBS_VALUE": "105130"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2009-Q2",
+          "OBS_VALUE": "103685.5"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2008-Q4",
+          "OBS_VALUE": "104566.2"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2008-Q3",
+          "OBS_VALUE": "106886.4"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2007-Q4",
+          "OBS_VALUE": "106981.1"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2001-Q2",
+          "OBS_VALUE": "91737.5"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2001-Q1",
+          "OBS_VALUE": "91732.2"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2000-Q4",
+          "OBS_VALUE": "91696.3"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2007-Q2",
+          "OBS_VALUE": "105693.5"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2007-Q1",
+          "OBS_VALUE": "105227.6"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2006-Q4",
+          "OBS_VALUE": "103776"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2006-Q3",
+          "OBS_VALUE": "102612.6"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2006-Q2",
+          "OBS_VALUE": "101678.3"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2006-Q1",
+          "OBS_VALUE": "101332.3"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2005-Q4",
+          "OBS_VALUE": "100734.6"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2024-Q4",
+          "OBS_VALUE": "131564.7"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2024-Q3",
+          "OBS_VALUE": "131441.7"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2024-Q2",
+          "OBS_VALUE": "131227.6"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2024-Q1",
+          "OBS_VALUE": "131143.1"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2023-Q4",
+          "OBS_VALUE": "130774.7"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2023-Q3",
+          "OBS_VALUE": "130286"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2023-Q2",
+          "OBS_VALUE": "130016.2"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2023-Q1",
+          "OBS_VALUE": "129627"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2022-Q4",
+          "OBS_VALUE": "129286.2"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2022-Q3",
+          "OBS_VALUE": "128864.4"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2022-Q2",
+          "OBS_VALUE": "127953.6"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2022-Q1",
+          "OBS_VALUE": "126503.7"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2021-Q4",
+          "OBS_VALUE": "125711.6"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2021-Q3",
+          "OBS_VALUE": "124561.4"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2021-Q2",
+          "OBS_VALUE": "122163.2"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2021-Q1",
+          "OBS_VALUE": "120319.9"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2020-Q4",
+          "OBS_VALUE": "118392.2"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2020-Q3",
+          "OBS_VALUE": "118934.7"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2020-Q2",
+          "OBS_VALUE": "106683.4"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2020-Q1",
+          "OBS_VALUE": "119740.5"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2019-Q4",
+          "OBS_VALUE": "122936.6"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2019-Q3",
+          "OBS_VALUE": "122263.5"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2019-Q2",
+          "OBS_VALUE": "121306.3"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2019-Q1",
+          "OBS_VALUE": "120591"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2018-Q4",
+          "OBS_VALUE": "120097.6"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2018-Q3",
+          "OBS_VALUE": "119004.1"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2018-Q2",
+          "OBS_VALUE": "118488.6"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2018-Q1",
+          "OBS_VALUE": "117891.6"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2017-Q4",
+          "OBS_VALUE": "117407.3"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2017-Q3",
+          "OBS_VALUE": "116477"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2017-Q2",
+          "OBS_VALUE": "116547.1"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2017-Q1",
+          "OBS_VALUE": "116285.7"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2016-Q4",
+          "OBS_VALUE": "115575.2"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2016-Q3",
+          "OBS_VALUE": "115151.4"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2016-Q2",
+          "OBS_VALUE": "114942.2"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2016-Q1",
+          "OBS_VALUE": "114266.6"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2015-Q4",
+          "OBS_VALUE": "114136.7"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2015-Q3",
+          "OBS_VALUE": "113736.8"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2025-Q4",
+          "OBS_VALUE": "132944"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2015-Q2",
+          "OBS_VALUE": "113581.6"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2009-Q1",
+          "OBS_VALUE": "103523.1"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2003-Q3",
+          "OBS_VALUE": "94267.4"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2003-Q2",
+          "OBS_VALUE": "93847.7"
+        }
       ]
     },
     {
@@ -81,6 +1126,9 @@
       "final_url": "https://nsidisseminate-stat.nbb.be/rest/data/DF_QNA_DISS/Q.2.B1GM.VZ.V.Y?startPeriod=2000-Q1&endPeriod=2025-Q4",
       "series_count": 1,
       "row_count": 104,
+      "first_period": "2000-Q1",
+      "last_period": "2025-Q4",
+      "unique_period_count": 104,
       "preview": [
         {
           "FREQ": "Q",
@@ -132,6 +1180,1048 @@
           "TIME_PERIOD": "2014-Q3",
           "OBS_VALUE": "101783.9"
         }
+      ],
+      "observations": [
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2003-Q1",
+          "OBS_VALUE": "69338.9"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2025-Q3",
+          "OBS_VALUE": "161050.8"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2015-Q1",
+          "OBS_VALUE": "102890.4"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2014-Q4",
+          "OBS_VALUE": "102197.3"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2014-Q3",
+          "OBS_VALUE": "101783.9"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2008-Q1",
+          "OBS_VALUE": "87981.6"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2008-Q2",
+          "OBS_VALUE": "88599.7"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2001-Q3",
+          "OBS_VALUE": "66316.8"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2007-Q3",
+          "OBS_VALUE": "86221.5"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2000-Q3",
+          "OBS_VALUE": "64321.7"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2000-Q2",
+          "OBS_VALUE": "63734.3"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2000-Q1",
+          "OBS_VALUE": "62979.7"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2005-Q3",
+          "OBS_VALUE": "77810.7"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2005-Q2",
+          "OBS_VALUE": "77011.6"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2005-Q1",
+          "OBS_VALUE": "76091.6"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2004-Q4",
+          "OBS_VALUE": "75496.1"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2004-Q3",
+          "OBS_VALUE": "74770.3"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2004-Q2",
+          "OBS_VALUE": "73663.3"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2004-Q1",
+          "OBS_VALUE": "72890"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2003-Q4",
+          "OBS_VALUE": "71392"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2002-Q4",
+          "OBS_VALUE": "69267.8"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2002-Q3",
+          "OBS_VALUE": "68680.7"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2025-Q2",
+          "OBS_VALUE": "159527.1"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2025-Q1",
+          "OBS_VALUE": "158183.8"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2002-Q2",
+          "OBS_VALUE": "68026.5"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2002-Q1",
+          "OBS_VALUE": "67280.9"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2001-Q4",
+          "OBS_VALUE": "66533"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2014-Q2",
+          "OBS_VALUE": "100596.3"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2014-Q1",
+          "OBS_VALUE": "100380.8"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2013-Q4",
+          "OBS_VALUE": "99630.4"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2013-Q3",
+          "OBS_VALUE": "98908.2"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2013-Q2",
+          "OBS_VALUE": "98529.8"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2013-Q1",
+          "OBS_VALUE": "97547.8"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2012-Q4",
+          "OBS_VALUE": "97362.3"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2012-Q3",
+          "OBS_VALUE": "97107.1"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2012-Q2",
+          "OBS_VALUE": "96798"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2012-Q1",
+          "OBS_VALUE": "96667.6"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2011-Q4",
+          "OBS_VALUE": "95560.9"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2011-Q3",
+          "OBS_VALUE": "95030.2"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2011-Q2",
+          "OBS_VALUE": "94429.8"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2011-Q1",
+          "OBS_VALUE": "93724.5"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2010-Q4",
+          "OBS_VALUE": "92326.8"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2010-Q3",
+          "OBS_VALUE": "91388.8"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2010-Q2",
+          "OBS_VALUE": "90639"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2010-Q1",
+          "OBS_VALUE": "88887.8"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2009-Q4",
+          "OBS_VALUE": "88248.1"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2009-Q3",
+          "OBS_VALUE": "87777.6"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2009-Q2",
+          "OBS_VALUE": "86040.4"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2008-Q4",
+          "OBS_VALUE": "86590.2"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2008-Q3",
+          "OBS_VALUE": "88571.5"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2007-Q4",
+          "OBS_VALUE": "86971.7"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2001-Q2",
+          "OBS_VALUE": "66230.2"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2001-Q1",
+          "OBS_VALUE": "65254.8"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2000-Q4",
+          "OBS_VALUE": "65340.7"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2007-Q2",
+          "OBS_VALUE": "85519.8"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2007-Q1",
+          "OBS_VALUE": "84905.9"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2006-Q4",
+          "OBS_VALUE": "82984.9"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2006-Q3",
+          "OBS_VALUE": "81646"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2006-Q2",
+          "OBS_VALUE": "80491.3"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2006-Q1",
+          "OBS_VALUE": "80029.2"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2005-Q4",
+          "OBS_VALUE": "79123.7"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2024-Q4",
+          "OBS_VALUE": "156232.5"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2024-Q3",
+          "OBS_VALUE": "155792.2"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2024-Q2",
+          "OBS_VALUE": "154160.7"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2024-Q1",
+          "OBS_VALUE": "153182.8"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2023-Q4",
+          "OBS_VALUE": "151997.3"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2023-Q3",
+          "OBS_VALUE": "151323.7"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2023-Q2",
+          "OBS_VALUE": "150845.2"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2023-Q1",
+          "OBS_VALUE": "148975.4"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2022-Q4",
+          "OBS_VALUE": "145854.5"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2022-Q3",
+          "OBS_VALUE": "142442.3"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2022-Q2",
+          "OBS_VALUE": "138510.5"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2022-Q1",
+          "OBS_VALUE": "134882.8"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2021-Q4",
+          "OBS_VALUE": "131543.4"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2021-Q3",
+          "OBS_VALUE": "127976.9"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2021-Q2",
+          "OBS_VALUE": "124536.4"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2021-Q1",
+          "OBS_VALUE": "121990.5"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2020-Q4",
+          "OBS_VALUE": "119579.4"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2020-Q3",
+          "OBS_VALUE": "119016.7"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2020-Q2",
+          "OBS_VALUE": "105828.8"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2020-Q1",
+          "OBS_VALUE": "119326.1"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2019-Q4",
+          "OBS_VALUE": "122110.3"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2019-Q3",
+          "OBS_VALUE": "120762.4"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2019-Q2",
+          "OBS_VALUE": "119006.3"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2019-Q1",
+          "OBS_VALUE": "117566"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2018-Q4",
+          "OBS_VALUE": "117139.9"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2018-Q3",
+          "OBS_VALUE": "115057.3"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2018-Q2",
+          "OBS_VALUE": "114466.8"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2018-Q1",
+          "OBS_VALUE": "112827.8"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2017-Q4",
+          "OBS_VALUE": "111922.3"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2017-Q3",
+          "OBS_VALUE": "110816.5"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2017-Q2",
+          "OBS_VALUE": "110720.9"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2017-Q1",
+          "OBS_VALUE": "109947.4"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2016-Q4",
+          "OBS_VALUE": "108437.3"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2016-Q3",
+          "OBS_VALUE": "107699.9"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2016-Q2",
+          "OBS_VALUE": "107231.7"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2016-Q1",
+          "OBS_VALUE": "105098.2"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2015-Q4",
+          "OBS_VALUE": "104896.1"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2015-Q3",
+          "OBS_VALUE": "104228.8"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2025-Q4",
+          "OBS_VALUE": "162090.9"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2015-Q2",
+          "OBS_VALUE": "103522.7"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2009-Q1",
+          "OBS_VALUE": "85668.8"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2003-Q3",
+          "OBS_VALUE": "70520.6"
+        },
+        {
+          "FREQ": "Q",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "V",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2003-Q2",
+          "OBS_VALUE": "69948.7"
+        }
       ]
     },
     {
@@ -144,6 +2234,9 @@
       "final_url": "https://nsidisseminate-stat.nbb.be/rest/data/DF_QNA_DISS/A.2.B1GM.VZ.L.Y?startPeriod=2000&endPeriod=2025",
       "series_count": 1,
       "row_count": 26,
+      "first_period": "2000",
+      "last_period": "2025",
+      "unique_period_count": 26,
       "preview": [
         {
           "FREQ": "A",
@@ -194,6 +2287,268 @@
           "ADJUSTMENT": "Y",
           "TIME_PERIOD": "2004",
           "OBS_VALUE": "390151.7"
+        }
+      ],
+      "observations": [
+        {
+          "FREQ": "A",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2002",
+          "OBS_VALUE": "372829.2"
+        },
+        {
+          "FREQ": "A",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2011",
+          "OBS_VALUE": "437851.8"
+        },
+        {
+          "FREQ": "A",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2006",
+          "OBS_VALUE": "409399.2"
+        },
+        {
+          "FREQ": "A",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2005",
+          "OBS_VALUE": "399210"
+        },
+        {
+          "FREQ": "A",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2004",
+          "OBS_VALUE": "390151.7"
+        },
+        {
+          "FREQ": "A",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2012",
+          "OBS_VALUE": "438796.7"
+        },
+        {
+          "FREQ": "A",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2008",
+          "OBS_VALUE": "426349.4"
+        },
+        {
+          "FREQ": "A",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2007",
+          "OBS_VALUE": "424452.5"
+        },
+        {
+          "FREQ": "A",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2025",
+          "OBS_VALUE": "530307"
+        },
+        {
+          "FREQ": "A",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2023",
+          "OBS_VALUE": "520703.9"
+        },
+        {
+          "FREQ": "A",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2022",
+          "OBS_VALUE": "512608"
+        },
+        {
+          "FREQ": "A",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2021",
+          "OBS_VALUE": "492756"
+        },
+        {
+          "FREQ": "A",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2020",
+          "OBS_VALUE": "463750.9"
+        },
+        {
+          "FREQ": "A",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2019",
+          "OBS_VALUE": "487097.4"
+        },
+        {
+          "FREQ": "A",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2018",
+          "OBS_VALUE": "475481.9"
+        },
+        {
+          "FREQ": "A",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2017",
+          "OBS_VALUE": "466717.1"
+        },
+        {
+          "FREQ": "A",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2016",
+          "OBS_VALUE": "459935.5"
+        },
+        {
+          "FREQ": "A",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2015",
+          "OBS_VALUE": "454510.9"
+        },
+        {
+          "FREQ": "A",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2014",
+          "OBS_VALUE": "447908"
+        },
+        {
+          "FREQ": "A",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2013",
+          "OBS_VALUE": "440137.2"
+        },
+        {
+          "FREQ": "A",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2001",
+          "OBS_VALUE": "366572.2"
+        },
+        {
+          "FREQ": "A",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2000",
+          "OBS_VALUE": "362585.2"
+        },
+        {
+          "FREQ": "A",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2024",
+          "OBS_VALUE": "525377.1"
+        },
+        {
+          "FREQ": "A",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2010",
+          "OBS_VALUE": "429556.4"
+        },
+        {
+          "FREQ": "A",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2009",
+          "OBS_VALUE": "418221.3"
+        },
+        {
+          "FREQ": "A",
+          "ACCOUNT": "2",
+          "INDICATOR": "B1GM",
+          "BRANCH": "VZ",
+          "PRICES": "L",
+          "ADJUSTMENT": "Y",
+          "TIME_PERIOD": "2003",
+          "OBS_VALUE": "376699"
         }
       ]
     }
