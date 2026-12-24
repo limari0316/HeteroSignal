@@ -1,7 +1,7 @@
 {
   "algorithm": "sha256",
-  "generated_at_utc": "2026-12-24T20:07:43.829406Z",
-  "file_count": 44,
+  "generated_at_utc": "2026-12-24T20:09:27.966895Z",
+  "file_count": 46,
   "files": [
     {
       "path": "data/processed/cbs_nld_annual_gdp_raw.csv",
@@ -150,13 +150,23 @@
     },
     {
       "path": "data/processed/national_wdi_reconciliation.csv",
-      "size_bytes": 55447,
-      "sha256": "a391fb81a7db65b947195601148d870ec206966f7962529af7cf51b960dcb353"
+      "size_bytes": 64098,
+      "sha256": "d0ae94918e30b01193a79ce1982f1cf2f9a87cf70e353d5f8db5c273c6a808d5"
     },
     {
       "path": "data/processed/nbb_belgium_gdp_observation_probe.json",
       "size_bytes": 64740,
-      "sha256": "97a6076ee7429633d64b835168e01b5d0932c16fcf46eeccd5b0ccc766bd2042"
+      "sha256": "e83c34014418c77f6ec62032292886fae4466031c5b5e7c357826ef06eb2b0a2"
+    },
+    {
+      "path": "data/processed/nbb_belgium_gdp_pilot.csv",
+      "size_bytes": 69849,
+      "sha256": "4c6d34197524d1eb1d885044d3c34c8ad6372f2083ee5d03d3ee5b6c4ed1a372"
+    },
+    {
+      "path": "data/processed/nbb_belgium_gdp_pilot_metadata.json",
+      "size_bytes": 2519,
+      "sha256": "80382f51de69f3741603263c48f4316cd28bc2237a0826de0ce069a493749565"
     },
     {
       "path": "data/processed/nbb_belgium_schema_probe.json",
