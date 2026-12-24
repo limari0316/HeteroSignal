@@ -139,14 +139,6 @@
       "language": "de"
     },
     {
-      "source_id": "istat_press_releases_main",
-      "source_name": "Istat — official press releases (English RSS)",
-      "feed_url": "https://www.istat.it/en/documents/press-release/feed/",
-      "country": "ITA",
-      "geography_level": "country",
-      "language": "en"
-    },
-    {
       "source_id": "insee_national_releases",
       "source_name": "Insee — national releases and updates",
       "feed_url": "https://www.insee.fr/fr/flux/1",
@@ -208,6 +200,7 @@
     "Corrected the INE RSS endpoint to the official novedades feed linked from INE's RSS help page; the former Satellite URL returned malformed XML in GitHub Actions.",
     "Added the official Statistics Netherlands (CBS) all-news RSS endpoint. It is configured for validation; national coverage is counted only after a retrieval run returns records.",
     "Added the official CBS macroeconomy and prices RSS channels to complement the all-news feed. Their records will be counted only after a retrieval run confirms successful parsing; duplicate source URLs are deduplicated across feeds.",
-    "Added Banca d'Italia's official press-release RSS endpoint, discovered through the Bank's own RSS directory; inclusion is provisional until GitHub Actions confirms successful XML retrieval and parsed records."
+    "Added Banca d'Italia's official press-release RSS endpoint, discovered through the Bank's own RSS directory; inclusion is provisional until GitHub Actions confirms successful XML retrieval and parsed records.",
+    "Removed Istat English RSS from active ingestion on 2026-12-24 after repeated runner timeouts. Istat remains documented as an explored SDMX provider; no observations were retrieved from the tested GDP dataflows."
   ]
 }
