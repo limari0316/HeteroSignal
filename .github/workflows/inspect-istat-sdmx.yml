@@ -35,15 +35,20 @@ jobs:
         run: |
           python scripts/inspect_istat_sdmx.py \
             --output data/processed/istat_sdmx_dataflow_discovery.json
+      - name: Inspect official Istat SDMX codelists
+        run: |
+          python scripts/inspect_istat_sdmx_codelists.py \
+            --output data/processed/istat_sdmx_codelists.json
       - name: Commit Istat SDMX metadata
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f data/processed/istat_sdmx_dataflow_discovery.json
+          git add -f data/processed/istat_sdmx_codelists.json
           if git diff --cached --quiet; then
             echo "No Istat SDMX discovery changes."
           else
-            git commit -m "Discover official Istat SDMX dataflows"
+            git commit -m "Discover official Istat SDMX metadata and codelists"
             git pull --rebase origin main
             git push
           fi
