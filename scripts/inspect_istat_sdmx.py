@@ -23,6 +23,8 @@ DATAFLOW_URL = f"{BASE}/rest/v1/dataflow/IT1/all/latest"
 # official DSD IDs referenced by the matching Istat dataflows.
 STRUCTURE_TARGETS = {
     "gdp_national_accounts": "DCCN_PILQ",
+    "gdp_quarterly_aggregates": "DCCN_QNA1",
+    "gdp_expenditure_components": "DCCN_SQCQ",
     "consumer_prices": "DCSP_NIC1B2025",
     "unemployment": "DCCV_TAXDISOCCUMENS1",
     "employment": "DCCV_TAXOCCUMENS1",
@@ -31,7 +33,7 @@ STRUCTURE_TARGETS = {
 MATCH_TERMS = {
     "gdp_national_accounts": (
         "gross domestic product", "gdp", "national accounts", "quarterly accounts",
-        "annual accounts", "prodotto interno lordo", "conti nazionali", "pil",
+        "annual accounts", "prodotto interno lordo", "conti nazionali",
     ),
     "labour_market": (
         "employment", "unemployment", "labour market", "wages",
@@ -195,7 +197,7 @@ def main() -> None:
     structures = []
     for index, (domain, resource_id) in enumerate(STRUCTURE_TARGETS.items()):
         # Istat documents a strict limit of five requests per minute per IP.
-        # Space the four DSD requests so the complete run stays conservative.
+        # Space the DSD requests to respect Istat's strict five-requests-per-minute limit.
         time.sleep(16)
         structures.append(inspect_structure(client, domain, resource_id))
 
