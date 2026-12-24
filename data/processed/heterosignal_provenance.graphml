@@ -28009,6 +28009,331 @@
       <data key="d14">https://www.insee.fr/fr/statistiques/2830290</data>
       <data key="d15">fr</data>
     </node>
+    <node id="source:Instituto Nacional de Estadística — news and press releases">
+      <data key="d2">source</data>
+      <data key="d5">Instituto Nacional de Estadística — news and press releases</data>
+      <data key="d6">Instituto Nacional de Estadística — news and press releases</data>
+    </node>
+    <node id="document:5b49062f6abff2cd15d78092f86e0352216cfc7bd5e692a818a2ac195ceb67b2">
+      <data key="d2">document</data>
+      <data key="d5">23 Diciembre 26. Contabilidad Nacional Trimestral de España</data>
+      <data key="d12">5b49062f6abff2cd15d78092f86e0352216cfc7bd5e692a818a2ac195ceb67b2</data>
+      <data key="d13">2026-12-23T00:00:00+00:00</data>
+      <data key="d14">https://www.ine.es/dyngs/Prensa/CNTR3T26.htm</data>
+      <data key="d15">es</data>
+    </node>
+    <node id="document:4f74949d11dda406afd0b1ddef2c33dbe469f493b2bb9ab75b89842fbb833266">
+      <data key="d2">document</data>
+      <data key="d5">23 Diciembre 26. Índice de Precios Industriales. Base 2021</data>
+      <data key="d12">4f74949d11dda406afd0b1ddef2c33dbe469f493b2bb9ab75b89842fbb833266</data>
+      <data key="d13">2026-12-23T00:00:00+00:00</data>
+      <data key="d14">https://www.ine.es/dyngs/Prensa/IPRI1126.htm</data>
+      <data key="d15">es</data>
+    </node>
+    <node id="document:f58e57110c178e0b58c74507a1cdc6a124395bc970fb8ec65ecd75cfa226e95a">
+      <data key="d2">document</data>
+      <data key="d5">22 Diciembre 26. Tabla de Pensiones</data>
+      <data key="d12">f58e57110c178e0b58c74507a1cdc6a124395bc970fb8ec65ecd75cfa226e95a</data>
+      <data key="d13">2026-12-22T00:00:00+00:00</data>
+      <data key="d14">https://www.ine.es/dyngs/Prensa/TP2024.htm</data>
+      <data key="d15">es</data>
+    </node>
+    <node id="document:e893f54c90a03415fae02886a47a07b4c1c7d3859d19f1ca1c4cd2ac53a36e0e">
+      <data key="d2">document</data>
+      <data key="d5">22 Diciembre 26. Coyuntura Turística Hotelera (EOH/IPH/IRSH)</data>
+      <data key="d12">e893f54c90a03415fae02886a47a07b4c1c7d3859d19f1ca1c4cd2ac53a36e0e</data>
+      <data key="d13">2026-12-22T00:00:00+00:00</data>
+      <data key="d14">https://www.ine.es/dyngs/Prensa/CTH1126.htm</data>
+      <data key="d15">es</data>
+    </node>
+    <node id="document:029eba9821aaf5db7e02bbc60bae2a4863f3b4a69f7f411fe240556b39c904d5">
+      <data key="d2">document</data>
+      <data key="d5">21 Diciembre 26. Encuesta de Turismo de Residentes (ETR/FAMILITUR)</data>
+      <data key="d12">029eba9821aaf5db7e02bbc60bae2a4863f3b4a69f7f411fe240556b39c904d5</data>
+      <data key="d13">2026-12-21T00:00:00+00:00</data>
+      <data key="d14">https://www.ine.es/dyngs/Prensa/ETR3T26.htm</data>
+      <data key="d15">es</data>
+    </node>
+    <node id="document:77d102e5900c99358bae5ed189853817d9856fa858c4227f3749244997f30a4f">
+      <data key="d2">document</data>
+      <data key="d5">21 Diciembre 26. Índice de Producción del Sector Servicios (IPSS)</data>
+      <data key="d12">77d102e5900c99358bae5ed189853817d9856fa858c4227f3749244997f30a4f</data>
+      <data key="d13">2026-12-21T00:00:00+00:00</data>
+      <data key="d14">https://www.ine.es/dyngs/Prensa/IPSS1026.htm</data>
+      <data key="d15">es</data>
+    </node>
+    <node id="document:70f31b80aebf03fb788c89b26a213156462237a4eb4be7a0e6caa475c4dd03b5">
+      <data key="d2">document</data>
+      <data key="d5">18 Diciembre 26. Indicadores de la Agenda 2030 para el Desarrollo Sostenible</data>
+      <data key="d12">70f31b80aebf03fb788c89b26a213156462237a4eb4be7a0e6caa475c4dd03b5</data>
+      <data key="d13">2026-12-18T00:00:00+00:00</data>
+      <data key="d14">https://www.ine.es/dyngs/Prensa/ODS2026.htm</data>
+      <data key="d15">es</data>
+    </node>
+    <node id="document:f4a98baf6a1a1df9e166fb886073cfcbe271dfeb279d28682b01b48c967988df">
+      <data key="d2">document</data>
+      <data key="d5">18 Diciembre 26. Cuenta Satélite del Turismo de España</data>
+      <data key="d12">f4a98baf6a1a1df9e166fb886073cfcbe271dfeb279d28682b01b48c967988df</data>
+      <data key="d13">2026-12-18T00:00:00+00:00</data>
+      <data key="d14">https://www.ine.es/dyngs/Prensa/CSTE2025.htm</data>
+      <data key="d15">es</data>
+    </node>
+    <node id="document:327c8339eb471ac1412fb6eeb87454b529f4511318b9110859c1af797426fcc3">
+      <data key="d2">document</data>
+      <data key="d5">18 Diciembre 26. Estadística de Hipotecas (H)</data>
+      <data key="d12">327c8339eb471ac1412fb6eeb87454b529f4511318b9110859c1af797426fcc3</data>
+      <data key="d13">2026-12-18T00:00:00+00:00</data>
+      <data key="d14">https://www.ine.es/dyngs/Prensa/H1026.htm</data>
+      <data key="d15">es</data>
+    </node>
+    <node id="document:2b0fed90be6e1cd6c84f343529d5911cfe3fbc6101b19d438bee867d9437714d">
+      <data key="d2">document</data>
+      <data key="d5">18 Diciembre 26. Índices de Cifra de Negocios Empresarial (ICNE)</data>
+      <data key="d12">2b0fed90be6e1cd6c84f343529d5911cfe3fbc6101b19d438bee867d9437714d</data>
+      <data key="d13">2026-12-18T00:00:00+00:00</data>
+      <data key="d14">https://www.ine.es/dyngs/Prensa/ICNE1026.htm</data>
+      <data key="d15">es</data>
+    </node>
+    <node id="document:c123bea99c0f4fbd0245d6992eb3b9b4fd3d03b4eb3e49194af76081e7266eed">
+      <data key="d2">document</data>
+      <data key="d5">17 Diciembre 26. Cuentas medioambientales. Cuenta de Subvenciones Medioambientales y Otras Transferencias Similares</data>
+      <data key="d12">c123bea99c0f4fbd0245d6992eb3b9b4fd3d03b4eb3e49194af76081e7266eed</data>
+      <data key="d13">2026-12-17T00:00:00+00:00</data>
+      <data key="d14">https://www.ine.es/dyngs/Prensa/CSMYOTS2025.htm</data>
+      <data key="d15">es</data>
+    </node>
+    <node id="document:08b8da0a13d3e6fe6347cf9a6fade3ddab3747a5d9bb8a0e820dc0884642990c">
+      <data key="d2">document</data>
+      <data key="d5">17 Diciembre 26. Encuesta de Fecundidad</data>
+      <data key="d12">08b8da0a13d3e6fe6347cf9a6fade3ddab3747a5d9bb8a0e820dc0884642990c</data>
+      <data key="d13">2026-12-17T00:00:00+00:00</data>
+      <data key="d14">https://www.ine.es/dyngs/Prensa/EF2025.htm</data>
+      <data key="d15">es</data>
+    </node>
+    <node id="document:0b15c5f55ad70b2c644a035c22bec887cf900912cfec9e05e3d5fdde44bf84e5">
+      <data key="d2">document</data>
+      <data key="d5">17 Diciembre 26. Indicadores de Actividad del Sector Servicios (IASS)</data>
+      <data key="d12">0b15c5f55ad70b2c644a035c22bec887cf900912cfec9e05e3d5fdde44bf84e5</data>
+      <data key="d13">2026-12-17T00:00:00+00:00</data>
+      <data key="d14">https://www.ine.es/dyngs/Prensa/IASS1026.htm</data>
+      <data key="d15">es</data>
+    </node>
+    <node id="document:9d247d35bd4139382137ae243294f2e1785ce56a2d94e4421488917fc5193d71">
+      <data key="d2">document</data>
+      <data key="d5">17 Diciembre 26. Encuesta Trimestral de Coste Laboral (ETCL)</data>
+      <data key="d12">9d247d35bd4139382137ae243294f2e1785ce56a2d94e4421488917fc5193d71</data>
+      <data key="d13">2026-12-17T00:00:00+00:00</data>
+      <data key="d14">https://www.ine.es/dyngs/Prensa/ETCL3T26.htm</data>
+      <data key="d15">es</data>
+    </node>
+    <node id="document:56f8bdf02443afe64a8927cafa7a335bd86242a12427e3f7498088bdaeee7de7">
+      <data key="d2">document</data>
+      <data key="d5">17 Diciembre 26. Índices de Cifras de Negocios en la Industria (ICN)</data>
+      <data key="d12">56f8bdf02443afe64a8927cafa7a335bd86242a12427e3f7498088bdaeee7de7</data>
+      <data key="d13">2026-12-17T00:00:00+00:00</data>
+      <data key="d14">https://www.ine.es/dyngs/Prensa/ICN1026.htm</data>
+      <data key="d15">es</data>
+    </node>
+    <node id="document:e0c6f64f04de84275e421bd39d9b7b949fa9ec642895a9ce2665c3803dba960b">
+      <data key="d2">document</data>
+      <data key="d5">16 Diciembre 26. Encuesta de Empleo del Tiempo</data>
+      <data key="d12">e0c6f64f04de84275e421bd39d9b7b949fa9ec642895a9ce2665c3803dba960b</data>
+      <data key="d13">2026-12-16T00:00:00+00:00</data>
+      <data key="d14">https://www.ine.es/dyngs/Prensa/EET2025.htm</data>
+      <data key="d15">es</data>
+    </node>
+    <node id="document:a244b369f592d7884d401ca9354326c41321fe39fbfa611709a9972cfbe8995e">
+      <data key="d2">document</data>
+      <data key="d5">16 Diciembre 26. Estadística de Discapacidad y Mercado Laboral</data>
+      <data key="d12">a244b369f592d7884d401ca9354326c41321fe39fbfa611709a9972cfbe8995e</data>
+      <data key="d13">2026-12-16T00:00:00+00:00</data>
+      <data key="d14">https://www.ine.es/dyngs/Prensa/EDML20252024.htm</data>
+      <data key="d15">es</data>
+    </node>
+    <node id="document:9dc2f17af7ebe842da6ac9d4e1318b885f0e8401d3a720dc35e7a93a273f3335">
+      <data key="d2">document</data>
+      <data key="d5">16 Diciembre 26. Contabilidad Regional de España</data>
+      <data key="d12">9dc2f17af7ebe842da6ac9d4e1318b885f0e8401d3a720dc35e7a93a273f3335</data>
+      <data key="d13">2026-12-16T00:00:00+00:00</data>
+      <data key="d14">https://www.ine.es/dyngs/Prensa/CRE2025.htm</data>
+      <data key="d15">es</data>
+    </node>
+    <node id="document:d0d9b368c7f1635eeb8e7a7af3ace23e9f01bc4da888e09b1f444b0677814648">
+      <data key="d2">document</data>
+      <data key="d5">16 Diciembre 26. Estadística de Transmisiones de Derechos de la Propiedad (ETDP)</data>
+      <data key="d12">d0d9b368c7f1635eeb8e7a7af3ace23e9f01bc4da888e09b1f444b0677814648</data>
+      <data key="d13">2026-12-16T00:00:00+00:00</data>
+      <data key="d14">https://www.ine.es/dyngs/Prensa/ETDP1026.htm</data>
+      <data key="d15">es</data>
+    </node>
+    <node id="document:507a31dd1c4805a28b62dd8e571bed1bdde84131676b9ff06ab2bbc359ee1af6">
+      <data key="d2">document</data>
+      <data key="d5">15 Diciembre 26. Contabilidad Nacional Anual de España: Tablas Input-Output</data>
+      <data key="d12">507a31dd1c4805a28b62dd8e571bed1bdde84131676b9ff06ab2bbc359ee1af6</data>
+      <data key="d13">2026-12-15T00:00:00+00:00</data>
+      <data key="d14">https://www.ine.es/dyngs/Prensa/TIO2024.htm</data>
+      <data key="d15">es</data>
+    </node>
+    <node id="document:b8033a66f55434a0db584d6eddf8b2791993f309c5a6f3968668841bd0a9ec58">
+      <data key="d2">document</data>
+      <data key="d5">15 Diciembre 26. Índice de Precios de Consumo (IPC)</data>
+      <data key="d12">b8033a66f55434a0db584d6eddf8b2791993f309c5a6f3968668841bd0a9ec58</data>
+      <data key="d13">2026-12-15T00:00:00+00:00</data>
+      <data key="d14">https://www.ine.es/dyngs/Prensa/IPC1126.htm</data>
+      <data key="d15">es</data>
+    </node>
+    <node id="document:0cb1353542478c5763ba202a3ec02802de9ee73b81bfdcb71a4acaba4a1bb536">
+      <data key="d2">document</data>
+      <data key="d5">15 Diciembre 26. Índice de Precios de Consumo Armonizado (IPCA)</data>
+      <data key="d12">0cb1353542478c5763ba202a3ec02802de9ee73b81bfdcb71a4acaba4a1bb536</data>
+      <data key="d13">2026-12-15T00:00:00+00:00</data>
+      <data key="d14">https://www.ine.es/dyngs/Prensa/es/IPC1126.htm#IPCA</data>
+      <data key="d15">es</data>
+    </node>
+    <node id="document:36bf8af1c87af1b7ed0a845b457634c4e7ba45657d2e39452fe3f0f9499a2e6e">
+      <data key="d2">document</data>
+      <data key="d5">15 Diciembre 26. Índice de Precios del Sector Servicios (IPS). Base 2021</data>
+      <data key="d12">36bf8af1c87af1b7ed0a845b457634c4e7ba45657d2e39452fe3f0f9499a2e6e</data>
+      <data key="d13">2026-12-15T00:00:00+00:00</data>
+      <data key="d14">https://www.ine.es/dyngs/Prensa/IPS3T26.htm</data>
+      <data key="d15">es</data>
+    </node>
+    <node id="document:a5965f4996255598776193e50fe85ab2f6771ec4ad0c7cdbcf1b7b1d9812b00e">
+      <data key="d2">document</data>
+      <data key="d5">14 Diciembre 26. Índice de Producción de la Construcción (IPCO)</data>
+      <data key="d12">a5965f4996255598776193e50fe85ab2f6771ec4ad0c7cdbcf1b7b1d9812b00e</data>
+      <data key="d13">2026-12-14T00:00:00+00:00</data>
+      <data key="d14">https://www.ine.es/dyngs/Prensa/IPCO1026.htm</data>
+      <data key="d15">es</data>
+    </node>
+    <node id="document:3e5ab4eab4ae03499739956d209f05bb580e5a4f2d06c657706e50ebd0601d67">
+      <data key="d2">document</data>
+      <data key="d5">11 Diciembre 26. Directorio Central de Empresas (DIRCE)</data>
+      <data key="d12">3e5ab4eab4ae03499739956d209f05bb580e5a4f2d06c657706e50ebd0601d67</data>
+      <data key="d13">2026-12-11T00:00:00+00:00</data>
+      <data key="d14">https://www.ine.es/dyngs/Prensa/DIRCE2026.htm</data>
+      <data key="d15">es</data>
+    </node>
+    <node id="document:451d2c64d0caa1539f1a2db583dfc6ca9a92749fba0dcd2577110796b2550353">
+      <data key="d2">document</data>
+      <data key="d5">11 Diciembre 26. Cuentas medioambientales. Cuenta de bienes y servicios ambientales</data>
+      <data key="d12">451d2c64d0caa1539f1a2db583dfc6ca9a92749fba0dcd2577110796b2550353</data>
+      <data key="d13">2026-12-11T00:00:00+00:00</data>
+      <data key="d14">https://www.ine.es/dyngs/Prensa/CBYSA2025.htm</data>
+      <data key="d15">es</data>
+    </node>
+    <node id="document:f0087ac59d179e53f3c516f2d3038e0914f82a47c14e401cfa524c43a3e17d67">
+      <data key="d2">document</data>
+      <data key="d5">11 Diciembre 26. Cuentas medioambientales. Cuenta de Gasto en Protección Medioambiental</data>
+      <data key="d12">f0087ac59d179e53f3c516f2d3038e0914f82a47c14e401cfa524c43a3e17d67</data>
+      <data key="d13">2026-12-11T00:00:00+00:00</data>
+      <data key="d14">https://www.ine.es/dyngs/Prensa/CGPM2025.htm</data>
+      <data key="d15">es</data>
+    </node>
+    <node id="document:f60f632807631dbe7d072a626d0127a2e03b2c76fe9a64f3d655a78c680dfd65">
+      <data key="d2">document</data>
+      <data key="d5">11 Diciembre 26. Estadística de Sociedades Mercantiles (SM)</data>
+      <data key="d12">f60f632807631dbe7d072a626d0127a2e03b2c76fe9a64f3d655a78c680dfd65</data>
+      <data key="d13">2026-12-11T00:00:00+00:00</data>
+      <data key="d14">https://www.ine.es/dyngs/Prensa/SM1026.htm</data>
+      <data key="d15">es</data>
+    </node>
+    <node id="document:de3ffaac9b7ec8f10fa06a4c1e2a7485edf27642dd56ffd63943af1d25aa397a">
+      <data key="d2">document</data>
+      <data key="d5">11 Diciembre 26. Estadística de Transporte de Personas (TV)</data>
+      <data key="d12">de3ffaac9b7ec8f10fa06a4c1e2a7485edf27642dd56ffd63943af1d25aa397a</data>
+      <data key="d13">2026-12-11T00:00:00+00:00</data>
+      <data key="d14">https://www.ine.es/dyngs/Prensa/TV1026.htm</data>
+      <data key="d15">es</data>
+    </node>
+    <node id="document:f720a1489933471c72155753861d01bc1d25f0075637dc57cf6e79d4a6f52579">
+      <data key="d2">document</data>
+      <data key="d5">9 Diciembre 26. Índice de Coste Laboral Armonizado (ICLA). Base 2020</data>
+      <data key="d12">f720a1489933471c72155753861d01bc1d25f0075637dc57cf6e79d4a6f52579</data>
+      <data key="d13">2026-12-09T00:00:00+00:00</data>
+      <data key="d14">https://www.ine.es/dyngs/Prensa/ICLA3T26.htm</data>
+      <data key="d15">es</data>
+    </node>
+    <node id="document:f1768dcb0f09737dd7e52a9191a3d88b1a3ff32bd8ac1a98f924b3f53c924f63">
+      <data key="d2">document</data>
+      <data key="d5">4 Diciembre 26. Estadística sobre Ejecuciones Hipotecarias (EH)</data>
+      <data key="d12">f1768dcb0f09737dd7e52a9191a3d88b1a3ff32bd8ac1a98f924b3f53c924f63</data>
+      <data key="d13">2026-12-04T00:00:00+00:00</data>
+      <data key="d14">https://www.ine.es/dyngs/Prensa/EH3T26.htm</data>
+      <data key="d15">es</data>
+    </node>
+    <node id="document:ecbc4301f5ae3c9b63e0cf7ef7644f6777447b379153c2527a2ff0cab4886ea2">
+      <data key="d2">document</data>
+      <data key="d5">4 Diciembre 26. Índices de Producción Industrial (IPI)</data>
+      <data key="d12">ecbc4301f5ae3c9b63e0cf7ef7644f6777447b379153c2527a2ff0cab4886ea2</data>
+      <data key="d13">2026-12-04T00:00:00+00:00</data>
+      <data key="d14">https://www.ine.es/dyngs/Prensa/IPI1026.htm</data>
+      <data key="d15">es</data>
+    </node>
+    <node id="document:3e678cc33b840dad7ed4db9a6b59e9a251695c566d846d976ca16705e0308b1e">
+      <data key="d2">document</data>
+      <data key="d5">4 Diciembre 26. Índice de Precios de Vivienda (IPV). Base 2025</data>
+      <data key="d12">3e678cc33b840dad7ed4db9a6b59e9a251695c566d846d976ca16705e0308b1e</data>
+      <data key="d13">2026-12-04T00:00:00+00:00</data>
+      <data key="d14">https://www.ine.es/dyngs/Prensa/IPV3T26.htm</data>
+      <data key="d15">es</data>
+    </node>
+    <node id="document:ce6e0f647d9591ae8ed6cdf54c5a93bf064ab6d0b243e0bb51aba623404d93dd">
+      <data key="d2">document</data>
+      <data key="d5">3 Diciembre 26. Encuesta Coyuntural sobre Stocks y Existencias (ECSE)</data>
+      <data key="d12">ce6e0f647d9591ae8ed6cdf54c5a93bf064ab6d0b243e0bb51aba623404d93dd</data>
+      <data key="d13">2026-12-03T00:00:00+00:00</data>
+      <data key="d14">https://www.ine.es/dyngs/Prensa/ECSE3T26.htm</data>
+      <data key="d15">es</data>
+    </node>
+    <node id="document:5f49a6adbf82045808c0cbdac9330614bb453c62fcc2a730850b1d69b3c1453f">
+      <data key="d2">document</data>
+      <data key="d5">2 Diciembre 26. Encuesta de Gasto Turístico</data>
+      <data key="d12">5f49a6adbf82045808c0cbdac9330614bb453c62fcc2a730850b1d69b3c1453f</data>
+      <data key="d13">2026-12-02T00:00:00+00:00</data>
+      <data key="d14">https://www.ine.es/dyngs/Prensa/EGATUR1026.htm</data>
+      <data key="d15">es</data>
+    </node>
+    <node id="document:cccf036282f858e17fb4db2cbcc5419c2b756038abdaa967786e9c697dab90db">
+      <data key="d2">document</data>
+      <data key="d5">2 Diciembre 26. Estadística de Movimientos Turísticos en Fronteras (FRONTUR)</data>
+      <data key="d12">cccf036282f858e17fb4db2cbcc5419c2b756038abdaa967786e9c697dab90db</data>
+      <data key="d13">2026-12-02T00:00:00+00:00</data>
+      <data key="d14">https://www.ine.es/dyngs/Prensa/FRONTUR1026.htm</data>
+      <data key="d15">es</data>
+    </node>
+    <node id="document:31848fcc684bef6a431cc85fb7d624bf4e80fa12cd2ecea25a8538ab618c7d66">
+      <data key="d2">document</data>
+      <data key="d5">1 Diciembre 26. Encuestas de ocupación en alojamientos turísticos extrahoteleros</data>
+      <data key="d12">31848fcc684bef6a431cc85fb7d624bf4e80fa12cd2ecea25a8538ab618c7d66</data>
+      <data key="d13">2026-12-01T00:00:00+00:00</data>
+      <data key="d14">https://www.ine.es/dyngs/Prensa/EOAT1026.htm</data>
+      <data key="d15">es</data>
+    </node>
+    <node id="document:82a030ade924dfe380ffc5984e307c33606f829137cb6a663b28eb6ae1bbb40b">
+      <data key="d2">document</data>
+      <data key="d5">30 Noviembre 26. Elecciones municipales de 23 de mayo de 2027</data>
+      <data key="d12">82a030ade924dfe380ffc5984e307c33606f829137cb6a663b28eb6ae1bbb40b</data>
+      <data key="d13">2026-11-30T00:00:00+00:00</data>
+      <data key="d14">https://www.ine.es/dyngs/Prensa/EM2027CEREARV.htm</data>
+      <data key="d15">es</data>
+    </node>
+    <node id="document:9b15bbbf89777fd62eb1efe1839b497e860ff6cb511c45d527788cac7b67485a">
+      <data key="d2">document</data>
+      <data key="d5">30 Noviembre 26. Estadística de Migraciones y Cambios de Residencia (EMCR)</data>
+      <data key="d12">9b15bbbf89777fd62eb1efe1839b497e860ff6cb511c45d527788cac7b67485a</data>
+      <data key="d13">2026-11-30T00:00:00+00:00</data>
+      <data key="d14">https://www.ine.es/dyngs/Prensa/EMCR2025.htm</data>
+      <data key="d15">es</data>
+    </node>
+    <node id="document:2226ccd3689c7b3416e0950cb153b18d519446cde00d0ff6ee0070926d82a996">
+      <data key="d2">document</data>
+      <data key="d5">30 Noviembre 26. Índices de Precios de Exportación (IPRIX) y de Importación (IPRIM) de Productos Industriales. Base 2021</data>
+      <data key="d12">2226ccd3689c7b3416e0950cb153b18d519446cde00d0ff6ee0070926d82a996</data>
+      <data key="d13">2026-11-30T00:00:00+00:00</data>
+      <data key="d14">https://www.ine.es/dyngs/Prensa/IPRIX-IPRIM1026.htm</data>
+      <data key="d15">es</data>
+    </node>
     <node id="source:Statistics Netherlands (CBS) — all news items">
       <data key="d2">source</data>
       <data key="d5">Statistics Netherlands (CBS) — all news items</data>
@@ -39510,6 +39835,126 @@
     </edge>
     <edge source="geography:ESP" target="observation:ESP:SP.POP.TOTL:2025-01-01">
       <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:ESP" target="document:5b49062f6abff2cd15d78092f86e0352216cfc7bd5e692a818a2ac195ceb67b2">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:ESP" target="document:4f74949d11dda406afd0b1ddef2c33dbe469f493b2bb9ab75b89842fbb833266">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:ESP" target="document:f58e57110c178e0b58c74507a1cdc6a124395bc970fb8ec65ecd75cfa226e95a">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:ESP" target="document:e893f54c90a03415fae02886a47a07b4c1c7d3859d19f1ca1c4cd2ac53a36e0e">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:ESP" target="document:029eba9821aaf5db7e02bbc60bae2a4863f3b4a69f7f411fe240556b39c904d5">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:ESP" target="document:77d102e5900c99358bae5ed189853817d9856fa858c4227f3749244997f30a4f">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:ESP" target="document:70f31b80aebf03fb788c89b26a213156462237a4eb4be7a0e6caa475c4dd03b5">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:ESP" target="document:f4a98baf6a1a1df9e166fb886073cfcbe271dfeb279d28682b01b48c967988df">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:ESP" target="document:327c8339eb471ac1412fb6eeb87454b529f4511318b9110859c1af797426fcc3">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:ESP" target="document:2b0fed90be6e1cd6c84f343529d5911cfe3fbc6101b19d438bee867d9437714d">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:ESP" target="document:c123bea99c0f4fbd0245d6992eb3b9b4fd3d03b4eb3e49194af76081e7266eed">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:ESP" target="document:08b8da0a13d3e6fe6347cf9a6fade3ddab3747a5d9bb8a0e820dc0884642990c">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:ESP" target="document:0b15c5f55ad70b2c644a035c22bec887cf900912cfec9e05e3d5fdde44bf84e5">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:ESP" target="document:9d247d35bd4139382137ae243294f2e1785ce56a2d94e4421488917fc5193d71">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:ESP" target="document:56f8bdf02443afe64a8927cafa7a335bd86242a12427e3f7498088bdaeee7de7">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:ESP" target="document:e0c6f64f04de84275e421bd39d9b7b949fa9ec642895a9ce2665c3803dba960b">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:ESP" target="document:a244b369f592d7884d401ca9354326c41321fe39fbfa611709a9972cfbe8995e">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:ESP" target="document:9dc2f17af7ebe842da6ac9d4e1318b885f0e8401d3a720dc35e7a93a273f3335">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:ESP" target="document:d0d9b368c7f1635eeb8e7a7af3ace23e9f01bc4da888e09b1f444b0677814648">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:ESP" target="document:507a31dd1c4805a28b62dd8e571bed1bdde84131676b9ff06ab2bbc359ee1af6">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:ESP" target="document:b8033a66f55434a0db584d6eddf8b2791993f309c5a6f3968668841bd0a9ec58">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:ESP" target="document:0cb1353542478c5763ba202a3ec02802de9ee73b81bfdcb71a4acaba4a1bb536">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:ESP" target="document:36bf8af1c87af1b7ed0a845b457634c4e7ba45657d2e39452fe3f0f9499a2e6e">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:ESP" target="document:a5965f4996255598776193e50fe85ab2f6771ec4ad0c7cdbcf1b7b1d9812b00e">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:ESP" target="document:3e5ab4eab4ae03499739956d209f05bb580e5a4f2d06c657706e50ebd0601d67">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:ESP" target="document:451d2c64d0caa1539f1a2db583dfc6ca9a92749fba0dcd2577110796b2550353">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:ESP" target="document:f0087ac59d179e53f3c516f2d3038e0914f82a47c14e401cfa524c43a3e17d67">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:ESP" target="document:f60f632807631dbe7d072a626d0127a2e03b2c76fe9a64f3d655a78c680dfd65">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:ESP" target="document:de3ffaac9b7ec8f10fa06a4c1e2a7485edf27642dd56ffd63943af1d25aa397a">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:ESP" target="document:f720a1489933471c72155753861d01bc1d25f0075637dc57cf6e79d4a6f52579">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:ESP" target="document:f1768dcb0f09737dd7e52a9191a3d88b1a3ff32bd8ac1a98f924b3f53c924f63">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:ESP" target="document:ecbc4301f5ae3c9b63e0cf7ef7644f6777447b379153c2527a2ff0cab4886ea2">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:ESP" target="document:3e678cc33b840dad7ed4db9a6b59e9a251695c566d846d976ca16705e0308b1e">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:ESP" target="document:ce6e0f647d9591ae8ed6cdf54c5a93bf064ab6d0b243e0bb51aba623404d93dd">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:ESP" target="document:5f49a6adbf82045808c0cbdac9330614bb453c62fcc2a730850b1d69b3c1453f">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:ESP" target="document:cccf036282f858e17fb4db2cbcc5419c2b756038abdaa967786e9c697dab90db">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:ESP" target="document:31848fcc684bef6a431cc85fb7d624bf4e80fa12cd2ecea25a8538ab618c7d66">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:ESP" target="document:82a030ade924dfe380ffc5984e307c33606f829137cb6a663b28eb6ae1bbb40b">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:ESP" target="document:9b15bbbf89777fd62eb1efe1839b497e860ff6cb511c45d527788cac7b67485a">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:ESP" target="document:2226ccd3689c7b3416e0950cb153b18d519446cde00d0ff6ee0070926d82a996">
+      <data key="d17">has_document</data>
     </edge>
     <edge source="observation:ESP:BX.KLT.DINV.WD.GD.ZS:2000-01-01" target="indicator:BX.KLT.DINV.WD.GD.ZS">
       <data key="d17">measures</data>
@@ -59237,6 +59682,126 @@
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:ea27a1c68c418a5cd0e060e43796ff6a65c385620d23808a6ca4310589873f0c" target="source:Insee — national releases and updates">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:5b49062f6abff2cd15d78092f86e0352216cfc7bd5e692a818a2ac195ceb67b2" target="source:Instituto Nacional de Estadística — news and press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:4f74949d11dda406afd0b1ddef2c33dbe469f493b2bb9ab75b89842fbb833266" target="source:Instituto Nacional de Estadística — news and press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:f58e57110c178e0b58c74507a1cdc6a124395bc970fb8ec65ecd75cfa226e95a" target="source:Instituto Nacional de Estadística — news and press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:e893f54c90a03415fae02886a47a07b4c1c7d3859d19f1ca1c4cd2ac53a36e0e" target="source:Instituto Nacional de Estadística — news and press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:029eba9821aaf5db7e02bbc60bae2a4863f3b4a69f7f411fe240556b39c904d5" target="source:Instituto Nacional de Estadística — news and press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:77d102e5900c99358bae5ed189853817d9856fa858c4227f3749244997f30a4f" target="source:Instituto Nacional de Estadística — news and press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:70f31b80aebf03fb788c89b26a213156462237a4eb4be7a0e6caa475c4dd03b5" target="source:Instituto Nacional de Estadística — news and press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:f4a98baf6a1a1df9e166fb886073cfcbe271dfeb279d28682b01b48c967988df" target="source:Instituto Nacional de Estadística — news and press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:327c8339eb471ac1412fb6eeb87454b529f4511318b9110859c1af797426fcc3" target="source:Instituto Nacional de Estadística — news and press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:2b0fed90be6e1cd6c84f343529d5911cfe3fbc6101b19d438bee867d9437714d" target="source:Instituto Nacional de Estadística — news and press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:c123bea99c0f4fbd0245d6992eb3b9b4fd3d03b4eb3e49194af76081e7266eed" target="source:Instituto Nacional de Estadística — news and press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:08b8da0a13d3e6fe6347cf9a6fade3ddab3747a5d9bb8a0e820dc0884642990c" target="source:Instituto Nacional de Estadística — news and press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:0b15c5f55ad70b2c644a035c22bec887cf900912cfec9e05e3d5fdde44bf84e5" target="source:Instituto Nacional de Estadística — news and press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:9d247d35bd4139382137ae243294f2e1785ce56a2d94e4421488917fc5193d71" target="source:Instituto Nacional de Estadística — news and press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:56f8bdf02443afe64a8927cafa7a335bd86242a12427e3f7498088bdaeee7de7" target="source:Instituto Nacional de Estadística — news and press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:e0c6f64f04de84275e421bd39d9b7b949fa9ec642895a9ce2665c3803dba960b" target="source:Instituto Nacional de Estadística — news and press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:a244b369f592d7884d401ca9354326c41321fe39fbfa611709a9972cfbe8995e" target="source:Instituto Nacional de Estadística — news and press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:9dc2f17af7ebe842da6ac9d4e1318b885f0e8401d3a720dc35e7a93a273f3335" target="source:Instituto Nacional de Estadística — news and press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:d0d9b368c7f1635eeb8e7a7af3ace23e9f01bc4da888e09b1f444b0677814648" target="source:Instituto Nacional de Estadística — news and press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:507a31dd1c4805a28b62dd8e571bed1bdde84131676b9ff06ab2bbc359ee1af6" target="source:Instituto Nacional de Estadística — news and press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:b8033a66f55434a0db584d6eddf8b2791993f309c5a6f3968668841bd0a9ec58" target="source:Instituto Nacional de Estadística — news and press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:0cb1353542478c5763ba202a3ec02802de9ee73b81bfdcb71a4acaba4a1bb536" target="source:Instituto Nacional de Estadística — news and press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:36bf8af1c87af1b7ed0a845b457634c4e7ba45657d2e39452fe3f0f9499a2e6e" target="source:Instituto Nacional de Estadística — news and press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:a5965f4996255598776193e50fe85ab2f6771ec4ad0c7cdbcf1b7b1d9812b00e" target="source:Instituto Nacional de Estadística — news and press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:3e5ab4eab4ae03499739956d209f05bb580e5a4f2d06c657706e50ebd0601d67" target="source:Instituto Nacional de Estadística — news and press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:451d2c64d0caa1539f1a2db583dfc6ca9a92749fba0dcd2577110796b2550353" target="source:Instituto Nacional de Estadística — news and press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:f0087ac59d179e53f3c516f2d3038e0914f82a47c14e401cfa524c43a3e17d67" target="source:Instituto Nacional de Estadística — news and press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:f60f632807631dbe7d072a626d0127a2e03b2c76fe9a64f3d655a78c680dfd65" target="source:Instituto Nacional de Estadística — news and press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:de3ffaac9b7ec8f10fa06a4c1e2a7485edf27642dd56ffd63943af1d25aa397a" target="source:Instituto Nacional de Estadística — news and press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:f720a1489933471c72155753861d01bc1d25f0075637dc57cf6e79d4a6f52579" target="source:Instituto Nacional de Estadística — news and press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:f1768dcb0f09737dd7e52a9191a3d88b1a3ff32bd8ac1a98f924b3f53c924f63" target="source:Instituto Nacional de Estadística — news and press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:ecbc4301f5ae3c9b63e0cf7ef7644f6777447b379153c2527a2ff0cab4886ea2" target="source:Instituto Nacional de Estadística — news and press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:3e678cc33b840dad7ed4db9a6b59e9a251695c566d846d976ca16705e0308b1e" target="source:Instituto Nacional de Estadística — news and press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:ce6e0f647d9591ae8ed6cdf54c5a93bf064ab6d0b243e0bb51aba623404d93dd" target="source:Instituto Nacional de Estadística — news and press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:5f49a6adbf82045808c0cbdac9330614bb453c62fcc2a730850b1d69b3c1453f" target="source:Instituto Nacional de Estadística — news and press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:cccf036282f858e17fb4db2cbcc5419c2b756038abdaa967786e9c697dab90db" target="source:Instituto Nacional de Estadística — news and press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:31848fcc684bef6a431cc85fb7d624bf4e80fa12cd2ecea25a8538ab618c7d66" target="source:Instituto Nacional de Estadística — news and press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:82a030ade924dfe380ffc5984e307c33606f829137cb6a663b28eb6ae1bbb40b" target="source:Instituto Nacional de Estadística — news and press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:9b15bbbf89777fd62eb1efe1839b497e860ff6cb511c45d527788cac7b67485a" target="source:Instituto Nacional de Estadística — news and press releases">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:2226ccd3689c7b3416e0950cb153b18d519446cde00d0ff6ee0070926d82a996" target="source:Instituto Nacional de Estadística — news and press releases">
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:2627d88fbf7c14526aff732e48eb9fbff6a8c2437439e6fce4ff097486013bd0" target="source:Statistics Netherlands (CBS) — all news items">
