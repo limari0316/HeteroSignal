@@ -14,7 +14,7 @@ def test_extract_multilingual_text_signals_uses_explicit_language_lexicons() -> 
             {"document_id": "es", "language": "es", "text": "Aumento del desempleo."},
             {"document_id": "de", "language": "de-DE", "text": "Der Inflationsdruck bleibt hoch."},
             {"document_id": "en", "language": "en-GB", "text": "Inflationary pressure and job losses increased."},
-            {"document_id": "sv", "language": "sv-SE", "text": "Inflationstrycket ökar och arbetslösheten stiger."},
+            {"document_id": "sv", "language": "sv-SE", "text": "Stigande priser och ökad arbetslöshet."},
         ]
     )
 
