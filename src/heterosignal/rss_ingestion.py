@@ -173,6 +173,8 @@ def fetch_rss_documents(
         skipped_missing_title = 0
         skipped_missing_link = 0
         skipped_missing_date = 0
+        missing_link_field_samples: list[list[str]] = []
+        missing_date_field_samples: list[dict[str, str]] = []
         for entry in entries:
             title = _child_text(entry, {"title"})
             link = _entry_link(entry)
@@ -183,9 +185,17 @@ def fetch_rss_documents(
                 continue
             if not link:
                 skipped_missing_link += 1
+                if len(missing_link_field_samples) < 3:
+                    missing_link_field_samples.append(sorted({_local_name(child.tag) for child in entry.iter()}))
                 continue
             if not published_at:
                 skipped_missing_date += 1
+                if len(missing_date_field_samples) < 3:
+                    missing_date_field_samples.append({
+                        _local_name(child.tag): " ".join(child.itertext()).strip()[:80]
+                        for child in entry.iter()
+                        if _local_name(child.tag) in {"pubdate", "published", "updated", "date", "created"}
+                    })
                 continue
 
             guid = _child_text(entry, {"guid", "id"}) or link
@@ -227,6 +237,8 @@ def fetch_rss_documents(
                 "skipped_missing_title": skipped_missing_title,
                 "skipped_missing_link": skipped_missing_link,
                 "skipped_missing_or_unparseable_date": skipped_missing_date,
+                "missing_link_field_samples": missing_link_field_samples,
+                "missing_date_field_samples": missing_date_field_samples,
             })
 
     return pd.DataFrame(rows, columns=DOCUMENT_COLUMNS)
