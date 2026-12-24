@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_istat_sdmx_dataflow_discovery",
-  "generated_at_utc": "2026-12-24T08:37:30.038038+00:00",
+  "generated_at_utc": "2026-12-24T08:39:59.594570+00:00",
   "provider": "Istat",
   "protocol": "SDMX REST",
   "agency_id": "IT1",
@@ -11,7 +11,7 @@
     "http_status": 200,
     "content_type": "application/vnd.sdmx.structure+xml; version=2.1; charset=utf-8",
     "root_element": "Structure",
-    "response_bytes": 14241213,
+    "response_bytes": 14241212,
     "dataflow_count": 5099,
     "relevant_dataflows": [
       {
