@@ -2,13 +2,13 @@
 
 ## Current operational snapshot — 2026-12-24
 
-The latest committed text-ingestion metadata snapshot (retrieved 2026-12-24 15:50 UTC) records 490 unique publication records from all 23 configured RSS/Atom feeds; all 23 returned records. Ten national countries are represented (CAN, RUS, USA, AUS, GBR, DEU, FRA, ESP, NLD and ITA), alongside separate EMU regional records.
+The latest committed text-ingestion metadata snapshot (retrieved 2026-12-24 15:54 UTC) records 464 unique publication records. Twenty-three of 24 configured RSS/Atom feeds returned records. Eleven national countries are represented (CAN, RUS, USA, AUS, GBR, DEU, FRA, ESP, NLD, ITA and SWE), alongside separate EMU regional records.
 
 - Istat's RSS endpoint timed out in the runner and has been removed from active ingestion. Its SDMX service remains documented as an exploratory interface; the tested GDP dataflow queries returned no observations or timed out. No Istat observations have been added to the canonical panel.
-- Banca d'Italia's official English press RSS returned 3 records.
-- INE's official novedades RSS returned 40 records after the parser correction.
-- The post-removal retrieval run confirmed 23 successful feeds out of 23 configured feeds, with no errors or empty sources.
-- The 490-record snapshot includes four rule-based risk-direction matches. These are screening flags, not measured NLP accuracy or evidence of economic risk prevalence.
+- Banca d'Italia's official English press RSS returned 3 records, and INE's official novedades RSS returned 40 records after the parser correction.
+- Statistics Sweden's official statistical-news RSS returned 10 Swedish-language records; a Swedish rule lexicon is now supported.
+- Three of four Statistics Canada feeds returned records in this snapshot; the prices feed returned a transient HTTP 522 error. It remains configured for later retry.
+- The 464-record snapshot includes four rule-based risk-direction matches (0.86%). These are screening flags, not measured NLP accuracy or evidence of economic risk prevalence.
 
 ## Scope
 
@@ -19,7 +19,7 @@ The metadata file defines the statuses:
 - `configured_rss`: an organization already represented by at least one endpoint in `configs/official_rss_sources.json`.
 - `candidate_unverified`: the institution and its official domain are listed for discovery, but a concrete endpoint has not yet been checked.
 
-The current registry covers 100 national organizations across 20 countries. Five national organizations have at least one configured RSS/Atom channel (Federal Reserve, Reserve Bank of Australia, Istat, Bank of Canada, and Bank of Russia); 78 organizations remain endpoint-discovery candidates. The remaining organizations have documentation-backed access routes, but those routes are not necessarily production integrations. The ECB is a separate euro-area institution and is not counted among the 100 national organizations. Eurostat is a regional statistical provider and is also tracked separately. The ECB is a separate euro-area institution and is not counted among the 100 national organizations. Eurostat is a regional statistical provider and is also tracked separately.
+The current registry covers 100 national organizations across 20 countries. Twelve national organizations currently have at least one configured RSS/Atom channel: Federal Reserve, Reserve Bank of Australia, Bank of Canada, Statistics Canada, Bank of Russia, ONS, Destatis, INSEE, INE, Statistics Netherlands (CBS), Bank of Italy and Statistics Sweden. Other registry entries remain discovery candidates or documented API providers; they are not counted as operational feeds until runtime validation. The ECB is a separate euro-area institution and is not counted among the 100 national organizations. Eurostat is a regional statistical provider and is also tracked separately.
 
 ## Why organization count is not feed count
 
