@@ -14,7 +14,10 @@ from heterosignal.sdmx import SDMXClient
 BASE = "https://nsidisseminate-stat.nbb.be/rest/v2"
 FLOW = "DF_QNA_DISS"
 AGENCY = "BE2"
-HEADERS = {\n    "Origin": "https://dataexplorer.nbb.be",\n    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",\n}
+HEADERS = {
+    "Origin": "https://dataexplorer.nbb.be",
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+}
 ACCEPT = "application/vnd.sdmx.genericdata+xml;version=2.1"
 
 
