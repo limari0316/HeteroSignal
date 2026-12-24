@@ -28014,6 +28014,22 @@
       <data key="d5">Statistics Netherlands (CBS) — all news items</data>
       <data key="d6">Statistics Netherlands (CBS) — all news items</data>
     </node>
+    <node id="document:2627d88fbf7c14526aff732e48eb9fbff6a8c2437439e6fce4ff097486013bd0">
+      <data key="d2">document</data>
+      <data key="d5">Public spending deficit was €15 billion in first three quarters of 2026</data>
+      <data key="d12">2627d88fbf7c14526aff732e48eb9fbff6a8c2437439e6fce4ff097486013bd0</data>
+      <data key="d13">2026-12-24T06:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/news/2026/52/public-spending-deficit-was-15-billion-in-first-three-quarters-of-2026</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:6ceb0e3d4adf264fd7a26e564cf0109f23f1aa4ccc64aa65187d667e190dd87a">
+      <data key="d2">document</data>
+      <data key="d5">The Netherlands’ economy grew by 0.7 percent in Q3 2026</data>
+      <data key="d12">6ceb0e3d4adf264fd7a26e564cf0109f23f1aa4ccc64aa65187d667e190dd87a</data>
+      <data key="d13">2026-12-24T06:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/news/2026/52/the-netherlands-economy-grew-by-0-7-percent-in-q3-2026</data>
+      <data key="d15">en</data>
+    </node>
     <node id="document:095a070a848a85576feea973e4b471ea4cc963fa3c4cd9a7bf2e6193e3258a4a">
       <data key="d2">document</data>
       <data key="d5">CBS designated as competent authority under the Data Governance Act</data>
@@ -28318,22 +28334,6 @@
       <data key="d14">https://www.cbs.nl/en-gb/news/2026/48/prices-of-existing-homes-higher-in-october-fewer-housing-transactions</data>
       <data key="d15">en</data>
     </node>
-    <node id="document:865faa233b6c2a3a28577650161b9f71186f5fdf5fee342ae24e07d1b8f880cb">
-      <data key="d2">document</data>
-      <data key="d5">Consumer confidence improves slightly in November</data>
-      <data key="d12">865faa233b6c2a3a28577650161b9f71186f5fdf5fee342ae24e07d1b8f880cb</data>
-      <data key="d13">2026-11-20T06:30:00+00:00</data>
-      <data key="d14">https://www.cbs.nl/en-gb/news/2026/47/consumer-confidence-improves-slightly-in-november</data>
-      <data key="d15">en</data>
-    </node>
-    <node id="document:e1831987c96d0c99758fab52bc592e8f7fd930cb558aba45963082289ecce371">
-      <data key="d2">document</data>
-      <data key="d5">Unemployment slightly higher in October</data>
-      <data key="d12">e1831987c96d0c99758fab52bc592e8f7fd930cb558aba45963082289ecce371</data>
-      <data key="d13">2026-11-19T06:30:00+00:00</data>
-      <data key="d14">https://www.cbs.nl/en-gb/news/2026/47/unemployment-slightly-higher-in-october</data>
-      <data key="d15">en</data>
-    </node>
     <node id="source:Statistics Netherlands (CBS) — macroeconomy releases">
       <data key="d2">source</data>
       <data key="d5">Statistics Netherlands (CBS) — macroeconomy releases</data>
@@ -28515,26 +28515,18 @@
       <data key="d14">https://www.cbs.nl/en-gb/background/2026/44/kresementu-ekonomiko-na-boneiru-i-sint-eustatius-na-2024-kremp-na-saba</data>
       <data key="d15">en</data>
     </node>
-    <node id="document:ddffde0b0fcb14fda2465b22a907fbb0b5be2b7f704ef15b6c37fd56b6c6d051">
-      <data key="d2">document</data>
-      <data key="d5">Price increase of owner-occupied homes slows further in September</data>
-      <data key="d12">ddffde0b0fcb14fda2465b22a907fbb0b5be2b7f704ef15b6c37fd56b6c6d051</data>
-      <data key="d13">2026-10-22T06:30:00+00:00</data>
-      <data key="d14">https://www.cbs.nl/en-gb/news/2026/43/price-increase-of-owner-occupied-homes-slows-further-in-september</data>
-      <data key="d15">en</data>
-    </node>
-    <node id="document:8c1fa5fac6cc91180872aa75eb8682086df8937782612da958344821f6ef70f3">
-      <data key="d2">document</data>
-      <data key="d5">Inflation up on Bonaire and Saba, down on Statia</data>
-      <data key="d12">8c1fa5fac6cc91180872aa75eb8682086df8937782612da958344821f6ef70f3</data>
-      <data key="d13">2026-10-21T15:30:00+00:00</data>
-      <data key="d14">https://www.cbs.nl/en-gb/news/2026/43/inflation-up-on-bonaire-and-saba-down-on-statia</data>
-      <data key="d15">en</data>
-    </node>
     <node id="source:Statistics Netherlands (CBS) — prices releases">
       <data key="d2">source</data>
       <data key="d5">Statistics Netherlands (CBS) — prices releases</data>
       <data key="d6">Statistics Netherlands (CBS) — prices releases</data>
+    </node>
+    <node id="document:0a62f1d08bad7764f0ce011c70382c6f2515b12fce2b0d6675e79e203234c6b5">
+      <data key="d2">document</data>
+      <data key="d5">Inflation up on Bonaire and Saba, down on Statia</data>
+      <data key="d12">0a62f1d08bad7764f0ce011c70382c6f2515b12fce2b0d6675e79e203234c6b5</data>
+      <data key="d13">2026-10-21T15:30:00+00:00</data>
+      <data key="d14">https://www.cbs.nl/en-gb/news/2026/43/inflation-up-on-bonaire-and-saba-down-on-statia</data>
+      <data key="d15">en</data>
     </node>
     <node id="document:893bcafbcc5f05beffe72a214069dc9dfe82693c2c1036e89f140beb3b199a8c">
       <data key="d2">document</data>
@@ -50874,6 +50866,12 @@
     <edge source="geography:NLD" target="observation:NLD:SP.POP.TOTL:2025-01-01">
       <data key="d17">has_observation</data>
     </edge>
+    <edge source="geography:NLD" target="document:2627d88fbf7c14526aff732e48eb9fbff6a8c2437439e6fce4ff097486013bd0">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:NLD" target="document:6ceb0e3d4adf264fd7a26e564cf0109f23f1aa4ccc64aa65187d667e190dd87a">
+      <data key="d17">has_document</data>
+    </edge>
     <edge source="geography:NLD" target="document:095a070a848a85576feea973e4b471ea4cc963fa3c4cd9a7bf2e6193e3258a4a">
       <data key="d17">has_document</data>
     </edge>
@@ -50988,12 +50986,6 @@
     <edge source="geography:NLD" target="document:354817114fc6260dbf08cce7f430934c25ff2606842c2f4a9bed1b162ee11288">
       <data key="d17">has_document</data>
     </edge>
-    <edge source="geography:NLD" target="document:865faa233b6c2a3a28577650161b9f71186f5fdf5fee342ae24e07d1b8f880cb">
-      <data key="d17">has_document</data>
-    </edge>
-    <edge source="geography:NLD" target="document:e1831987c96d0c99758fab52bc592e8f7fd930cb558aba45963082289ecce371">
-      <data key="d17">has_document</data>
-    </edge>
     <edge source="geography:NLD" target="document:76d70fd63ef651a4996cf6a041e912ef7af3cb35f222d4f87e7c7c84cd10a5c8">
       <data key="d17">has_document</data>
     </edge>
@@ -51060,10 +51052,7 @@
     <edge source="geography:NLD" target="document:a9261ed891eaa06fe41015ac68f08da3fc17f92a1ac3b497f4f177adfaa74f1d">
       <data key="d17">has_document</data>
     </edge>
-    <edge source="geography:NLD" target="document:ddffde0b0fcb14fda2465b22a907fbb0b5be2b7f704ef15b6c37fd56b6c6d051">
-      <data key="d17">has_document</data>
-    </edge>
-    <edge source="geography:NLD" target="document:8c1fa5fac6cc91180872aa75eb8682086df8937782612da958344821f6ef70f3">
+    <edge source="geography:NLD" target="document:0a62f1d08bad7764f0ce011c70382c6f2515b12fce2b0d6675e79e203234c6b5">
       <data key="d17">has_document</data>
     </edge>
     <edge source="geography:NLD" target="document:893bcafbcc5f05beffe72a214069dc9dfe82693c2c1036e89f140beb3b199a8c">
@@ -59250,6 +59239,12 @@
     <edge source="document:ea27a1c68c418a5cd0e060e43796ff6a65c385620d23808a6ca4310589873f0c" target="source:Insee — national releases and updates">
       <data key="d17">published_by</data>
     </edge>
+    <edge source="document:2627d88fbf7c14526aff732e48eb9fbff6a8c2437439e6fce4ff097486013bd0" target="source:Statistics Netherlands (CBS) — all news items">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:6ceb0e3d4adf264fd7a26e564cf0109f23f1aa4ccc64aa65187d667e190dd87a" target="source:Statistics Netherlands (CBS) — all news items">
+      <data key="d17">published_by</data>
+    </edge>
     <edge source="document:095a070a848a85576feea973e4b471ea4cc963fa3c4cd9a7bf2e6193e3258a4a" target="source:Statistics Netherlands (CBS) — all news items">
       <data key="d17">published_by</data>
     </edge>
@@ -59364,12 +59359,6 @@
     <edge source="document:354817114fc6260dbf08cce7f430934c25ff2606842c2f4a9bed1b162ee11288" target="source:Statistics Netherlands (CBS) — all news items">
       <data key="d17">published_by</data>
     </edge>
-    <edge source="document:865faa233b6c2a3a28577650161b9f71186f5fdf5fee342ae24e07d1b8f880cb" target="source:Statistics Netherlands (CBS) — all news items">
-      <data key="d17">published_by</data>
-    </edge>
-    <edge source="document:e1831987c96d0c99758fab52bc592e8f7fd930cb558aba45963082289ecce371" target="source:Statistics Netherlands (CBS) — all news items">
-      <data key="d17">published_by</data>
-    </edge>
     <edge source="document:76d70fd63ef651a4996cf6a041e912ef7af3cb35f222d4f87e7c7c84cd10a5c8" target="source:Statistics Netherlands (CBS) — macroeconomy releases">
       <data key="d17">published_by</data>
     </edge>
@@ -59436,10 +59425,7 @@
     <edge source="document:a9261ed891eaa06fe41015ac68f08da3fc17f92a1ac3b497f4f177adfaa74f1d" target="source:Statistics Netherlands (CBS) — macroeconomy releases">
       <data key="d17">published_by</data>
     </edge>
-    <edge source="document:ddffde0b0fcb14fda2465b22a907fbb0b5be2b7f704ef15b6c37fd56b6c6d051" target="source:Statistics Netherlands (CBS) — macroeconomy releases">
-      <data key="d17">published_by</data>
-    </edge>
-    <edge source="document:8c1fa5fac6cc91180872aa75eb8682086df8937782612da958344821f6ef70f3" target="source:Statistics Netherlands (CBS) — macroeconomy releases">
+    <edge source="document:0a62f1d08bad7764f0ce011c70382c6f2515b12fce2b0d6675e79e203234c6b5" target="source:Statistics Netherlands (CBS) — prices releases">
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:893bcafbcc5f05beffe72a214069dc9dfe82693c2c1036e89f140beb3b199a8c" target="source:Statistics Netherlands (CBS) — prices releases">
