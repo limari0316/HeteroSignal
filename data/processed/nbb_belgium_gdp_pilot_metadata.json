@@ -1,0 +1,56 @@
+{
+  "dataset_name": "heterosignal_nbb_belgium_gdp_pilot",
+  "provider": "National Bank of Belgium (NBB.Stat)",
+  "provider_standard": "SDMX 2.1 Generic XML",
+  "country": "BEL",
+  "dataflow_id": "DF_QNA_DISS",
+  "datastructure_id": "DS_QNA_DISS",
+  "status": "official_source_extracted_and_committed_not_merged_to_canonical_wdi_panel",
+  "observation_count": 234,
+  "series_count": 3,
+  "retrievals": {
+    "quarterly_real_gdp_chain_linked": {
+      "series_key": "Q.2.B1GM.VZ.L.Y",
+      "http_status": 200,
+      "content_type": "application/vnd.sdmx.genericdata+xml; charset=utf-8; version=2.1",
+      "observation_count": 104,
+      "first_period": "2000-Q1",
+      "last_period": "2025-Q4",
+      "unique_period_count": 104
+    },
+    "quarterly_nominal_gdp": {
+      "series_key": "Q.2.B1GM.VZ.V.Y",
+      "http_status": 200,
+      "content_type": "application/vnd.sdmx.genericdata+xml; charset=utf-8; version=2.1",
+      "observation_count": 104,
+      "first_period": "2000-Q1",
+      "last_period": "2025-Q4",
+      "unique_period_count": 104
+    },
+    "annual_real_gdp_chain_linked": {
+      "series_key": "A.2.B1GM.VZ.L.Y",
+      "http_status": 200,
+      "content_type": "application/vnd.sdmx.genericdata+xml; charset=utf-8; version=2.1",
+      "observation_count": 26,
+      "first_period": "2000",
+      "last_period": "2025",
+      "unique_period_count": 26
+    }
+  },
+  "methodology": {
+    "real_gdp_level_chain_linked": "Chain-linked volume GDP level, million EUR, reference year 2020.",
+    "nominal_gdp_current_prices": "GDP at current prices, million EUR.",
+    "adjustment": "Y: working-day and seasonally adjusted.",
+    "date": "ISO date represents the start of the annual or quarterly observation period; original SDMX period is retained."
+  },
+  "limitations": [
+    "The pilot is a source-specific dataset and does not overwrite the canonical World Bank panel.",
+    "Quarterly and annual GDP levels are retained at their original frequencies and are not mixed.",
+    "Chain-linked volume levels and current-price levels are different concepts and must not be compared directly.",
+    "NBB levels in million EUR are not directly comparable to WDI growth rates or GDP levels in another currency.",
+    "The source may revise historical observations; retrieval timestamps and series keys should be retained when refreshing."
+  ],
+  "generated_at_utc": "2026-12-24T20:07:51.740613+00:00",
+  "input_file": "nbb_belgium_gdp_observation_probe.json",
+  "output_file": "nbb_belgium_gdp_pilot.csv"
+}
