@@ -25738,6 +25738,331 @@
       <data key="d5">inflation_pressure</data>
       <data key="d16">inflation_pressure</data>
     </node>
+    <node id="source:Statistics Canada — The Daily: Economic accounts">
+      <data key="d2">source</data>
+      <data key="d5">Statistics Canada — The Daily: Economic accounts</data>
+      <data key="d6">Statistics Canada — The Daily: Economic accounts</data>
+    </node>
+    <node id="document:917fa647d388a958c5bb38bf88996c5fb764e2011f918200cfaab7c897303324">
+      <data key="d2">document</data>
+      <data key="d5">Gross domestic product by industry, October 2026</data>
+      <data key="d12">917fa647d388a958c5bb38bf88996c5fb764e2011f918200cfaab7c897303324</data>
+      <data key="d13">2026-12-23T13:30:00+00:00</data>
+      <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261223/dq261223a-eng.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:96d166e87d09639e07e7827c91c10f6835921c410a8bdb7ad9b99cb846933f64">
+      <data key="d2">document</data>
+      <data key="d5">Product/Study: Economic and Social Reports</data>
+      <data key="d12">96d166e87d09639e07e7827c91c10f6835921c410a8bdb7ad9b99cb846933f64</data>
+      <data key="d13">2026-12-23T13:30:00+00:00</data>
+      <data key="d14">https://www.statcan.gc.ca/cgi-bin/IPS/display?cat_num=36280001</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:8251409dd24746e7e0804afd255ab398672cff771bdc41844d1ec8d780edb9d2">
+      <data key="d2">document</data>
+      <data key="d5">Monthly estimates of business openings and closures, September 2026</data>
+      <data key="d12">8251409dd24746e7e0804afd255ab398672cff771bdc41844d1ec8d780edb9d2</data>
+      <data key="d13">2026-12-21T13:30:00+00:00</data>
+      <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261221/dq261221c-eng.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:87bdc116f238f461e8785251f0c3f630deec7362c110d50ac3138e41a9794a8d">
+      <data key="d2">document</data>
+      <data key="d5">Environmental and Clean Technology Products Economic Account, 2025</data>
+      <data key="d12">87bdc116f238f461e8785251f0c3f630deec7362c110d50ac3138e41a9794a8d</data>
+      <data key="d13">2026-12-18T13:30:00+00:00</data>
+      <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261218/dq261218c-eng.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:c7fef2f5c7234dbb13840ccc43ff7f1e9fb41c9eeaa77c1c4df259be388123e5">
+      <data key="d2">document</data>
+      <data key="d5">Monthly credit aggregates, October 2026</data>
+      <data key="d12">c7fef2f5c7234dbb13840ccc43ff7f1e9fb41c9eeaa77c1c4df259be388123e5</data>
+      <data key="d13">2026-12-18T13:30:00+00:00</data>
+      <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261218/dq261218d-eng.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:7ed1c30d84708d96652e0f634f45604ea1169522244a0b347baa7a9d9264a1e3">
+      <data key="d2">document</data>
+      <data key="d5">Provincial input-output tables, 2023</data>
+      <data key="d12">7ed1c30d84708d96652e0f634f45604ea1169522244a0b347baa7a9d9264a1e3</data>
+      <data key="d13">2026-12-18T13:30:00+00:00</data>
+      <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261218/dq261218g-eng.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:721f640202699dc93fafe6a72070aeab408531861fa4c6a58068fe4aa89a73b4">
+      <data key="d2">document</data>
+      <data key="d5">Canada's international transactions in securities, October 2026</data>
+      <data key="d12">721f640202699dc93fafe6a72070aeab408531861fa4c6a58068fe4aa89a73b4</data>
+      <data key="d13">2026-12-17T13:30:00+00:00</data>
+      <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261217/dq261217a-eng.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:e4ef600e4f315c8d43c16bf2cb964bac7d2329ab098788a11ae79bd224342c4d">
+      <data key="d2">document</data>
+      <data key="d5">Infrastructure economic account, 2025 (updated data)</data>
+      <data key="d12">e4ef600e4f315c8d43c16bf2cb964bac7d2329ab098788a11ae79bd224342c4d</data>
+      <data key="d13">2026-12-14T13:30:00+00:00</data>
+      <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261214/dq261214e-eng.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:d0d6b844e4649fe4bdd874d14310218ee6e20d24283bba1c6057207e4654edcb">
+      <data key="d2">document</data>
+      <data key="d5">National balance sheet and financial flow accounts, third quarter 2026</data>
+      <data key="d12">d0d6b844e4649fe4bdd874d14310218ee6e20d24283bba1c6057207e4654edcb</data>
+      <data key="d13">2026-12-11T13:30:00+00:00</data>
+      <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261211/dq261211a-eng.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:be94a7d4ae4d70363bec99c3b9aaaf20371b58fd347f3d9beeb4b287975ecbc1">
+      <data key="d2">document</data>
+      <data key="d5">Canada's international investment position, third quarter 2026</data>
+      <data key="d12">be94a7d4ae4d70363bec99c3b9aaaf20371b58fd347f3d9beeb4b287975ecbc1</data>
+      <data key="d13">2026-12-10T13:30:00+00:00</data>
+      <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261210/dq261210a-eng.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:4652a4a913633de8c6534cb7b842944093bfcc43b8f42d516230df242bbdc5d1">
+      <data key="d2">document</data>
+      <data key="d5">Canadian System of Environmental–Economic Accounts: Energy use and greenhouse gas emissions, 2024</data>
+      <data key="d12">4652a4a913633de8c6534cb7b842944093bfcc43b8f42d516230df242bbdc5d1</data>
+      <data key="d13">2026-12-09T13:30:00+00:00</data>
+      <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261209/dq261209a-eng.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:1019e7ea101005c0bde3b7f3e0b2bec11189280a916d7fc5cdfb488a028f11dd">
+      <data key="d2">document</data>
+      <data key="d5">Activities of multinational enterprises in Canada and abroad, 2024 (actual) and 2025 (preliminary)</data>
+      <data key="d12">1019e7ea101005c0bde3b7f3e0b2bec11189280a916d7fc5cdfb488a028f11dd</data>
+      <data key="d13">2026-12-09T13:30:00+00:00</data>
+      <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261209/dq261209b-eng.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:98b6639d4822a650d77795f9a067506b6ba13bf9b3e86d98e95b991b55a42793">
+      <data key="d2">document</data>
+      <data key="d5">Canadian international trade in services, October 2026</data>
+      <data key="d12">98b6639d4822a650d77795f9a067506b6ba13bf9b3e86d98e95b991b55a42793</data>
+      <data key="d13">2026-12-08T13:30:00+00:00</data>
+      <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261208/dq261208b-eng.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:897d4b96eccf8e960fef584c22a9e8df66626fbb3797bcdda1f5c8d65a5288ab">
+      <data key="d2">document</data>
+      <data key="d5">Securities statistics, third quarter 2026</data>
+      <data key="d12">897d4b96eccf8e960fef584c22a9e8df66626fbb3797bcdda1f5c8d65a5288ab</data>
+      <data key="d13">2026-12-08T13:30:00+00:00</data>
+      <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261208/dq261208d-eng.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:9a2183e9bc90c0506fc1480ddb68b4dced4ed4fbb0eceb8adfc08117d569b017">
+      <data key="d2">document</data>
+      <data key="d5">Labour productivity, hourly compensation and unit labour cost, third quarter 2026</data>
+      <data key="d12">9a2183e9bc90c0506fc1480ddb68b4dced4ed4fbb0eceb8adfc08117d569b017</data>
+      <data key="d13">2026-12-03T13:30:00+00:00</data>
+      <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261203/dq261203b-eng.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:90e9ada0fe0235137cff6a3c41d1b9725292f11d8a9278dfcf11ef4704b9a618">
+      <data key="d2">document</data>
+      <data key="d5">Fiscal Arrangements Certificates: Federal Equalization Program, 2027/2028</data>
+      <data key="d12">90e9ada0fe0235137cff6a3c41d1b9725292f11d8a9278dfcf11ef4704b9a618</data>
+      <data key="d13">2026-12-02T13:30:00+00:00</data>
+      <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261202/dq261202e-eng.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:66d5a7fe2037c6e363ed6f62757fb08cbebfd1fb5f26f4d6bc410d0c19e4adbb">
+      <data key="d2">document</data>
+      <data key="d5">Gross domestic expenditures on research and development</data>
+      <data key="d12">66d5a7fe2037c6e363ed6f62757fb08cbebfd1fb5f26f4d6bc410d0c19e4adbb</data>
+      <data key="d13">2026-12-01T13:30:00+00:00</data>
+      <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261201/dq261201b-eng.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:42b04e5c282987604ffc92156bae7358b8cd8ecae05317c26957299391c2cf22">
+      <data key="d2">document</data>
+      <data key="d5">Canadian foreign post indexes, December 2026</data>
+      <data key="d12">42b04e5c282987604ffc92156bae7358b8cd8ecae05317c26957299391c2cf22</data>
+      <data key="d13">2026-12-01T13:30:00+00:00</data>
+      <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261201/dq261201d-eng.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:26cd21ce45bbb5f1f1d2a7a5abd5c1b6dd1048b4a6c34d22dd357ee349fff3cc">
+      <data key="d2">document</data>
+      <data key="d5">Gross domestic product, income and expenditure, third quarter 2026</data>
+      <data key="d12">26cd21ce45bbb5f1f1d2a7a5abd5c1b6dd1048b4a6c34d22dd357ee349fff3cc</data>
+      <data key="d13">2026-11-30T13:30:00+00:00</data>
+      <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261130/dq261130a-eng.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:2fe98c017a1584d8dfcf4ae50c128063d676e4672a6a6a1d7aea69a5960c75f2">
+      <data key="d2">document</data>
+      <data key="d5">Gross domestic product by industry, September 2026</data>
+      <data key="d12">2fe98c017a1584d8dfcf4ae50c128063d676e4672a6a6a1d7aea69a5960c75f2</data>
+      <data key="d13">2026-11-30T13:30:00+00:00</data>
+      <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261130/dq261130b-eng.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:36161a7c310140c58ecfb8f74508493dfb60bb8dbf4c076a762a23643011e3e3">
+      <data key="d2">document</data>
+      <data key="d5">Canada's balance of international payments, third quarter 2026</data>
+      <data key="d12">36161a7c310140c58ecfb8f74508493dfb60bb8dbf4c076a762a23643011e3e3</data>
+      <data key="d13">2026-11-27T13:30:00+00:00</data>
+      <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261127/dq261127a-eng.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:8db54f1131335dbf3d3ee774a4a080abe3f0064f91d5121d15220799a42a342e">
+      <data key="d2">document</data>
+      <data key="d5">Government spending by function, 2025</data>
+      <data key="d12">8db54f1131335dbf3d3ee774a4a080abe3f0064f91d5121d15220799a42a342e</data>
+      <data key="d13">2026-11-26T13:30:00+00:00</data>
+      <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261126/dq261126b-eng.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:f5e1ddca6cdf701ae2d845104515651c5ee47b7acb9db8f75493fd1f2e6ebb12">
+      <data key="d2">document</data>
+      <data key="d5">Monthly estimates of business openings and closures, August 2026</data>
+      <data key="d12">f5e1ddca6cdf701ae2d845104515651c5ee47b7acb9db8f75493fd1f2e6ebb12</data>
+      <data key="d13">2026-11-26T13:30:00+00:00</data>
+      <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261126/dq261126e-eng.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:6665c977f7ceec33e83e0fcfa25a0187c9780842e4044933be3be0af8be4a754">
+      <data key="d2">document</data>
+      <data key="d5">Consolidated Canadian Government Finance Statistics, 2025</data>
+      <data key="d12">6665c977f7ceec33e83e0fcfa25a0187c9780842e4044933be3be0af8be4a754</data>
+      <data key="d13">2026-11-20T13:30:00+00:00</data>
+      <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261120/dq261120b-eng.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:2567014b807ecbed634fcfaf188dae55d0de2d3b23be3ec7fcd5b2ea654d5fb9">
+      <data key="d2">document</data>
+      <data key="d5">Canada's natural resource wealth, 2025</data>
+      <data key="d12">2567014b807ecbed634fcfaf188dae55d0de2d3b23be3ec7fcd5b2ea654d5fb9</data>
+      <data key="d13">2026-11-20T13:30:00+00:00</data>
+      <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261120/dq261120d-eng.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:620fed8c63a1dc7ceb6551635f999473c233a97005f9676c2b1b43ab090055df">
+      <data key="d2">document</data>
+      <data key="d5">National and provincial input-output multipliers, 2023</data>
+      <data key="d12">620fed8c63a1dc7ceb6551635f999473c233a97005f9676c2b1b43ab090055df</data>
+      <data key="d13">2026-11-20T13:30:00+00:00</data>
+      <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261120/dq261120g-eng.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:001d5329ae7183f3d886929befab9f6884e995c6d9075449f8a5666edcf2c4d7">
+      <data key="d2">document</data>
+      <data key="d5">Monthly credit aggregates, September 2026</data>
+      <data key="d12">001d5329ae7183f3d886929befab9f6884e995c6d9075449f8a5666edcf2c4d7</data>
+      <data key="d13">2026-11-19T13:30:00+00:00</data>
+      <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261119/dq261119d-eng.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:94ad85557df4594bcdb709563eeb2d06b72978bc918a488e88b08d8059dbf262">
+      <data key="d2">document</data>
+      <data key="d5">Canada's international transactions in securities, September 2026</data>
+      <data key="d12">94ad85557df4594bcdb709563eeb2d06b72978bc918a488e88b08d8059dbf262</data>
+      <data key="d13">2026-11-17T13:30:00+00:00</data>
+      <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261117/dq261117a-eng.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:0b18152ac11f9e49f8b03477177ee7d6ddc9478b8b448aefb44be18a020ed5b1">
+      <data key="d2">document</data>
+      <data key="d5">Stock and consumption of fixed capital, 2025</data>
+      <data key="d12">0b18152ac11f9e49f8b03477177ee7d6ddc9478b8b448aefb44be18a020ed5b1</data>
+      <data key="d13">2026-11-17T13:30:00+00:00</data>
+      <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261117/dq261117b-eng.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:5108c79aa7816009af37e59f5a59155f750dc4dc46c397958fd471b27b49243f">
+      <data key="d2">document</data>
+      <data key="d5">Remaining useful service life ratios of non-residential capital stock, 2025</data>
+      <data key="d12">5108c79aa7816009af37e59f5a59155f750dc4dc46c397958fd471b27b49243f</data>
+      <data key="d13">2026-11-17T13:30:00+00:00</data>
+      <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261117/dq261117c-eng.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:8a442fef589b959a0a4010c8b5d723c4b13808997c0122371c2cc4a04ac9d8d7">
+      <data key="d2">document</data>
+      <data key="d5">Canadian foreign post indexes, November 2026</data>
+      <data key="d12">8a442fef589b959a0a4010c8b5d723c4b13808997c0122371c2cc4a04ac9d8d7</data>
+      <data key="d13">2026-11-06T13:30:00+00:00</data>
+      <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261106/dq261106d-eng.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:f11e68d4814f82da7feef84f8b67fba47365976013721aa13354a75be4ffcbc2">
+      <data key="d2">document</data>
+      <data key="d5">Provincial and territorial economic accounts, 2025</data>
+      <data key="d12">f11e68d4814f82da7feef84f8b67fba47365976013721aa13354a75be4ffcbc2</data>
+      <data key="d13">2026-11-05T13:30:00+00:00</data>
+      <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261105/dq261105a-eng.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:7fa5d07bf054d4c22e87e347cfba9f82b0f22791c4e3db7fe90e50d4f0bee63b">
+      <data key="d2">document</data>
+      <data key="d5">Supply and use tables, 2023</data>
+      <data key="d12">7fa5d07bf054d4c22e87e347cfba9f82b0f22791c4e3db7fe90e50d4f0bee63b</data>
+      <data key="d13">2026-11-05T13:30:00+00:00</data>
+      <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261105/dq261105b-eng.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:07644cfcf02979456eab8850527f87fb6228c0c2da4f7751cce2f0438418e12f">
+      <data key="d2">document</data>
+      <data key="d5">Canadian international trade in services, September 2026</data>
+      <data key="d12">07644cfcf02979456eab8850527f87fb6228c0c2da4f7751cce2f0438418e12f</data>
+      <data key="d13">2026-11-04T13:30:00+00:00</data>
+      <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261104/dq261104c-eng.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:309694f542ba18458ff282d9fa2712eb7c2fd8bde1219884953489b7f5e54b7a">
+      <data key="d2">document</data>
+      <data key="d5">Gross domestic product by industry, August 2026</data>
+      <data key="d12">309694f542ba18458ff282d9fa2712eb7c2fd8bde1219884953489b7f5e54b7a</data>
+      <data key="d13">2026-10-30T12:30:00+00:00</data>
+      <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261030/dq261030a-eng.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:20325d6fc9907d86becd132c78d10aeb7c9feb213a7d889bb059416644fe4fe4">
+      <data key="d2">document</data>
+      <data key="d5">Monthly estimates of business openings and closures, July 2026</data>
+      <data key="d12">20325d6fc9907d86becd132c78d10aeb7c9feb213a7d889bb059416644fe4fe4</data>
+      <data key="d13">2026-10-29T12:30:00+00:00</data>
+      <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261029/dq261029f-eng.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:92095d78e2f536b49aeb7296311f6083519d719ceb882f559608c40b0c6040f6">
+      <data key="d2">document</data>
+      <data key="d5">Trade of culture and sport products, 2024</data>
+      <data key="d12">92095d78e2f536b49aeb7296311f6083519d719ceb882f559608c40b0c6040f6</data>
+      <data key="d13">2026-10-20T12:30:00+00:00</data>
+      <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261020/dq261020a-eng.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:e6f304d3b15977b913ea31961fa60074a6e8a4358ee44a90f51afbfd40b5de6a">
+      <data key="d2">document</data>
+      <data key="d5">Monthly credit aggregates, August 2026</data>
+      <data key="d12">e6f304d3b15977b913ea31961fa60074a6e8a4358ee44a90f51afbfd40b5de6a</data>
+      <data key="d13">2026-10-20T12:30:00+00:00</data>
+      <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261020/dq261020b-eng.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:9f14067451e52bbebf5dd5ed444dd60ab804a7835a01a3b02214b07094cda672">
+      <data key="d2">document</data>
+      <data key="d5">Canada's international transactions in securities, August 2026</data>
+      <data key="d12">9f14067451e52bbebf5dd5ed444dd60ab804a7835a01a3b02214b07094cda672</data>
+      <data key="d13">2026-10-16T12:30:00+00:00</data>
+      <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261016/dq261016a-eng.htm</data>
+      <data key="d15">en</data>
+    </node>
+    <node id="document:4df67b1265b4ad683d6c28f84b4fb642052f9c208ba029286200acc3d58c15fe">
+      <data key="d2">document</data>
+      <data key="d5">Economic contribution of critical mineral production in Canada, 2024</data>
+      <data key="d12">4df67b1265b4ad683d6c28f84b4fb642052f9c208ba029286200acc3d58c15fe</data>
+      <data key="d13">2026-10-08T12:30:00+00:00</data>
+      <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261008/dq261008a-eng.htm</data>
+      <data key="d15">en</data>
+    </node>
     <node id="source:Statistics Canada — The Daily: Labour">
       <data key="d2">source</data>
       <data key="d5">Statistics Canada — The Daily: Labour</data>
@@ -25813,14 +26138,6 @@
       <data key="d12">7799ac49d21a6b3c0efb2b1d935eff2be50a9a9a2c82f965d0fce4212abd8a3f</data>
       <data key="d13">2026-12-04T13:30:00+00:00</data>
       <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261204/dq261204a-eng.htm</data>
-      <data key="d15">en</data>
-    </node>
-    <node id="document:36cd6cf29fea5d59151bdafc6a8cb5cd4501b5e517f3ace090544604ae6b9082">
-      <data key="d2">document</data>
-      <data key="d5">Labour productivity, hourly compensation and unit labour cost, third quarter 2026</data>
-      <data key="d12">36cd6cf29fea5d59151bdafc6a8cb5cd4501b5e517f3ace090544604ae6b9082</data>
-      <data key="d13">2026-12-03T13:30:00+00:00</data>
-      <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261203/dq261203b-eng.htm</data>
       <data key="d15">en</data>
     </node>
     <node id="document:19b13e2be6edaab89431a0d8a72bda6f61fe6f0133a61cb5cc129981ef665afe">
@@ -26049,14 +26366,6 @@
       <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261208/dq261208a-eng.htm</data>
       <data key="d15">en</data>
     </node>
-    <node id="document:ef415e6a14e6eee0c5f6b4cb800b32e526d8283255cb90a6535934d0e98a891b">
-      <data key="d2">document</data>
-      <data key="d5">Canadian international trade in services, October 2026</data>
-      <data key="d12">ef415e6a14e6eee0c5f6b4cb800b32e526d8283255cb90a6535934d0e98a891b</data>
-      <data key="d13">2026-12-08T13:30:00+00:00</data>
-      <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261208/dq261208b-eng.htm</data>
-      <data key="d15">en</data>
-    </node>
     <node id="document:70b4ad07cdcee2e18ba00a05d50db374e6566c6bd84d841182803de68151f186">
       <data key="d2">document</data>
       <data key="d5">Product/Study: National Occupational Classification (NOC), 2026 Version 1.0, Vol. , No.</data>
@@ -26071,14 +26380,6 @@
       <data key="d12">88e1d0d2b123322280a9c4785fa39cec7fbfc8c6d8153e1fa5fc68c96f1b5944</data>
       <data key="d13">2026-11-04T13:30:00+00:00</data>
       <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261104/dq261104a-eng.htm</data>
-      <data key="d15">en</data>
-    </node>
-    <node id="document:b766924a39f9059a68cd9abf0c5e7940f13c0b0570630ec31fcf98dc938855a9">
-      <data key="d2">document</data>
-      <data key="d5">Canadian international trade in services, September 2026</data>
-      <data key="d12">b766924a39f9059a68cd9abf0c5e7940f13c0b0570630ec31fcf98dc938855a9</data>
-      <data key="d13">2026-11-04T13:30:00+00:00</data>
-      <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261104/dq261104c-eng.htm</data>
       <data key="d15">en</data>
     </node>
     <node id="document:d9e22927af3928fb6093740a9025cb345b6442a409d41727ef72409e775c7eb7">
@@ -26196,14 +26497,6 @@
       <data key="d12">0d00cff0f1c2dc4e006f3c6c4cb0d3c8668d3f00fdf46f89c96f5af2e0637a1a</data>
       <data key="d13">2026-12-02T13:30:00+00:00</data>
       <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261202/dq261202c-eng.htm</data>
-      <data key="d15">en</data>
-    </node>
-    <node id="document:adf16b491c42782cbef48c56342f3219ba808e108990f3088305d30702bfdede">
-      <data key="d2">document</data>
-      <data key="d5">Canadian foreign post indexes, December 2026</data>
-      <data key="d12">adf16b491c42782cbef48c56342f3219ba808e108990f3088305d30702bfdede</data>
-      <data key="d13">2026-12-01T13:30:00+00:00</data>
-      <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261201/dq261201d-eng.htm</data>
       <data key="d15">en</data>
     </node>
     <node id="document:c8582a915e19d4ebf8b5727b0649b85808b59986a17815bf8831645893540684">
@@ -26324,14 +26617,6 @@
       <data key="d12">a48868a453de345242ad1a3c2223629b62ed49adc0f2d92ce9a1b8121f24c9be</data>
       <data key="d13">2026-11-10T13:30:00+00:00</data>
       <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261110/dq261110g-eng.htm</data>
-      <data key="d15">en</data>
-    </node>
-    <node id="document:a2c7bd9a68736267cf82ec60d6fee038fc30a2c84ad85c84d1d4375dae89d756">
-      <data key="d2">document</data>
-      <data key="d5">Canadian foreign post indexes, November 2026</data>
-      <data key="d12">a2c7bd9a68736267cf82ec60d6fee038fc30a2c84ad85c84d1d4375dae89d756</data>
-      <data key="d13">2026-11-06T13:30:00+00:00</data>
-      <data key="d14">https://www.statcan.gc.ca/daily-quotidien/261106/dq261106d-eng.htm</data>
       <data key="d15">en</data>
     </node>
     <node id="document:10cd65ab8593c5cf35ac0d0944c3b2dccddc33866d2ed0e91265e4c22741cdb7">
@@ -34641,6 +34926,126 @@
     <edge source="geography:CAN" target="document:1057572cffb312a6fbad741551d53a4a48612f68fc9a341b80ea7b91ac19ead5">
       <data key="d17">has_document</data>
     </edge>
+    <edge source="geography:CAN" target="document:917fa647d388a958c5bb38bf88996c5fb764e2011f918200cfaab7c897303324">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:CAN" target="document:96d166e87d09639e07e7827c91c10f6835921c410a8bdb7ad9b99cb846933f64">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:CAN" target="document:8251409dd24746e7e0804afd255ab398672cff771bdc41844d1ec8d780edb9d2">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:CAN" target="document:87bdc116f238f461e8785251f0c3f630deec7362c110d50ac3138e41a9794a8d">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:CAN" target="document:c7fef2f5c7234dbb13840ccc43ff7f1e9fb41c9eeaa77c1c4df259be388123e5">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:CAN" target="document:7ed1c30d84708d96652e0f634f45604ea1169522244a0b347baa7a9d9264a1e3">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:CAN" target="document:721f640202699dc93fafe6a72070aeab408531861fa4c6a58068fe4aa89a73b4">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:CAN" target="document:e4ef600e4f315c8d43c16bf2cb964bac7d2329ab098788a11ae79bd224342c4d">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:CAN" target="document:d0d6b844e4649fe4bdd874d14310218ee6e20d24283bba1c6057207e4654edcb">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:CAN" target="document:be94a7d4ae4d70363bec99c3b9aaaf20371b58fd347f3d9beeb4b287975ecbc1">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:CAN" target="document:4652a4a913633de8c6534cb7b842944093bfcc43b8f42d516230df242bbdc5d1">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:CAN" target="document:1019e7ea101005c0bde3b7f3e0b2bec11189280a916d7fc5cdfb488a028f11dd">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:CAN" target="document:98b6639d4822a650d77795f9a067506b6ba13bf9b3e86d98e95b991b55a42793">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:CAN" target="document:897d4b96eccf8e960fef584c22a9e8df66626fbb3797bcdda1f5c8d65a5288ab">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:CAN" target="document:9a2183e9bc90c0506fc1480ddb68b4dced4ed4fbb0eceb8adfc08117d569b017">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:CAN" target="document:90e9ada0fe0235137cff6a3c41d1b9725292f11d8a9278dfcf11ef4704b9a618">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:CAN" target="document:66d5a7fe2037c6e363ed6f62757fb08cbebfd1fb5f26f4d6bc410d0c19e4adbb">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:CAN" target="document:42b04e5c282987604ffc92156bae7358b8cd8ecae05317c26957299391c2cf22">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:CAN" target="document:26cd21ce45bbb5f1f1d2a7a5abd5c1b6dd1048b4a6c34d22dd357ee349fff3cc">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:CAN" target="document:2fe98c017a1584d8dfcf4ae50c128063d676e4672a6a6a1d7aea69a5960c75f2">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:CAN" target="document:36161a7c310140c58ecfb8f74508493dfb60bb8dbf4c076a762a23643011e3e3">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:CAN" target="document:8db54f1131335dbf3d3ee774a4a080abe3f0064f91d5121d15220799a42a342e">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:CAN" target="document:f5e1ddca6cdf701ae2d845104515651c5ee47b7acb9db8f75493fd1f2e6ebb12">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:CAN" target="document:6665c977f7ceec33e83e0fcfa25a0187c9780842e4044933be3be0af8be4a754">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:CAN" target="document:2567014b807ecbed634fcfaf188dae55d0de2d3b23be3ec7fcd5b2ea654d5fb9">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:CAN" target="document:620fed8c63a1dc7ceb6551635f999473c233a97005f9676c2b1b43ab090055df">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:CAN" target="document:001d5329ae7183f3d886929befab9f6884e995c6d9075449f8a5666edcf2c4d7">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:CAN" target="document:94ad85557df4594bcdb709563eeb2d06b72978bc918a488e88b08d8059dbf262">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:CAN" target="document:0b18152ac11f9e49f8b03477177ee7d6ddc9478b8b448aefb44be18a020ed5b1">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:CAN" target="document:5108c79aa7816009af37e59f5a59155f750dc4dc46c397958fd471b27b49243f">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:CAN" target="document:8a442fef589b959a0a4010c8b5d723c4b13808997c0122371c2cc4a04ac9d8d7">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:CAN" target="document:f11e68d4814f82da7feef84f8b67fba47365976013721aa13354a75be4ffcbc2">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:CAN" target="document:7fa5d07bf054d4c22e87e347cfba9f82b0f22791c4e3db7fe90e50d4f0bee63b">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:CAN" target="document:07644cfcf02979456eab8850527f87fb6228c0c2da4f7751cce2f0438418e12f">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:CAN" target="document:309694f542ba18458ff282d9fa2712eb7c2fd8bde1219884953489b7f5e54b7a">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:CAN" target="document:20325d6fc9907d86becd132c78d10aeb7c9feb213a7d889bb059416644fe4fe4">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:CAN" target="document:92095d78e2f536b49aeb7296311f6083519d719ceb882f559608c40b0c6040f6">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:CAN" target="document:e6f304d3b15977b913ea31961fa60074a6e8a4358ee44a90f51afbfd40b5de6a">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:CAN" target="document:9f14067451e52bbebf5dd5ed444dd60ab804a7835a01a3b02214b07094cda672">
+      <data key="d17">has_document</data>
+    </edge>
+    <edge source="geography:CAN" target="document:4df67b1265b4ad683d6c28f84b4fb642052f9c208ba029286200acc3d58c15fe">
+      <data key="d17">has_document</data>
+    </edge>
     <edge source="geography:CAN" target="document:bc8de618084ca92d9b5f5decc39ef392d307c3bb70e42d4c9d455485ca7181be">
       <data key="d17">has_document</data>
     </edge>
@@ -34666,9 +35071,6 @@
       <data key="d17">has_document</data>
     </edge>
     <edge source="geography:CAN" target="document:7799ac49d21a6b3c0efb2b1d935eff2be50a9a9a2c82f965d0fce4212abd8a3f">
-      <data key="d17">has_document</data>
-    </edge>
-    <edge source="geography:CAN" target="document:36cd6cf29fea5d59151bdafc6a8cb5cd4501b5e517f3ace090544604ae6b9082">
       <data key="d17">has_document</data>
     </edge>
     <edge source="geography:CAN" target="document:19b13e2be6edaab89431a0d8a72bda6f61fe6f0133a61cb5cc129981ef665afe">
@@ -34752,16 +35154,10 @@
     <edge source="geography:CAN" target="document:249f04c002acb40c8941675fe84720cc8ab4b524871cb2c883cea644669c638e">
       <data key="d17">has_document</data>
     </edge>
-    <edge source="geography:CAN" target="document:ef415e6a14e6eee0c5f6b4cb800b32e526d8283255cb90a6535934d0e98a891b">
-      <data key="d17">has_document</data>
-    </edge>
     <edge source="geography:CAN" target="document:70b4ad07cdcee2e18ba00a05d50db374e6566c6bd84d841182803de68151f186">
       <data key="d17">has_document</data>
     </edge>
     <edge source="geography:CAN" target="document:88e1d0d2b123322280a9c4785fa39cec7fbfc8c6d8153e1fa5fc68c96f1b5944">
-      <data key="d17">has_document</data>
-    </edge>
-    <edge source="geography:CAN" target="document:b766924a39f9059a68cd9abf0c5e7940f13c0b0570630ec31fcf98dc938855a9">
       <data key="d17">has_document</data>
     </edge>
     <edge source="geography:CAN" target="document:d9e22927af3928fb6093740a9025cb345b6442a409d41727ef72409e775c7eb7">
@@ -34804,9 +35200,6 @@
       <data key="d17">has_document</data>
     </edge>
     <edge source="geography:CAN" target="document:0d00cff0f1c2dc4e006f3c6c4cb0d3c8668d3f00fdf46f89c96f5af2e0637a1a">
-      <data key="d17">has_document</data>
-    </edge>
-    <edge source="geography:CAN" target="document:adf16b491c42782cbef48c56342f3219ba808e108990f3088305d30702bfdede">
       <data key="d17">has_document</data>
     </edge>
     <edge source="geography:CAN" target="document:c8582a915e19d4ebf8b5727b0649b85808b59986a17815bf8831645893540684">
@@ -34852,9 +35245,6 @@
       <data key="d17">has_document</data>
     </edge>
     <edge source="geography:CAN" target="document:a48868a453de345242ad1a3c2223629b62ed49adc0f2d92ce9a1b8121f24c9be">
-      <data key="d17">has_document</data>
-    </edge>
-    <edge source="geography:CAN" target="document:a2c7bd9a68736267cf82ec60d6fee038fc30a2c84ad85c84d1d4375dae89d756">
       <data key="d17">has_document</data>
     </edge>
     <edge source="geography:CAN" target="document:10cd65ab8593c5cf35ac0d0944c3b2dccddc33866d2ed0e91265e4c22741cdb7">
@@ -58011,6 +58401,126 @@
       <data key="d19">1.0</data>
       <data key="d20">0.0</data>
     </edge>
+    <edge source="document:917fa647d388a958c5bb38bf88996c5fb764e2011f918200cfaab7c897303324" target="source:Statistics Canada — The Daily: Economic accounts">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:96d166e87d09639e07e7827c91c10f6835921c410a8bdb7ad9b99cb846933f64" target="source:Statistics Canada — The Daily: Economic accounts">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:8251409dd24746e7e0804afd255ab398672cff771bdc41844d1ec8d780edb9d2" target="source:Statistics Canada — The Daily: Economic accounts">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:87bdc116f238f461e8785251f0c3f630deec7362c110d50ac3138e41a9794a8d" target="source:Statistics Canada — The Daily: Economic accounts">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:c7fef2f5c7234dbb13840ccc43ff7f1e9fb41c9eeaa77c1c4df259be388123e5" target="source:Statistics Canada — The Daily: Economic accounts">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:7ed1c30d84708d96652e0f634f45604ea1169522244a0b347baa7a9d9264a1e3" target="source:Statistics Canada — The Daily: Economic accounts">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:721f640202699dc93fafe6a72070aeab408531861fa4c6a58068fe4aa89a73b4" target="source:Statistics Canada — The Daily: Economic accounts">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:e4ef600e4f315c8d43c16bf2cb964bac7d2329ab098788a11ae79bd224342c4d" target="source:Statistics Canada — The Daily: Economic accounts">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:d0d6b844e4649fe4bdd874d14310218ee6e20d24283bba1c6057207e4654edcb" target="source:Statistics Canada — The Daily: Economic accounts">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:be94a7d4ae4d70363bec99c3b9aaaf20371b58fd347f3d9beeb4b287975ecbc1" target="source:Statistics Canada — The Daily: Economic accounts">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:4652a4a913633de8c6534cb7b842944093bfcc43b8f42d516230df242bbdc5d1" target="source:Statistics Canada — The Daily: Economic accounts">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:1019e7ea101005c0bde3b7f3e0b2bec11189280a916d7fc5cdfb488a028f11dd" target="source:Statistics Canada — The Daily: Economic accounts">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:98b6639d4822a650d77795f9a067506b6ba13bf9b3e86d98e95b991b55a42793" target="source:Statistics Canada — The Daily: Economic accounts">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:897d4b96eccf8e960fef584c22a9e8df66626fbb3797bcdda1f5c8d65a5288ab" target="source:Statistics Canada — The Daily: Economic accounts">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:9a2183e9bc90c0506fc1480ddb68b4dced4ed4fbb0eceb8adfc08117d569b017" target="source:Statistics Canada — The Daily: Economic accounts">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:90e9ada0fe0235137cff6a3c41d1b9725292f11d8a9278dfcf11ef4704b9a618" target="source:Statistics Canada — The Daily: Economic accounts">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:66d5a7fe2037c6e363ed6f62757fb08cbebfd1fb5f26f4d6bc410d0c19e4adbb" target="source:Statistics Canada — The Daily: Economic accounts">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:42b04e5c282987604ffc92156bae7358b8cd8ecae05317c26957299391c2cf22" target="source:Statistics Canada — The Daily: Economic accounts">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:26cd21ce45bbb5f1f1d2a7a5abd5c1b6dd1048b4a6c34d22dd357ee349fff3cc" target="source:Statistics Canada — The Daily: Economic accounts">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:2fe98c017a1584d8dfcf4ae50c128063d676e4672a6a6a1d7aea69a5960c75f2" target="source:Statistics Canada — The Daily: Economic accounts">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:36161a7c310140c58ecfb8f74508493dfb60bb8dbf4c076a762a23643011e3e3" target="source:Statistics Canada — The Daily: Economic accounts">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:8db54f1131335dbf3d3ee774a4a080abe3f0064f91d5121d15220799a42a342e" target="source:Statistics Canada — The Daily: Economic accounts">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:f5e1ddca6cdf701ae2d845104515651c5ee47b7acb9db8f75493fd1f2e6ebb12" target="source:Statistics Canada — The Daily: Economic accounts">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:6665c977f7ceec33e83e0fcfa25a0187c9780842e4044933be3be0af8be4a754" target="source:Statistics Canada — The Daily: Economic accounts">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:2567014b807ecbed634fcfaf188dae55d0de2d3b23be3ec7fcd5b2ea654d5fb9" target="source:Statistics Canada — The Daily: Economic accounts">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:620fed8c63a1dc7ceb6551635f999473c233a97005f9676c2b1b43ab090055df" target="source:Statistics Canada — The Daily: Economic accounts">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:001d5329ae7183f3d886929befab9f6884e995c6d9075449f8a5666edcf2c4d7" target="source:Statistics Canada — The Daily: Economic accounts">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:94ad85557df4594bcdb709563eeb2d06b72978bc918a488e88b08d8059dbf262" target="source:Statistics Canada — The Daily: Economic accounts">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:0b18152ac11f9e49f8b03477177ee7d6ddc9478b8b448aefb44be18a020ed5b1" target="source:Statistics Canada — The Daily: Economic accounts">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:5108c79aa7816009af37e59f5a59155f750dc4dc46c397958fd471b27b49243f" target="source:Statistics Canada — The Daily: Economic accounts">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:8a442fef589b959a0a4010c8b5d723c4b13808997c0122371c2cc4a04ac9d8d7" target="source:Statistics Canada — The Daily: Economic accounts">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:f11e68d4814f82da7feef84f8b67fba47365976013721aa13354a75be4ffcbc2" target="source:Statistics Canada — The Daily: Economic accounts">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:7fa5d07bf054d4c22e87e347cfba9f82b0f22791c4e3db7fe90e50d4f0bee63b" target="source:Statistics Canada — The Daily: Economic accounts">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:07644cfcf02979456eab8850527f87fb6228c0c2da4f7751cce2f0438418e12f" target="source:Statistics Canada — The Daily: Economic accounts">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:309694f542ba18458ff282d9fa2712eb7c2fd8bde1219884953489b7f5e54b7a" target="source:Statistics Canada — The Daily: Economic accounts">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:20325d6fc9907d86becd132c78d10aeb7c9feb213a7d889bb059416644fe4fe4" target="source:Statistics Canada — The Daily: Economic accounts">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:92095d78e2f536b49aeb7296311f6083519d719ceb882f559608c40b0c6040f6" target="source:Statistics Canada — The Daily: Economic accounts">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:e6f304d3b15977b913ea31961fa60074a6e8a4358ee44a90f51afbfd40b5de6a" target="source:Statistics Canada — The Daily: Economic accounts">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:9f14067451e52bbebf5dd5ed444dd60ab804a7835a01a3b02214b07094cda672" target="source:Statistics Canada — The Daily: Economic accounts">
+      <data key="d17">published_by</data>
+    </edge>
+    <edge source="document:4df67b1265b4ad683d6c28f84b4fb642052f9c208ba029286200acc3d58c15fe" target="source:Statistics Canada — The Daily: Economic accounts">
+      <data key="d17">published_by</data>
+    </edge>
     <edge source="document:bc8de618084ca92d9b5f5decc39ef392d307c3bb70e42d4c9d455485ca7181be" target="source:Statistics Canada — The Daily: Labour">
       <data key="d17">published_by</data>
     </edge>
@@ -58036,9 +58546,6 @@
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:7799ac49d21a6b3c0efb2b1d935eff2be50a9a9a2c82f965d0fce4212abd8a3f" target="source:Statistics Canada — The Daily: Labour">
-      <data key="d17">published_by</data>
-    </edge>
-    <edge source="document:36cd6cf29fea5d59151bdafc6a8cb5cd4501b5e517f3ace090544604ae6b9082" target="source:Statistics Canada — The Daily: Labour">
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:19b13e2be6edaab89431a0d8a72bda6f61fe6f0133a61cb5cc129981ef665afe" target="source:Statistics Canada — The Daily: Labour">
@@ -58134,16 +58641,10 @@
     <edge source="document:249f04c002acb40c8941675fe84720cc8ab4b524871cb2c883cea644669c638e" target="source:Statistics Canada — The Daily: International trade">
       <data key="d17">published_by</data>
     </edge>
-    <edge source="document:ef415e6a14e6eee0c5f6b4cb800b32e526d8283255cb90a6535934d0e98a891b" target="source:Statistics Canada — The Daily: International trade">
-      <data key="d17">published_by</data>
-    </edge>
     <edge source="document:70b4ad07cdcee2e18ba00a05d50db374e6566c6bd84d841182803de68151f186" target="source:Statistics Canada — The Daily: International trade">
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:88e1d0d2b123322280a9c4785fa39cec7fbfc8c6d8153e1fa5fc68c96f1b5944" target="source:Statistics Canada — The Daily: International trade">
-      <data key="d17">published_by</data>
-    </edge>
-    <edge source="document:b766924a39f9059a68cd9abf0c5e7940f13c0b0570630ec31fcf98dc938855a9" target="source:Statistics Canada — The Daily: International trade">
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:d9e22927af3928fb6093740a9025cb345b6442a409d41727ef72409e775c7eb7" target="source:Statistics Canada — The Daily: International trade">
@@ -58186,9 +58687,6 @@
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:0d00cff0f1c2dc4e006f3c6c4cb0d3c8668d3f00fdf46f89c96f5af2e0637a1a" target="source:Statistics Canada — The Daily: Prices and price indexes">
-      <data key="d17">published_by</data>
-    </edge>
-    <edge source="document:adf16b491c42782cbef48c56342f3219ba808e108990f3088305d30702bfdede" target="source:Statistics Canada — The Daily: Prices and price indexes">
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:c8582a915e19d4ebf8b5727b0649b85808b59986a17815bf8831645893540684" target="source:Statistics Canada — The Daily: Prices and price indexes">
@@ -58234,9 +58732,6 @@
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:a48868a453de345242ad1a3c2223629b62ed49adc0f2d92ce9a1b8121f24c9be" target="source:Statistics Canada — The Daily: Prices and price indexes">
-      <data key="d17">published_by</data>
-    </edge>
-    <edge source="document:a2c7bd9a68736267cf82ec60d6fee038fc30a2c84ad85c84d1d4375dae89d756" target="source:Statistics Canada — The Daily: Prices and price indexes">
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:10cd65ab8593c5cf35ac0d0944c3b2dccddc33866d2ed0e91265e4c22741cdb7" target="source:Statistics Canada — The Daily: Prices and price indexes">
