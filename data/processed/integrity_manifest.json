@@ -1,6 +1,6 @@
 {
   "algorithm": "sha256",
-  "generated_at_utc": "2026-12-24T04:48:53.131916Z",
+  "generated_at_utc": "2026-12-24T04:49:32.730857Z",
   "file_count": 37,
   "files": [
     {
@@ -141,7 +141,7 @@
     {
       "path": "data/processed/official_economic_text_signals.metadata.json",
       "size_bytes": 17605,
-      "sha256": "c13d9493562f846754f0363c7f43d1957e22a0826311c92237b4caee1cb0b9a7"
+      "sha256": "70d83c3ed248330ea6ad0c9ab13932b94c3e009293070532fd17c0ea136c61b5"
     },
     {
       "path": "data/processed/public_api_probe.metadata.json",
