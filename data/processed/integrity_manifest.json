@@ -1,6 +1,6 @@
 {
   "algorithm": "sha256",
-  "generated_at_utc": "2026-12-24T15:32:46.170409Z",
+  "generated_at_utc": "2026-12-24T15:41:03.385199Z",
   "file_count": 42,
   "files": [
     {
@@ -111,12 +111,12 @@
     {
       "path": "data/processed/istat_sdmx_codelists.json",
       "size_bytes": 8505001,
-      "sha256": "031d191f1e9e2750419e065d36a25ea30776009ce69a502e90d7a4e43413e4c8"
+      "sha256": "a15a24f279f791abba9616e564fe053d90cb487831ca7f8c7edadfea65a13f2a"
     },
     {
       "path": "data/processed/istat_sdmx_dataflow_discovery.json",
-      "size_bytes": 770909,
-      "sha256": "a6a955f022d05390c26cf729e9f36fc97609ba926340f8e6fc36e0e1c14837f7"
+      "size_bytes": 795161,
+      "sha256": "b42b8cf54b85a0f1fdc2f960302d19fd8b9540b450b6e1a3c83ba0c66980ed9d"
     },
     {
       "path": "data/processed/ml_gdp_growth_diagnostics.csv",
