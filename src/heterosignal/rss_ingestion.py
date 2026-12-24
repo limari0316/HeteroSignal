@@ -13,6 +13,7 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
+from urllib.parse import urljoin
 from urllib.request import Request, urlopen
 
 import pandas as pd
@@ -175,6 +176,9 @@ def fetch_rss_documents(
         skipped_missing_date = 0
         missing_link_field_samples: list[list[str]] = []
         missing_date_field_samples: list[dict[str, str]] = []
+        description_link_samples: list[list[str]] = []
+        description_date_samples: list[list[str]] = []
+        entry_tag_samples: list[list[str]] = []
         for entry in entries:
             title = _child_text(entry, {"title"})
             link = _entry_link(entry)
@@ -185,8 +189,23 @@ def fetch_rss_documents(
                 continue
             if not link:
                 skipped_missing_link += 1
+                tags = sorted({_local_name(child.tag) for child in entry.iter()})
                 if len(missing_link_field_samples) < 3:
-                    missing_link_field_samples.append(sorted({_local_name(child.tag) for child in entry.iter()}))
+                    missing_link_field_samples.append(tags)
+                if len(entry_tag_samples) < 3:
+                    entry_tag_samples.append(tags)
+                descriptions = _child_texts(entry, {"description", "summary", "content", "encoded"})
+                if descriptions:
+                    raw_description = " ".join(descriptions)
+                    hrefs = re.findall(r"""href=["']([^"']+)["']""", raw_description, flags=re.IGNORECASE)
+                    if len(description_link_samples) < 3:
+                        description_link_samples.append([urljoin(source["feed_url"], href) for href in hrefs[:5]])
+                    date_candidates = re.findall(
+                        r"\b(?:\d{4}-\d{1,2}-\d{1,2}|\d{1,2}/\d{1,2}/\d{4}|\d{1,2}-\d{1,2}-\d{4})\b",
+                        _plain_text(raw_description),
+                    )
+                    if len(description_date_samples) < 3:
+                        description_date_samples.append(date_candidates[:5])
                 continue
             if not published_at:
                 skipped_missing_date += 1
@@ -239,6 +258,9 @@ def fetch_rss_documents(
                 "skipped_missing_or_unparseable_date": skipped_missing_date,
                 "missing_link_field_samples": missing_link_field_samples,
                 "missing_date_field_samples": missing_date_field_samples,
+                "entry_tag_samples": entry_tag_samples,
+                "description_link_samples": description_link_samples,
+                "description_date_samples": description_date_samples,
             })
 
     return pd.DataFrame(rows, columns=DOCUMENT_COLUMNS)
