@@ -1,6 +1,6 @@
 {
   "algorithm": "sha256",
-  "generated_at_utc": "2026-12-24T13:35:25.573967Z",
+  "generated_at_utc": "2026-12-24T15:32:20.265522Z",
   "file_count": 42,
   "files": [
     {
@@ -100,8 +100,8 @@
     },
     {
       "path": "data/processed/istat_gdp_observation_test.json",
-      "size_bytes": 1058,
-      "sha256": "7b8531b1eff118e787ae46c7f04e3cae4aba94c7a44351aa48fe6536f547aa1a"
+      "size_bytes": 1094,
+      "sha256": "ca9222a45de4cbe85458cd697da270f7d6927c2fe21ff54068cb7bc1731015ab"
     },
     {
       "path": "data/processed/istat_rss_catalogue.json",
