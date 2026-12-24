@@ -402,4 +402,31 @@ def test_fetch_rss_documents_reports_feed_parse_diagnostics(monkeypatch) -> None
         "skipped_missing_or_unparseable_date": 1,
         "missing_link_field_samples": [],
         "missing_date_field_samples": [{}],
+        "entry_tag_samples": [["item", "link", "pubdate", "title"], ["item", "link", "title"]],
+        "description_link_samples": [],
+        "description_date_samples": [],
     }]
+
+
+def test_fetch_rss_documents_diagnoses_links_and_dates_in_description(monkeypatch) -> None:
+    xml = b"""<?xml version='1.0'?>
+    <rss><channel><item>
+      <title>Nota de prensa</title>
+      <description><![CDATA[<p>Publicada el 23/12/2026</p><a href="/dyngs/Prensa/es/nota.htm">Leer más</a>]]></description>
+    </item></channel></rss>"""
+    monkeypatch.setattr(rss_ingestion, "urlopen", lambda url, timeout: BytesIO(xml))
+    diagnostics = []
+    documents = rss_ingestion.fetch_rss_documents([{
+        "source_id": "ine",
+        "source_name": "Instituto Nacional de Estadística",
+        "feed_url": "https://ine.es/dyngs/Prensa/es/rssNovedades.xml",
+        "country": "ESP",
+        "geography_level": "country",
+        "language": "es",
+    }], diagnostics=diagnostics)
+
+    assert documents.empty
+    assert diagnostics[0]["description_link_samples"] == [
+        ["https://ine.es/dyngs/Prensa/es/nota.htm"]
+    ]
+    assert diagnostics[0]["description_date_samples"] == [["23/12/2026"]]
