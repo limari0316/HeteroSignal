@@ -179,6 +179,7 @@ def fetch_rss_documents(
         description_link_samples: list[list[str]] = []
         description_date_samples: list[list[str]] = []
         entry_tag_samples: list[list[str]] = []
+        entry_attribute_samples: list[list[str]] = []
         for entry in entries:
             title = _child_text(entry, {"title"})
             link = _entry_link(entry)
@@ -194,6 +195,10 @@ def fetch_rss_documents(
                     missing_link_field_samples.append(tags)
                 if len(entry_tag_samples) < 3:
                     entry_tag_samples.append(tags)
+                if len(entry_attribute_samples) < 3:
+                    entry_attribute_samples.append(sorted({
+                        key for child in entry.iter() for key in child.attrib
+                    }))
                 descriptions = [
                     "".join(child.itertext()).strip()
                     for child in entry.iter()
@@ -204,9 +209,14 @@ def fetch_rss_documents(
                     hrefs = re.findall(r"""href=["']([^"']+)["']""", raw_description, flags=re.IGNORECASE)
                     if len(description_link_samples) < 3:
                         description_link_samples.append([urljoin(source["feed_url"], href) for href in hrefs[:5]])
+                    date_text = _plain_text(raw_description) + " " + (title or "")
                     date_candidates = re.findall(
-                        r"\b(?:\d{4}-\d{1,2}-\d{1,2}|\d{1,2}/\d{1,2}/\d{4}|\d{1,2}-\d{1,2}-\d{4})\b",
-                        _plain_text(raw_description),
+                        r"\b(?:\d{4}-\d{1,2}-\d{1,2}|\d{1,2}/\d{1,2}/\d{4}|"
+                        r"\d{1,2}-\d{1,2}-\d{4}|\d{1,2}\s+de\s+"
+                        r"(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|"
+                        r"octubre|noviembre|diciembre)\s+de\s+\d{4})\b",
+                        date_text,
+                        flags=re.IGNORECASE,
                     )
                     if len(description_date_samples) < 3:
                         description_date_samples.append(date_candidates[:5])
@@ -221,6 +231,10 @@ def fetch_rss_documents(
                     })
                 if len(entry_tag_samples) < 3:
                     entry_tag_samples.append(sorted({_local_name(child.tag) for child in entry.iter()}))
+                if len(entry_attribute_samples) < 3:
+                    entry_attribute_samples.append(sorted({
+                        key for child in entry.iter() for key in child.attrib
+                    }))
                 continue
 
             guid = _child_text(entry, {"guid", "id"}) or link
@@ -265,6 +279,7 @@ def fetch_rss_documents(
                 "missing_link_field_samples": missing_link_field_samples,
                 "missing_date_field_samples": missing_date_field_samples,
                 "entry_tag_samples": entry_tag_samples,
+                "entry_attribute_samples": entry_attribute_samples,
                 "description_link_samples": description_link_samples,
                 "description_date_samples": description_date_samples,
             })
