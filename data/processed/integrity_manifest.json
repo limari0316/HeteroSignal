@@ -1,6 +1,6 @@
 {
   "algorithm": "sha256",
-  "generated_at_utc": "2026-12-24T05:13:54.923322Z",
+  "generated_at_utc": "2026-12-24T06:01:46.035578Z",
   "file_count": 37,
   "files": [
     {
@@ -51,7 +51,7 @@
     {
       "path": "data/processed/heterosignal_provenance_graph.metadata.json",
       "size_bytes": 687,
-      "sha256": "1b3b811c0b119ab14b80770ceeae561c1ffa081c96cd1dd4db5e173e07406e3c"
+      "sha256": "10ec1e7be79292997809a6bdbc6bc0ec7763f2e2a7925c5f1adeee789366ff1b"
     },
     {
       "path": "data/processed/heterosignal_us_monthly_provenance.graphml",
@@ -140,8 +140,8 @@
     },
     {
       "path": "data/processed/official_economic_text_signals.metadata.json",
-      "size_bytes": 23619,
-      "sha256": "c7eb31b24a8a3642eb2f5dd1e12a99fa230e1da1c9da93219bdab0e31a57aad5"
+      "size_bytes": 26111,
+      "sha256": "2949f7e07cd7db0e4a6926626c0b0b41922386c4910d809aa6b6c6d7dfac4059"
     },
     {
       "path": "data/processed/public_api_probe.metadata.json",
