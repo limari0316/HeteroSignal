@@ -1,0 +1,32 @@
+{
+  "dataset_name": "heterosignal_statbel_belgium_unemployment",
+  "provider": "Statbel",
+  "country": "BEL",
+  "source_url": "https://opendata-api.statbel.fgov.be/tf_hvd_lfs_unemployment",
+  "cube_id": 10,
+  "cube_definition": "Quarterly unemployment rate by sex and age",
+  "status": "official_source_extracted_not_merged_to_canonical_wdi_panel",
+  "observation_count": 72,
+  "first_period": "2021-Q1",
+  "last_period": "2023-Q4",
+  "frequency": "quarterly",
+  "unit": "percent",
+  "sex_categories": [
+    "FEMALE",
+    "MALE"
+  ],
+  "age_categories": [
+    "15-24",
+    "25-54",
+    "55-74"
+  ],
+  "methodology": "MS_VALUE is supplied as a fraction and converted to percent by multiplying by 100.",
+  "limitations": [
+    "This is a breakdown cube, not a single all-population unemployment-rate series.",
+    "The HVD series begins in 2021 and is not a long historical series.",
+    "The dataset remains separate from the canonical WDI panel pending integration checks."
+  ],
+  "generated_at_utc": "2026-12-24T22:53:19.639095+00:00",
+  "api_rows_retrieved": 72,
+  "api_query": "ID_CUBE=eq.10"
+}
