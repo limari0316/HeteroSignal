@@ -101,7 +101,7 @@ def discover(output: Path) -> dict[str, object]:
         "note": "Official RSS link discovery and XML endpoint validation only; feeds are not yet ingested into the project dataset.",
     }
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(document, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    output.write_text(json.dumps(document, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps({
         "candidate_count": len(results),
         "feeds": [{
