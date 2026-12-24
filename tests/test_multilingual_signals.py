@@ -14,6 +14,7 @@ def test_extract_multilingual_text_signals_uses_explicit_language_lexicons() -> 
             {"document_id": "es", "language": "es", "text": "Aumento del desempleo."},
             {"document_id": "de", "language": "de-DE", "text": "Der Inflationsdruck bleibt hoch."},
             {"document_id": "en", "language": "en-GB", "text": "Inflationary pressure and job losses increased."},
+            {"document_id": "sv", "language": "sv-SE", "text": "Inflationstrycket ökar och arbetslösheten stiger."},
         ]
     )
 
@@ -26,6 +27,8 @@ def test_extract_multilingual_text_signals_uses_explicit_language_lexicons() -> 
     assert by_id.loc["es", "labour_weakness"] == 1
     assert by_id.loc["de", "inflation_pressure"] == 1
     assert by_id.loc["en", "inflation_pressure"] == 1
+    assert by_id.loc["sv", "inflation_pressure"] == 1
+    assert by_id.loc["sv", "labour_weakness"] == 1
 
 
 def test_extract_multilingual_text_signals_rejects_unsupported_language() -> None:
@@ -48,6 +51,7 @@ def test_neutral_macro_mentions_do_not_trigger_multilingual_risk_flags() -> None
         {"document_id": "es-neutral", "language": "es", "text": "El informe trata sobre inflación, desempleo y crecimiento económico."},
         {"document_id": "it-neutral", "language": "it", "text": "Il rapporto tratta inflazione, disoccupazione e crescita economica."},
         {"document_id": "de-neutral", "language": "de", "text": "Der Bericht behandelt Inflation, Arbeitslosigkeit und Wirtschaftswachstum."},
+        {"document_id": "sv-neutral", "language": "sv", "text": "Rapporten behandlar inflation, arbetslöshet och ekonomisk tillväxt."},
     ])
     result = extract_multilingual_text_signals(documents)
     signal_columns = ["inflation_pressure", "labour_weakness", "economic_slowdown"]
