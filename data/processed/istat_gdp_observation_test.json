@@ -1,0 +1,20 @@
+{
+  "dataset_name": "heterosignal_istat_gdp_observation_test",
+  "generated_at_utc": "2026-12-24T08:50:54.239571+00:00",
+  "provider": "Istat",
+  "status": "query_failed",
+  "query": {
+    "flow_ref": "IT1,163_184_DF_DCCN_PILQ_1,1.0",
+    "series_key": "Q.IT.B1GQ_B_W2_S1.*.*.*.*",
+    "provider_ref": "IT1",
+    "start_period": "2024-Q1",
+    "end_period": "2025-Q4",
+    "detail": "full"
+  },
+  "limitations": [
+    "This is a restricted technical test, not yet a production ingestion adapter.",
+    "Series dimensions and units must be checked before mapping to the project's canonical indicators."
+  ],
+  "error_type": "HTTPError",
+  "error": "HTTP Error 404: Not Found"
+}
