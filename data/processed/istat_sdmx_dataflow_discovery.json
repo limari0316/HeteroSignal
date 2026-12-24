@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_istat_sdmx_dataflow_discovery",
-  "generated_at_utc": "2026-12-24T07:50:44.558694+00:00",
+  "generated_at_utc": "2026-12-24T08:37:30.038038+00:00",
   "provider": "Istat",
   "protocol": "SDMX REST",
   "agency_id": "IT1",
