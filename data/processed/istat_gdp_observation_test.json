@@ -1,12 +1,12 @@
 {
   "dataset_name": "heterosignal_istat_gdp_observation_test",
-  "generated_at_utc": "2026-12-24T11:46:13.504371+00:00",
+  "generated_at_utc": "2026-12-24T12:22:52.612753+00:00",
   "provider": "Istat",
   "status": "reachable",
   "query": {
     "flow_ref": "IT1,163_184,1.0",
     "series_key": "Q.IT.B1GQ_B_W2_S1...",
-    "query_strategy": "Italy quarterly GDP aggregate; valuation, adjustment and edition wildcarded; latest 12 observations",
+    "query_strategy": "Italy quarterly GDP aggregate; 2020 chain-linked prices; seasonally adjusted; edition and time wildcarded; latest 12 observations",
     "provider_ref": "IT1",
     "last_n_observations": "12",
     "detail": "full"
