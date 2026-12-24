@@ -124,6 +124,34 @@ def _parse_datetime(value: str) -> str | None:
         parsed = parsed.replace(tzinfo=timezone.utc)
     return parsed.astimezone(timezone.utc).isoformat()
 
+def _parse_spanish_title_date(value: str) -> str | None:
+    """Parse dates used as a prefix in INE Spanish RSS titles."""
+    normalized = html.unescape(value).replace("\\xa0", " ")
+    match = re.search(
+        r"\\b(\\d{1,2})\\s+"
+        r"(enero|febrero|marzo|abril|mayo|junio|julio|agosto|"
+        r"septiembre|octubre|noviembre|diciembre)\\s+(\\d{2,4})\\b",
+        normalized,
+        flags=re.IGNORECASE,
+    )
+    if not match:
+        return None
+    months = {
+        "enero": 1, "febrero": 2, "marzo": 3, "abril": 4,
+        "mayo": 5, "junio": 6, "julio": 7, "agosto": 8,
+        "septiembre": 9, "octubre": 10, "noviembre": 11, "diciembre": 12,
+    }
+    day = int(match.group(1))
+    month = months[match.group(2).casefold()]
+    year = int(match.group(3))
+    if year < 100:
+        year += 2000
+    try:
+        parsed = datetime(year, month, day, tzinfo=timezone.utc)
+    except ValueError:
+        return None
+    return parsed.isoformat()
+
 
 def _feed_entries(root: ET.Element) -> list[ET.Element]:
     entries = [
@@ -185,7 +213,7 @@ def fetch_rss_documents(
             title = _child_text(entry, {"title"})
             link = _entry_link(entry)
             published = _child_text(entry, {"pubdate", "published", "updated", "date", "created"})
-            published_at = _parse_datetime(published)
+            published_at = _parse_datetime(published) or _parse_spanish_title_date(title)
             if not title:
                 skipped_missing_title += 1
                 continue
