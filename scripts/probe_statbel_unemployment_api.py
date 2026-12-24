@@ -50,6 +50,25 @@ def main() -> None:
             elif isinstance(parsed, list):
                 payload["row_count"] = len(parsed)
                 payload["json_preview"] = parsed[:5]
+                dimension_fields = [
+                    "ID_CUBE", "CD_SEX", "CD_EMPMT_AGE", "CD_NUTS_LVL2",
+                    "CD_ISCED_2011", "CD_PROPERTY", "CD_QUARTER",
+                ]
+                payload["dimension_values"] = {
+                    field: sorted({str(row.get(field)) for row in parsed})
+                    for field in dimension_fields
+                }
+                payload["cube_counts"] = {
+                    str(cube): sum(str(row.get("ID_CUBE")) == str(cube) for row in parsed)
+                    for cube in sorted({row.get("ID_CUBE") for row in parsed}, key=str)
+                }
+                payload["candidate_national_totals"] = [
+                    row for row in parsed
+                    if row.get("CD_SEX") in {"TOTAL", "T", "BOTH"}
+                    and row.get("CD_EMPMT_AGE") in {"TOTAL", "15-74"}
+                    and row.get("CD_NUTS_LVL2") == "TOTAL"
+                    and row.get("CD_ISCED_2011") == "TOTAL"
+                ][:20]
             payload["status"] = "response_retrieved"
         except json.JSONDecodeError:
             payload["response_format"] = "text"
