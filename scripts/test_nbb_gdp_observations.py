@@ -14,7 +14,7 @@ from heterosignal.sdmx import SDMXClient
 BASE = "https://nsidisseminate-stat.nbb.be/rest/v2"
 FLOW = "DF_QNA_DISS"
 AGENCY = "BE2"
-HEADERS = {"Origin": "https://dataexplorer.nbb.be"}
+HEADERS = {\n    "Origin": "https://dataexplorer.nbb.be",\n    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",\n}
 ACCEPT = "application/vnd.sdmx.genericdata+xml;version=2.1"
 
 
@@ -26,19 +26,19 @@ def main() -> None:
     probes = [
         {
             "label": "quarterly_real_gdp_chain_linked",
-            "key": "Q.2.B1GM.TOTN.L.Y.",
+            "key": "Q.2.B1GM.VZ.L.Y",
             "startPeriod": "2000-Q1",
             "endPeriod": "2025-Q4",
         },
         {
             "label": "quarterly_nominal_gdp",
-            "key": "Q.2.B1GM.TOTN.V.Y.",
+            "key": "Q.2.B1GM.VZ.V.Y",
             "startPeriod": "2000-Q1",
             "endPeriod": "2025-Q4",
         },
         {
             "label": "annual_real_gdp_chain_linked",
-            "key": "A.2.B1GM.TOTN.L.Y.",
+            "key": "A.2.B1GM.VZ.L.Y",
             "startPeriod": "2000",
             "endPeriod": "2025",
         },
