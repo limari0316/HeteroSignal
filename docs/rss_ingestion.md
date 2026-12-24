@@ -2,7 +2,7 @@
 
 ## Sources
 
-The active configuration is maintained in `configs/official_rss_sources.json` and currently contains 23 official RSS/Atom feeds. In the latest retrieval snapshot, 20 feeds returned records across eight national countries plus the euro-area region; one feed returned no entries and two encountered retrieval errors:
+The active configuration is maintained in `configs/official_rss_sources.json` and currently contains 23 official RSS/Atom feeds. In the latest retrieval snapshot, 21 feeds returned records across eight national countries plus the euro-area region; one feed returned no entries and one encountered a retrieval error:
 
 - **Euro area (EMU):** European Central Bank press releases and statistical press releases.
 - **United States (USA):** Federal Reserve general press releases and monetary-policy releases.
@@ -42,13 +42,13 @@ The command also writes a JSON metadata sidecar with retrieval time, source succ
 
 ## Latest snapshot and limitations
 
-The committed retrieval snapshot dated **2026-12-23** contains **411 unique publication records** from **20 of 23 configured feeds**. The INE Spain feed returned no entries; the Istat feed timed out; and Statistics Canada's prices feed returned HTTP 522. Thirty-one duplicate source URLs were removed. The records span English, German and French sources; language-specific lexicon performance has not been validated.
+The committed retrieval snapshot dated **2026-12-24** contains **447 unique publication records** from **21 of 23 configured feeds**. The INE Spain feed exposed 177 item elements but no valid records under the current parser rules; the Istat feed timed out. All four Statistics Canada feeds returned records in this run. Thirty-five duplicate source URLs were removed. The records span English, German and French sources; language-specific lexicon performance has not been validated.
 
 The country-level distribution is:
 
 | Geography | Records | Interpretation |
 |---|---:|---|
-| Canada (CAN) | 91 | National |
+| Canada (CAN) | 127 | National |
 | Russia (RUS) | 100 | National; English-language Bank of Russia feeds |
 | United States (USA) | 30 | National |
 | France (FRA) | 40 | National; French-language Insee feed |
@@ -57,11 +57,11 @@ The country-level distribution is:
 | Germany (DEU) | 10 | National; German-language Destatis feed |
 | Australia (AUS) | 4 | National |
 | Euro area (EMU) | 29 | Regional; not a country |
-| **Total** | **411** | **Eight national countries plus one region** |
+| **Total** | **447** | **Eight national countries plus one region** |
 
 This means the current snapshot does **not** yet provide national publication coverage across the 20-country macro panel. Italy is configured but its feed timed out; Spain is configured but returned no entries. The other ten countries have no national publication records in this snapshot. The News & Signals dashboard now displays country-level coverage separately from regional records so this gap is visible.
 
-Four documents (0.97%) contain at least one risk-direction phrase; none contain resilience-direction matches. These are rule activations, not measured precision/recall, verified events, or predictive labels. The low match count may reflect the narrow lexicon, short feed text, source mix, and limited coverage of three languages; it must not be interpreted as evidence that risks are absent.
+Four documents (0.89%) contain at least one risk-direction phrase; none contain resilience-direction matches. These are rule activations, not measured precision/recall, verified events, or predictive labels. The low match count may reflect the narrow lexicon, short feed text, source mix, and limited coverage of three languages; it must not be interpreted as evidence that risks are absent.
 
 Only feed-provided titles and text fields are analysed; full article pages are not fetched. When a feed exposes both a short description and a longer content field, both are processed in memory; raw text is not committed. Although reusable lexicons exist for English, French, Spanish, Italian, and German, the live snapshot contains English, German and French records; Spanish and Italian are not yet represented in this collection, and the non-English lexicons have not been evaluated on a representative publication corpus.
 
@@ -69,4 +69,4 @@ Central-bank communications and official statistical releases are not a represen
 
 ## Automated graph refresh
 
-The RSS workflow commits the derived text-signal extract and metadata. A separate provenance-graph workflow runs after either the numeric-data or RSS-data workflow succeeds. It checks out the latest main branch and rebuilds the GraphML export. Its commit step now rebases and retries pushes to handle concurrent data-workflow commits. The latest build completed successfully with 3,576 nodes and 10,171 edges, including 411 document nodes.
+The RSS workflow commits the derived text-signal extract and metadata. A separate provenance-graph workflow runs after either the numeric-data or RSS-data workflow succeeds. It checks out the latest main branch and rebuilds the GraphML export. Its commit step now rebases and retries pushes to handle concurrent data-workflow commits. The latest build completed successfully with 3,613 nodes and 10,243 edges, including 447 document nodes.
