@@ -168,11 +168,11 @@
     "active_rss_feed_count_after_istat_retirement": 23,
     "successful_feed_count_in_last_snapshot": 23,
     "national_countries_with_retrieved_publications": 10,
-    "last_verified_snapshot_utc": "2026-12-24T06:17:24.591713+00:00"
+    "last_verified_snapshot_utc": "2026-12-24T15:50:27.024818+00:00"
   },
   "operational_snapshot": {
-    "retrieved_at_utc": "2026-12-24T06:17:24.591713+00:00",
-    "unique_publication_records": 489,
+    "retrieved_at_utc": "2026-12-24T15:50:27.024818+00:00",
+    "unique_publication_records": 490,
     "successful_feeds_before_istat_retirement": 23,
     "configured_feeds_before_istat_retirement": 24,
     "active_configured_feeds_after_istat_retirement": 23,
@@ -196,6 +196,9 @@
       "source_id": "istat_press_releases_main",
       "reason": "Repeated runner timeout; no observations from exploratory SDMX GDP queries."
     },
-    "note": "The 489-record snapshot predates removal of Istat RSS. A fresh scheduled retrieval is required to produce the post-removal snapshot."
+    "note": "Post-retirement retrieval confirmed all 23 active feeds returned records; 490 unique publication records were committed.",
+    "successful_feeds_after_istat_retirement": 23,
+    "feed_errors_after_istat_retirement": 0,
+    "empty_feeds_after_istat_retirement": 0
   }
 }
