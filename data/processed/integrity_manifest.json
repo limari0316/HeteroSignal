@@ -1,7 +1,7 @@
 {
   "algorithm": "sha256",
-  "generated_at_utc": "2026-12-24T21:59:34.200100Z",
-  "file_count": 46,
+  "generated_at_utc": "2026-12-24T22:00:23.267668Z",
+  "file_count": 47,
   "files": [
     {
       "path": "data/processed/cbs_nld_annual_gdp_raw.csv",
@@ -154,6 +154,11 @@
       "sha256": "d0ae94918e30b01193a79ce1982f1cf2f9a87cf70e353d5f8db5c273c6a808d5"
     },
     {
+      "path": "data/processed/nbb_belgium_dataflow_catalogue.json",
+      "size_bytes": 385,
+      "sha256": "41465e6e613827ce29eb729f86b376a75567683756471588602822b8a2098267"
+    },
+    {
       "path": "data/processed/nbb_belgium_gdp_observation_probe.json",
       "size_bytes": 64740,
       "sha256": "e83c34014418c77f6ec62032292886fae4466031c5b5e7c357826ef06eb2b0a2"
@@ -170,8 +175,8 @@
     },
     {
       "path": "data/processed/nbb_belgium_schema_probe.json",
-      "size_bytes": 155225,
-      "sha256": "1022300ea94c5669c6894766c9d8c0b8e75cc56b420a8fc82a5043810e08263d"
+      "size_bytes": 443,
+      "sha256": "6979c4ab1552bd743dc42a7bf7f1d654d2a98f6473f34609df4a268f0fb9e828"
     },
     {
       "path": "data/processed/official_api_catalogues.json",
