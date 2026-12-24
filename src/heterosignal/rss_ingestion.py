@@ -138,6 +138,7 @@ def fetch_rss_documents(
     *,
     max_items_per_source: int = 50,
     timeout: int = 30,
+    diagnostics: list[dict[str, object]] | None = None,
 ) -> pd.DataFrame:
     """Fetch RSS/Atom entries with explicit geography mapping per source."""
     if not sources:
@@ -168,12 +169,23 @@ def fetch_rss_documents(
         root = ET.fromstring(payload)
 
         count = 0
-        for entry in _feed_entries(root):
+        entries = _feed_entries(root)
+        skipped_missing_title = 0
+        skipped_missing_link = 0
+        skipped_missing_date = 0
+        for entry in entries:
             title = _child_text(entry, {"title"})
             link = _entry_link(entry)
-            published = _child_text(entry, {"pubdate", "published", "updated", "date"})
+            published = _child_text(entry, {"pubdate", "published", "updated", "date", "created"})
             published_at = _parse_datetime(published)
-            if not title or not link or not published_at:
+            if not title:
+                skipped_missing_title += 1
+                continue
+            if not link:
+                skipped_missing_link += 1
+                continue
+            if not published_at:
+                skipped_missing_date += 1
                 continue
 
             guid = _child_text(entry, {"guid", "id"}) or link
@@ -205,6 +217,17 @@ def fetch_rss_documents(
             count += 1
             if count >= max_items_per_source:
                 break
+
+        if diagnostics is not None:
+            diagnostics.append({
+                "source_id": source["source_id"],
+                "root_element": _local_name(root.tag),
+                "entry_elements_found": len(entries),
+                "documents_accepted": count,
+                "skipped_missing_title": skipped_missing_title,
+                "skipped_missing_link": skipped_missing_link,
+                "skipped_missing_or_unparseable_date": skipped_missing_date,
+            })
 
     return pd.DataFrame(rows, columns=DOCUMENT_COLUMNS)
 
