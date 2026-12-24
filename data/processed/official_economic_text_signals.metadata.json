@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_official_economic_text_signals",
-  "retrieved_at_utc": "2026-12-24T04:50:15.210430+00:00",
+  "retrieved_at_utc": "2026-12-24T05:01:42.579507+00:00",
   "configured_sources": [
     "ecb_press",
     "federal_reserve_press",
@@ -35,7 +35,6 @@
     "fed_monetary_policy",
     "rba_statement_monetary_policy",
     "rba_bulletin",
-    "statcan_economic_accounts",
     "statcan_labour",
     "statcan_international_trade",
     "statcan_prices",
@@ -95,8 +94,9 @@
     },
     {
       "source_id": "statcan_economic_accounts",
-      "status": "success_with_records",
-      "documents": 40
+      "status": "error",
+      "error_type": "HTTPError",
+      "message": "HTTP Error 522: <none>"
     },
     {
       "source_id": "statcan_labour",
@@ -180,7 +180,10 @@
       "skipped_missing_link": 0,
       "skipped_missing_or_unparseable_date": 0,
       "missing_link_field_samples": [],
-      "missing_date_field_samples": []
+      "missing_date_field_samples": [],
+      "entry_tag_samples": [],
+      "description_link_samples": [],
+      "description_date_samples": []
     },
     {
       "source_id": "federal_reserve_press",
@@ -191,7 +194,10 @@
       "skipped_missing_link": 0,
       "skipped_missing_or_unparseable_date": 0,
       "missing_link_field_samples": [],
-      "missing_date_field_samples": []
+      "missing_date_field_samples": [],
+      "entry_tag_samples": [],
+      "description_link_samples": [],
+      "description_date_samples": []
     },
     {
       "source_id": "rba_media_releases",
@@ -202,7 +208,10 @@
       "skipped_missing_link": 0,
       "skipped_missing_or_unparseable_date": 0,
       "missing_link_field_samples": [],
-      "missing_date_field_samples": []
+      "missing_date_field_samples": [],
+      "entry_tag_samples": [],
+      "description_link_samples": [],
+      "description_date_samples": []
     },
     {
       "source_id": "bank_of_canada_press",
@@ -213,7 +222,10 @@
       "skipped_missing_link": 0,
       "skipped_missing_or_unparseable_date": 0,
       "missing_link_field_samples": [],
-      "missing_date_field_samples": []
+      "missing_date_field_samples": [],
+      "entry_tag_samples": [],
+      "description_link_samples": [],
+      "description_date_samples": []
     },
     {
       "source_id": "ecb_statistical_press",
@@ -224,7 +236,10 @@
       "skipped_missing_link": 0,
       "skipped_missing_or_unparseable_date": 0,
       "missing_link_field_samples": [],
-      "missing_date_field_samples": []
+      "missing_date_field_samples": [],
+      "entry_tag_samples": [],
+      "description_link_samples": [],
+      "description_date_samples": []
     },
     {
       "source_id": "fed_monetary_policy",
@@ -235,7 +250,10 @@
       "skipped_missing_link": 0,
       "skipped_missing_or_unparseable_date": 0,
       "missing_link_field_samples": [],
-      "missing_date_field_samples": []
+      "missing_date_field_samples": [],
+      "entry_tag_samples": [],
+      "description_link_samples": [],
+      "description_date_samples": []
     },
     {
       "source_id": "rba_statement_monetary_policy",
@@ -246,7 +264,10 @@
       "skipped_missing_link": 0,
       "skipped_missing_or_unparseable_date": 0,
       "missing_link_field_samples": [],
-      "missing_date_field_samples": []
+      "missing_date_field_samples": [],
+      "entry_tag_samples": [],
+      "description_link_samples": [],
+      "description_date_samples": []
     },
     {
       "source_id": "rba_bulletin",
@@ -257,18 +278,10 @@
       "skipped_missing_link": 0,
       "skipped_missing_or_unparseable_date": 0,
       "missing_link_field_samples": [],
-      "missing_date_field_samples": []
-    },
-    {
-      "source_id": "statcan_economic_accounts",
-      "root_element": "feed",
-      "entry_elements_found": 69,
-      "documents_accepted": 40,
-      "skipped_missing_title": 0,
-      "skipped_missing_link": 0,
-      "skipped_missing_or_unparseable_date": 0,
-      "missing_link_field_samples": [],
-      "missing_date_field_samples": []
+      "missing_date_field_samples": [],
+      "entry_tag_samples": [],
+      "description_link_samples": [],
+      "description_date_samples": []
     },
     {
       "source_id": "statcan_labour",
@@ -279,7 +292,10 @@
       "skipped_missing_link": 0,
       "skipped_missing_or_unparseable_date": 0,
       "missing_link_field_samples": [],
-      "missing_date_field_samples": []
+      "missing_date_field_samples": [],
+      "entry_tag_samples": [],
+      "description_link_samples": [],
+      "description_date_samples": []
     },
     {
       "source_id": "statcan_international_trade",
@@ -290,7 +306,10 @@
       "skipped_missing_link": 0,
       "skipped_missing_or_unparseable_date": 0,
       "missing_link_field_samples": [],
-      "missing_date_field_samples": []
+      "missing_date_field_samples": [],
+      "entry_tag_samples": [],
+      "description_link_samples": [],
+      "description_date_samples": []
     },
     {
       "source_id": "statcan_prices",
@@ -301,7 +320,10 @@
       "skipped_missing_link": 0,
       "skipped_missing_or_unparseable_date": 0,
       "missing_link_field_samples": [],
-      "missing_date_field_samples": []
+      "missing_date_field_samples": [],
+      "entry_tag_samples": [],
+      "description_link_samples": [],
+      "description_date_samples": []
     },
     {
       "source_id": "cbr_english_press",
@@ -312,7 +334,10 @@
       "skipped_missing_link": 0,
       "skipped_missing_or_unparseable_date": 0,
       "missing_link_field_samples": [],
-      "missing_date_field_samples": []
+      "missing_date_field_samples": [],
+      "entry_tag_samples": [],
+      "description_link_samples": [],
+      "description_date_samples": []
     },
     {
       "source_id": "cbr_english_news",
@@ -323,7 +348,10 @@
       "skipped_missing_link": 0,
       "skipped_missing_or_unparseable_date": 0,
       "missing_link_field_samples": [],
-      "missing_date_field_samples": []
+      "missing_date_field_samples": [],
+      "entry_tag_samples": [],
+      "description_link_samples": [],
+      "description_date_samples": []
     },
     {
       "source_id": "cbr_english_events",
@@ -334,7 +362,10 @@
       "skipped_missing_link": 0,
       "skipped_missing_or_unparseable_date": 0,
       "missing_link_field_samples": [],
-      "missing_date_field_samples": []
+      "missing_date_field_samples": [],
+      "entry_tag_samples": [],
+      "description_link_samples": [],
+      "description_date_samples": []
     },
     {
       "source_id": "ons_release_calendar",
@@ -345,7 +376,10 @@
       "skipped_missing_link": 0,
       "skipped_missing_or_unparseable_date": 0,
       "missing_link_field_samples": [],
-      "missing_date_field_samples": []
+      "missing_date_field_samples": [],
+      "entry_tag_samples": [],
+      "description_link_samples": [],
+      "description_date_samples": []
     },
     {
       "source_id": "destatis_press_releases",
@@ -356,7 +390,10 @@
       "skipped_missing_link": 0,
       "skipped_missing_or_unparseable_date": 0,
       "missing_link_field_samples": [],
-      "missing_date_field_samples": []
+      "missing_date_field_samples": [],
+      "entry_tag_samples": [],
+      "description_link_samples": [],
+      "description_date_samples": []
     },
     {
       "source_id": "insee_national_releases",
@@ -367,7 +404,10 @@
       "skipped_missing_link": 0,
       "skipped_missing_or_unparseable_date": 0,
       "missing_link_field_samples": [],
-      "missing_date_field_samples": []
+      "missing_date_field_samples": [],
+      "entry_tag_samples": [],
+      "description_link_samples": [],
+      "description_date_samples": []
     },
     {
       "source_id": "ine_novedades",
@@ -398,6 +438,40 @@
         {},
         {},
         {}
+      ],
+      "entry_tag_samples": [
+        [
+          "description",
+          "item",
+          "title"
+        ],
+        [
+          "description",
+          "item",
+          "title"
+        ],
+        [
+          "description",
+          "item",
+          "title"
+        ]
+      ],
+      "description_link_samples": [
+        [
+          "https://ine.es/dyngs/masINE/noticia.htm?cid=25",
+          "https://ine.es/dyngs/masINE/noticia.htm?cid=25"
+        ],
+        [
+          "https://ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736177074&menu=ultiDatos&idp=1254735573002"
+        ],
+        [
+          "https://ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736177079&menu=ultiDatos&idp=1254735573002"
+        ]
+      ],
+      "description_date_samples": [
+        [],
+        [],
+        []
       ]
     },
     {
@@ -409,7 +483,10 @@
       "skipped_missing_link": 0,
       "skipped_missing_or_unparseable_date": 0,
       "missing_link_field_samples": [],
-      "missing_date_field_samples": []
+      "missing_date_field_samples": [],
+      "entry_tag_samples": [],
+      "description_link_samples": [],
+      "description_date_samples": []
     },
     {
       "source_id": "cbs_macroeconomy",
@@ -420,7 +497,10 @@
       "skipped_missing_link": 0,
       "skipped_missing_or_unparseable_date": 0,
       "missing_link_field_samples": [],
-      "missing_date_field_samples": []
+      "missing_date_field_samples": [],
+      "entry_tag_samples": [],
+      "description_link_samples": [],
+      "description_date_samples": []
     },
     {
       "source_id": "cbs_prices",
@@ -431,23 +511,31 @@
       "skipped_missing_link": 0,
       "skipped_missing_or_unparseable_date": 0,
       "missing_link_field_samples": [],
-      "missing_date_field_samples": []
+      "missing_date_field_samples": [],
+      "entry_tag_samples": [],
+      "description_link_samples": [],
+      "description_date_samples": []
     }
   ],
   "source_errors": [
+    {
+      "source_id": "statcan_economic_accounts",
+      "error_type": "HTTPError",
+      "message": "HTTP Error 522: <none>"
+    },
     {
       "source_id": "istat_press_releases_main",
       "error_type": "URLError",
       "message": "<urlopen error timed out>"
     }
   ],
-  "document_count": 447,
-  "duplicate_documents_removed": 35,
-  "signal_rows": 447,
+  "document_count": 412,
+  "duplicate_documents_removed": 30,
+  "signal_rows": 412,
   "documents_with_signal": 4,
-  "document_signal_rate": 0.008948545861297539,
+  "document_signal_rate": 0.009708737864077669,
   "documents_with_risk_signal": 4,
-  "document_risk_signal_rate": 0.008948545861297539,
+  "document_risk_signal_rate": 0.009708737864077669,
   "documents_with_resilience_signal": 0,
   "documents_with_mixed_evidence": 0,
   "category_document_counts": {
@@ -584,17 +672,8 @@
       "risk_signal_rate": 0.0
     },
     {
-      "source": "Statistics Canada — The Daily: Economic accounts",
-      "documents": 40,
-      "documents_with_signal": 0,
-      "documents_with_risk_signal": 0,
-      "documents_with_resilience_signal": 0,
-      "signal_rate": 0.0,
-      "risk_signal_rate": 0.0
-    },
-    {
       "source": "Statistics Canada — The Daily: International trade",
-      "documents": 9,
+      "documents": 11,
       "documents_with_signal": 0,
       "documents_with_risk_signal": 0,
       "documents_with_resilience_signal": 0,
@@ -603,16 +682,16 @@
     },
     {
       "source": "Statistics Canada — The Daily: Labour",
-      "documents": 32,
+      "documents": 33,
       "documents_with_signal": 2,
       "documents_with_risk_signal": 2,
       "documents_with_resilience_signal": 0,
-      "signal_rate": 0.0625,
-      "risk_signal_rate": 0.0625
+      "signal_rate": 0.06060606060606061,
+      "risk_signal_rate": 0.06060606060606061
     },
     {
       "source": "Statistics Canada — The Daily: Prices and price indexes",
-      "documents": 36,
+      "documents": 38,
       "documents_with_signal": 0,
       "documents_with_risk_signal": 0,
       "documents_with_resilience_signal": 0,
@@ -668,12 +747,12 @@
     },
     {
       "language": "en",
-      "documents": 397,
+      "documents": 362,
       "documents_with_signal": 4,
       "documents_with_risk_signal": 4,
       "documents_with_resilience_signal": 0,
-      "signal_rate": 0.010075566750629723,
-      "risk_signal_rate": 0.010075566750629723
+      "signal_rate": 0.011049723756906077,
+      "risk_signal_rate": 0.011049723756906077
     },
     {
       "language": "fr",
