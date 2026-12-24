@@ -82,10 +82,10 @@ The RSS connector supports RSS 2.0 and Atom. A separate generic HTTP transport s
 ## Current endpoint-discovery status (2026-12-23)
 
 - 9 national organizations have documentation-backed API interfaces recorded.
-- Istat is no longer active after repeated timeouts; the active configuration includes Statistics Canada, Bank of Russia, INE, INSEE, CBS, ONS, Destatis, Banca d’Italia and other official providers. All four Statistics Canada feeds and all three Bank of Russia English feeds succeeded in the latest runner retrieval.
+- Istat is no longer active after repeated timeouts; the active configuration includes Statistics Canada, Bank of Russia, INE, INSEE, CBS, ONS, Destatis, Banca d’Italia, Statistics Sweden and other official providers. In the 2026-12-24 15:54 UTC snapshot, three of four Statistics Canada feeds succeeded (the prices feed returned HTTP 522), while all three Bank of Russia English feeds succeeded.
 - Statistics Austria's open-data portal is documented, but its API route still needs adapter-specific selection. The subscription-gated STATcube API is not treated as a free endpoint.
 - 0 of the newly documented API interfaces have yet been tested end-to-end by the HeteroSignal ingestion code.
-- The four Statistics Canada feeds and three Bank of Russia English feeds succeeded in the latest retrieval. Istat timed out and has been removed from active ingestion; its SDMX exploration is archived rather than pursued further.
+- Three of four Statistics Canada feeds succeeded in the latest retrieval; the prices feed returned HTTP 522. All three Bank of Russia English feeds succeeded. Istat timed out and has been removed from active ingestion; its SDMX exploration is archived rather than pursued further.
 
 
 ## Second endpoint-discovery batch (2026-12-23)
@@ -127,4 +127,4 @@ The Python CI run passed 98 tests, and the integrated provenance graph build com
 
 ## Swedish-language expansion — 2026-12-24
 
-Statistics Sweden's official monitoring page links a dedicated RSS feed for newly published statistical news: https://www.scb.se/Feed/statistiknyheter/. The feed is configured as a Swedish-language national source. A transparent Swedish rule lexicon has been added for inflation pressure, labour-market weakness and economic slowdown. The endpoint remains provisional until the next GitHub Actions retrieval confirms parsed records; no Swedish documents are counted before that check. Official feed directory: https://www.scb.se/om-scb/nyheter-och-press/bevaka-nyheter/.
+Statistics Sweden's official monitoring page links a dedicated RSS feed for newly published statistical news: https://www.scb.se/Feed/statistiknyheter/. The feed is configured as a Swedish-language national source and returned 10 parsed records in the 2026-12-24 15:54 UTC GitHub Actions retrieval. A transparent Swedish rule lexicon has been added for inflation pressure, labour-market weakness and economic slowdown, with unit tests for positive and neutral examples. Official feed directory: https://www.scb.se/om-scb/nyheter-och-press/bevaka-nyheter/.
