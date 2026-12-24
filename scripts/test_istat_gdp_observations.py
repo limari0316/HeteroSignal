@@ -17,11 +17,13 @@ from urllib.error import HTTPError
 from heterosignal.sdmx import SDMXClient
 
 BASE = "https://esploradati.istat.it/SDMXWS"
-FLOW_REF = "IT1,163_184,1.0"
+FLOW_REF = "163_184"
 # DSD order: FREQ.REF_AREA.DATA_TYPE_AGGR.VALUATION.ADJUSTMENT.EDITION.TIME_PERIOD.\n# SDMX series key has seven positions; TIME_PERIOD is supplied by the period filter.
-SERIES_KEY = "Q.IT.B1GQ_B_W2_S1.L_2020.Y.."
+SERIES_KEY = "Q.IT.B1GQ_B_W2_S1.L_2020.Y.2026M12."
 PARAMS = {
-    "lastNObservations": "12",
+    "startPeriod": "2024-Q1",
+    "endPeriod": "2026-Q3",
+    "dimensionAtObservation": "AllDimensions",
     "detail": "full",
     "format": "csvfile",
 }
@@ -45,9 +47,11 @@ def main() -> None:
         "query": {
             "flow_ref": FLOW_REF,
             "series_key": SERIES_KEY,
-            "query_strategy": "Italy quarterly GDP aggregate; 2020 chain-linked prices; seasonally adjusted; edition and time wildcarded; latest 12 observations",
+            "query_strategy": "Italy quarterly GDP aggregate; 2020 chain-linked prices; seasonally adjusted; explicit latest edition 2026M12; period 2024-Q1 to 2026-Q3; flat observation output",
             "provider_ref": "IT1",
-            "last_n_observations": PARAMS["lastNObservations"],
+            "start_period": PARAMS["startPeriod"],
+            "end_period": PARAMS["endPeriod"],
+            "dimension_at_observation": PARAMS["dimensionAtObservation"],
             "detail": PARAMS["detail"],
         },
         "limitations": [
