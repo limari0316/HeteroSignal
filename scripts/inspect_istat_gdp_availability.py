@@ -47,7 +47,7 @@ def main() -> None:
         codes = []
         for node in root.iter():
             if local(node.tag).casefold() == "value":
-                value = node.attrib.get("value") or node.attrib.get("id")
+                value = node.attrib.get("value") or node.attrib.get("id") or (node.text or "").strip()
                 if value:
                     codes.append(value)
         dimensions = []
@@ -57,9 +57,11 @@ def main() -> None:
                     "element": local(node.tag),
                     "id": node.attrib.get("id"),
                     "values": [
-                        child.attrib.get("value") or child.attrib.get("id")
+                        child.attrib.get("value") or child.attrib.get("id") or (child.text or "").strip()
                         for child in node
-                        if local(child.tag).casefold() in {"value", "keyvalue"}
+                        if local(child.tag).casefold() in {"value", "keyvalue"} and (
+                            child.attrib.get("value") or child.attrib.get("id") or (child.text or "").strip()
+                        )
                     ],
                 })
         result.update({
