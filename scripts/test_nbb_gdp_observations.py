@@ -62,11 +62,24 @@ def main() -> None:
             record.update({
                 "http_status": response.status_code,
                 "content_type": response.content_type,
-                "row_count": int(len(frame)),
-                "columns": [str(c) for c in frame.columns],
-                "preview": frame.head(5).where(frame.notna(), None).to_dict(orient="records"),
-                "status": "retrieved_with_records" if len(frame) else "no_observations",
+                "final_url": response.url,
             })
+            if "csv" not in response.content_type.lower():
+                record.update({
+                    "status": "provider_error",
+                    "error": (
+                        "Expected a CSV response, but the provider returned "
+                        f"{response.content_type!r}. Response preview: "
+                        f"{response.body[:500].decode('utf-8', errors='replace')}"
+                    ),
+                })
+            else:
+                record.update({
+                    "row_count": int(len(frame)),
+                    "columns": [str(c) for c in frame.columns],
+                    "preview": frame.head(5).where(frame.notna(), None).to_dict(orient="records"),
+                    "status": "retrieved_with_records" if len(frame) else "no_observations",
+                })
         except Exception as exc:
             record.update({
                 "status": "error",
@@ -84,7 +97,9 @@ def main() -> None:
         "period": "2000-2025",
         "status": (
             "retrieved_with_records"
-            if any(item.get("row_count", 0) > 0 for item in results)
+            if any(item.get("status") == "retrieved_with_records" for item in results)
+            else "provider_error"
+            if any(item.get("status") == "provider_error" for item in results)
             else "no_observations"
         ),
         "probes": results,
