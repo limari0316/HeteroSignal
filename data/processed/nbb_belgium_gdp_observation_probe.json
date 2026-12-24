@@ -1,0 +1,99 @@
+{
+  "dataset_name": "heterosignal_nbb_belgium_gdp_observation_probe",
+  "generated_at_utc": "2026-12-24T16:57:07.736917+00:00",
+  "provider": "National Bank of Belgium",
+  "country": "BEL",
+  "dataflow_id": "DF_QNA_DISS",
+  "datastructure_id": "DS_QNA_DISS",
+  "period": "2000-2025",
+  "status": "retrieved_with_records",
+  "probes": [
+    {
+      "label": "quarterly_real_gdp_chain_linked",
+      "key": "Q.2.B1GM..L.Y.",
+      "url": "https://nsidisseminate-stat.nbb.be/rest/v2/data/DF_QNA_DISS/Q.2.B1GM..L.Y./BE2?startPeriod=2000-Q1&endPeriod=2025-Q4",
+      "status": "retrieved_with_records",
+      "http_status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "row_count": 6,
+      "columns": [
+        "<html>"
+      ],
+      "preview": [
+        {
+          "<html>": "<body>"
+        },
+        {
+          "<html>": "<script type=\"text/javascript\">"
+        },
+        {
+          "<html>": "window.location = \"https://pub.nbb.be/api/inf/Error/NotAvailable.aspx?errorid=10771953208746841413&AppName=Salsa&homepage=https://www.nbb.be\";"
+        },
+        {
+          "<html>": "</script>"
+        },
+        {
+          "<html>": "</body>"
+        }
+      ]
+    },
+    {
+      "label": "quarterly_nominal_gdp",
+      "key": "Q.2.B1GM..V.Y.",
+      "url": "https://nsidisseminate-stat.nbb.be/rest/v2/data/DF_QNA_DISS/Q.2.B1GM..V.Y./BE2?startPeriod=2000-Q1&endPeriod=2025-Q4",
+      "status": "retrieved_with_records",
+      "http_status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "row_count": 6,
+      "columns": [
+        "<html>"
+      ],
+      "preview": [
+        {
+          "<html>": "<body>"
+        },
+        {
+          "<html>": "<script type=\"text/javascript\">"
+        },
+        {
+          "<html>": "window.location = \"https://pub.nbb.be/api/inf/Error/NotAvailable.aspx?errorid=10771953208746886412&AppName=Salsa&homepage=https://www.nbb.be\";"
+        },
+        {
+          "<html>": "</script>"
+        },
+        {
+          "<html>": "</body>"
+        }
+      ]
+    },
+    {
+      "label": "annual_real_gdp_chain_linked",
+      "key": "A.2.B1GM..L.Y.",
+      "url": "https://nsidisseminate-stat.nbb.be/rest/v2/data/DF_QNA_DISS/A.2.B1GM..L.Y./BE2?startPeriod=2000&endPeriod=2025",
+      "status": "retrieved_with_records",
+      "http_status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "row_count": 6,
+      "columns": [
+        "<html>"
+      ],
+      "preview": [
+        {
+          "<html>": "<body>"
+        },
+        {
+          "<html>": "<script type=\"text/javascript\">"
+        },
+        {
+          "<html>": "window.location = \"https://pub.nbb.be/api/inf/Error/NotAvailable.aspx?errorid=10771953208746886428&AppName=Salsa&homepage=https://www.nbb.be\";"
+        },
+        {
+          "<html>": "</script>"
+        },
+        {
+          "<html>": "</body>"
+        }
+      ]
+    }
+  ]
+}
