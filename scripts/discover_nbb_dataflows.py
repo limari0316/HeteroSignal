@@ -28,19 +28,39 @@ def main() -> None:
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
 
-    url = f"{BASE}/structure/dataflow/{AGENCY}/all/latest?references=none"
+    urls = [
+        f"https://nsidisseminate-stat.nbb.be/rest/v1/structure/dataflow/{AGENCY}/all/latest?references=none",
+        f"{BASE}/structure/dataflow/{AGENCY}/all/latest?references=none",
+    ]
     payload: dict[str, Any] = {
         "dataset_name": "heterosignal_nbb_belgium_dataflow_catalogue",
         "provider": "National Bank of Belgium (NBB.Stat)",
         "agency": AGENCY,
-        "catalogue_url": url,
+        "catalogue_urls_attempted": urls,
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "status": "error",
+        "attempts": [],
     }
     try:
-        root, response = SDMXClient(timeout=90).fetch_xml(
-            url, accept=ACCEPT, headers=HEADERS
-        )
+        client = SDMXClient(timeout=90)
+        root = None
+        response = None
+        for url in urls:
+            try:
+                root, response = client.fetch_xml(
+                    url, accept=ACCEPT, headers=HEADERS
+                )
+                payload["catalogue_url"] = url
+                payload["attempts"].append({"url": url, "status": "xml_retrieved"})
+                break
+            except Exception as exc:
+                payload["attempts"].append({
+                    "url": url,
+                    "status": "error",
+                    "error": f"{type(exc).__name__}: {exc}"[:1000],
+                })
+        if root is None or response is None:
+            raise RuntimeError("No NBB SDMX dataflow catalogue endpoint returned valid XML")
         flows = []
         for element in root.iter():
             if local(element.tag) != "Dataflow":
