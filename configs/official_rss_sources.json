@@ -185,6 +185,14 @@
       "country": "ITA",
       "geography_level": "country",
       "language": "en"
+    },
+    {
+      "source_id": "scb_statistical_news",
+      "source_name": "Statistics Sweden — statistical news",
+      "feed_url": "https://www.scb.se/Feed/statistiknyheter/",
+      "country": "SWE",
+      "geography_level": "country",
+      "language": "sv"
     }
   ],
   "notes": [
@@ -201,6 +209,7 @@
     "Added the official Statistics Netherlands (CBS) all-news RSS endpoint. It is configured for validation; national coverage is counted only after a retrieval run returns records.",
     "Added the official CBS macroeconomy and prices RSS channels to complement the all-news feed. Their records will be counted only after a retrieval run confirms successful parsing; duplicate source URLs are deduplicated across feeds.",
     "Added Banca d'Italia's official press-release RSS endpoint, discovered through the Bank's own RSS directory; inclusion is provisional until GitHub Actions confirms successful XML retrieval and parsed records.",
-    "Removed Istat English RSS from active ingestion on 2026-12-24 after repeated runner timeouts. Istat remains documented as an explored SDMX provider; no observations were retrieved from the tested GDP dataflows."
+    "Removed Istat English RSS from active ingestion on 2026-12-24 after repeated runner timeouts. Istat remains documented as an explored SDMX provider; no observations were retrieved from the tested GDP dataflows.",
+    "Added Statistics Sweden's official statistical-news RSS feed, linked from its monitoring page. Swedish-language rule lexicons are supported; runtime feed validation is pending."
   ]
 }
