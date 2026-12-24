@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "scripts/inspect_istat_sdmx.py"
+      - "scripts/inspect_istat_sdmx_codelists.py"
       - "src/heterosignal/sdmx.py"
       - ".github/workflows/inspect-istat-sdmx.yml"
   workflow_dispatch:
