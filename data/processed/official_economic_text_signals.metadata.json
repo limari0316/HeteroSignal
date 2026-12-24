@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_official_economic_text_signals",
-  "retrieved_at_utc": "2026-12-24T06:17:24.591713+00:00",
+  "retrieved_at_utc": "2026-12-24T15:50:27.024818+00:00",
   "configured_sources": [
     "ecb_press",
     "federal_reserve_press",
@@ -19,7 +19,6 @@
     "cbr_english_events",
     "ons_release_calendar",
     "destatis_press_releases",
-    "istat_press_releases_main",
     "insee_national_releases",
     "ine_novedades",
     "cbs_all_news",
@@ -117,7 +116,7 @@
     {
       "source_id": "cbr_english_press",
       "status": "success_with_records",
-      "documents": 20
+      "documents": 21
     },
     {
       "source_id": "cbr_english_news",
@@ -138,12 +137,6 @@
       "source_id": "destatis_press_releases",
       "status": "success_with_records",
       "documents": 10
-    },
-    {
-      "source_id": "istat_press_releases_main",
-      "status": "error",
-      "error_type": "URLError",
-      "message": "<urlopen error timed out>"
     },
     {
       "source_id": "insee_national_releases",
@@ -372,8 +365,8 @@
     {
       "source_id": "cbr_english_press",
       "root_element": "rss",
-      "entry_elements_found": 20,
-      "documents_accepted": 20,
+      "entry_elements_found": 21,
+      "documents_accepted": 21,
       "skipped_missing_title": 0,
       "skipped_missing_link": 0,
       "skipped_missing_or_unparseable_date": 0,
@@ -452,7 +445,7 @@
     {
       "source_id": "insee_national_releases",
       "root_element": "rss",
-      "entry_elements_found": 382,
+      "entry_elements_found": 383,
       "documents_accepted": 40,
       "skipped_missing_title": 0,
       "skipped_missing_link": 0,
@@ -597,20 +590,14 @@
       "description_date_samples": []
     }
   ],
-  "source_errors": [
-    {
-      "source_id": "istat_press_releases_main",
-      "error_type": "URLError",
-      "message": "<urlopen error timed out>"
-    }
-  ],
-  "document_count": 489,
+  "source_errors": [],
+  "document_count": 490,
   "duplicate_documents_removed": 36,
-  "signal_rows": 489,
+  "signal_rows": 490,
   "documents_with_signal": 4,
-  "document_signal_rate": 0.0081799591002045,
+  "document_signal_rate": 0.00816326530612245,
   "documents_with_risk_signal": 4,
-  "document_risk_signal_rate": 0.0081799591002045,
+  "document_risk_signal_rate": 0.00816326530612245,
   "documents_with_resilience_signal": 0,
   "documents_with_mixed_evidence": 0,
   "category_document_counts": {
@@ -667,12 +654,12 @@
     },
     {
       "source": "Bank of Russia — English press releases",
-      "documents": 20,
+      "documents": 21,
       "documents_with_signal": 1,
       "documents_with_risk_signal": 1,
       "documents_with_resilience_signal": 0,
-      "signal_rate": 0.05,
-      "risk_signal_rate": 0.05
+      "signal_rate": 0.047619047619047616,
+      "risk_signal_rate": 0.047619047619047616
     },
     {
       "source": "Destatis — official press releases",
@@ -849,12 +836,12 @@
     },
     {
       "language": "en",
-      "documents": 399,
+      "documents": 400,
       "documents_with_signal": 4,
       "documents_with_risk_signal": 4,
       "documents_with_resilience_signal": 0,
-      "signal_rate": 0.010025062656641603,
-      "risk_signal_rate": 0.010025062656641603
+      "signal_rate": 0.01,
+      "risk_signal_rate": 0.01
     },
     {
       "language": "es",
