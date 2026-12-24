@@ -69,6 +69,12 @@ def main() -> None:
                     and row.get("CD_NUTS_LVL2") == "TOTAL"
                     and row.get("CD_ISCED_2011") == "TOTAL"
                 ][:20]
+                cube_10 = [row for row in parsed if str(row.get("ID_CUBE")) == "10"]
+                payload["cube_10_dimension_values"] = {
+                    field: sorted({str(row.get(field)) for row in cube_10})
+                    for field in ("CD_SEX", "CD_EMPMT_AGE", "CD_QUARTER", "CD_PROPERTY")
+                }
+                payload["cube_10_preview"] = cube_10[:12]
             payload["status"] = "response_retrieved"
         except json.JSONDecodeError:
             payload["response_format"] = "text"
@@ -89,7 +95,8 @@ def main() -> None:
         key: payload.get(key)
         for key in ("status", "http_status", "content_type", "response_format",
                     "json_type", "json_keys", "body_length", "dimension_values",
-                    "cube_counts", "candidate_national_totals", "error")
+                    "cube_counts", "candidate_national_totals", "cube_10_dimension_values",
+                    "cube_10_preview", "error")
     }, ensure_ascii=False, indent=2))
 
 
