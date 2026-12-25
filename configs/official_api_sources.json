@@ -172,6 +172,19 @@
         "application/json"
       ],
       "notes": "OECD official national CPI series from the public SDMX API; no API key. Monthly frequency, national methodology, all-items expenditure. Verify data coverage and transformation before integrating; this is an international-source fallback, not a direct Rosstat/KOSIS national API."
+    },
+    {
+      "source_id": "oecd_g20_rus_cpi_index_monthly",
+      "organization": "OECD",
+      "country": "RUS",
+      "protocol": "OECD G20 CPI SDMX REST API",
+      "discovery_url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_G20_PRICES@DF_G20_PRICES,1.0/RUS.M...IX...?startPeriod=2020-01&dimensionAtObservation=AllDimensions",
+      "accept": "application/vnd.sdmx.data+json;version=2.0",
+      "expected_content_types": [
+        "application/vnd.sdmx.data+json",
+        "application/json"
+      ],
+      "notes": "G20 all-items CPI index for Russia, monthly, 2015=100, from 2020-01; OECD dataset explicitly includes the Russian Federation. Use this current G20 series rather than stale Russia observations in the broader OECD DF_PRICES_ALL dataset."
     }
   ]
 }
