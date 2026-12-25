@@ -93,7 +93,7 @@ def _validate_periods(
         )
 
 
-def _parse_austria_csv(body: bytes, *, base: str, source_url: str) -> pd.DataFrame:
+def _parse_austria_csv(\n    body: bytes, *, base: str, source_url: str, minimum_rows: int | None = None\n) -> pd.DataFrame:
     reader = csv.DictReader(io.StringIO(body.decode("utf-8-sig")), delimiter=";")
     required = {
         "C-VPIZR-0",
@@ -159,7 +159,7 @@ def _parse_austria_csv(body: bytes, *, base: str, source_url: str) -> pd.DataFra
         frame = frame.sort_values("date").reset_index(drop=True)
         _validate_periods(
             frame, label=f"AUT {indicator}", frequency="monthly",
-            minimum_rows=60 if base == "2020" else 10,
+            minimum_rows=minimum_rows if minimum_rows is not None else (60 if base == "2020" else 10),
         )
         outputs.append(frame[COLUMNS])
     return pd.concat(outputs, ignore_index=True)
