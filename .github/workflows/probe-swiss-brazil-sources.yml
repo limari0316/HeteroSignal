@@ -66,8 +66,7 @@ jobs:
             data/processed/abs_australia_monthly_integrated.csv
             data/processed/abs_australia_monthly_integrated.metadata.json
             data/processed/abs_spreadsheet_fallback_probe.json
-            data/processed/abs_cpi_table_1.xlsx
-            data/processed/abs_labour_force_table_001.xlsx
+            data/processed/abs_*.xlsx
           if-no-files-found: warn
 
 # ABS extraction writes per-series status metadata even when a request fails.
