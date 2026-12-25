@@ -20,14 +20,17 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Install probe dependency
-        run: python -m pip install requests
+      - name: Install probe dependencies
+        run: python -m pip install requests openpyxl
       - name: Probe Swiss and Brazilian endpoints
         run: python scripts/probe_swiss_brazil_sources.py
-      - name: Upload source probe results
+      - name: Upload source files and probe results
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: swiss-brazil-source-probes
-          path: data/processed/*probe*.json
+          path: |
+            data/processed/*probe*.json
+            data/processed/*schema*.json
+            data/processed/swiss_fso_cpi_all_bases_source.xlsx
           if-no-files-found: warn
