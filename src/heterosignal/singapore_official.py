@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import re
+from pathlib import Path
 from typing import Any
 
 import pandas as pd
@@ -196,3 +197,9 @@ def normalize_singapore_gdp(payload: dict[str, Any], *, real: bool) -> pd.DataFr
         index_base="2015 chained dollars" if real else "current prices",
         seasonal_adjustment="seasonally_adjusted" if real else "not_stated",
     )
+
+
+def write_singapore_dataset(frame: pd.DataFrame, path: str | Path) -> None:
+    output = Path(path)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    frame.to_csv(output, index=False, date_format="%Y-%m-%d")
