@@ -10,6 +10,7 @@ on:
       - "scripts/prepare_uk_spain_national.py"
       - "src/heterosignal/national_source_adapters.py"
       - "tests/test_national_source_adapters.py"
+      - "tests/test_uk_spain_extractor.py"
       - "docs/national_official_observations.md"
   workflow_dispatch:
 
@@ -91,6 +92,8 @@ jobs:
             --supplemental-observations data/processed/national_official_observations.csv \
             --graph-output data/processed/heterosignal_provenance.graphml \
             --metadata-output data/processed/heterosignal_provenance_graph.metadata.json
+      - name: Build WDI reconciliation
+        run: python scripts/build_national_wdi_reconciliation.py
       - name: Build and verify processed-data integrity manifest
         run: |
           python scripts/build_integrity_manifest.py
@@ -110,6 +113,7 @@ jobs:
             data/processed/japan_cpi_monthly_integrated.csv \
             data/processed/japan_unemployment_monthly_integrated.csv \
             data/processed/japan_real_gdp_quarterly_integrated.csv \
+            data/processed/national_wdi_reconciliation.csv \
             data/processed/national_official_observations.csv \
             data/processed/national_official_observations.metadata.json \
             data/processed/heterosignal_provenance.graphml \
@@ -119,19 +123,44 @@ jobs:
             echo "No integration changes to commit."
             exit 0
           fi
-          git commit -m "Integrate validated India and Singapore national observations"
+          git commit -m "Integrate validated UK and Spain national observations"
           for attempt in 1 2 3; do
             if ! git pull --rebase origin main; then
-              conflicts="$(git diff --name-only --diff-filter=U)"
-              if [ "$conflicts" = "data/processed/integrity_manifest.json" ]; then
-                git checkout --theirs data/processed/integrity_manifest.json
-                git add data/processed/integrity_manifest.json
-                GIT_EDITOR=true git rebase --continue
-              else
-                echo "Unexpected rebase conflict:"
-                printf '%s\n' "$conflicts"
+              conflicts="$(git diff --name-only --diff-filter=U | sort)"
+              if [ -z "$conflicts" ]; then
+                echo "Rebase failed without a reported conflict list."
                 exit 1
               fi
+              while IFS= read -r path; do
+                case "$path" in
+                  data/processed/heterosignal_provenance.graphml|data/processed/heterosignal_provenance_graph.metadata.json|data/processed/integrity_manifest.json|data/processed/national_wdi_reconciliation.csv)
+                    git checkout --theirs "$path"
+                    git add "$path"
+                    ;;
+                  *)
+                    echo "Unexpected rebase conflict: $path"
+                    exit 1
+                    ;;
+                esac
+              done <<< "$conflicts"
+              GIT_EDITOR=true git rebase --continue
+            fi
+
+            python scripts/build_national_wdi_reconciliation.py
+            python scripts/build_knowledge_graph.py \
+              --observations data/processed/international_indicators.csv \
+              --documents data/processed/official_economic_text_signals.csv \
+              --supplemental-observations data/processed/national_official_observations.csv \
+              --graph-output data/processed/heterosignal_provenance.graphml \
+              --metadata-output data/processed/heterosignal_provenance_graph.metadata.json
+            python scripts/build_integrity_manifest.py
+            python scripts/verify_integrity_manifest.py
+            git add -f data/processed/national_wdi_reconciliation.csv \
+              data/processed/heterosignal_provenance.graphml \
+              data/processed/heterosignal_provenance_graph.metadata.json \
+              data/processed/integrity_manifest.json
+            if ! git diff --cached --quiet; then
+              git commit --amend --no-edit
             fi
             if git push origin HEAD:main; then
               exit 0
