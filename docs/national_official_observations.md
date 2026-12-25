@@ -8,11 +8,12 @@ The canonical `international_indicators.csv` remains the annual six-indicator WD
 
 ## Current validated batch
 
-**Current verified snapshot: 13 countries · 15,993 observations · 63 series (2026-12-26).**
+**Current verified snapshot: 15 countries · 18,599 observations · 76 series (2026-12-26).**
 
 | Country | Observations | Series | Coverage represented |
 |---|---:|---:|---|
 | Australia (AUS) | 1,282 | 6 | Monthly CPI index and changes; seasonally adjusted and trend unemployment |
+| Austria (AUT) | 246 | 6 | Monthly CPI index and published changes on separate 2020=100 and 2025=100 bases |
 | Belgium (BEL) | 2,592 | 4 | Monthly CPI; quarterly nominal and real GDP |
 | Brazil (BRA) | 564 | 1 | Monthly IPCA index, December 1993=100 |
 | Canada (CAN) | 2,229 | 3 | Monthly CPI and unemployment; quarterly real GDP |
@@ -23,6 +24,7 @@ The canonical `international_indicators.csv` remains the annual six-indicator WD
 | Netherlands (NLD) | 1,405 | 11 | Monthly CPI, HICP and unemployment; annual aggregates |
 | Singapore (SGP) | 2,951 | 7 | Monthly CPI; quarterly unemployment and GDP; annual resident LFPR |
 | Spain (ESP) | 600 | 2 | Monthly all-items CPI index (2021=100) and published annual-change rate |
+| Sweden (SWE) | 2,360 | 7 | Monthly CPI shadow/fixed indices and changes; monthly LFS unemployment; quarterly real GDP and YoY growth |
 | Switzerland (CHE) | 72 | 1 | Monthly CPI, December 2020=100; selected base only |
 | United Kingdom (GBR) | 467 | 1 | Monthly all-items CPI index, 2015=100 |
 
@@ -47,6 +49,7 @@ The uniqueness key is `country + indicator + date`. The builder rejects duplicat
 
 ## Source-specific admission and caveats
 
+- **Austria:** Statistics Austria Open Data Portal VPI COICOP 2018 all-items CSV datasets. The 2020=100 series contains 71 monthly observations from January 2021 through November 2026; the 2025=100 series contains 11 observations from January through November 2026. Each base is kept separate and includes the published index level, month-on-month percentage change and year-on-year percentage change (246 observations across six series). No rebasing or splicing is performed.
 - **Australia:** RBA G4 CPI and H5 labour tables. The six monthly series preserve the September 2025=100 CPI index, original and seasonally adjusted monthly CPI changes, year-ended CPI change, and separate seasonally adjusted and trend unemployment rates. CPI index and percentage-change measures are distinct.
 - **Belgium:** Statbel monthly all-items CPI on the 2025=100 base and NBB quarterly real chain-linked and nominal current-price GDP, seasonally and calendar adjusted. The Statbel CPI source has a historical gap from 1940-05 through 1946-12 (80 months); the year-on-year inflation series also lacks the periods that cannot be calculated around that gap. These observations remain missing and are not interpolated. The current Statbel unemployment pilot contains only six sex/age subgroups and no national total, so it is intentionally excluded from this country-level layer.
 - **Brazil:** IBGE SIDRA table 1737, variable 2266, monthly IPCA index number on the December 1993=100 base (564 observations, December 1979–November 2026). Very small pre-1994 index levels are retained because they are the official published values on this fixed historical base; they are not treated as missing or converted into inflation rates. The series is an index level, not a monthly inflation rate.
@@ -58,13 +61,14 @@ The uniqueness key is `country + indicator + date`. The builder rejects duplicat
 - **Netherlands:** CBS monthly seasonally adjusted unemployment, HICP/CPI indices and published year-on-year rates, plus annual GDP growth. Annual unemployment is explicitly the mean of monthly observations; annual HICP/CPI inflation derived from annual mean indices is separately labelled. 2025 GDP vintage remains subject to CBS provisional-status review.
 - **Singapore:** SingStat Table Builder API tables for CPI, unemployment, resident LFPR and GDP. CPI is 2024=100; original and seasonally adjusted indices remain separate. Resident LFPR is measured at end-June; real GDP is chained 2015 dollars and seasonally adjusted, while nominal GDP's seasonal adjustment is not stated. See [Singapore integration](singapore_official_integration.md).
 - **Spain:** INE Tempus3 JSON API series IPC251852 (national all-items CPI index, base 2021=100; 288 monthly final observations, January 2002–December 2025) and IPC251856 (published annual-change rate; 312 monthly final observations, January 2000–December 2025). Both series are complete with no duplicate or missing months. The API series used here end in December 2025; do not interpret them as a complete extract of later 2026 releases. See [UK and Spain integration](uk_spain_official_integration.md).
+- **Sweden:** Statistics Sweden (SCB) PxWebApi v2. CPI includes the continuous monthly shadow index (2020=100; 563 observations, January 1980–November 2026), the fixed index used for legal index-linking (11 observations, January–November 2026), and published annual/monthly percentage changes calculated from the shadow index (551 and 562 observations respectively). The annual and monthly changes are stored as percent; SCB's generic table unit field says "index", but the publisher's CPI news release reports these as inflation rates and monthly percentage changes. The LFS unemployment series is total, ages 15–74, seasonally adjusted and not smoothed (311 observations, January 2001–November 2026). Quarterly GDP at market prices is in constant 2025 prices, SEK million, not seasonally adjusted (183 observations, Q1 1981–Q3 2026); the published year-on-year volume change is a separate percent series (179 observations, Q1 1982–Q3 2026).
 - **Switzerland:** FSO monthly CPI selected on the December 2020=100 base, 72 observations from December 2020 through November 2026. Other index bases from the source workbook are not mixed into this series.
 - **United Kingdom:** ONS current MM23 CPI time-series CSV, all-items CPI index (CDID D7BT; 2015=100), 467 complete monthly observations from January 1988 through November 2026. This is CPI, not CPIH, and is an index level rather than an inflation rate. The older ONS beta cpih01 API was not used because its versioned data stopped at January 2026. See [UK and Spain integration](uk_spain_official_integration.md).
 
 ## Integration architecture
 
 1. Country adapters download or read previously validated official source files and normalize them into the common ten-column schema.
-2. `scripts/build_national_official_observations.py` combines the Japan intermediate files and validated France, Netherlands, Luxembourg, Belgium, Switzerland, Australia, Canada, Brazil, India, Singapore, UK and Spain inputs. India and Singapore are normalized from their previously validated extraction artifacts by `scripts/prepare_india_singapore_national.py`; UK and Spain CPI are downloaded and normalized by `scripts/prepare_uk_spain_national.py`.
+2. `scripts/build_national_official_observations.py` combines the Japan intermediate files and validated France, Netherlands, Luxembourg, Belgium, Switzerland, Australia, Austria, Canada, Brazil, India, Singapore, Sweden, UK and Spain inputs. India and Singapore are normalized from their previously validated extraction artifacts by `scripts/prepare_india_singapore_national.py`; UK and Spain CPI are downloaded and normalized by `scripts/prepare_uk_spain_national.py`; Austria and Sweden are extracted by `scripts/prepare_austria_sweden_national.py`.
 3. The supplementary table and its metadata summary are committed as reproducible data assets and covered by the processed-data SHA-256 integrity manifest.
 4. `scripts/build_knowledge_graph.py` accepts the supplementary table and includes its source, geography, indicator and observation provenance nodes in the international GraphML.
 5. The Streamlit **Official National Data** page presents the observations at native frequency and displays the aggregation definition.
