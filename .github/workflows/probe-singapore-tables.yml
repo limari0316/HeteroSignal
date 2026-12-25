@@ -1,0 +1,32 @@
+name: Probe Singapore selected SingStat tables
+
+on:
+  push:
+    paths:
+      - "scripts/probe_singapore_selected_tables.py"
+      - ".github/workflows/probe-singapore-tables.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe-tables:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install probe dependency
+        run: python -m pip install requests
+      - name: Probe selected SingStat tables
+        run: python scripts/probe_singapore_selected_tables.py
+      - name: Upload selected-table probe
+        uses: actions/upload-artifact@v4
+        with:
+          name: singapore-selected-tables-probe
+          path: data/processed/singapore_selected_tables_probe.json
+          if-no-files-found: error
