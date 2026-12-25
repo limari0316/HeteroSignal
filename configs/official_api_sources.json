@@ -6,12 +6,12 @@
       "organization": "Eurostat",
       "country": "DEU",
       "protocol": "Eurostat Statistics REST API / JSON-stat 2.0",
-      "discovery_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?lang=EN&format=JSON&coicop=CP00&geo=DE&time=2026-11",
+      "discovery_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?lang=EN&format=JSON&geo=DE&time=2026-11",
       "accept": "application/json",
       "expected_content_types": [
         "application/json"
       ],
-      "notes": "Active HICP dataset prc_hicp_minr; inspect unit codes for index (2015=100/2025=100), annual rate, monthly rate and 12-month average rate. Coverage 1996-01 to 2026-11."
+      "notes": "Active HICP dataset prc_hicp_minr; query all COICOP categories for one country and latest month to inspect the exact all-items code and unit codes (2015=100/2025=100, annual, monthly and 12-month average rates)."
     },
     {
       "source_id": "eurostat_deu_unemployment_total_sa_latest",
@@ -42,12 +42,12 @@
       "organization": "Eurostat",
       "country": "ITA",
       "protocol": "Eurostat Statistics REST API / JSON-stat 2.0",
-      "discovery_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?lang=EN&format=JSON&coicop=CP00&geo=IT&time=2026-11",
+      "discovery_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?lang=EN&format=JSON&geo=IT&time=2026-11",
       "accept": "application/json",
       "expected_content_types": [
         "application/json"
       ],
-      "notes": "Active HICP dataset prc_hicp_minr; inspect unit codes for index (2015=100/2025=100), annual rate, monthly rate and 12-month average rate. Coverage 1996-01 to 2026-11."
+      "notes": "Active HICP dataset prc_hicp_minr; query all COICOP categories for one country and latest month to inspect the exact all-items code and unit codes (2015=100/2025=100, annual, monthly and 12-month average rates)."
     },
     {
       "source_id": "eurostat_ita_unemployment_total_sa_latest",
