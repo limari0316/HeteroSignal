@@ -449,9 +449,10 @@ def prepare_austria_sweden_observations() -> tuple[pd.DataFrame, pd.DataFrame]:
             index_base="",
             aggregation=(
                 "published quarterly change in real GDP volume compared with corresponding "
-                "period previous year; percent; not seasonally adjusted"
+                "period previous year; percent; not seasonally adjusted. The earliest period "
+                "without a comparable prior-year quarter is not included."
             ),
-            minimum_rows=180,
+            minimum_rows=170,
         ),
     ]
     sweden = pd.concat(sweden_frames, ignore_index=True)
