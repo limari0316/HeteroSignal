@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_official_api_catalogue_discovery",
-  "generated_at_utc": "2026-12-25T23:48:17.105566+00:00",
+  "generated_at_utc": "2026-12-25T23:50:27.217440+00:00",
   "selection_keywords": [
     "gross domestic product",
     "gdp",
@@ -160,6 +160,15 @@
       "status": "error",
       "error_type": "ValueError",
       "error": "API response is not valid XML: https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/RUS.M.N.CPI.PA._T.N.GY?startPeriod=1996-01&dimensionAtObservation=AllDimensions"
+    },
+    {
+      "source_id": "oecd_g20_rus_cpi_index_monthly",
+      "organization": "OECD",
+      "country": "RUS",
+      "catalogue_url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_G20_PRICES@DF_G20_PRICES,1.0/RUS.M...IX...?startPeriod=2020-01&dimensionAtObservation=AllDimensions",
+      "status": "error",
+      "error_type": "ValueError",
+      "error": "API response is not valid XML: https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_G20_PRICES@DF_G20_PRICES,1.0/RUS.M...IX...?startPeriod=2020-01&dimensionAtObservation=AllDimensions"
     }
   ],
   "note": "Catalogue discovery only. Selected entries are candidates, not validated indicator mappings or downloaded observations."
