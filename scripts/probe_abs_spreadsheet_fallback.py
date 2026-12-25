@@ -18,11 +18,17 @@ PAGES = [
         "name": "cpi_table_1",
         "page": "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia/latest-release",
         "anchor_text": "TABLE 1. CPI: All Groups, Index numbers and Percentage change",
+        "direct_candidates": [
+            "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia/latest-release/640101.xlsx"
+        ],
     },
     {
         "name": "labour_force_table_001",
         "page": "https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia/latest-release",
         "anchor_text": "Table 001. Labour force status by Sex, Australia",
+        "direct_candidates": [
+            "https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia/latest-release/6202001.xlsx"
+        ],
     },
 ]
 
@@ -57,19 +63,25 @@ def main() -> None:
     for item in PAGES:
         record = {"name": item["name"], "page": item["page"], "status": "failed"}
         try:
-            page = session.get(item["page"], headers=HEADERS, timeout=TIMEOUT)
-            page.raise_for_status()
-            parser = Links()
-            parser.feed(page.text)
-            matches = [
-                urljoin(item["page"], href)
-                for href, label in parser.items
-                if href and ".xlsx" in href.casefold()
-            ]
+            matches = list(item.get("direct_candidates", []))
+            page_error = None
+            try:
+                page = session.get(item["page"], headers=HEADERS, timeout=TIMEOUT)
+                page.raise_for_status()
+                parser = Links()
+                parser.feed(page.text)
+                matches.extend(
+                    urljoin(item["page"], href)
+                    for href, label in parser.items
+                    if href and ".xlsx" in href.casefold()
+                )
+            except requests.RequestException as exc:
+                page_error = f"{type(exc).__name__}: {exc}"
+            matches = list(dict.fromkeys(matches))
             if not matches:
-                raise ValueError("No XLSX links found on the official release page")
+                raise ValueError(f"No direct or page-discovered XLSX links; page error: {page_error}")
             downloads = []
-            # Inspect several headline spreadsheet candidates before selecting a series.
+            # Inspect official spreadsheet candidates before selecting a series.
             for index, url in enumerate(matches[:4], start=1):
                 response = session.get(url, headers=HEADERS, timeout=TIMEOUT)
                 response.raise_for_status()
@@ -100,7 +112,8 @@ def main() -> None:
                 })
             record.update({
                 "status": "downloaded_and_opened",
-                "candidate_count_on_page": len(matches),
+                "candidate_count": len(matches),
+                "topic_page_error": page_error,
                 "inspected_downloads": downloads,
             })
         except (requests.RequestException, OSError, ValueError, KeyError) as exc:
