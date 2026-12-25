@@ -27,8 +27,8 @@ def test_ons_mm23_inspection_selects_national_cpi_index_column():
 
     body = (
         b'"Title","CPI INDEX 00: ALL ITEMS 2015=100","Other series"\n'
-        b'"Jan-25","135.1","12.0"\n'
-        b'"Feb-25","135.4","12.1"\n'
+        b'"2025 JAN","135.1","12.0"\n'
+        b'"2025 FEB","135.4","12.1"\n'
     )
     result = _inspect_ons_mm23_csv(body)
     assert result["monthly_observations"] == 2
