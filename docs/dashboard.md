@@ -4,12 +4,14 @@ The live Streamlit application is available at:
 
 [Open HeteroSignal](https://heterosignal-isjva8onc8s2fbhmuurx5u.streamlit.app/)
 
-The application provides five analytical sections:
+The application provides seven analytical sections:
 
 - **Overview** — international coverage, latest available country values, map, data-pipeline summary and limitations.
-- **Country Explorer** — country profiles with latest values for all six WDI indicators, historical trends, peer comparisons, country-specific coverage diagnostics and source observations.
+- **Country Explorer** — country profiles with latest values for all six WDI indicators, historical trends, peer comparisons and country-specific coverage diagnostics.
+- **Official National Data** — native monthly, quarterly and annual observations with publisher, source URL, index base, unit and annualisation/aggregation metadata.
+- **National Data Comparison** — side-by-side national-source and WDI comparisons, with distinct CPI/HICP concepts and explicit frequency/definition notes.
 - **Forecasting & Model Evaluation** — target and chronological split explanation, five-method GDP-growth holdout benchmark, expanding-window validation, year/country error diagnostics, Random Forest permutation importance and a separate rolling-origin baseline explorer.
-- **News & Signals** — searchable and filterable official-publication register, directional phrase-match diagnostics, an independent risk-direction review queue, publication activity, publisher/language coverage and feed errors. The current snapshot is English-only.
+- **News & Signals** — searchable and filterable official-publication register, directional phrase-match diagnostics, an independent risk-direction review queue, publication activity, publisher/language coverage and feed errors. The current snapshot includes English, German, French, Spanish and Swedish publications; Italian-language records are not yet represented.
 - **Data & Knowledge Graph** — international and separate U.S. monthly provenance graph composition, relationship explanations, metadata and direct GraphML links for Gephi Lite.
 
 ## Run locally
@@ -29,9 +31,9 @@ The dashboard is deployed on Streamlit Community Cloud. The public app URL is li
 
 ## Official-data interpretation
 
-The committed WDI extract contains 3,115 observations for 20 countries and six annual indicators over 2000–2025. 116/120 country-indicator series are complete; three series lack 2025 values (U.S. inflation, U.S. trade and Japan trade), and Luxembourg FDI lacks 2000–2001. The dashboard reads the committed coverage report rather than assuming every series has identical availability. The additional BLS panel provides recent monthly U.S. CPI, unemployment and payroll series.
+The committed WDI extract contains 3,115 observations for 20 countries and six annual indicators over 2000–2025. A separate native-frequency national layer contains 15,993 observations across 63 series for 13 countries. 116/120 WDI country-indicator series are complete; three series lack 2025 values (U.S. inflation, U.S. trade and Japan trade), and Luxembourg FDI lacks 2000–2001. The dashboard reads the committed coverage report rather than assuming every series has identical availability. The additional BLS panel provides recent monthly U.S. CPI, unemployment and payroll series.
 
-The latest committed text snapshot contains 284 records from 15 successful official feeds out of 19 configured feeds. Four Istat feeds timed out in that run. Four documents (1.4%) contain at least one rule match; all four are risk-direction matches and none are resilience-direction matches. The matches fall under inflation pressure and labour weakness; no economic-slowdown phrase matches were recorded. All 284 records are English-language, so the configured multilingual lexicons have not yet produced a multilingual dataset. These counts describe the current snapshot only and are not NLP precision, recall or country-risk estimates. The application exposes filters for geography, publisher, language, evidence direction, signal category and title search; it also displays unmatched records and feed errors. A separate review queue makes all risk-direction matches visible regardless of active filters. The collector stores publication metadata and matched-term evidence, not full article text.
+The latest committed text snapshot contains 464 unique records; 23 of 24 configured official feeds returned records. Four documents (0.86%) contain at least one risk-direction rule match; no resilience-direction match was recorded. The matches fall under inflation pressure and labour weakness; no economic-slowdown phrase matches were recorded. All 284 records are English-language, so the configured multilingual lexicons have not yet produced a multilingual dataset. These counts describe the current snapshot only and are not NLP precision, recall or country-risk estimates. The application exposes filters for geography, publisher, language, evidence direction, signal category and title search; it also displays unmatched records and feed errors. A separate review queue makes all risk-direction matches visible regardless of active filters. The collector stores publication metadata and matched-term evidence, not full article text.
 
 ## Forecasting & ML interpretation
 
@@ -43,7 +45,7 @@ Permutation importance is calculated for Random Forest on the holdout. It is des
 
 ## Graph interpretation
 
-The latest international GraphML provenance graph metadata snapshot contains 3,444 nodes and 9,917 directed relationships: 3,115 numeric observations, 284 document records, 21 geography nodes (20 countries plus the euro-area region), six indicator nodes, 16 source nodes and two signal-category nodes. Relationships record geography-to-observation/document links, observation-to-indicator/source links, document-to-publisher links and four document-to-signal matches. The graph represents data lineage and rule-match provenance, not causal or semantic relationships.
+The latest international GraphML provenance graph metadata snapshot contains 19,690 nodes and 58,256 directed relationships: 19,108 numeric observations (3,115 annual WDI plus 15,993 national-source observations), 464 document records, 21 geography nodes (20 countries plus the euro-area region), 53 indicator nodes, 42 source nodes and two signal-category nodes. Relationships record geography-to-observation/document links, observation-to-indicator/source links, document-to-publisher links and four document-to-signal matches. The graph represents data lineage and rule-match provenance, not causal or semantic relationships.
 
 A separate U.S. monthly BLS graph contains 240 nodes and 549 relationships in its current metadata snapshot. It remains a distinct experiment and does not replace the international graph. Both graphs store metadata and derived signal matches, not raw article text. Dashboard counts are read from the corresponding graph metadata files and may change after a graph rebuild.
 
