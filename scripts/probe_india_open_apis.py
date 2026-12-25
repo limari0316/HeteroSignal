@@ -84,6 +84,14 @@ REQUESTS = {
             "format": "JSON",
         },
     },
+    "plfs_monthly_lfpr_minimal": {
+        "url": f"{BASE}/api/plfs/getData",
+        "params": {"frequency_code": "3", "indicator_code": "1", "limit": "100", "format": "JSON"},
+    },
+    "plfs_monthly_wpr_minimal": {
+        "url": f"{BASE}/api/plfs/getData",
+        "params": {"frequency_code": "3", "indicator_code": "2", "limit": "100", "format": "JSON"},
+    },
     "plfs_monthly_ur_minimal": {
         "url": f"{BASE}/api/plfs/getData",
         "params": {"frequency_code": "3", "indicator_code": "3", "limit": "100", "format": "JSON"},
