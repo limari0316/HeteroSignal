@@ -24,9 +24,10 @@ DIMENSION_CANDIDATES = [
 ]
 
 
-def inspect_csv(content: bytes) -> dict:
-    text = content.decode("utf-8-sig")
-    reader = csv.DictReader(io.StringIO(text))
+def inspect_csv(binary_stream) -> dict:
+    """Inspect a large CSV incrementally without loading its full contents into memory."""
+    text = io.TextIOWrapper(binary_stream, encoding="utf-8-sig", newline="")
+    reader = csv.DictReader(text)
     fields = reader.fieldnames or []
     counts = {name: set() for name in DIMENSION_CANDIDATES if name in fields}
     rows = 0
@@ -89,8 +90,8 @@ def main() -> None:
                 metadata_files = [n for n in names if n.lower().endswith(".csv") and "metadata" in n.lower()]
                 if not data_files:
                     raise ValueError(f"No data CSV found in archive: {names}")
-                data_bytes = zf.read(data_files[0])
-                inspection = inspect_csv(data_bytes)
+                with zf.open(data_files[0]) as data_stream:
+                    inspection = inspect_csv(data_stream)
                 item.update({
                     "status": "downloaded_and_inspected",
                     "archive": archive_path.name,
