@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_official_api_catalogue_discovery",
-  "generated_at_utc": "2026-12-25T23:09:14.870317+00:00",
+  "generated_at_utc": "2026-12-25T23:22:25.140309+00:00",
   "selection_keywords": [
     "gross domestic product",
     "gdp",
@@ -66,37 +66,37 @@
       "source_id": "swe_scb_pxwebv2_cpi_metadata",
       "organization": "Statistics Sweden (SCB)",
       "country": "SWE",
-      "catalogue_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB6596/metadata?lang=en&defaultSelection=true",
+      "catalogue_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB6596/metadata?lang=en",
       "status": "error",
       "error_type": "ValueError",
-      "error": "API response is not valid XML: https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB6596/metadata?lang=en&defaultSelection=true"
+      "error": "API response is not valid XML: https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB6596/metadata?lang=en"
     },
     {
       "source_id": "swe_scb_pxwebv2_lfs_metadata",
       "organization": "Statistics Sweden (SCB)",
       "country": "SWE",
-      "catalogue_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB6387/metadata?lang=en&defaultSelection=true",
+      "catalogue_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB6387/metadata?lang=en",
       "status": "error",
       "error_type": "ValueError",
-      "error": "API response is not valid XML: https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB6387/metadata?lang=en&defaultSelection=true"
+      "error": "API response is not valid XML: https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB6387/metadata?lang=en"
     },
     {
       "source_id": "swe_scb_pxwebv2_gdp_metadata",
       "organization": "Statistics Sweden (SCB)",
       "country": "SWE",
-      "catalogue_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB3102/metadata?lang=en&defaultSelection=true",
+      "catalogue_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB3102/metadata?lang=en",
       "status": "error",
-      "error_type": "ValueError",
-      "error": "API response is not valid XML: https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB3102/metadata?lang=en&defaultSelection=true"
+      "error_type": "RemoteDisconnected",
+      "error": "Remote end closed connection without response"
     },
     {
       "source_id": "swe_scb_pxwebv2_gdp_indicator_metadata",
       "organization": "Statistics Sweden (SCB)",
       "country": "SWE",
-      "catalogue_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB676/metadata?lang=en&defaultSelection=true",
+      "catalogue_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB676/metadata?lang=en",
       "status": "error",
       "error_type": "ValueError",
-      "error": "API response is not valid XML: https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB676/metadata?lang=en&defaultSelection=true"
+      "error": "API response is not valid XML: https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB676/metadata?lang=en"
     },
     {
       "source_id": "aut_statistik_vpi20c18_metadata",
