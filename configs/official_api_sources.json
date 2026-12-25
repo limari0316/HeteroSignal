@@ -1,151 +1,113 @@
 {
-  "description": "Active official-source probes for the next national integration batch: Austria and Sweden. Existing UK and Spain CPI integrations are preserved in the national observations layer and source registry.",
+  "description": "Next source-validation batch: Eurostat country series for Germany and Italy, plus the official Rosstat CPI publication page. The previously validated Austria/Sweden integrations are committed and are not repeated here.",
   "sources": [
     {
-      "source_id": "aut_statistik_vpi20c18_csv",
-      "organization": "Statistics Austria",
-      "country": "AUT",
-      "protocol": "Open Data Portal CSV",
-      "discovery_url": "https://data.statistik.gv.at/data/OGD_vpi20c18_VPI_2020COICOP18_1.csv",
-      "accept": "text/csv",
-      "expected_content_types": [
-        "text/csv",
-        "application/octet-stream"
-      ],
-      "notes": "Official monthly CPI dataset, COICOP 2018, 2020=100; portal metadata indicates update 2026-12-17. Verify full date coverage and exact national all-items column."
-    },
-    {
-      "source_id": "aut_statistik_vpi25c18_csv",
-      "organization": "Statistics Austria",
-      "country": "AUT",
-      "protocol": "Open Data Portal CSV",
-      "discovery_url": "https://data.statistik.gv.at/data/OGD_vpi25c18_VPI_2025COICOP18_1.csv",
-      "accept": "text/csv",
-      "expected_content_types": [
-        "text/csv",
-        "application/octet-stream"
-      ],
-      "notes": "Official monthly CPI dataset on 2025=100 base; expected to cover the new base period. Validate dates and whether it can be kept as a separate base from the 2020=100 series."
-    },
-    {
-      "source_id": "swe_scb_pxwebv2_cpi_metadata",
-      "organization": "Statistics Sweden (SCB)",
-      "country": "SWE",
-      "protocol": "PxWebApi v2 JSON",
-      "discovery_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB6596/metadata?lang=en",
+      "source_id": "eurostat_deu_hicp_index_latest",
+      "organization": "Eurostat",
+      "country": "DEU",
+      "protocol": "Eurostat Statistics REST API / JSON-stat 2.0",
+      "discovery_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_midx?lang=EN&format=JSON&coicop=CP00&geo=DE&time=2026-11",
       "accept": "application/json",
       "expected_content_types": [
         "application/json"
       ],
-      "notes": "Official monthly CPI table TAB6596, fixed index numbers 2020=100, 1980M01–2026M11. Verify variable codes and current PxWebApi v2 data endpoint."
+      "notes": "Latest monthly all-items Harmonised Index of Consumer Prices (HICP) index observation; inspect unit/base and dimension codes before full-series extraction."
     },
     {
-      "source_id": "swe_scb_pxwebv2_lfs_metadata",
-      "organization": "Statistics Sweden (SCB)",
-      "country": "SWE",
-      "protocol": "PxWebApi v2 JSON",
-      "discovery_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB6387/metadata?lang=en",
+      "source_id": "eurostat_deu_hicp_annual_rate_latest",
+      "organization": "Eurostat",
+      "country": "DEU",
+      "protocol": "Eurostat Statistics REST API / JSON-stat 2.0",
+      "discovery_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_manr?lang=EN&format=JSON&coicop=CP00&geo=DE&time=2026-11",
       "accept": "application/json",
       "expected_content_types": [
         "application/json"
       ],
-      "notes": "Official monthly LFS table TAB6387, population aged 15–74 by labour status, type of data, sex and age; includes unemployment rate percent and seasonally adjusted variants; 2001M01–2026M11."
+      "notes": "Latest monthly all-items HICP annual rate of change; verify the returned unit and time coverage."
     },
     {
-      "source_id": "swe_scb_pxwebv2_gdp_metadata",
-      "organization": "Statistics Sweden (SCB)",
-      "country": "SWE",
-      "protocol": "PxWebApi v2 JSON",
-      "discovery_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB3102/metadata?lang=en",
+      "source_id": "eurostat_deu_unemployment_latest",
+      "organization": "Eurostat",
+      "country": "DEU",
+      "protocol": "Eurostat Statistics REST API / JSON-stat 2.0",
+      "discovery_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?lang=EN&format=JSON&geo=DE&time=2026-10",
       "accept": "application/json",
       "expected_content_types": [
         "application/json"
       ],
-      "notes": "Official quarterly GDP expenditure table TAB3102; inspect whether the latest quarterly observations extend through 2026K3 and preserve constant-price reference year."
+      "notes": "Latest monthly unemployment-rate cross-section; inspect age, sex, seasonal-adjustment and unit dimension codes before selecting the national 15–74 total."
     },
     {
-      "source_id": "swe_scb_pxwebv2_gdp_indicator_metadata",
-      "organization": "Statistics Sweden (SCB)",
-      "country": "SWE",
-      "protocol": "PxWebApi v2 JSON",
-      "discovery_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB676/metadata?lang=en",
+      "source_id": "eurostat_deu_gdp_latest",
+      "organization": "Eurostat",
+      "country": "DEU",
+      "protocol": "Eurostat Statistics REST API / JSON-stat 2.0",
+      "discovery_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/namq_10_gdp?lang=EN&format=JSON&geo=DE&time=2026Q3",
       "accept": "application/json",
       "expected_content_types": [
         "application/json"
       ],
-      "notes": "Official quarterly GDP indicator table TAB676, 2016K1–2026K3, including seasonally adjusted quarter-on-quarter volume change and calendar-adjusted year-on-year change."
+      "notes": "Latest quarterly national-accounts cross-section; inspect GDP item, chain-linked volume unit and seasonal-adjustment codes before selecting the real-GDP series."
     },
     {
-      "source_id": "aut_statistik_vpi20c18_metadata",
-      "organization": "Statistics Austria",
-      "country": "AUT",
-      "protocol": "Open Data Portal HTML metadata",
-      "discovery_url": "https://data.statistik.gv.at/web/meta.jsp?dataset=OGD_vpi20c18_VPI_2020COICOP18_1",
+      "source_id": "eurostat_ita_hicp_index_latest",
+      "organization": "Eurostat",
+      "country": "ITA",
+      "protocol": "Eurostat Statistics REST API / JSON-stat 2.0",
+      "discovery_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_midx?lang=EN&format=JSON&coicop=CP00&geo=IT&time=2026-11",
+      "accept": "application/json",
+      "expected_content_types": [
+        "application/json"
+      ],
+      "notes": "Latest monthly all-items Harmonised Index of Consumer Prices (HICP) index observation; inspect unit/base and dimension codes before full-series extraction."
+    },
+    {
+      "source_id": "eurostat_ita_hicp_annual_rate_latest",
+      "organization": "Eurostat",
+      "country": "ITA",
+      "protocol": "Eurostat Statistics REST API / JSON-stat 2.0",
+      "discovery_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_manr?lang=EN&format=JSON&coicop=CP00&geo=IT&time=2026-11",
+      "accept": "application/json",
+      "expected_content_types": [
+        "application/json"
+      ],
+      "notes": "Latest monthly all-items HICP annual rate of change; verify the returned unit and time coverage."
+    },
+    {
+      "source_id": "eurostat_ita_unemployment_latest",
+      "organization": "Eurostat",
+      "country": "ITA",
+      "protocol": "Eurostat Statistics REST API / JSON-stat 2.0",
+      "discovery_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?lang=EN&format=JSON&geo=IT&time=2026-10",
+      "accept": "application/json",
+      "expected_content_types": [
+        "application/json"
+      ],
+      "notes": "Latest monthly unemployment-rate cross-section; inspect age, sex, seasonal-adjustment and unit dimension codes before selecting the national 15–74 total."
+    },
+    {
+      "source_id": "eurostat_ita_gdp_latest",
+      "organization": "Eurostat",
+      "country": "ITA",
+      "protocol": "Eurostat Statistics REST API / JSON-stat 2.0",
+      "discovery_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/namq_10_gdp?lang=EN&format=JSON&geo=IT&time=2026Q3",
+      "accept": "application/json",
+      "expected_content_types": [
+        "application/json"
+      ],
+      "notes": "Latest quarterly national-accounts cross-section; inspect GDP item, chain-linked volume unit and seasonal-adjustment codes before selecting the real-GDP series."
+    },
+    {
+      "source_id": "rosstat_official_price_page",
+      "organization": "Federal State Statistics Service (Rosstat)",
+      "country": "RUS",
+      "protocol": "Official statistics publication page",
+      "discovery_url": "https://rosstat.gov.ru/statistics/price",
       "accept": "text/html",
       "expected_content_types": [
         "text/html"
       ],
-      "notes": "Official metadata page for the 2020=100 CPI file; confirms monthly time series from January 2021, COICOP 2018, last update 2026-12-17, CC BY 4.0, and descriptions for all measure columns."
-    },
-    {
-      "source_id": "swe_scb_pxwebv2_cpi_data",
-      "organization": "Statistics Sweden (SCB)",
-      "country": "SWE",
-      "protocol": "PxWebApi v2 JSON",
-      "discovery_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB6596/data?lang=en&outputFormat=json-stat2&valueCodes[ContentsCode]=00000808&valueCodes[Tid]=2026M07,2026M08,2026M09,2026M10,2026M11",
-      "accept": "application/json",
-      "expected_content_types": [
-        "application/json"
-      ],
-      "notes": "Test default CPI data selection; table TAB6596 contains fixed CPI index numbers (2020=100), shadow index and published change measures."
-    },
-    {
-      "source_id": "swe_scb_pxwebv2_lfs_data_unemployment_sa",
-      "organization": "Statistics Sweden (SCB)",
-      "country": "SWE",
-      "protocol": "PxWebApi v2 JSON",
-      "discovery_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB6387/data?lang=en&outputFormat=json-stat2&valueCodes[Arbetskraftstillh]=AL%C3%96SP&valueCodes[TypData]=SR_DATA&valueCodes[Kon]=1%2B2&valueCodes[Alder]=tot15-74&valueCodes[ContentsCode]=000007L9&valueCodes[Tid]=2026M07,2026M08,2026M09,2026M10,2026M11",
-      "accept": "application/json",
-      "expected_content_types": [
-        "application/json"
-      ],
-      "notes": "Selected seasonally adjusted unemployment rate, percent; total sex; ages 15–74; monthly 2001M01–2026M11. Uses SCB metadata codes ALÖSP, SR_DATA, 1+2, tot15-74, 000007L9."
-    },
-    {
-      "source_id": "swe_scb_pxwebv2_gdp_data_real_level",
-      "organization": "Statistics Sweden (SCB)",
-      "country": "SWE",
-      "protocol": "PxWebApi v2 JSON",
-      "discovery_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB3102/data?lang=en&outputFormat=json-stat2&valueCodes[Anvandningstyp]=BNPM&valueCodes[ContentsCode]=NR0103BW&valueCodes[Tid]=2025K3,2025K4,2026K1,2026K2,2026K3",
-      "accept": "application/json",
-      "expected_content_types": [
-        "application/json"
-      ],
-      "notes": "Quarterly GDP at market prices, constant prices reference year 2025, SEK million; type-of-use code BNPM and observation code NR0103BW; 1980K1–2026K3."
-    },
-    {
-      "source_id": "swe_scb_pxwebv2_gdp_data_yoy_growth",
-      "organization": "Statistics Sweden (SCB)",
-      "country": "SWE",
-      "protocol": "PxWebApi v2 JSON",
-      "discovery_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB3102/data?lang=en&outputFormat=json-stat2&valueCodes[Anvandningstyp]=BNPM&valueCodes[ContentsCode]=NR0103BX&valueCodes[Tid]=2025K3,2025K4,2026K1,2026K2,2026K3",
-      "accept": "application/json",
-      "expected_content_types": [
-        "application/json"
-      ],
-      "notes": "Quarterly published change in volume compared with corresponding period previous year, percent; unadjusted; series NR0103BX."
-    },
-    {
-      "source_id": "swe_scb_pxwebv2_gdp_indicator_qoq_sa",
-      "organization": "Statistics Sweden (SCB)",
-      "country": "SWE",
-      "protocol": "PxWebApi v2 JSON",
-      "discovery_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB676/data?lang=en&outputFormat=json-stat2&valueCodes[BNPMarknadspris]=BNPM&valueCodes[ContentsCode]=000004HH&valueCodes[Tid]=2025K3,2025K4,2026K1,2026K2,2026K3",
-      "accept": "application/json",
-      "expected_content_types": [
-        "application/json"
-      ],
-      "notes": "Quarterly seasonally adjusted GDP-indicator change in volume compared with previous quarter, percent; 2016K1–2026K3; indicator's early 2016–2019 values are test compilations."
+      "notes": "Official CPI publication page lists monthly national CPI XLSX from 1991, updated 2026-10-09, and regional CPI workbooks. Probe page access and extract the direct XLSX URL without repeating prior Rosstat RSS/API work."
     }
   ]
 }
