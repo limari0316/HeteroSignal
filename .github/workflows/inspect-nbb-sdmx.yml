@@ -8,6 +8,7 @@ on:
       - "scripts/discover_nbb_dataflows.py"
       - "scripts/probe_statbel_unemployment_api.py"
       - "scripts/build_statbel_belgium_unemployment.py"
+      - "scripts/probe_statbel_belgium_cpi_archive.py"
       - "src/heterosignal/statbel_belgium.py"
       - "src/heterosignal/sdmx.py"
       - ".github/workflows/inspect-nbb-sdmx.yml"
@@ -51,6 +52,10 @@ jobs:
           python scripts/build_statbel_belgium_unemployment.py \
             --output data/processed/statbel_belgium_unemployment.csv \
             --metadata-output data/processed/statbel_belgium_unemployment_metadata.json
+      - name: Probe official Statbel CPI archive
+        run: |
+          python scripts/probe_statbel_belgium_cpi_archive.py \
+            --output data/processed/statbel_belgium_cpi_archive_probe.json
       - name: Commit NBB and Statbel discovery metadata
         run: |
           git config user.name "github-actions[bot]"
@@ -60,6 +65,7 @@ jobs:
           git add -f data/processed/statbel_belgium_unemployment_api_probe.json
           git add -f data/processed/statbel_belgium_unemployment.csv
           git add -f data/processed/statbel_belgium_unemployment_metadata.json
+          git add -f data/processed/statbel_belgium_cpi_archive_probe.json
           if git diff --cached --quiet; then
             echo "No NBB schema metadata changes."
           else
