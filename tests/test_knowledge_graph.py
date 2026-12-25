@@ -8,6 +8,7 @@ from heterosignal.knowledge_graph import (
     graph_summary,
     write_provenance_graph,
 )
+from scripts.build_knowledge_graph import export_provenance_graph
 
 
 def test_build_provenance_graph_links_numeric_and_text_provenance(tmp_path) -> None:
@@ -101,3 +102,40 @@ def test_build_provenance_graph_keeps_mixed_direction_signal_edge() -> None:
     assert edge["score"] == 0
     assert edge["risk_matches"] == 1
     assert edge["resilience_matches"] == 1
+
+
+
+def test_export_provenance_graph_includes_supplemental_official_observations(tmp_path) -> None:
+    pytest.importorskip("networkx")
+    base = tmp_path / "base.csv"
+    supplemental = tmp_path / "supplemental.csv"
+    documents = tmp_path / "documents.csv"
+    graph_path = tmp_path / "combined.graphml"
+    metadata_path = tmp_path / "combined.metadata.json"
+
+    pd.DataFrame([{
+        "country": "USA", "indicator": "wdi_gdp_growth", "date": "2025-01-01",
+        "value": 2.0, "unit": "%", "source": "World Bank WDI",
+    }]).to_csv(base, index=False)
+    pd.DataFrame([{
+        "country": "JPN", "indicator": "cpi_all_items_2025_100",
+        "date": "2025-01-01", "value": 100.0, "unit": "index_points",
+        "source": "Statistics Bureau of Japan", "frequency": "monthly",
+        "index_base": "2025=100",
+    }]).to_csv(supplemental, index=False)
+    pd.DataFrame(columns=[
+        "document_id", "country", "geography_level", "published_at",
+        "source", "source_url", "title", "language",
+        "inflation_pressure", "labour_weakness", "economic_slowdown",
+    ]).to_csv(documents, index=False)
+
+    metadata = export_provenance_graph(
+        base, documents, graph_path, metadata_path, [supplemental]
+    )
+
+    import networkx as nx
+
+    graph = nx.read_graphml(graph_path)
+    assert "observation:JPN:cpi_all_items_2025_100:2025-01-01" in graph
+    assert metadata["node_type_counts"]["observation"] == 2
+    assert metadata["supplemental_numeric_source_files"] == ["supplemental.csv"]
