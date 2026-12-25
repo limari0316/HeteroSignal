@@ -7,9 +7,11 @@ import csv
 import io
 import json
 import math
+import time
 from datetime import datetime
+from http.client import RemoteDisconnected
 from pathlib import Path
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 from urllib.parse import quote
 from urllib.request import Request, urlopen
 
@@ -46,16 +48,28 @@ def _download(url: str, accept: str = "application/json") -> bytes:
             "User-Agent": "HeteroSignal official statistics integration/1.0",
         },
     )
-    try:
-        with urlopen(request, timeout=120) as response:
-            if not 200 <= response.status < 300:
-                raise RuntimeError(f"Official source returned HTTP {response.status}: {url}")
-            return response.read()
-    except HTTPError as exc:
-        body = exc.read().decode("utf-8", errors="replace")[:500]
-        raise RuntimeError(
-            f"Official source returned HTTP {exc.code} for {url}; response: {body}"
-        ) from exc
+    for attempt in range(1, 4):
+        try:
+            with urlopen(request, timeout=120) as response:
+                if not 200 <= response.status < 300:
+                    raise RuntimeError(f"Official source returned HTTP {response.status}: {url}")
+                return response.read()
+        except HTTPError as exc:
+            body = exc.read().decode("utf-8", errors="replace")[:500]
+            if exc.code in {429, 500, 502, 503, 504} and attempt < 3:
+                time.sleep(attempt * 2)
+                continue
+            raise RuntimeError(
+                f"Official source returned HTTP {exc.code} for {url}; response: {body}"
+            ) from exc
+        except (URLError, RemoteDisconnected, TimeoutError, ConnectionError) as exc:
+            if attempt < 3:
+                time.sleep(attempt * 2)
+                continue
+            raise RuntimeError(
+                f"Official source connection failed after {attempt} attempts for {url}: {exc}"
+            ) from exc
+    raise RuntimeError(f"Official source request exhausted retries: {url}")
 
 
 def _parse_number(raw: str, *, label: str) -> float:
@@ -284,7 +298,7 @@ def _scb_frame(
     metadata = _scb_metadata(table_id)
     time_codes = _scb_time_codes(metadata)
     chunks = []
-    chunk_size = 5
+    chunk_size = 100
     for start in range(0, len(time_codes), chunk_size):
         chunk_codes = time_codes[start : start + chunk_size]
         data_url = _scb_data_url(
