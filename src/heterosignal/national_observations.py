@@ -1,0 +1,56 @@
+"""Validation and assembly of supplementary official national observations."""
+from __future__ import annotations
+
+from pathlib import Path
+
+import pandas as pd
+
+OFFICIAL_COLUMNS = [
+    "country", "indicator", "date", "value", "unit", "source",
+    "frequency", "index_base", "source_url",
+]
+OBSERVATION_KEY = ["country", "indicator", "date"]
+
+
+def combine_official_observations(paths: list[str | Path]) -> pd.DataFrame:
+    """Combine official national series without collapsing frequency or index metadata."""
+    if not paths:
+        raise ValueError("At least one official observation file is required")
+
+    frames = []
+    for path in paths:
+        source_path = Path(path)
+        if not source_path.is_file():
+            raise FileNotFoundError(f"Official observation file not found: {source_path}")
+        frame = pd.read_csv(source_path)
+        missing = sorted(set(OFFICIAL_COLUMNS) - set(frame.columns))
+        if missing:
+            raise ValueError(f"{source_path.name} is missing columns: {missing}")
+        frames.append(frame[OFFICIAL_COLUMNS].copy())
+
+    result = pd.concat(frames, ignore_index=True)
+    for column in ("country", "indicator", "unit", "source", "frequency", "source_url"):
+        result[column] = result[column].astype("string").str.strip()
+        if result[column].isna().any() or result[column].eq("").any():
+            raise ValueError(f"Official observation field {column!r} cannot be blank")
+
+    result["date"] = pd.to_datetime(result["date"], errors="raise")
+    result["value"] = pd.to_numeric(result["value"], errors="raise")
+    if result[["date", "value"]].isna().any().any():
+        raise ValueError("Official observations cannot contain missing dates or values")
+    if result["country"].str.len().ne(3).any():
+        raise ValueError("Country codes must be ISO-3 strings")
+    if (~result["frequency"].isin(["monthly", "quarterly", "annual", "daily", "irregular"])).any():
+        raise ValueError("Unsupported observation frequency")
+
+    if result.duplicated(OBSERVATION_KEY).any():
+        duplicates = result.loc[result.duplicated(OBSERVATION_KEY, keep=False), OBSERVATION_KEY]
+        sample = duplicates.head(5).to_dict("records")
+        raise ValueError(f"Duplicate country/indicator/date keys: {sample}")
+
+    frequency_counts = result.groupby("indicator")["frequency"].nunique()
+    if frequency_counts.gt(1).any():
+        raise ValueError("An indicator cannot mix observation frequencies in the same dataset")
+
+    result["index_base"] = result["index_base"].where(result["index_base"].notna(), "")
+    return result.sort_values(OBSERVATION_KEY).reset_index(drop=True)
