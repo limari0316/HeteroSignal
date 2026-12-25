@@ -1,27 +1,17 @@
 name: Refresh processed-data integrity manifest
 
 on:
-  push:
-    branches: [main]
-    paths-ignore:
-      - "data/processed/integrity_manifest.json"
   workflow_dispatch:
-  workflow_run:
-    workflows:
-      - Probe Japan official statistics sources
-    types: [completed]
 
 permissions:
   contents: write
 
-# Serialize manifest writers; the retry loop also handles unrelated pushes.
 concurrency:
   group: processed-data-integrity-manifest
   cancel-in-progress: false
 
 jobs:
   manifest:
-    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -34,25 +24,15 @@ jobs:
         run: python -m pip install -e .
       - name: Refresh and commit manifest
         run: |
+          python scripts/build_national_wdi_reconciliation.py
+          python scripts/build_integrity_manifest.py
+          python scripts/verify_integrity_manifest.py
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for attempt in $(seq 1 10); do
-            git fetch origin main
-            git reset --hard origin/main
-            python scripts/build_national_wdi_reconciliation.py
-            python scripts/build_integrity_manifest.py
-            python scripts/verify_integrity_manifest.py
-            git add -f data/processed/national_wdi_reconciliation.csv data/processed/integrity_manifest.json
-            if git diff --cached --quiet; then
-              echo "Integrity manifest is already up to date."
-              exit 0
-            fi
+          git add -f data/processed/national_wdi_reconciliation.csv data/processed/integrity_manifest.json
+          if git diff --cached --quiet; then
+            echo "Integrity manifest is already up to date."
+          else
             git commit -m "chore: refresh processed-data integrity manifest"
-            if git push origin HEAD:main; then
-              exit 0
-            fi
-            echo "Push raced with another main-branch update; retrying."
-            sleep 3
-          done
-          echo "Unable to update integrity manifest after ten attempts."
-          exit 1
+            git push origin HEAD:main
+          fi
