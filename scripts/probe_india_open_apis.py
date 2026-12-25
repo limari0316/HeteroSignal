@@ -102,6 +102,19 @@ REQUESTS = {
             "format": "JSON",
         },
     },
+    "nas_quarterly_gdp_back_series": {
+        "url": f"{BASE}/api/nas/getNASData",
+        "params": {
+            "account_type": "national",
+            "base_year": "2022-23",
+            "series": "Back",
+            "frequency_code": "2",
+            "indicator_code": "5",
+            "approach_code": "1",
+            "limit": "100",
+            "format": "JSON",
+        },
+    },
     "nas_quarterly_gdp_constant_price": {
         "url": f"{BASE}/api/nas/getNASData",
         "params": {
