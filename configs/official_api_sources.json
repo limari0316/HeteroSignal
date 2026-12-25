@@ -32,7 +32,7 @@
       "organization": "Statistics Sweden (SCB)",
       "country": "SWE",
       "protocol": "PxWebApi v2 JSON",
-      "discovery_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB6596/metadata?lang=en&defaultSelection=true",
+      "discovery_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB6596/metadata?lang=en",
       "accept": "application/json",
       "expected_content_types": [
         "application/json"
@@ -44,7 +44,7 @@
       "organization": "Statistics Sweden (SCB)",
       "country": "SWE",
       "protocol": "PxWebApi v2 JSON",
-      "discovery_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB6387/metadata?lang=en&defaultSelection=true",
+      "discovery_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB6387/metadata?lang=en",
       "accept": "application/json",
       "expected_content_types": [
         "application/json"
@@ -56,7 +56,7 @@
       "organization": "Statistics Sweden (SCB)",
       "country": "SWE",
       "protocol": "PxWebApi v2 JSON",
-      "discovery_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB3102/metadata?lang=en&defaultSelection=true",
+      "discovery_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB3102/metadata?lang=en",
       "accept": "application/json",
       "expected_content_types": [
         "application/json"
@@ -68,7 +68,7 @@
       "organization": "Statistics Sweden (SCB)",
       "country": "SWE",
       "protocol": "PxWebApi v2 JSON",
-      "discovery_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB676/metadata?lang=en&defaultSelection=true",
+      "discovery_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB676/metadata?lang=en",
       "accept": "application/json",
       "expected_content_types": [
         "application/json"
