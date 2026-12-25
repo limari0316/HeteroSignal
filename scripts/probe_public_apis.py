@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import argparse
+import csv
+import io
 import json
 from datetime import datetime, timezone
 from pathlib import Path
@@ -19,6 +21,67 @@ def _content_type_matches(actual: str, expected: list[str]) -> bool:
         or normalized.startswith(item.strip().lower() + "+")
         for item in expected
     )
+
+
+def _inspect_ons_mm23_csv(body: bytes) -> dict[str, object]:
+    text = body.decode("utf-8-sig")
+    reader = csv.reader(io.StringIO(text))
+    header = next(reader, [])
+    target = "CPI INDEX 00: ALL ITEMS 2015=100"
+    matching_columns = [index for index, name in enumerate(header) if name.strip() == target]
+    if len(matching_columns) != 1:
+        raise ValueError(
+            f"Expected one ONS CPI all-items index column {target!r}; "
+            f"found {len(matching_columns)}"
+        )
+    column = matching_columns[0]
+    first_label = None
+    last_label = None
+    first_value = None
+    last_value = None
+    row_count = 0
+    for row in reader:
+        if not row:
+            continue
+        if len(row) <= column:
+            raise ValueError("ONS MM23 CSV contains a row shorter than its header")
+        if not row[0].strip():
+            continue
+        row_count += 1
+        if first_label is None:
+            first_label, first_value = row[0].strip(), row[column].strip()
+        last_label, last_value = row[0].strip(), row[column].strip()
+    if row_count == 0:
+        raise ValueError("ONS MM23 CSV contains no data rows")
+    return {
+        "column_count": len(header),
+        "data_rows": row_count,
+        "date_label_column": header[0],
+        "first_row_label": first_label,
+        "last_row_label": last_label,
+        "first_index_value": first_value,
+        "last_index_value": last_value,
+        "selected_series_column": target,
+    }
+
+
+def _select_ine_national_overall_cpi_series(body: bytes) -> list[dict[str, object]]:
+    payload = json.loads(body.decode("utf-8-sig"))
+    if not isinstance(payload, list):
+        raise ValueError("INE CPI series catalogue must be a JSON list")
+    matches = []
+    for item in payload:
+        name = str(item.get("Nombre", "")).strip()
+        if not name.startswith("National. Overall index."):
+            continue
+        matches.append({
+            "series_id": str(item.get("COD", "")),
+            "name": name,
+            "unit": str(item.get("T3_Unidad", "")),
+            "frequency": str(item.get("T3_Periodicidad", "")),
+            "base": str(item.get("T3_Clasificacion", "")),
+        })
+    return matches
 
 
 def probe_sources(config_path: Path, output_path: Path) -> dict[str, object]:
@@ -59,6 +122,10 @@ def probe_sources(config_path: Path, output_path: Path) -> dict[str, object]:
                     "response_preview": response.body[:50000].decode("utf-8", errors="replace"),
                 }
             )
+            if source["source_id"] == "gbr_ons_mm23_current_csv" and status == "reachable":
+                record["ons_csv_inspection"] = _inspect_ons_mm23_csv(response.body)
+            elif source["source_id"] == "esp_ine_ipc_series_catalogue" and status == "reachable":
+                record["matched_series"] = _select_ine_national_overall_cpi_series(response.body)
         except Exception as exc:  # Keep one provider outage from blocking other probes.
             record.update(
                 {
