@@ -28,6 +28,19 @@ REQUESTS = {
             "format": "JSON",
         },
     },
+    "cpi_2024_base_back_series_page2": {
+        "url": f"{BASE}/api/cpi/getCPIData",
+        "params": {
+            "base_year": "2024",
+            "series": "Back",
+            "state_code": "1",
+            "sector_code": "3",
+            "division_code": "0",
+            "limit": "100",
+            "page": "2",
+            "format": "JSON",
+        },
+    },
     "cpi_2024_base_all_india_code_1": {
         "url": f"{BASE}/api/cpi/getCPIData",
         "params": {
