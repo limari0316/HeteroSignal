@@ -60,6 +60,8 @@ Official PLFS methodology references:
 
 ## Validation
 
+The nine normalized outputs contain 429 observations in total.
+
 - CPI index: 167 continuous monthly observations, no duplicate dates, no missing dates or values.
 - Derived CPI YoY: 155 continuous monthly observations, no duplicate dates, no missing dates or values.
 - PLFS monthly LFPR/WPR/UR: 20 continuous monthly observations per indicator, no duplicate dates, no missing dates or values.
@@ -78,6 +80,6 @@ Code:
 - .github/workflows/india-official-datasets.yml
 
 Successful extraction workflow:
-https://github.com/limari0316/HeteroSignal/actions/runs/51839866014
+https://github.com/limari0316/HeteroSignal/actions/runs/51840249079
 
 The raw API pages, manifest, normalized CSVs and metadata are available in the workflow artifact india-official-national-datasets. Source code, tests, workflow and documentation are committed. This stage does not claim that India data have already been merged into the global panel or Knowledge Graph.
