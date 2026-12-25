@@ -1,0 +1,37 @@
+name: Inspect Swiss FSO CPI workbook
+
+on:
+  push:
+    paths:
+      - "scripts/inspect_swiss_fso_cpi_workbook.py"
+      - ".github/workflows/inspect-swiss-fso-cpi.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect-workbook:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install workbook parser
+        run: python -m pip install requests openpyxl
+      - name: Download official FSO CPI workbook
+        run: |
+          mkdir -p data/processed
+          curl --fail --location --retry 3 \
+            "https://dam-api.bfs.admin.ch/hub/api/dam/assets/37071044/master" \
+            --output data/processed/swiss_fso_cpi_all_bases_source.xlsx
+      - name: Inspect workbook sheets and headers
+        run: python scripts/inspect_swiss_fso_cpi_workbook.py
+      - name: Upload inspection evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: swiss-fso-cpi-workbook-inspection
+          path: |
+            data/processed/swiss_fso_cpi_workbook_inspection.json
+            data/processed/swiss_fso_cpi_all_bases_source.xlsx
