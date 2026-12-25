@@ -20,6 +20,7 @@ dashboard = [
 dev = [
     "pytest>=8.0",
     "ruff>=0.5",
+    "openpyxl>=3.1",
 ]
 db = [
     "sqlalchemy>=2.0",
