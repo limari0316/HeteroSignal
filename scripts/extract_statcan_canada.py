@@ -23,14 +23,20 @@ def main() -> None:
 
     for dataset, table in TABLES.items():
         api_url = WDS_CSV_URL.format(pid=table["pid"])
-        response = session.get(api_url, timeout=60)
-        response.raise_for_status()
-        payload = response.json()
-        if payload.get("status") != "SUCCESS" or not payload.get("object"):
-            raise RuntimeError(f"WDS did not return a download URL for {dataset}: {payload}")
-        download = session.get(payload["object"], timeout=180)
-        download.raise_for_status()
-        frame = normalize_statcan_zip(download.content, dataset)
+        cached_archive = OUT / f"statcan_{dataset}_source.zip"
+        if cached_archive.exists():
+            archive_bytes = cached_archive.read_bytes()
+        else:
+            response = session.get(api_url, timeout=60)
+            response.raise_for_status()
+            payload = response.json()
+            if payload.get("status") != "SUCCESS" or not payload.get("object"):
+                raise RuntimeError(f"WDS did not return a download URL for {dataset}: {payload}")
+            download = session.get(payload["object"], timeout=180)
+            download.raise_for_status()
+            archive_bytes = download.content
+        frame = normalize_statcan_zip(archive_bytes, dataset)
+        del archive_bytes
         output_path = OUT / f"statcan_canada_{dataset}_integrated.csv"
         write_statcan_dataset(frame, output_path)
 
