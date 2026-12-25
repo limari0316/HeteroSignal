@@ -353,14 +353,57 @@ def prepare_austria_sweden_observations() -> tuple[pd.DataFrame, pd.DataFrame]:
     sweden_frames = [
         _scb_frame(
             table_id="TAB6596",
+            selections={"ContentsCode": "00000807"},
+            indicator="cpi_all_items_shadow_2020_100",
+            unit="index_points",
+            frequency="monthly",
+            index_base="2020=100",
+            aggregation=(
+                "published monthly all-items CPI shadow index numbers; 2020=100; "
+                "not seasonally adjusted; continuous historical series. Shadow values "
+                "may differ from fixed index numbers in some months."
+            ),
+            minimum_rows=550,
+        ),
+        _scb_frame(
+            table_id="TAB6596",
             selections={"ContentsCode": "00000808"},
-            indicator="cpi_all_items_2020_100",
+            indicator="cpi_all_items_fixed_2020_100",
             unit="index_points",
             frequency="monthly",
             index_base="2020=100",
             aggregation=(
                 "published monthly fixed all-items CPI index numbers; 2020=100; "
-                "not seasonally adjusted. SCB shadow-index annual/monthly changes are excluded."
+                "not seasonally adjusted; available from 2026-01 in this reference-year table; "
+                "normally used for legal and contractual index-linking."
+            ),
+            minimum_rows=10,
+        ),
+        _scb_frame(
+            table_id="TAB6596",
+            selections={"ContentsCode": "00000804"},
+            indicator="cpi_inflation_yoy_published",
+            unit="percent",
+            frequency="monthly",
+            index_base="",
+            aggregation=(
+                "published annual CPI change in percent, calculated on the shadow index; "
+                "not seasonally adjusted. SCB's table metadata labels the generic unit as index, "
+                "but its CPI news release reports this measure as the annual inflation rate."
+            ),
+            minimum_rows=540,
+        ),
+        _scb_frame(
+            table_id="TAB6596",
+            selections={"ContentsCode": "00000806"},
+            indicator="cpi_inflation_mom_published",
+            unit="percent",
+            frequency="monthly",
+            index_base="",
+            aggregation=(
+                "published monthly CPI change in percent, calculated on the shadow index; "
+                "not seasonally adjusted. SCB's CPI news release reports this measure as the "
+                "monthly percentage change."
             ),
             minimum_rows=550,
         ),
