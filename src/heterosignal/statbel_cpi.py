@@ -21,7 +21,10 @@ SOURCE_URL = (
 def _number(value: str | None) -> float | None:
     if value is None or value.strip() in {"", "."}:
         return None
-    return float(value.strip().replace(",", "."))
+    cleaned = value.strip().replace(",", ".")
+    if cleaned.endswith("%"):
+        cleaned = cleaned[:-1].strip()
+    return float(cleaned)
 
 
 def parse_statbel_cpi_zip(payload: bytes) -> tuple[list[dict[str, Any]], dict[str, Any]]:
