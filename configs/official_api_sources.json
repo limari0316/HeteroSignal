@@ -1,5 +1,5 @@
 {
-  "description": "Source-validation batch for Germany and Italy via Eurostat's active HICP dataset, monthly unemployment and quarterly GDP, plus Rosstat's official CPI page and data-showcase descriptor. Austria and Sweden are already integrated and are not repeated. Includes one bounded BLS Public Data API v1 POST probe for the US. Includes OECD public SDMX CPI fallbacks for Russia and Korea while national portal access is evaluated.",
+  "description": "Source-validation batch for Germany and Italy via Eurostat's active HICP dataset, monthly unemployment and quarterly GDP, plus Rosstat's official CPI page and data-showcase descriptor. Austria and Sweden are already integrated and are not repeated. Includes one bounded BLS Public Data API v1 POST probe for the US. Includes OECD public SDMX CPI fallbacks for Russia and Korea while national portal access is evaluated. Includes the Bank of Russia public statistics API and its monthly inflation/key-rate series as a current Russia alternative to the inaccessible Rosstat portal.",
   "sources": [
     {
       "source_id": "eurostat_deu_hicp_all_indicators_latest",
@@ -185,6 +185,42 @@
         "application/json"
       ],
       "notes": "G20 all-items CPI index for Russia, monthly, 2015=100, from 2020-01; OECD dataset explicitly includes the Russian Federation. Use this current G20 series rather than stale Russia observations in the broader OECD DF_PRICES_ALL dataset."
+    },
+    {
+      "source_id": "cbr_statistics_categories",
+      "organization": "Bank of Russia",
+      "country": "RUS",
+      "protocol": "Bank of Russia Statistics Universal API",
+      "discovery_url": "https://www.cbr.ru/dataservice/categoryNew",
+      "accept": "application/json",
+      "expected_content_types": [
+        "application/json"
+      ],
+      "notes": "Public JSON endpoint listing statistics categories and indicators; inspect for inflation and key-rate dataset IDs. API documented in Bank of Russia OpenAPI 3.0."
+    },
+    {
+      "source_id": "cbr_statistics_publications",
+      "organization": "Bank of Russia",
+      "country": "RUS",
+      "protocol": "Bank of Russia Statistics Universal API",
+      "discovery_url": "https://www.cbr.ru/dataservice/publications",
+      "accept": "application/json",
+      "expected_content_types": [
+        "application/json"
+      ],
+      "notes": "Public JSON endpoint listing publications; inspect publication IDs associated with inflation and key-rate series."
+    },
+    {
+      "source_id": "cbr_inflation_key_rate_page",
+      "organization": "Bank of Russia",
+      "country": "RUS",
+      "protocol": "Official monthly inflation and key-rate statistics page",
+      "discovery_url": "https://www.cbr.ru/eng/hd_base/infl/?UniDbQuery.From=01.09.2013&UniDbQuery.Posted=True&UniDbQuery.To=30.11.2026",
+      "accept": "text/html",
+      "expected_content_types": [
+        "text/html"
+      ],
+      "notes": "Official page publishes monthly CPI annual inflation rate and key rate; source states data available from 2013-09 to 2026-11 and attributes inflation data to Rosstat. Inspect page and its XLSX download link."
     }
   ]
 }
