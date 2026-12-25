@@ -73,11 +73,7 @@ jobs:
             --canada-dir tmp/canada \
             --output-dir data/processed
       - name: Prepare India and Singapore national observations
-        run: |
-          python scripts/prepare_india_singapore_national.py \\
-            --india-dir tmp/india \\
-            --singapore-dir tmp/singapore \\
-            --output-dir data/processed
+        run: python scripts/prepare_india_singapore_national.py --india-dir tmp/india --singapore-dir tmp/singapore --output-dir data/processed
       - name: Compile Python modules
         run: python -m compileall -q src scripts app.py
       - name: Run test suite
