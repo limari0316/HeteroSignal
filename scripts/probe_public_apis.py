@@ -244,6 +244,41 @@ def _inspect_bls_v1_response(body: bytes) -> dict[str, object]:
         raise ValueError("BLS API response contains no series")
     return {"series": inspected}
 
+
+def _inspect_eurostat_jsonstat(body: bytes) -> dict[str, object]:
+    payload = json.loads(body.decode("utf-8-sig"))
+    dimensions = payload.get("dimension", {})
+    summaries = {}
+    for dimension_id in payload.get("id", []):
+        dimension = dimensions.get(dimension_id, {})
+        category = dimension.get("category", {})
+        index = category.get("index", {})
+        labels = category.get("label", {})
+        ordered = sorted(index.items(), key=lambda item: item[1])
+        summaries[dimension_id] = {
+            "label": dimension.get("label", ""),
+            "category_count": len(ordered),
+            "first_categories": [
+                {"code": code, "label": labels.get(code, "")}
+                for code, _ in ordered[:15]
+            ],
+            "last_categories": [
+                {"code": code, "label": labels.get(code, "")}
+                for code, _ in ordered[-3:]
+            ],
+        }
+    values = payload.get("value", {})
+    value_count = len(values) if isinstance(values, (dict, list)) else 0
+    return {
+        "dataset_label": payload.get("label", ""),
+        "dataset_updated": payload.get("updated", ""),
+        "dimension_ids": payload.get("id", []),
+        "dimension_sizes": payload.get("size", []),
+        "dimensions": summaries,
+        "value_count": value_count,
+        "first_values": list(values.items())[:8] if isinstance(values, dict) else values[:8],
+    }
+
 def probe_sources(config_path: Path, output_path: Path) -> dict[str, object]:
     config = json.loads(config_path.read_text(encoding="utf-8"))
     client = SDMXClient(timeout=45)
@@ -279,7 +314,9 @@ def probe_sources(config_path: Path, output_path: Path) -> dict[str, object]:
                     "response_preview": response.body[:50000].decode("utf-8", errors="replace"),
                 }
             )
-            if source["source_id"].startswith("usa_bls_api") and status == "reachable":
+            if source["source_id"].startswith("eurostat_") and status == "reachable":
+                record["eurostat_inspection"] = _inspect_eurostat_jsonstat(response.body)
+            elif source["source_id"].startswith("usa_bls_api") and status == "reachable":
                 record["bls_api_inspection"] = _inspect_bls_v1_response(response.body)
             elif source["source_id"] == "gbr_ons_mm23_current_csv" and status == "reachable":
                 record["ons_csv_inspection"] = _inspect_ons_mm23_csv(response.body)
