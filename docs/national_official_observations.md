@@ -2,46 +2,61 @@
 
 ## Purpose
 
-`data/processed/national_official_observations.csv` is a parallel observation layer for validated national statistical sources. It preserves the native observation frequency and the source-specific measurement context instead of forcing monthly and quarterly data into the annual World Bank WDI panel.
+`data/processed/national_official_observations.csv` is a parallel observation layer for validated national statistical sources. It preserves native monthly, quarterly and annual frequencies and source-specific measurement context instead of forcing national data into the annual World Bank WDI panel.
 
 The canonical `international_indicators.csv` remains the annual six-indicator WDI comparison panel. The supplementary table does not overwrite it and is not automatically used as input to the annual forecasting experiments.
+
+## Current admitted batch
+
+<badge color="success">5 countries · 7,399 observations · 33 series</badge>
+
+| Country | Observations | Series | Coverage represented |
+|---|---:|---:|---|
+| Belgium (BEL) | 2,592 | 4 | Monthly CPI; quarterly nominal and real GDP |
+| France (FRA) | 974 | 9 | Monthly HICP; quarterly unemployment and GDP growth; annual national aggregates |
+| Japan (JPN) | 1,701 | 3 | Monthly CPI and unemployment; quarterly real GDP |
+| Luxembourg (LUX) | 727 | 6 | Monthly HICP and unemployment; annual aggregates |
+| Netherlands (NLD) | 1,405 | 11 | Monthly CPI, HICP and unemployment; annual aggregates |
+
+The table includes only source files already validated in the project. It does not imply that all 20 countries have national-source coverage yet.
 
 ## Schema
 
 | Field | Meaning |
 |---|---|
 | `country` | ISO-3 country code |
-| `indicator` | Stable source-specific series identifier |
+| `indicator` | Stable, source-aware series identifier |
 | `date` | Observation date; quarter-start dates label quarterly periods |
 | `value` | Numeric observation |
 | `unit` | Original unit or index-point unit |
 | `source` | Statistical publisher |
 | `frequency` | Daily, monthly, quarterly, annual or irregular |
-| `index_base` | CPI index base or chained-price base, where applicable |
+| `index_base` | CPI/HICP index base or chained-price base, where applicable |
 | `source_url` | Direct official source URL |
+| `aggregation` | Published definition or annualisation/aggregation method |
 
 The uniqueness key is `country + indicator + date`. The builder rejects duplicate keys, missing required values, unsupported frequencies and inconsistent frequencies within one indicator. It does not impute, rebase or resample data.
 
-## Current admitted batch
+## Source-specific admission and caveats
 
-The first admitted batch is Japan:
-
-- CPI All items, monthly, 2025=100: 683 observations, 1970-01 to 2026-11.
-- Seasonally adjusted unemployment rate, both sexes, monthly: 887 observations, 1953-01 to 2026-11.
-- Real GDP, expenditure approach, chained 2020 prices, seasonally adjusted and annual-rate presentation: 131 quarterly observations, 1994 Q1 to 2026 Q3.
-
-Detailed source notes and interpretation limits are in [Japan official integration](japan_official_integration.md).
+- **Japan:** official e-Stat CPI and Labour Force Survey downloads plus Cabinet Office/ESRI real GDP. The e-Stat direct files did not require an API key; the separate e-Stat API does. Full source notes: [Japan integration](japan_official_integration.md).
+- **France:** INSEE monthly all-items HICP index and published HICP year-on-year rate, quarterly seasonally adjusted ILO unemployment and quarterly/annual real GDP growth. Annual mean measures are kept as distinct indicators.
+- **Netherlands:** CBS monthly seasonally adjusted unemployment, HICP/CPI indices and published year-on-year rates, plus annual GDP growth. Annual unemployment is explicitly the mean of monthly observations; annual HICP/CPI inflation derived from annual mean indices is separately labelled. 2025 GDP vintage remains subject to CBS provisional-status review.
+- **Luxembourg:** STATEC monthly HICP index (ECOICOP v1, 2015=100) and seasonally adjusted unemployment, plus annual means and direct annual chain-linked-volume GDP growth. HICP annual inflation is the mean of monthly year-on-year rates derived from the index.
+- **Belgium:** Statbel monthly all-items CPI on the 2025=100 base and NBB quarterly real chain-linked and nominal current-price GDP, seasonally and calendar adjusted. The Statbel CPI source has a historical gap from 1940-05 through 1946-12 (80 months); the year-on-year inflation series also lacks the periods that cannot be calculated around that gap. These observations remain missing and are not interpolated. The current Statbel unemployment pilot contains only six sex/age subgroups and no national total, so it is intentionally excluded from this country-level layer.
 
 ## Integration architecture
 
-1. Country adapters download and normalize official source files into separate country-specific intermediate CSVs.
-2. `scripts/build_national_official_observations.py` combines admitted intermediate files while preserving all nine schema fields.
-3. The supplementary table is committed as a reproducible data asset and covered by the processed-data integrity manifest.
-4. `scripts/build_knowledge_graph.py` accepts supplemental observation files and includes their source, geography, indicator and observation provenance nodes in the international GraphML.
-5. The Streamlit **Official National Data** page presents the supplementary observations at their native frequency.
+1. Country adapters download or read previously validated official source files and normalize them into the common ten-column schema.
+2. `scripts/build_national_official_observations.py` combines the Japan intermediate files and the validated France, Netherlands, Luxembourg and Belgium pilots.
+3. The supplementary table and its metadata summary are committed as reproducible data assets and covered by the processed-data SHA-256 integrity manifest.
+4. `scripts/build_knowledge_graph.py` accepts the supplementary table and includes its source, geography, indicator and observation provenance nodes in the international GraphML.
+5. The Streamlit **Official National Data** page presents the observations at native frequency and displays the aggregation definition.
 
 ## Admission policy and comparability
 
-National series remain a parallel research layer. Similar labels do not guarantee identical statistical concepts: CPI index levels differ from inflation rates; unemployment surveys may use different population definitions; GDP levels depend on chain-linking, seasonal adjustment and annualization. Cross-country comparisons and machine-learning inputs must therefore be admitted only after explicit metadata and comparability checks.
+National series remain a parallel research layer. Similar labels do not guarantee identical statistical concepts: CPI and HICP differ; unemployment survey populations may differ; GDP levels depend on chain-linking, seasonal adjustment and annualization. Cross-country comparisons and machine-learning inputs must therefore be admitted only after explicit metadata and comparability checks.
+
+Annual derived values retain their method in the `aggregation` field. Direct annual growth, mean-of-monthly rates, mean-of-quarterly rates and percentage changes in annual mean indices are not silently treated as identical.
 
 The provenance graph records data lineage. Its links do not establish causal relationships.
