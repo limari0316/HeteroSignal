@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "data/processed/national_official_observations.csv"
+      - "data/processed/national_official_observations.metadata.json"
+      - "docs/national_official_observations.md"
       - "scripts/build_knowledge_graph.py"
       - ".github/workflows/build-provenance-graph.yml"
   workflow_run:
