@@ -1,7 +1,8 @@
 """Probe official Swiss FSO CPI workbook and Brazil BCB SGS OData metadata.
 
-This is a discovery/validation probe: it does not normalize observations until
-the source workbook/API schema has been inspected and mapped explicitly.
+The Swiss workbook is preserved as a raw source artifact and its workbook
+structure is described separately. No observations are normalized until the
+source schema and index-base semantics have been explicitly mapped.
 """
 from __future__ import annotations
 
@@ -11,6 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import requests
+from openpyxl import load_workbook
 
 OUT = Path("data/processed")
 OUT.mkdir(parents=True, exist_ok=True)
@@ -20,9 +22,36 @@ HEADERS = {"User-Agent": "HeteroSignal/0.1 (official-statistics research)"}
 
 def save_json(name: str, payload: dict) -> None:
     (OUT / name).write_text(
-        json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
+        json.dumps(payload, ensure_ascii=False, indent=2, default=str) + "\\n",
         encoding="utf-8",
     )
+
+
+def inspect_swiss_workbook(path: Path) -> dict:
+    """Capture sheet dimensions and a small header/sample window."""
+    workbook = load_workbook(path, read_only=True, data_only=True)
+    sheets = []
+    for ws in workbook.worksheets:
+        preview = []
+        for row in ws.iter_rows(min_row=1, max_row=min(ws.max_row or 1, 12),
+                                min_col=1, max_col=min(ws.max_column or 1, 12),
+                                values_only=True):
+            preview.append([None if value is None else str(value) for value in row])
+        sheets.append({
+            "sheet_name": ws.title,
+            "max_row": ws.max_row,
+            "max_column": ws.max_column,
+            "preview_first_12_rows_12_columns": preview,
+        })
+    workbook.close()
+    return {
+        "country": "CHE",
+        "provider": "Swiss Federal Statistical Office",
+        "source_file": str(path),
+        "inspected_at_utc": datetime.now(timezone.utc).isoformat(),
+        "sheets": sheets,
+        "note": "Preview only; values are not yet mapped or normalized.",
+    }
 
 
 def probe_swiss() -> dict:
@@ -45,6 +74,14 @@ def probe_swiss() -> dict:
             raw = OUT / "swiss_fso_cpi_all_bases_source.xlsx"
             raw.write_bytes(response.content)
             result.update(status="downloaded_xlsx", local_file=str(raw))
+            try:
+                schema = inspect_swiss_workbook(raw)
+                save_json("swiss_fso_cpi_workbook_schema.json", schema)
+                result["workbook_inspection"] = "success"
+                result["sheet_count"] = len(schema["sheets"])
+            except Exception as exc:
+                result["workbook_inspection"] = "error"
+                result["workbook_inspection_error"] = str(exc)
         else:
             result["status"] = "download_failed_or_unexpected_content"
             result["body_preview"] = response.text[:500]
@@ -83,7 +120,7 @@ def probe_brazil() -> dict:
         "provider": "Banco Central do Brasil — SGS OData",
         "checked_at_utc": datetime.now(timezone.utc).isoformat(),
         "checks": results,
-        "note": "Metadata probe only; no series IDs or observations inferred.",
+        "note": "Metadata probe only; no series IDs or observations inferred. HTTP 403 indicates runner-side access rejection, not proof of global API unavailability.",
     }
     save_json("bcb_sgs_odata_probe.json", payload)
     return payload
@@ -92,5 +129,5 @@ def probe_brazil() -> dict:
 if __name__ == "__main__":
     outputs = [probe_swiss(), probe_brazil()]
     print(json.dumps(outputs, ensure_ascii=False, indent=2))
-    if any(x.get("status") == "request_error" for x in outputs[:1]):
+    if outputs[0].get("status") == "request_error":
         sys.exit(1)
