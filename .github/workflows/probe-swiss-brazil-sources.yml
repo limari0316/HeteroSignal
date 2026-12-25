@@ -27,6 +27,8 @@ jobs:
         run: python scripts/probe_swiss_brazil_sources.py
       - name: Normalize Swiss CPI indexation tables
         run: python scripts/normalize_swiss_fso_cpi.py
+      - name: Build single-base Swiss CPI integration dataset
+        run: python scripts/integrate_swiss_fso_cpi.py
       - name: Upload source files, normalized data and probe results
         if: always()
         uses: actions/upload-artifact@v4
@@ -38,4 +40,6 @@ jobs:
             data/processed/swiss_fso_cpi_all_bases_source.xlsx
             data/processed/swiss_fso_cpi_*_long.csv
             data/processed/swiss_fso_cpi_extraction_summary.json
+            data/processed/swiss_fso_cpi_monthly_integrated.csv
+            data/processed/swiss_fso_cpi_monthly_integrated.metadata.json
           if-no-files-found: warn
