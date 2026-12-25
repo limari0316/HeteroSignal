@@ -34,7 +34,7 @@ jobs:
           python-version: "3.11"
       - name: Install project dependencies
         run: |
-          python -m pip install -e ".[dev,graph]"
+          python -m pip install -e ".[dev,db,graph]"
           python -m pip install "openpyxl>=3.1"
       - name: Download previously validated source artifacts
         env:
