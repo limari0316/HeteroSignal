@@ -152,3 +152,39 @@ def test_eurostat_jsonstat_inspector_reports_dimension_codes_and_values():
     assert result["dimensions"]["coicop"]["first_categories"][0]["code"] == "TOTAL"
     assert result["dimensions"]["unit"]["category_count"] == 2
     assert result["value_count"] == 4
+
+
+def test_oecd_sdmx_json_inspector_reads_observation_time_dimension():
+    import json
+    from scripts.probe_public_apis import _inspect_oecd_sdmx_json
+
+    body = json.dumps({
+        "data": {
+            "dataSets": [{
+                "observations": {
+                    "0:0:0": [100.0],
+                    "0:0:1": [101.0],
+                }
+            }],
+            "structures": [{
+                "dimensions": {
+                    "observation": [
+                        {"id": "REF_AREA", "name": "Reference area",
+                         "values": [{"id": "RUS", "name": "Russian Federation"}]},
+                        {"id": "FREQ", "name": "Frequency",
+                         "values": [{"id": "M", "name": "Monthly"}]},
+                        {"id": "TIME_PERIOD", "name": "Time period",
+                         "values": [
+                             {"id": "2025-01", "name": "2025-01"},
+                             {"id": "2025-02", "name": "2025-02"},
+                         ]},
+                    ]
+                }
+            }]
+        }
+    }).encode("utf-8")
+    result = _inspect_oecd_sdmx_json(body)
+    assert result["observation_count"] == 2
+    assert result["time_count"] == 2
+    assert result["first_time_periods"] == ["2025-01", "2025-02"]
+    assert result["dimension_summary"][0]["first_values"][0]["id"] == "RUS"
