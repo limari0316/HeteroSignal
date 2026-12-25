@@ -1,4 +1,4 @@
-name: Probe Swiss, Brazil and Australia official sources
+name: Probe Swiss, Brazil, Australia and Canada official sources
 
 on:
   push:
@@ -11,6 +11,7 @@ on:
       - "scripts/probe_abs_spreadsheet_fallback.py"
       - "scripts/probe_rba_australia.py"
       - "scripts/extract_rba_australia.py"
+      - "scripts/probe_statcan_canada.py"
       - "src/heterosignal/rba_tables.py"
       - "tests/test_rba_tables.py"
       - "src/heterosignal/abs_data_api.py"
@@ -51,6 +52,9 @@ jobs:
       - name: Extract and normalize Australian RBA CPI and labour indicators
         run: PYTHONPATH=src python scripts/extract_rba_australia.py
         continue-on-error: true
+      - name: Probe Statistics Canada CPI, labour and GDP full-table downloads
+        run: python scripts/probe_statcan_canada.py
+        continue-on-error: true
       - name: Normalize Swiss CPI indexation tables
         run: python scripts/normalize_swiss_fso_cpi.py
         continue-on-error: true
@@ -83,6 +87,8 @@ jobs:
             data/processed/rba_g*_source.xlsx
             data/processed/rba_h*_source.xlsx
             data/processed/rba_*.xlsx
+            data/processed/statcan_canada_source_probe.json
+            data/processed/statcan_*_source.zip
           if-no-files-found: warn
 
 # ABS extraction writes per-series status metadata even when a request fails.
