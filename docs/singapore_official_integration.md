@@ -1,6 +1,6 @@
 # Singapore official macroeconomic data integration
 
-**Status:** extraction and normalization verified. Raw SingStat responses and normalized CSVs are GitHub Actions artifacts. They are not yet merged into the global international_indicators.csv panel or Knowledge Graph.
+**Status:** extraction, normalization and integration into the supplementary national observations layer and Knowledge Graph are verified. The canonical annual international_indicators.csv WDI panel remains separate and unchanged.
 
 ## Source and access
 
@@ -61,4 +61,4 @@ Validation on the normalized artifact:
 Successful extraction workflow:
 https://github.com/limari0316/HeteroSignal/actions/runs/51841274402
 
-The raw API responses, download manifest, normalized CSVs and metadata are available in the workflow artifact singapore-official-national-datasets. The source code, tests, workflow, documentation and source-registry updates are committed. This stage does not claim that Singapore data have already been merged into the global panel or Knowledge Graph.
+The raw API responses, download manifest, normalized CSVs and metadata are available in the workflow artifact singapore-official-national-datasets. The source code, tests, workflow, documentation and source-registry updates are committed. Singapore contributes 2,951 observations across seven series to data/processed/national_official_observations.csv and to the provenance graph. These observations remain outside the canonical WDI panel.
