@@ -41,7 +41,7 @@ The SingStat API returns one selected series row with period columns. The normal
 - Annual end-June LFPR years become June 30 dates.
 
 Validation on the normalized artifact:
-- 2,351 observations across seven series.
+- 2,951 observations across seven series.
 - No duplicate dates, missing periods, null dates or null values.
 - All CPI indices and GDP values are positive.
 - Unemployment and LFPR are valid percentages.
