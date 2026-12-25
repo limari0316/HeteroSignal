@@ -8,7 +8,10 @@
       "protocol": "SDMX 2.1",
       "discovery_url": "https://bdm.insee.fr/series/sdmx/dataflow/",
       "accept": "application/vnd.sdmx.structure+xml;version=2.1",
-      "notes": "Official INSEE BDM dataflow discovery endpoint; select dataflow and series identifiers before data extraction."
+      "notes": "Official INSEE BDM dataflow discovery endpoint; select dataflow and series identifiers before data extraction.",
+      "expected_content_types": [
+        "application/xml"
+      ]
     },
     {
       "source_id": "statec_lustat",
@@ -17,7 +20,10 @@
       "protocol": "SDMX / .Stat",
       "discovery_url": "https://lustat.statec.lu/rest/dataflow/LU1/all/all",
       "accept": "application/vnd.sdmx.structure+xml;version=2.1",
-      "notes": "Official LUSTAT dataflow list; provider examples use /rest/data/LU1,{dataflow},/A.?startPeriod=...&endPeriod=..."
+      "notes": "Official LUSTAT dataflow list; provider examples use /rest/data/LU1,{dataflow},/A.?startPeriod=...&endPeriod=...",
+      "expected_content_types": [
+        "application/vnd.sdmx.structure+xml"
+      ]
     },
     {
       "source_id": "nbb_stat",
@@ -29,7 +35,10 @@
       "headers": {
         "Origin": "https://dataexplorer.nbb.be"
       },
-      "notes": "Uses the SDMX REST v2 structure resource route (/structure/dataflow/{agency}/{resource}/{version}); this corrects the earlier incomplete /dataflow route. Validate response before production ingestion."
+      "notes": "Uses the SDMX REST v2 structure resource route (/structure/dataflow/{agency}/{resource}/{version}); this corrects the earlier incomplete /dataflow route. Validate response before production ingestion.",
+      "expected_content_types": [
+        "application/vnd.sdmx.structure+xml"
+      ]
     },
     {
       "source_id": "cbs_statline",
@@ -38,7 +47,10 @@
       "protocol": "OData v4",
       "discovery_url": "https://opendata.cbs.nl/ODataCatalog/Tables?$format=json",
       "accept": "application/json",
-      "notes": "CBS OData v3 Catalog service; catalog endpoint for table IDs. The previously probed OData service root returned 404, so this catalog route is used for the next probe."
+      "notes": "CBS OData v3 Catalog service; catalog endpoint for table IDs. The previously probed OData service root returned 404, so this catalog route is used for the next probe.",
+      "expected_content_types": [
+        "application/json"
+      ]
     },
     {
       "source_id": "gbr_ons_cpih01_metadata",
@@ -47,7 +59,10 @@
       "protocol": "ONS REST JSON API",
       "discovery_url": "https://api.beta.ons.gov.uk/v1/datasets/cpih01",
       "accept": "application/json",
-      "notes": "Dataset-specific metadata request for the official monthly CPIH dataset; confirms release frequency, latest version link, unit/base and licence. Observation query selection remains a separate step."
+      "notes": "Dataset-specific metadata request for the official monthly CPIH dataset; confirms release frequency, latest version link, unit/base and licence. Observation query selection remains a separate step.",
+      "expected_content_types": [
+        "application/json"
+      ]
     },
     {
       "source_id": "esp_ine_cpi_series_sample",
@@ -56,7 +71,10 @@
       "protocol": "INE Tempus3 JSON API",
       "discovery_url": "https://servicios.ine.es/wstempus/js/EN/DATOS_SERIE/IPC251856?nult=5&tip=AM",
       "accept": "application/json",
-      "notes": "Official API reference documents DATOS_SERIE and uses IPC251856 as its CPI example series. Small five-observation request tests a concrete national CPI series; verify series definition and metadata before bulk extraction."
+      "notes": "Official API reference documents DATOS_SERIE and uses IPC251856 as its CPI example series. Small five-observation request tests a concrete national CPI series; verify series definition and metadata before bulk extraction.",
+      "expected_content_types": [
+        "application/json"
+      ]
     }
   ]
 }
