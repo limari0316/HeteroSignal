@@ -15,9 +15,9 @@ Status: first-pass inventory, 2026-12-25. This document separates existing proje
 
 | ISO-3 | Country | Already present in HeteroSignal | First-stage gaps / candidates |
 |---|---|---|---|
-| GBR | United Kingdom | ONS release-calendar RSS; ONS REST API documented | Select ONS datasets and build numeric adapter; discover Bank of England, HM Treasury, DBT and OBR publication/data endpoints. |
+| GBR | United Kingdom | ONS release-calendar RSS; current MM23 CPI CSV extracted and integrated (467 monthly observations, 1988-01 to 2026-11) | Preserve the CPI pilot; next select ONS GDP and labour series, then discover Bank of England, HM Treasury, DBT and OBR endpoints. |
 | ITA | Italy | Banca d'Italia English press RSS; WDI baseline | Istat SDMX exploration yielded no observations and timed out; do not repeat that exploration. Discover MEF, MIMIT and Labour Ministry sources. Use WDI for national macro baseline unless a distinct reliable national source is found. |
-| ESP | Spain | INE novedades RSS; INE JSON API documented | Select INE datasets/queries and validate API; discover Banco de España, Economy Ministry, SEPE and Labour Ministry feeds/data endpoints. |
+| ESP | Spain | INE novedades RSS; Tempus3 CPI index and annual-change series integrated (600 monthly observations across two series, through 2025-12) | Preserve the CPI pilot; identify newer 2026 series and select INE GDP/labour data, then discover Banco de España, Economy Ministry, SEPE and Labour Ministry endpoints. |
 | BEL | Belgium | NBB GDP pilot; Statbel unemployment and CPI datasets; NBB/Statbel documented interfaces | Preserve existing datasets. Discover Federal Public Service Economy, Federal Planning Bureau and Finance endpoints only for missing topics. |
 | AUT | Austria | Statistics Austria machine-readable open-data portal documented | Select free portal datasets and retrieval method; do not assume STATcube API is free (subscription required). Discover OeNB, Finance Ministry, AMS and WIFO endpoints. |
 | FRA | France | INSEE annual GDP/unemployment/HICP pilots; INSEE RSS; INSEE APIs documented | Preserve existing pilots. Discover Banque de France stable data endpoints, Treasury, DARES and France Travail sources for missing topics. |
