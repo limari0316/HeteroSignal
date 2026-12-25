@@ -72,6 +72,18 @@
         "application/json"
       ],
       "notes": "Full-history CPI annual-change query using the documented date-range parameter; verify count, first/last dates and no duplicate periods."
+    },
+    {
+      "source_id": "gbr_ons_cpih01_csv_download",
+      "organization": "Office for National Statistics",
+      "country": "GBR",
+      "protocol": "ONS official CSV download",
+      "discovery_url": "https://download.ons.gov.uk/downloads/datasets/cpih01/editions/time-series/versions/67.csv",
+      "accept": "text/csv",
+      "expected_content_types": [
+        "text/csv"
+      ],
+      "notes": "Version 67 metadata advertises this direct CSV download (4.7 MB); use it only as historical CPIH data through January 2026 unless a newer ONS series is identified."
     }
   ]
 }
