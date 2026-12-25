@@ -1,6 +1,6 @@
 {
   "algorithm": "sha256",
-  "generated_at_utc": "2026-12-25T20:26:30.624091Z",
+  "generated_at_utc": "2026-12-25T20:30:54.231007Z",
   "file_count": 55,
   "files": [
     {
@@ -156,7 +156,7 @@
     {
       "path": "data/processed/national_official_observations.metadata.json",
       "size_bytes": 1673,
-      "sha256": "c5d19e36f3fb97c05bf3c069c8105a3158fa2c5bfd5acdca84e250972b2e9276"
+      "sha256": "1fb0e8d025905bf7437610b555cb8d5c5fc5b3bca8bd02cbe2702df52f86904b"
     },
     {
       "path": "data/processed/national_wdi_reconciliation.csv",
