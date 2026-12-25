@@ -1,0 +1,145 @@
+from __future__ import annotations
+
+import pandas as pd
+
+from heterosignal.national_source_adapters import (
+    normalize_belgium_sources,
+    normalize_france_sources,
+    normalize_luxembourg_sources,
+    normalize_netherlands_sources,
+)
+
+
+def _write(path, rows, columns):
+    pd.DataFrame(rows, columns=columns).to_csv(path, index=False)
+
+
+def test_normalize_france_preserves_native_frequency_and_annual_mean(tmp_path):
+    annual_path = tmp_path / "france_annual.csv"
+    raw_path = tmp_path / "france_raw.csv"
+    _write(
+        annual_path,
+        [["2025", "FRA", "unemployment_rate", 5.0, "%", 4,
+          "mean of four quarterly seasonally adjusted rates"]],
+        ["year", "country_code", "indicator", "annual_value", "unit", "observations", "aggregation"],
+    )
+    _write(
+        raw_path,
+        [
+            ["FRA", "unemployment_rate", "id-1", "ILO unemployment", "Chômage", "quarterly",
+             "2025-Q1", 2025, 5.1, "%", "A", "DEF", "A", "", "2025-04-01",
+             "https://example.test/unemployment", "2026-01-01T00:00:00Z"],
+            ["FRA", "hicp_index", "id-2", "HICP", "IPCH", "monthly",
+             "2025-01", 2025, 100.0, "index (2025=100)", "A", "DEF", "A", "",
+             "2025-02-01", "https://example.test/hicp", "2026-01-01T00:00:00Z"],
+        ],
+        ["country_code", "indicator", "idbank", "title_en", "title_fr", "frequency",
+         "period", "year", "value", "unit", "observation_status", "observation_quality",
+         "observation_type", "is_revision", "last_update", "source_url", "retrieved_at_utc"],
+    )
+    frame = normalize_france_sources(annual_path, raw_path)
+    assert set(frame["frequency"]) == {"annual", "quarterly", "monthly"}
+    assert "unemployment_rate_annual_mean_quarterly_sa" in set(frame["indicator"])
+    assert "hicp_index_monthly_2025_100" in set(frame["indicator"])
+    assert frame.loc[frame["frequency"] == "quarterly", "date"].iloc[0] == pd.Timestamp("2025-01-01")
+
+
+def test_normalize_netherlands_keeps_cpi_hicp_and_labour_distinct(tmp_path):
+    annual_path = tmp_path / "nl_annual.csv"
+    monthly_path = tmp_path / "nl_monthly.csv"
+    gdp_path = tmp_path / "nl_gdp.csv"
+    annual_columns = [
+        "year", "annual_value", "source_observations", "aggregation", "country_code",
+        "indicator", "unit", "annual_inflation_pct", "inflation_method",
+    ]
+    monthly_columns = [
+        "Geslacht", "Leeftijd", "Perioden", "Seizoengecorrigeerd_8", "year", "month",
+        "value", "indicator", "country_code", "unit", "source_table", "retrieved_at_utc",
+        "Status", "Bestedingscategorieen", "HICP_1", "JaarmutatieHICP_5", "CPI_1",
+        "JaarmutatieCPI_5",
+    ]
+    gdp_columns = ["Periods", "GrossDomesticProduct_63", "year", "month", "value",
+                   "indicator", "country_code", "unit", "source_table", "retrieved_at_utc", "Status"]
+    _write(annual_path, [], annual_columns)
+    _write(gdp_path, [], gdp_columns)
+    _write(
+        monthly_path,
+        [
+            ["", "", "2025MM01", "", 2025, 1, 100.0, "hicp", "NLD", "2025=100",
+             "86144NED", "", "Definitief", "", 100.0, 2.0, "", ""],
+            ["", "", "2025MM01", "", 2025, 1, 100.0, "cpi", "NLD", "2025=100",
+             "86141NED", "", "Definitief", "", "", "", 100.0, 2.1],
+            ["T001038", "52052", "2025MM01", 4.0, 2025, 1, 4.0, "unemployment_rate",
+             "NLD", "%", "80590ned", "", "Definitief", "", "", "", "", ""],
+        ],
+        monthly_columns,
+    )
+    frame = normalize_netherlands_sources(annual_path, monthly_path, gdp_path)
+    assert set(frame["indicator"]) == {
+        "hicp_index_monthly_2025_100", "hicp_inflation_yoy_monthly",
+        "cpi_index_monthly_2025_100", "cpi_inflation_yoy_monthly",
+        "unemployment_rate_monthly_sa",
+    }
+    assert frame["date"].nunique() == 1
+    assert frame.loc[frame["indicator"] == "unemployment_rate_monthly_sa", "unit"].iloc[0] == "percent"
+
+
+def test_normalize_luxembourg_preserves_monthly_and_annual_definitions(tmp_path):
+    annual_path = tmp_path / "lu_annual.csv"
+    monthly_path = tmp_path / "lu_monthly.csv"
+    _write(
+        annual_path,
+        [["LUX", 2025, 127.9, 5.9, 12, 12, 2.5, 1.4, True, True]],
+        ["country", "year", "hicp_index_mean_2015_100", "unemployment_rate_mean",
+         "unemployment_months", "hicp_months", "hicp_inflation_yoy_mean",
+         "real_gdp_growth", "complete_unemployment_year", "complete_hicp_year"],
+    )
+    _write(
+        monthly_path,
+        [["2025-01", 127.0, "hicp_index", 2025, "HICP"],
+         ["2025-01", 5.8, "unemployment_rate", 2025, "Unemployment"]],
+        ["period", "value", "indicator", "year", "source_label"],
+    )
+    frame = normalize_luxembourg_sources(annual_path, monthly_path)
+    assert len(frame) == 6
+    assert "hicp_index_monthly_2015_100" in set(frame["indicator"])
+    assert "unemployment_rate_annual_mean_monthly_sa" in set(frame["indicator"])
+    assert frame.loc[frame["indicator"] == "real_gdp_growth_annual", "value"].iloc[0] == 1.4
+
+
+def test_normalize_belgium_selects_one_cpi_base_and_quarterly_gdp(tmp_path):
+    cpi_path = tmp_path / "belgium_cpi.csv"
+    gdp_path = tmp_path / "belgium_gdp.csv"
+    cpi_columns = [
+        "country", "date", "year", "month", "base_year", "cpi_index", "cpi_inflation",
+        "source", "source_url",
+    ]
+    _write(
+        cpi_path,
+        [
+            ["BEL", "2025-01-01", 2025, 1, 2013, 132.0, 2.0, "Statbel", "https://example.test/cpi"],
+            ["BEL", "2025-01-01", 2025, 1, 2025, 100.0, 2.1, "Statbel", "https://example.test/cpi"],
+        ],
+        cpi_columns,
+    )
+    gdp_columns = [
+        "country", "indicator", "date", "period", "frequency", "value", "unit", "source",
+        "source_url", "reference_year",
+    ]
+    _write(
+        gdp_path,
+        [
+            ["BEL", "real_gdp_level_chain_linked", "2025-01-01", "2025-Q1", "quarterly",
+             130000, "million EUR", "NBB", "https://example.test/real", "2020"],
+            ["BEL", "real_gdp_level_chain_linked", "2025-01-01", "2025", "annual",
+             520000, "million EUR", "NBB", "https://example.test/real", "2020"],
+            ["BEL", "nominal_gdp_current_prices", "2025-01-01", "2025-Q1", "quarterly",
+             140000, "million EUR", "NBB", "https://example.test/nominal", ""],
+        ],
+        gdp_columns,
+    )
+    frame = normalize_belgium_sources(cpi_path, gdp_path)
+    assert len(frame) == 3
+    cpi = frame[frame["indicator"] == "cpi_all_items_2025_100"]
+    assert cpi["value"].tolist() == [100.0]
+    assert set(frame["frequency"]) == {"monthly", "quarterly"}
