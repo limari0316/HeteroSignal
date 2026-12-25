@@ -34,7 +34,7 @@ def _validate(frame: pd.DataFrame, country: str, expected_rows: int) -> pd.DataF
         raise ValueError(f"{country}: blank required observation metadata")
     if result["value"].isna().any():
         raise ValueError(f"{country}: missing numeric observations")
-    if result["frequency"].isin(["monthly", "quarterly", "annual", "daily", "irregular"]).all() is False:
+    if not result["frequency"].isin(["monthly", "quarterly", "annual", "daily", "irregular"]).all():
         raise ValueError(f"{country}: unsupported frequency")
     if result.duplicated(["country", "indicator", "date"]).any():
         raise ValueError(f"{country}: duplicate country/indicator/date keys")
@@ -43,15 +43,22 @@ def _validate(frame: pd.DataFrame, country: str, expected_rows: int) -> pd.DataF
     return result.sort_values(["country", "indicator", "date"]).reset_index(drop=True)
 
 
+def _source_file(root: Path, filename: str) -> Path:
+    matches = list(root.rglob(filename))
+    if len(matches) != 1:
+        raise FileNotFoundError(f"Expected exactly one {filename} under {root}; found {len(matches)}")
+    return matches[0]
+
+
 def prepare_swiss(rba_dir: Path) -> pd.DataFrame:
-    frame = pd.read_csv(rba_dir / "swiss_fso_cpi_monthly_integrated.csv")
+    frame = pd.read_csv(_source_file(rba_dir, "swiss_fso_cpi_monthly_integrated.csv"))
     frame["index_base"] = "2020-12=100"
     frame["aggregation"] = "published monthly national all-items CPI index; December 2020=100"
     return _validate(frame, "CHE", 72)
 
 
 def prepare_australia(rba_dir: Path) -> pd.DataFrame:
-    frame = pd.read_csv(rba_dir / "rba_australia_monthly_integrated.csv")
+    frame = pd.read_csv(_source_file(rba_dir, "rba_australia_monthly_integrated.csv"))
     definitions = {
         "cpi_index_sep_2025_100": (
             "index_points", "September 2025=100",
@@ -108,7 +115,7 @@ def prepare_canada(canada_dir: Path) -> pd.DataFrame:
     }
     frames = []
     for filename, (expected_indicator, aggregation, expected_rows) in definitions.items():
-        frame = pd.read_csv(canada_dir / filename)
+        frame = pd.read_csv(_source_file(canada_dir, filename))
         if set(frame["indicator"]) != {expected_indicator}:
             raise ValueError(f"CAN: unexpected indicator in {filename}")
         frame["aggregation"] = aggregation
