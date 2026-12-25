@@ -74,3 +74,17 @@ def test_rejects_duplicate_months_in_japan_cpi(tmp_path):
     pd.DataFrame(rows).to_csv(path, index=False, header=False, encoding="cp932")
     with pytest.raises(ValueError, match="duplicate periods"):
         normalize_japan_cpi(path)
+
+def test_normalize_japan_unemployment_handles_first_heisei_year(tmp_path):
+    path = tmp_path / "labour_heisei.xlsx"
+    rows = [[None] * 22 for _ in range(13)]
+    rows[10][0], rows[10][1], rows[10][19] = "昭和63年", "12月", 2.4
+    rows[11][0], rows[11][1], rows[11][19] = "平成元年", "1月", 2.3
+    rows[12][0], rows[12][1], rows[12][19] = 1989, "2月", 2.3
+    with pd.ExcelWriter(path, engine="openpyxl") as writer:
+        pd.DataFrame(rows).to_excel(writer, sheet_name="季節調整値", index=False, header=False)
+    frame = normalize_japan_unemployment(path)
+    assert frame["date"].tolist() == [
+        pd.Timestamp("1988-12-01"), pd.Timestamp("1989-01-01"), pd.Timestamp("1989-02-01")
+    ]
+
