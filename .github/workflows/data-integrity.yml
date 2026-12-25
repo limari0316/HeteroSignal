@@ -6,6 +6,10 @@ on:
     paths-ignore:
       - "data/processed/integrity_manifest.json"
   workflow_dispatch:
+  workflow_run:
+    workflows:
+      - Probe Japan official statistics sources
+    types: [completed]
 
 permissions:
   contents: write
@@ -17,6 +21,7 @@ concurrency:
 
 jobs:
   manifest:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
