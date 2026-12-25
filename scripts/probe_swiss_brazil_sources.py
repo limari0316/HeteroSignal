@@ -126,8 +126,49 @@ def probe_brazil() -> dict:
     return payload
 
 
+def probe_ibge_sidra() -> dict:
+    """Check the official IBGE SIDRA historical IPCA index endpoint."""
+    url = "https://apisidra.ibge.gov.br/values/t/1737/n1/all/v/2266/p/last%2012"
+    payload = {
+        "country": "BRA",
+        "provider": "Brazilian Institute of Geography and Statistics (IBGE)",
+        "dataset": "SIDRA table 1737 — historical IPCA index",
+        "variable": "2266 — IPCA index number (December 1993 = 100)",
+        "source_url": url,
+        "checked_at_utc": datetime.now(timezone.utc).isoformat(),
+    }
+    try:
+        response = requests.get(url, headers=HEADERS, timeout=TIMEOUT)
+        payload.update(
+            http_status=response.status_code,
+            content_type=response.headers.get("Content-Type"),
+            final_url=response.url,
+        )
+        if response.ok:
+            try:
+                rows = response.json()
+                if isinstance(rows, list) and rows:
+                    payload.update(
+                        status="reachable_with_data" if len(rows) > 1 else "reachable_header_only",
+                        response_rows=max(len(rows) - 1, 0),
+                        response_fields=list(rows[0].keys()) if isinstance(rows[0], dict) else [],
+                        first_observation=rows[1] if len(rows) > 1 else None,
+                        last_observation=rows[-1] if len(rows) > 1 else None,
+                    )
+                else:
+                    payload.update(status="unexpected_json_shape", response_preview=str(rows)[:1000])
+            except ValueError:
+                payload.update(status="non_json_response", body_preview=response.text[:1000])
+        else:
+            payload.update(status="http_error", body_preview=response.text[:1000])
+    except requests.RequestException as exc:
+        payload.update(status="request_error", error=str(exc))
+    save_json("ibge_sidra_ipca_probe.json", payload)
+    return payload
+
+
 if __name__ == "__main__":
-    outputs = [probe_swiss(), probe_brazil()]
+    outputs = [probe_swiss(), probe_brazil(), probe_ibge_sidra()]
     print(json.dumps(outputs, ensure_ascii=False, indent=2))
     if outputs[0].get("status") == "request_error":
         sys.exit(1)
