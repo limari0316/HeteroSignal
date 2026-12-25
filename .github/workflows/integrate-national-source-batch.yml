@@ -8,9 +8,11 @@ on:
       - "scripts/prepare_national_source_batch.py"
       - "scripts/prepare_india_singapore_national.py"
       - "scripts/prepare_uk_spain_national.py"
+      - "scripts/prepare_austria_sweden_national.py"
       - "src/heterosignal/national_source_adapters.py"
       - "tests/test_national_source_adapters.py"
       - "tests/test_uk_spain_extractor.py"
+      - "tests/test_austria_sweden_extractor.py"
       - "tests/test_public_api_probe.py"
   workflow_dispatch:
 
@@ -78,6 +80,8 @@ jobs:
         run: python scripts/prepare_india_singapore_national.py --india-dir tmp/india --singapore-dir tmp/singapore --output-dir data/processed
       - name: Prepare UK and Spain national observations
         run: python scripts/prepare_uk_spain_national.py --output-dir data/processed
+      - name: Prepare Austria and Sweden national observations
+        run: python scripts/prepare_austria_sweden_national.py --output-dir data/processed
       - name: Compile Python modules
         run: python -m compileall -q src scripts app.py
       - name: Run test suite
@@ -110,6 +114,8 @@ jobs:
             data/processed/singapore_national_observations.csv \
             data/processed/uk_national_observations.csv \
             data/processed/spain_national_observations.csv \
+            data/processed/austria_national_observations.csv \
+            data/processed/sweden_national_observations.csv \
             data/processed/japan_cpi_monthly_integrated.csv \
             data/processed/japan_unemployment_monthly_integrated.csv \
             data/processed/japan_real_gdp_quarterly_integrated.csv \
@@ -123,7 +129,7 @@ jobs:
             echo "No integration changes to commit."
             exit 0
           fi
-          git commit -m "Integrate validated UK and Spain national observations"
+          git commit -m "Integrate validated Austria and Sweden national observations"
           for attempt in 1 2 3; do
             if ! git pull --rebase origin main; then
               conflicts="$(git diff --name-only --diff-filter=U | sort)"
