@@ -33,6 +33,7 @@ def test_cpi_selects_national_all_items_series():
     assert frame.iloc[0]["indicator"] == "cpi_all_items_2002_100"
     assert frame.iloc[0]["date"] == pd.Timestamp("2025-11-01")
     assert frame.iloc[0]["unit"] == "index_points"
+    assert frame.iloc[0]["index_base"] == "2002=100"
 
 
 def test_labour_selects_national_total_gender_15_plus_sa_rate():
