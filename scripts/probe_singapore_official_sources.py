@@ -41,7 +41,7 @@ def main() -> None:
                 "total": data.get("total") if isinstance(data, dict) else None,
                 "records": records[:25],
             }
-            for record in records[:25]:
+            for record in records[:8]:
                 resource_id = record.get("id")
                 if not resource_id:
                     continue
