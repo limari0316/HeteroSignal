@@ -62,3 +62,5 @@ jobs:
             data/processed/abs_australia_monthly_integrated.csv
             data/processed/abs_australia_monthly_integrated.metadata.json
           if-no-files-found: warn
+
+# ABS extraction writes per-series status metadata even when a request fails.
