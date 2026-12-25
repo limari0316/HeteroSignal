@@ -216,6 +216,7 @@ def _scb_extract_values(
     *,
     table_id: str,
     frequency: str,
+    expected_time_codes: list[str] | None = None,
 ) -> pd.DataFrame:
     ids = payload.get("id")
     sizes = payload.get("size")
@@ -235,6 +236,11 @@ def _scb_extract_values(
     ordered_codes = [
         code for code, _ in sorted(time_index.items(), key=lambda item: item[1])
     ]
+    if expected_time_codes is not None and set(ordered_codes) != set(expected_time_codes):
+        raise ValueError(
+            f"SCB {table_id}: response period selection mismatch; "
+            f"requested {len(expected_time_codes)}, returned {len(ordered_codes)}"
+        )
     if len(values) != len(ordered_codes):
         raise ValueError(
             f"SCB {table_id}: {len(values)} values for {len(ordered_codes)} periods"
@@ -275,7 +281,7 @@ def _scb_frame(
     metadata = _scb_metadata(table_id)
     time_codes = _scb_time_codes(metadata)
     chunks = []
-    chunk_size = 50
+    chunk_size = 10
     for start in range(0, len(time_codes), chunk_size):
         chunk_codes = time_codes[start : start + chunk_size]
         data_url = _scb_data_url(
@@ -283,7 +289,10 @@ def _scb_frame(
         )
         payload = _scb_json(data_url)
         chunks.append(
-            _scb_extract_values(payload, table_id=table_id, frequency=frequency)
+            _scb_extract_values(
+            payload, table_id=table_id, frequency=frequency,
+            expected_time_codes=chunk_codes,
+        )
         )
     observations = (
         pd.concat(chunks, ignore_index=True)
