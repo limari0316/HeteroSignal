@@ -60,6 +60,7 @@ st.markdown(
 )
 
 observations = read_csv("international_indicators.csv")
+official_national = read_csv("national_official_observations.csv")
 documents = read_csv("official_economic_text_signals.csv")
 coverage = read_csv("coverage_report.csv")
 ml_metrics = read_csv("ml_gdp_growth_metrics.csv")
@@ -86,12 +87,14 @@ if not documents.empty:
     documents["published_at"] = pd.to_datetime(documents["published_at"], errors="coerce", utc=True)
 if not bls.empty:
     bls["date"] = pd.to_datetime(bls["date"], errors="coerce")
+if not official_national.empty:
+    official_national["date"] = pd.to_datetime(official_national["date"], errors="coerce")
 
 st.sidebar.title("HeteroSignal")
 st.sidebar.caption("Heterogeneous economic data integration")
 page = st.sidebar.radio(
     "Explore",
-    ["Overview", "Country Explorer", "Forecasting & Model Evaluation", "News & Signals", "Data & Knowledge Graph", "National Data Comparison"],
+    ["Overview", "Country Explorer", "Official National Data", "Forecasting & Model Evaluation", "News & Signals", "Data & Knowledge Graph", "National Data Comparison"],
 )
 st.sidebar.divider()
 st.sidebar.caption("Dataset mode")
@@ -974,6 +977,81 @@ elif page == "Data & Knowledge Graph":
         """
     )
 
+
+
+elif page == "Official National Data":
+    st.subheader("Official National Data")
+    st.write(
+        "Explore supplementary national statistics at their original monthly or quarterly frequency. "
+        "These observations retain their source, unit, index base and seasonal-adjustment context."
+    )
+    if official_national.empty:
+        st.warning("No supplementary official national observations are available in this repository snapshot.")
+    else:
+        country_labels = {"JPN": "Japan"}
+        available_countries = sorted(official_national["country"].dropna().unique().tolist())
+        selected_code = st.selectbox(
+            "Country", available_countries,
+            format_func=lambda code: f"{country_labels.get(code, code)} ({code})",
+        )
+        country_frame = official_national[official_national["country"] == selected_code].copy()
+        indicator_labels = {
+            "cpi_all_items_2025_100": "Consumer price index · All items (2025=100)",
+            "unemployment_rate_sa": "Unemployment rate · seasonally adjusted",
+            "real_gdp_chained_2020_sa_annual_rate": "Real GDP · chained 2020 prices, seasonally adjusted",
+        }
+        available_series = sorted(country_frame["indicator"].unique().tolist())
+        selected_indicator = st.selectbox(
+            "Official series", available_series,
+            format_func=lambda code: indicator_labels.get(code, code),
+        )
+        series = country_frame[country_frame["indicator"] == selected_indicator].sort_values("date")
+        latest = series.iloc[-1]
+        first = series.iloc[0]
+        m1, m2, m3, m4 = st.columns(4)
+        m1.metric("Observations", f"{len(series):,}")
+        m2.metric("First period", first["date"].strftime("%Y-%m"))
+        m3.metric("Latest period", latest["date"].strftime("%Y-%m"))
+        m4.metric("Latest value", f"{float(latest['value']):,.2f}")
+        st.caption(
+            f"Frequency: {latest['frequency']} · Unit: {latest['unit']} · "
+            f"Index / price base: {latest['index_base'] if pd.notna(latest['index_base']) and str(latest['index_base']).strip() else 'Not applicable'}"
+        )
+        fig = px.line(
+            series, x="date", y="value", markers=True,
+            title=indicator_labels.get(selected_indicator, selected_indicator),
+            hover_data={"unit": True, "source": True, "frequency": True},
+        )
+        fig.update_layout(
+            height=430, xaxis_title="Observation date", yaxis_title=str(latest["unit"]),
+            margin=dict(l=10, r=10, t=55, b=10),
+        )
+        st.plotly_chart(fig, use_container_width=True)
+        display = series[["date", "value", "unit", "frequency", "index_base", "source", "source_url"]].copy()
+        display = display.sort_values("date", ascending=False).rename(columns={
+            "date": "Period", "value": "Value", "unit": "Unit",
+            "frequency": "Frequency", "index_base": "Index / price base",
+            "source": "Official source", "source_url": "Source URL",
+        })
+        st.dataframe(display, use_container_width=True, hide_index=True)
+        if selected_indicator == "cpi_all_items_2025_100":
+            st.warning(
+                "This is a CPI index level (2025=100), not an inflation rate. "
+                "Do not splice it with older-base CPI indices without explicit rebasing."
+            )
+        elif selected_indicator == "real_gdp_chained_2020_sa_annual_rate":
+            st.warning(
+                "This is real GDP in chained 2020 prices, seasonally adjusted and presented at an annual rate. "
+                "It is not nominal GDP; quarter-start dates label quarterly observations."
+            )
+        else:
+            st.info(
+                "This is the seasonally adjusted national unemployment rate for both sexes. "
+                "Values are percentages, not percentage-point changes."
+            )
+        st.caption(
+            "This supplementary national-source layer does not replace the six-indicator annual World Bank WDI panel."
+        )
 
 elif page == "National Data Comparison":
     st.subheader("National Data Comparison")
