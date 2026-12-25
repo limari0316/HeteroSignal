@@ -231,6 +231,17 @@ def _inspect_bls_v1_response(body: bytes) -> dict[str, object]:
         unique = len(set(labels))
         first, last = monthly[0][0], monthly[-1][0]
         expected = (last.year - first.year) * 12 + last.month - first.month + 1
+        present = set(labels)
+        missing_months = []
+        year, month = first.year, first.month
+        while (year, month) <= (last.year, last.month):
+            label = f"{year:04d}-{month:02d}"
+            if label not in present:
+                missing_months.append(label)
+            month += 1
+            if month == 13:
+                month = 1
+                year += 1
         inspected[series_id] = {
             "monthly_observations": len(monthly),
             "first_month": labels[0],
@@ -239,6 +250,7 @@ def _inspect_bls_v1_response(body: bytes) -> dict[str, object]:
             "last_value": monthly[-1][1],
             "duplicate_months": len(labels) - unique,
             "missing_months_within_range": expected - unique,
+            "missing_months": missing_months,
         }
     if not inspected:
         raise ValueError("BLS API response contains no series")
