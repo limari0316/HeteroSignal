@@ -28,5 +28,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: india-official-asset-probe
-          path: data/processed/india_official_asset_probe.json
+          path: |
+            data/processed/india_official_asset_probe.json
+            data/raw/india/official_api_docs/
           if-no-files-found: error
