@@ -311,3 +311,115 @@ def write_india_dataset(frame: pd.DataFrame, path: str | Path) -> None:
     output = Path(path)
     output.parent.mkdir(parents=True, exist_ok=True)
     frame.to_csv(output, index=False, date_format="%Y-%m-%d")
+
+
+def normalize_india_plfs_monthly(
+    rows_by_indicator: dict[str, list[dict[str, Any]]],
+) -> dict[str, pd.DataFrame]:
+    """Extract monthly CWS indicators for All India, persons aged 15+, rural+urban."""
+    definitions = {
+        "1": (
+            "LFPR (Labour Force Participation Rate, in per cent)",
+            "labour_force_participation_rate_plfs_monthly_15plus",
+        ),
+        "2": (
+            "WPR (Worker Population Ratio, in per cent)",
+            "worker_population_ratio_plfs_monthly_15plus",
+        ),
+        "3": (
+            "UR (Unemployment Rate, in per cent)",
+            "unemployment_rate_plfs_monthly_cws_15plus",
+        ),
+    }
+    output: dict[str, pd.DataFrame] = {}
+    for code, (indicator_label, indicator_id) in definitions.items():
+        rows = rows_by_indicator.get(code, [])
+        selected = [
+            row for row in rows
+            if row.get("state") == "All India"
+            and row.get("AgeGroup") == "15 years and above"
+            and row.get("gender") == "person"
+            and row.get("sector") == "rural + urban"
+            and row.get("frequency") == "Monthly"
+            and row.get("indicator") == indicator_label
+        ]
+        records = []
+        for row in selected:
+            month = MONTHS.get(str(row.get("month")))
+            if month is None:
+                raise ValueError(f"Unknown India PLFS month: {row.get('month')!r}")
+            records.append({
+                "country": "IND",
+                "indicator": indicator_id,
+                "date": pd.Timestamp(year=int(row["year"]), month=month, day=1),
+                "value": float(pd.to_numeric(row["value"], errors="raise")),
+                "unit": "percent",
+                "source": PLFS_SOURCE,
+                "frequency": "monthly",
+                "index_base": None,
+                "source_url": PLFS_API_URL,
+                "series_variant": "CWS",
+                "period_definition": "calendar_month",
+                "seasonal_adjustment": "not_stated",
+            })
+        frame = _frame(records, f"India PLFS monthly {indicator_id}")
+        _assert_monthly_continuity(frame, f"India PLFS monthly {indicator_id}")
+        if not frame["value"].between(0, 100).all():
+            raise ValueError(f"India PLFS monthly {indicator_id} is outside 0-100 percent")
+        output[indicator_id] = frame
+    return output
+
+
+def normalize_india_plfs_calendar_cws(
+    payload: dict[str, Any],
+) -> tuple[pd.DataFrame, dict[str, Any]]:
+    """Extract calendar-year CWS unemployment estimates for the national population 15+."""
+    if payload.get("msg") != "Data fetched successfully":
+        raise ValueError("India PLFS calendar-year API response is not successful")
+    selected = [
+        row for row in payload.get("data", [])
+        if row.get("year_type") == "Calendar Year"
+        and row.get("frequency") == "Annually"
+        and row.get("indicator") == "UR (Unemployment Rate, in per cent)"
+        and row.get("state") == "All India"
+        and row.get("gender") == "person"
+        and row.get("sector") == "rural + urban"
+        and row.get("AgeGroup") == "15 years and above"
+        and row.get("weekly_status") == "CWS"
+    ]
+    records = []
+    for row in selected:
+        year_text = str(row.get("year", ""))
+        match = __import__("re").search(r"(20\d{2})", year_text)
+        if not match:
+            raise ValueError(f"Unexpected PLFS calendar-year label: {year_text!r}")
+        year = int(match.group(1))
+        records.append({
+            "country": "IND",
+            "indicator": "unemployment_rate_plfs_cws_calendar_year_15plus",
+            "date": pd.Timestamp(year=year, month=1, day=1),
+            "value": float(pd.to_numeric(row["value"], errors="raise")),
+            "unit": "percent",
+            "source": PLFS_SOURCE,
+            "frequency": "annual",
+            "index_base": None,
+            "source_url": PLFS_API_URL,
+            "series_variant": "CWS",
+            "period_definition": "calendar_year",
+            "seasonal_adjustment": "not_stated",
+        })
+    frame = _frame(records, "India PLFS calendar-year CWS unemployment")
+    expected = pd.date_range(frame["date"].min(), frame["date"].max(), freq="YS")
+    if not frame["date"].reset_index(drop=True).equals(pd.Series(expected, name="date")):
+        raise ValueError("India PLFS calendar-year CWS series has missing years")
+    if not frame["value"].between(0, 100).all():
+        raise ValueError("India PLFS calendar-year unemployment rate is outside 0-100 percent")
+    metadata = {
+        "observations": len(frame),
+        "first_date": frame["date"].min().strftime("%Y-%m-%d"),
+        "last_date": frame["date"].max().strftime("%Y-%m-%d"),
+        "definition": "All India, person, rural+urban, age 15+, Current Weekly Status (CWS)",
+        "period_definition": "calendar_year",
+        "note": "Keep separate from the pre-2025 July-June annual usual-status (PS+SS) series.",
+    }
+    return frame, metadata
