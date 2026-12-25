@@ -9,6 +9,7 @@ import json
 import math
 from datetime import datetime
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.parse import quote
 from urllib.request import Request, urlopen
 
@@ -45,10 +46,16 @@ def _download(url: str, accept: str = "application/json") -> bytes:
             "User-Agent": "HeteroSignal official statistics integration/1.0",
         },
     )
-    with urlopen(request, timeout=120) as response:
-        if not 200 <= response.status < 300:
-            raise RuntimeError(f"Official source returned HTTP {response.status}: {url}")
-        return response.read()
+    try:
+        with urlopen(request, timeout=120) as response:
+            if not 200 <= response.status < 300:
+                raise RuntimeError(f"Official source returned HTTP {response.status}: {url}")
+            return response.read()
+    except HTTPError as exc:
+        body = exc.read().decode("utf-8", errors="replace")[:500]
+        raise RuntimeError(
+            f"Official source returned HTTP {exc.code} for {url}; response: {body}"
+        ) from exc
 
 
 def _parse_number(raw: str, *, label: str) -> float:
@@ -265,12 +272,22 @@ def _scb_frame(
 ) -> pd.DataFrame:
     metadata = _scb_metadata(table_id)
     time_codes = _scb_time_codes(metadata)
-    data_url = _scb_data_url(
-        table_id, selections=selections, time_codes=time_codes
-    )
-    payload = _scb_json(data_url)
-    observations = _scb_extract_values(
-        payload, table_id=table_id, frequency=frequency
+    chunks = []
+    chunk_size = 50
+    for start in range(0, len(time_codes), chunk_size):
+        chunk_codes = time_codes[start : start + chunk_size]
+        data_url = _scb_data_url(
+            table_id, selections=selections, time_codes=chunk_codes
+        )
+        payload = _scb_json(data_url)
+        chunks.append(
+            _scb_extract_values(payload, table_id=table_id, frequency=frequency)
+        )
+    observations = (
+        pd.concat(chunks, ignore_index=True)
+        .sort_values("date")
+        .drop_duplicates("date", keep=False)
+        .reset_index(drop=True)
     )
     if observations.empty:
         raise ValueError(f"SCB {table_id} {indicator}: no non-missing observations")
