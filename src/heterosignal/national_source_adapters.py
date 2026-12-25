@@ -5,8 +5,6 @@ aggregates explicitly labelled. They do not replace the canonical WDI panel.
 """
 from __future__ import annotations
 
-from pathlib import Path
-
 import pandas as pd
 
 from heterosignal.national_observations import OFFICIAL_COLUMNS
@@ -160,11 +158,13 @@ def normalize_netherlands_sources(
     annual = pd.read_csv(annual_path)
     monthly = pd.read_csv(monthly_path)
     gdp = pd.read_csv(gdp_path)
+    gdp_rows = gdp.loc[gdp["indicator"] == "real_gdp_growth_annual"] if not gdp.empty else gdp
+    gdp_table = str(gdp_rows["source_table"].iloc[0]) if not gdp_rows.empty else "85865ENG"
     table_urls = {
         "80590ned": "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/80590ned/table",
         "86144NED": "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/86144NED/table",
         "86141NED": "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/86141NED/table",
-        "85865ENG": "https://opendata.cbs.nl/statline/#/CBS/en/dataset/85865ENG/table",
+        gdp_table: f"https://opendata.cbs.nl/statline/#/CBS/en/dataset/{gdp_table}/table",
     }
     records: list[dict] = []
 
