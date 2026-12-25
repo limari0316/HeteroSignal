@@ -1,0 +1,59 @@
+"""Build the supplementary national official observations table."""
+from __future__ import annotations
+
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+
+import pandas as pd
+
+from heterosignal.national_observations import combine_official_observations
+
+DATA = Path("data/processed")
+INPUTS = [
+    DATA / "japan_cpi_monthly_integrated.csv",
+    DATA / "japan_unemployment_monthly_integrated.csv",
+    DATA / "japan_real_gdp_quarterly_integrated.csv",
+]
+
+
+def main() -> None:
+    observations = combine_official_observations(INPUTS)
+    output = DATA / "national_official_observations.csv"
+    observations.to_csv(output, index=False, date_format="%Y-%m-%d")
+
+    series = []
+    for (country, indicator), frame in observations.groupby(["country", "indicator"], sort=True):
+        series.append({
+            "country": country,
+            "indicator": indicator,
+            "frequency": str(frame["frequency"].iloc[0]),
+            "unit": str(frame["unit"].iloc[0]),
+            "index_base": str(frame["index_base"].iloc[0]) or None,
+            "source": str(frame["source"].iloc[0]),
+            "source_url": str(frame["source_url"].iloc[0]),
+            "observations": int(len(frame)),
+            "first_date": frame["date"].min().date().isoformat(),
+            "last_date": frame["date"].max().date().isoformat(),
+        })
+
+    metadata = {
+        "dataset": "national_official_observations",
+        "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+        "rows": int(len(observations)),
+        "countries": sorted(observations["country"].unique().tolist()),
+        "series_count": len(series),
+        "series": series,
+        "policy": (
+            "Supplementary national-source layer. It preserves native frequency, "
+            "units, index bases and source URLs. It does not replace the annual WDI panel."
+        ),
+    }
+    (DATA / "national_official_observations.metadata.json").write_text(
+        json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    print(json.dumps(metadata, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()
