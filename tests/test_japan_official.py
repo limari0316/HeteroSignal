@@ -16,6 +16,7 @@ def test_normalize_japan_cpi_selects_all_items_and_keeps_base(tmp_path):
         ["serial", "001", "002"],
         ["weight", "100", "20"],
         ["weight per 10000", "10000", "2000"],
+        ["reserved metadata row", "", ""],
         ["202501", "100.0", "102.0"],
         ["202502", "100.2", "102.3"],
     ]
