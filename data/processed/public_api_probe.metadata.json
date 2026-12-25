@@ -1,8 +1,8 @@
 {
   "dataset_name": "heterosignal_public_api_probe",
-  "probed_at_utc": "2026-12-25T23:39:32.441078+00:00",
-  "configured_sources": 8,
-  "reachable_sources": 4,
+  "probed_at_utc": "2026-12-25T23:41:01.327634+00:00",
+  "configured_sources": 9,
+  "reachable_sources": 5,
   "failed_sources": 4,
   "results": [
     {
@@ -11,6 +11,7 @@
       "country": "DEU",
       "protocol": "Eurostat Statistics REST API / JSON-stat 2.0",
       "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?lang=EN&format=JSON&coicop=CP00&geo=DE&time=2026-11",
+      "method": "GET",
       "status": "error",
       "error_type": "HTTPError",
       "error": "HTTP Error 400: Bad Request"
@@ -21,6 +22,7 @@
       "country": "DEU",
       "protocol": "Eurostat Statistics REST API / JSON-stat 2.0",
       "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?lang=EN&format=JSON&freq=M&s_adj=SA&age=TOTAL&unit=PC_ACT&sex=T&geo=DE&time=2026-10",
+      "method": "GET",
       "status": "reachable",
       "http_status": 200,
       "content_type": "application/json",
@@ -37,6 +39,7 @@
       "country": "DEU",
       "protocol": "Eurostat Statistics REST API / JSON-stat 2.0",
       "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/namq_10_gdp?lang=EN&format=JSON&freq=Q&na_item=B1GQ&geo=DE",
+      "method": "GET",
       "status": "reachable",
       "http_status": 200,
       "content_type": "application/json",
@@ -53,6 +56,7 @@
       "country": "ITA",
       "protocol": "Eurostat Statistics REST API / JSON-stat 2.0",
       "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?lang=EN&format=JSON&coicop=CP00&geo=IT&time=2026-11",
+      "method": "GET",
       "status": "error",
       "error_type": "HTTPError",
       "error": "HTTP Error 400: Bad Request"
@@ -63,6 +67,7 @@
       "country": "ITA",
       "protocol": "Eurostat Statistics REST API / JSON-stat 2.0",
       "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?lang=EN&format=JSON&freq=M&s_adj=SA&age=TOTAL&unit=PC_ACT&sex=T&geo=IT&time=2026-10",
+      "method": "GET",
       "status": "reachable",
       "http_status": 200,
       "content_type": "application/json",
@@ -79,6 +84,7 @@
       "country": "ITA",
       "protocol": "Eurostat Statistics REST API / JSON-stat 2.0",
       "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/namq_10_gdp?lang=EN&format=JSON&freq=Q&na_item=B1GQ&geo=IT",
+      "method": "GET",
       "status": "reachable",
       "http_status": 200,
       "content_type": "application/json",
@@ -95,6 +101,7 @@
       "country": "RUS",
       "protocol": "Official statistics publication page",
       "url": "https://www.rosstat.gov.ru/statistics/price",
+      "method": "GET",
       "status": "error",
       "error_type": "URLError",
       "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1018)>"
@@ -105,9 +112,49 @@
       "country": "RUS",
       "protocol": "Official Rosstat data showcase descriptor",
       "url": "https://showdata.rosstat.gov.ru/finder/descriptors/277326",
+      "method": "GET",
       "status": "error",
       "error_type": "URLError",
       "error": "<urlopen error timed out>"
+    },
+    {
+      "source_id": "usa_bls_api_v1_recent",
+      "organization": "U.S. Bureau of Labor Statistics",
+      "country": "USA",
+      "protocol": "BLS Public Data API v1 / POST JSON",
+      "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
+      "method": "POST",
+      "status": "reachable",
+      "http_status": 200,
+      "content_type": "application/json",
+      "expected_content_types": [
+        "application/json"
+      ],
+      "content_type_matches": true,
+      "response_bytes": 14806,
+      "response_preview": "{\"status\":\"REQUEST_SUCCEEDED\",\"responseTime\":36,\"message\":[],\"Results\":{\n\"series\":\n[{\"seriesID\":\"CUSR0000SA0\",\"data\":[{\"year\":\"2026\",\"period\":\"M11\",\"periodName\":\"November\",\"latest\":\"true\",\"value\":\"337.196\",\"footnotes\":[{}]},{\"year\":\"2026\",\"period\":\"M10\",\"periodName\":\"October\",\"value\":\"337.476\",\"footnotes\":[{}]},{\"year\":\"2026\",\"period\":\"M09\",\"periodName\":\"September\",\"value\":\"336.298\",\"footnotes\":[{}]},{\"year\":\"2026\",\"period\":\"M08\",\"periodName\":\"August\",\"value\":\"334.131\",\"footnotes\":[{}]},{\"year\":\"2026\",\"period\":\"M07\",\"periodName\":\"July\",\"value\":\"332.813\",\"footnotes\":[{}]},{\"year\":\"2026\",\"period\":\"M06\",\"periodName\":\"June\",\"value\":\"332.568\",\"footnotes\":[{}]},{\"year\":\"2026\",\"period\":\"M05\",\"periodName\":\"May\",\"value\":\"333.979\",\"footnotes\":[{}]},{\"year\":\"2026\",\"period\":\"M04\",\"periodName\":\"April\",\"value\":\"332.407\",\"footnotes\":[{}]},{\"year\":\"2026\",\"period\":\"M03\",\"periodName\":\"March\",\"value\":\"330.293\",\"footnotes\":[{}]},{\"year\":\"2026\",\"period\":\"M02\",\"periodName\":\"February\",\"value\":\"327.460\",\"footnotes\":[{}]},{\"year\":\"2026\",\"period\":\"M01\",\"periodName\":\"January\",\"value\":\"326.588\",\"footnotes\":[{}]},{\"year\":\"2025\",\"period\":\"M12\",\"periodName\":\"December\",\"value\":\"326.031\",\"footnotes\":[{}]},{\"year\":\"2025\",\"period\":\"M11\",\"periodName\":\"November\",\"value\":\"325.063\",\"footnotes\":[{}]},{\"year\":\"2025\",\"period\":\"M10\",\"periodName\":\"October\",\"value\":\"-\",\"footnotes\":[{\"code\":\"X\",\"text\":\"Data unavailable due to the 2025 lapse in appropriations\"}]},{\"year\":\"2025\",\"period\":\"M09\",\"periodName\":\"September\",\"value\":\"324.245\",\"footnotes\":[{}]},{\"year\":\"2025\",\"period\":\"M08\",\"periodName\":\"August\",\"value\":\"323.291\",\"footnotes\":[{}]},{\"year\":\"2025\",\"period\":\"M07\",\"periodName\":\"July\",\"value\":\"322.169\",\"footnotes\":[{}]},{\"year\":\"2025\",\"period\":\"M06\",\"periodName\":\"June\",\"value\":\"321.435\",\"footnotes\":[{}]},{\"year\":\"2025\",\"period\":\"M05\",\"periodName\":\"May\",\"value\":\"320.620\",\"footnotes\":[{}]},{\"year\":\"2025\",\"period\":\"M04\",\"periodName\":\"April\",\"value\":\"320.302\",\"footnotes\":[{}]},{\"year\":\"2025\",\"period\":\"M03\",\"periodName\":\"March\",\"value\":\"319.785\",\"footnotes\":[{}]},{\"year\":\"2025\",\"period\":\"M02\",\"periodName\":\"February\",\"value\":\"319.679\",\"footnotes\":[{}]},{\"year\":\"2025\",\"period\":\"M01\",\"periodName\":\"January\",\"value\":\"318.961\",\"footnotes\":[{}]},{\"year\":\"2024\",\"period\":\"M12\",\"periodName\":\"December\",\"value\":\"317.604\",\"footnotes\":[{}]},{\"year\":\"2024\",\"period\":\"M11\",\"periodName\":\"November\",\"value\":\"316.528\",\"footnotes\":[{}]},{\"year\":\"2024\",\"period\":\"M10\",\"periodName\":\"October\",\"value\":\"315.631\",\"footnotes\":[{}]},{\"year\":\"2024\",\"period\":\"M09\",\"periodName\":\"September\",\"value\":\"314.732\",\"footnotes\":[{}]},{\"year\":\"2024\",\"period\":\"M08\",\"periodName\":\"August\",\"value\":\"314.062\",\"footnotes\":[{}]},{\"year\":\"2024\",\"period\":\"M07\",\"periodName\":\"July\",\"value\":\"313.569\",\"footnotes\":[{}]},{\"year\":\"2024\",\"period\":\"M06\",\"periodName\":\"June\",\"value\":\"313.044\",\"footnotes\":[{}]},{\"year\":\"2024\",\"period\":\"M05\",\"periodName\":\"May\",\"value\":\"313.175\",\"footnotes\":[{}]},{\"year\":\"2024\",\"period\":\"M04\",\"periodName\":\"April\",\"value\":\"313.023\",\"footnotes\":[{}]},{\"year\":\"2024\",\"period\":\"M03\",\"periodName\":\"March\",\"value\":\"312.345\",\"footnotes\":[{}]},{\"year\":\"2024\",\"period\":\"M02\",\"periodName\":\"February\",\"value\":\"310.967\",\"footnotes\":[{}]},{\"year\":\"2024\",\"period\":\"M01\",\"periodName\":\"January\",\"value\":\"309.698\",\"footnotes\":[{}]},{\"year\":\"2023\",\"period\":\"M12\",\"periodName\":\"December\",\"value\":\"308.741\",\"footnotes\":[{}]},{\"year\":\"2023\",\"period\":\"M11\",\"periodName\":\"November\",\"value\":\"308.148\",\"footnotes\":[{}]},{\"year\":\"2023\",\"period\":\"M10\",\"periodName\":\"October\",\"value\":\"307.696\",\"footnotes\":[{}]},{\"year\":\"2023\",\"period\":\"M09\",\"periodName\":\"September\",\"value\":\"307.276\",\"footnotes\":[{}]},{\"year\":\"2023\",\"period\":\"M08\",\"periodName\":\"August\",\"value\":\"306.082\",\"footnotes\":[{}]},{\"year\":\"2023\",\"period\":\"M07\",\"periodName\":\"July\",\"value\":\"304.609\",\"footnotes\":[{}]},{\"year\":\"2023\",\"period\":\"M06\",\"periodName\":\"June\",\"value\":\"304.014\",\"footnotes\":[{}]},{\"year\":\"2023\",\"period\":\"M05\",\"periodName\":\"May\",\"value\":\"303.334\",\"footnotes\":[{}]},{\"year\":\"2023\",\"period\":\"M04\",\"periodName\":\"April\",\"value\":\"302.845\",\"footnotes\":[{}]},{\"year\":\"2023\",\"period\":\"M03\",\"periodName\":\"March\",\"value\":\"301.821\",\"footnotes\":[{}]},{\"year\":\"2023\",\"period\":\"M02\",\"periodName\":\"February\",\"value\":\"301.450\",\"footnotes\":[{}]},{\"year\":\"2023\",\"period\":\"M01\",\"periodName\":\"January\",\"value\":\"300.420\",\"footnotes\":[{}]},{\"year\":\"2022\",\"period\":\"M12\",\"periodName\":\"December\",\"value\":\"298.832\",\"footnotes\":[{}]},{\"year\":\"2022\",\"period\":\"M11\",\"periodName\":\"November\",\"value\":\"298.786\",\"footnotes\":[{}]},{\"year\":\"2022\",\"period\":\"M10\",\"periodName\":\"October\",\"value\":\"298.007\",\"footnotes\":[{}]},{\"year\":\"2022\",\"period\":\"M09\",\"periodName\":\"September\",\"value\":\"296.349\",\"footnotes\":[{}]},{\"year\":\"2022\",\"period\":\"M08\",\"periodName\":\"August\",\"value\":\"295.097\",\"footnotes\":[{}]},{\"year\":\"2022\",\"period\":\"M07\",\"periodName\":\"July\",\"value\":\"294.913\",\"footnotes\":[{}]},{\"year\":\"2022\",\"period\":\"M06\",\"periodName\":\"June\",\"value\":\"294.957\",\"footnotes\":[{}]},{\"year\":\"2022\",\"period\":\"M05\",\"periodName\":\"May\",\"value\":\"291.298\",\"footnotes\":[{}]},{\"year\":\"2022\",\"period\":\"M04\",\"periodName\":\"April\",\"value\":\"288.561\",\"footnotes\":[{}]},{\"year\":\"2022\",\"period\":\"M03\",\"periodName\":\"March\",\"value\":\"287.674\",\"footnotes\":[{}]},{\"year\":\"2022\",\"period\":\"M02\",\"periodName\":\"February\",\"value\":\"284.500\",\"footnotes\":[{}]},{\"year\":\"2022\",\"period\":\"M01\",\"periodName\":\"January\",\"value\":\"282.543\",\"footnotes\":[{}]},{\"year\":\"2021\",\"period\":\"M12\",\"periodName\":\"December\",\"value\":\"280.845\",\"footnotes\":[{}]},{\"year\":\"2021\",\"period\":\"M11\",\"periodName\":\"November\",\"value\":\"278.919\",\"footnotes\":[{}]},{\"year\":\"2021\",\"period\":\"M10\",\"periodName\":\"October\",\"value\":\"276.550\",\"footnotes\":[{}]},{\"year\":\"2021\",\"period\":\"M09\",\"periodName\":\"September\",\"value\":\"273.910\",\"footnotes\":[{}]},{\"year\":\"2021\",\"period\":\"M08\",\"periodName\":\"August\",\"value\":\"272.676\",\"footnotes\":[{}]},{\"year\":\"2021\",\"period\":\"M07\",\"periodName\":\"July\",\"value\":\"271.903\",\"footnotes\":[{}]},{\"year\":\"2021\",\"period\":\"M06\",\"periodName\":\"June\",\"value\":\"270.654\",\"footnotes\":[{}]},{\"year\":\"2021\",\"period\":\"M05\",\"periodName\":\"May\",\"value\":\"268.383\",\"footnotes\":[{}]},{\"year\":\"2021\",\"period\":\"M04\",\"periodName\":\"April\",\"value\":\"266.614\",\"footnotes\":[{}]},{\"year\":\"2021\",\"period\":\"M03\",\"periodName\":\"March\",\"value\":\"264.961\",\"footnotes\":[{}]},{\"year\":\"2021\",\"period\":\"M02\",\"periodName\":\"February\",\"value\":\"263.579\",\"footnotes\":[{}]},{\"year\":\"2021\",\"period\":\"M01\",\"periodName\":\"January\",\"value\":\"262.687\",\"footnotes\":[{}]},{\"year\":\"2020\",\"period\":\"M12\",\"periodName\":\"December\",\"value\":\"262.045\",\"footnotes\":[{}]},{\"year\":\"2020\",\"period\":\"M11\",\"periodName\":\"November\",\"value\":\"260.911\",\"footnotes\":[{}]},{\"year\":\"2020\",\"period\":\"M10\",\"periodName\":\"October\",\"value\":\"260.319\",\"footnotes\":[{}]},{\"year\":\"2020\",\"period\":\"M09\",\"periodName\":\"September\",\"value\":\"259.997\",\"footnotes\":[{}]},{\"year\":\"2020\",\"period\":\"M08\",\"periodName\":\"August\",\"value\":\"259.316\",\"footnotes\":[{}]},{\"year\":\"2020\",\"period\":\"M07\",\"periodName\":\"July\",\"value\":\"258.352\",\"footnotes\":[{}]},{\"year\":\"2020\",\"period\":\"M06\",\"periodName\":\"June\",\"value\":\"257.042\",\"footnotes\":[{}]},{\"year\":\"2020\",\"period\":\"M05\",\"periodName\":\"May\",\"value\":\"255.802\",\"footnotes\":[{}]},{\"year\":\"2020\",\"period\":\"M04\",\"periodName\":\"April\",\"value\":\"256.032\",\"footnotes\":[{}]},{\"year\":\"2020\",\"period\":\"M03\",\"periodName\":\"March\",\"value\":\"258.076\",\"footnotes\":[{}]},{\"year\":\"2020\",\"period\":\"M02\",\"periodName\":\"February\",\"value\":\"259.250\",\"footnotes\":[{}]},{\"year\":\"2020\",\"period\":\"M01\",\"periodName\":\"January\",\"value\":\"259.127\",\"footnotes\":[{}]}]},\n{\"seriesID\":\"LNS14000000\",\"data\":[{\"year\":\"2026\",\"period\":\"M11\",\"periodName\":\"November\",\"latest\":\"true\",\"value\":\"4.0\",\"footnotes\":[{}]},{\"year\":\"2026\",\"period\":\"M10\",\"periodName\":\"October\",\"value\":\"4.1\",\"footnotes\":[{}]},{\"year\":\"2026\",\"period\":\"M09\",\"periodName\":\"September\",\"value\":\"4.2\",\"footnotes\":[{}]},{\"year\":\"2026\",\"period\":\"M08\",\"periodName\":\"August\",\"value\":\"4.1\",\"footnotes\":[{}]},{\"year\":\"2026\",\"period\":\"M07\",\"periodName\":\"July\",\"value\":\"4.1\",\"footnotes\":[{}]},{\"year\":\"2026\",\"period\":\"M06\",\"periodName\":\"June\",\"value\":\"4.2\",\"footnotes\":[{}]},{\"year\":\"2026\",\"period\":\"M05\",\"periodName\":\"May\",\"value\":\"4.3\",\"footnotes\":[{}]},{\"year\":\"2026\",\"period\":\"M04\",\"periodName\":\"April\",\"value\":\"4.3\",\"footnotes\":[{}]},{\"year\":\"2026\",\"period\":\"M03\",\"periodName\":\"March\",\"value\":\"4.3\",\"footnotes\":[{}]},{\"year\":\"2026\",\"period\":\"M02\",\"periodName\":\"February\",\"value\":\"4.4\",\"footnotes\":[{}]},{\"year\":\"2026\",\"period\":\"M01\",\"periodName\":\"January\",\"value\":\"4.3\",\"footnotes\":[{\"code\":\"12\",\"text\":\"January 2026 estimates were revised to incorporate updated population controls. For more information, see www.bls.gov/cps/documentation.htm#pop.\"}]},{\"year\":\"2025\",\"period\":\"M12\",\"periodName\":\"December\",\"value\":\"4.4\",\"footnotes\":[{}]},{\"year\":\"2025\",\"period\":\"M11\",\"periodName\":\"November\",\"value\":\"4.5\",\"footnotes\":[{}]},{\"year\":\"2025\",\"period\":\"M10\",\"periodName\":\"October\",\"value\":\"-\",\"footnotes\":[{\"code\":\"9\",\"text\":\"Data unavailable due to the 2025 lapse in appropriations.\"}]},{\"year\":\"2025\",\"period\":\"M09\",\"periodName\":\"September\",\"value\":\"4.4\",\"footnotes\":[{}]},{\"year\":\"2025\",\"period\":\"M08\",\"periodName\":\"August\",\"value\":\"4.3\",\"footnotes\":[{}]},{\"year\":\"2025\",\"period\":\"M07\",\"periodName\":\"July\",\"value\":\"4.3\",\"footnotes\":[{}]},{\"year\":\"2025\",\"period\":\"M06\",\"periodName\":\"June\",\"value\":\"4.1\",\"footnotes\":[{}]},{\"year\":\"2025\",\"period\":\"M05\",\"periodName\":\"May\",\"value\":\"4.3\",\"footnotes\":[{}]},{\"year\":\"2025\",\"period\":\"M04\",\"periodName\":\"April\",\"value\":\"4.2\",\"footnotes\":[{}]},{\"year\":\"2025\",\"period\":\"M03\",\"periodName\":\"March\",\"value\":\"4.2\",\"footnotes\":[{}]},{\"year\":\"2025\",\"period\":\"M02\",\"periodName\":\"February\",\"value\":\"4.2\",\"footnotes\":[{}]},{\"year\":\"2025\",\"period\":\"M01\",\"periodName\":\"January\",\"value\":\"4.0\",\"footnotes\":[{}]},{\"year\":\"2024\",\"period\":\"M12\",\"periodName\":\"December\",\"value\":\"4.1\",\"footnotes\":[{}]},{\"year\":\"2024\",\"period\":\"M11\",\"periodName\":\"November\",\"value\":\"4.2\",\"footnotes\":[{}]},{\"year\":\"2024\",\"period\":\"M10\",\"periodName\":\"October\",\"value\":\"4.1\",\"footnotes\":[{}]},{\"year\":\"2024\",\"period\":\"M09\",\"periodName\":\"September\",\"value\":\"4.1\",\"footnotes\":[{}]},{\"year\":\"2024\",\"period\":\"M08\",\"periodName\":\"August\",\"value\":\"4.2\",\"footnotes\":[{}]},{\"year\":\"2024\",\"period\":\"M07\",\"periodName\":\"July\",\"value\":\"4.2\",\"footnotes\":[{}]},{\"year\":\"2024\",\"period\":\"M06\",\"periodName\":\"June\",\"value\":\"4.1\",\"footnotes\":[{}]},{\"year\":\"2024\",\"period\":\"M05\",\"periodName\":\"May\",\"value\":\"3.9\",\"footnotes\":[{}]},{\"year\":\"2024\",\"period\":\"M04\",\"periodName\":\"April\",\"value\":\"3.9\",\"footnotes\":[{}]},{\"year\":\"2024\",\"period\":\"M03\",\"periodName\":\"March\",\"value\":\"3.9\",\"footnotes\":[{}]},{\"year\":\"2024\",\"period\":\"M02\",\"periodName\":\"February\",\"value\":\"3.9\",\"footnotes\":[{}]},{\"year\":\"2024\",\"period\":\"M01\",\"periodName\":\"January\",\"value\":\"3.7\",\"footnotes\":[{}]},{\"year\":\"2023\",\"period\":\"M12\",\"periodName\":\"December\",\"value\":\"3.8\",\"footnotes\":[{}]},{\"year\":\"2023\",\"period\":\"M11\",\"periodName\":\"November\",\"value\":\"3.7\",\"footnotes\":[{}]},{\"year\":\"2023\",\"period\":\"M10\",\"periodName\":\"October\",\"value\":\"3.9\",\"footnotes\":[{}]},{\"year\":\"2023\",\"period\":\"M09\",\"periodName\":\"September\",\"value\":\"3.7\",\"footnotes\":[{}]},{\"year\":\"2023\",\"period\":\"M08\",\"periodName\":\"August\",\"value\":\"3.7\",\"footnotes\":[{}]},{\"year\":\"2023\",\"period\":\"M07\",\"periodName\":\"July\",\"value\":\"3.5\",\"footnotes\":[{}]},{\"year\":\"2023\",\"period\":\"M06\",\"periodName\":\"June\",\"value\":\"3.6\",\"footnotes\":[{}]},{\"year\":\"2023\",\"period\":\"M05\",\"periodName\":\"May\",\"value\":\"3.6\",\"footnotes\":[{}]},{\"year\":\"2023\",\"period\":\"M04\",\"periodName\":\"April\",\"value\":\"3.4\",\"footnotes\":[{}]},{\"year\":\"2023\",\"period\":\"M03\",\"periodName\":\"March\",\"value\":\"3.5\",\"footnotes\":[{}]},{\"year\":\"2023\",\"period\":\"M02\",\"periodName\":\"February\",\"value\":\"3.6\",\"footnotes\":[{}]},{\"year\":\"2023\",\"period\":\"M01\",\"periodName\":\"January\",\"value\":\"3.5\",\"footnotes\":[{}]},{\"year\":\"2022\",\"period\":\"M12\",\"periodName\":\"December\",\"value\":\"3.5\",\"footnotes\":[{}]},{\"year\":\"2022\",\"period\":\"M11\",\"periodName\":\"November\",\"value\":\"3.6\",\"footnotes\":[{}]},{\"year\":\"2022\",\"period\":\"M10\",\"periodName\":\"October\",\"value\":\"3.6\",\"footnotes\":[{}]},{\"year\":\"2022\",\"period\":\"M09\",\"periodName\":\"September\",\"value\":\"3.5\",\"footnotes\":[{}]},{\"year\":\"2022\",\"period\":\"M08\",\"periodName\":\"August\",\"value\":\"3.6\",\"footnotes\":[{}]},{\"year\":\"2022\",\"period\":\"M07\",\"periodName\":\"July\",\"value\":\"3.5\",\"footnotes\":[{}]},{\"year\":\"2022\",\"period\":\"M06\",\"periodName\":\"June\",\"value\":\"3.6\",\"footnotes\":[{}]},{\"year\":\"2022\",\"period\":\"M05\",\"periodName\":\"May\",\"value\":\"3.6\",\"footnotes\":[{}]},{\"year\":\"2022\",\"period\":\"M04\",\"periodName\":\"April\",\"value\":\"3.7\",\"footnotes\":[{}]},{\"year\":\"2022\",\"period\":\"M03\",\"periodName\":\"March\",\"value\":\"3.7\",\"footnotes\":[{}]},{\"year\":\"2022\",\"period\":\"M02\",\"periodName\":\"February\",\"value\":\"3.9\",\"footnotes\":[{}]},{\"year\":\"2022\",\"period\":\"M01\",\"periodName\":\"January\",\"value\":\"4.0\",\"footnotes\":[{}]},{\"year\":\"2021\",\"period\":\"M12\",\"periodName\":\"December\",\"value\":\"3.9\",\"footnotes\":[{}]},{\"year\":\"2021\",\"period\":\"M11\",\"periodName\":\"November\",\"value\":\"4.1\",\"footnotes\":[{}]},{\"year\":\"2021\",\"period\":\"M10\",\"periodName\":\"October\",\"value\":\"4.5\",\"footnotes\":[{}]},{\"year\":\"2021\",\"period\":\"M09\",\"periodName\":\"September\",\"value\":\"4.7\",\"footnotes\":[{}]},{\"year\":\"2021\",\"period\":\"M08\",\"periodName\":\"August\",\"value\":\"5.1\",\"footnotes\":[{}]},{\"year\":\"2021\",\"period\":\"M07\",\"periodName\":\"July\",\"value\":\"5.4\",\"footnotes\":[{}]},{\"year\":\"2021\",\"period\":\"M06\",\"periodName\":\"June\",\"value\":\"5.9\",\"footnotes\":[{}]},{\"year\":\"2021\",\"period\":\"M05\",\"periodName\":\"May\",\"value\":\"5.8\",\"footnotes\":[{}]},{\"year\":\"2021\",\"period\":\"M04\",\"periodName\":\"April\",\"value\":\"6.1\",\"footnotes\":[{}]},{\"year\":\"2021\",\"period\":\"M03\",\"periodName\":\"March\",\"value\":\"6.1\",\"footnotes\":[{}]},{\"year\":\"2021\",\"period\":\"M02\",\"periodName\":\"February\",\"value\":\"6.2\",\"footnotes\":[{}]},{\"year\":\"2021\",\"period\":\"M01\",\"periodName\":\"January\",\"value\":\"6.4\",\"footnotes\":[{}]},{\"year\":\"2020\",\"period\":\"M12\",\"periodName\":\"December\",\"value\":\"6.7\",\"footnotes\":[{}]},{\"year\":\"2020\",\"period\":\"M11\",\"periodName\":\"November\",\"value\":\"6.7\",\"footnotes\":[{}]},{\"year\":\"2020\",\"period\":\"M10\",\"periodName\":\"October\",\"value\":\"6.9\",\"footnotes\":[{}]},{\"year\":\"2020\",\"period\":\"M09\",\"periodName\":\"September\",\"value\":\"7.8\",\"footnotes\":[{}]},{\"year\":\"2020\",\"period\":\"M08\",\"periodName\":\"August\",\"value\":\"8.4\",\"footnotes\":[{}]},{\"year\":\"2020\",\"period\":\"M07\",\"periodName\":\"July\",\"value\":\"10.2\",\"footnotes\":[{}]},{\"year\":\"2020\",\"period\":\"M06\",\"periodName\":\"June\",\"value\":\"11.0\",\"footnotes\":[{}]},{\"year\":\"2020\",\"period\":\"M05\",\"periodName\":\"May\",\"value\":\"13.2\",\"footnotes\":[{}]},{\"year\":\"2020\",\"period\":\"M04\",\"periodName\":\"April\",\"value\":\"14.8\",\"footnotes\":[{}]},{\"year\":\"2020\",\"period\":\"M03\",\"periodName\":\"March\",\"value\":\"4.4\",\"footnotes\":[{}]},{\"year\":\"2020\",\"period\":\"M02\",\"periodName\":\"February\",\"value\":\"3.5\",\"footnotes\":[{}]},{\"year\":\"2020\",\"period\":\"M01\",\"periodName\":\"January\",\"value\":\"3.6\",\"footnotes\":[{}]}]}]\n}}",
+      "bls_api_inspection": {
+        "series": {
+          "CUSR0000SA0": {
+            "monthly_observations": 82,
+            "first_month": "2020-01",
+            "last_month": "2026-11",
+            "first_value": 259.127,
+            "last_value": 337.196,
+            "duplicate_months": 0,
+            "missing_months_within_range": 1
+          },
+          "LNS14000000": {
+            "monthly_observations": 82,
+            "first_month": "2020-01",
+            "last_month": "2026-11",
+            "first_value": 3.6,
+            "last_value": 4.0,
+            "duplicate_months": 0,
+            "missing_months_within_range": 1
+          }
+        }
+      }
     }
   ],
   "note": "Reachability is not proof of a complete data integration. Provider-specific dataflow/table selection, pagination, schema mapping, licensing and reproducibility checks remain separate steps."
