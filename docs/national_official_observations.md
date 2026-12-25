@@ -8,7 +8,7 @@ The canonical `international_indicators.csv` remains the annual six-indicator WD
 
 ## Current admitted batch
 
-**Current snapshot: 5 countries · 7,399 observations · 33 series.**
+**Current snapshot after the validated national batch: 8 countries · 10,982 observations · 43 series.**
 
 | Country | Observations | Series | Coverage represented |
 |---|---:|---:|---|
@@ -16,7 +16,7 @@ The canonical `international_indicators.csv` remains the annual six-indicator WD
 | France (FRA) | 974 | 9 | Monthly HICP; quarterly unemployment and GDP growth; annual national aggregates |
 | Japan (JPN) | 1,701 | 3 | Monthly CPI and unemployment; quarterly real GDP |
 | Luxembourg (LUX) | 727 | 6 | Monthly HICP and unemployment; annual aggregates |
-| Netherlands (NLD) | 1,405 | 11 | Monthly CPI, HICP and unemployment; annual aggregates |
+| Netherlands (NLD) | 1,405 | 11 | Monthly CPI, HICP and unemployment; annual aggregates |\n| Switzerland (CHE) | 72 | 1 | Monthly CPI, December 2020=100; selected base only |\n| Australia (AUS) | 1,282 | 6 | Monthly CPI index and changes; seasonally adjusted and trend unemployment |\n| Canada (CAN) | 2,229 | 3 | Monthly CPI and unemployment; quarterly real GDP |
 
 The table includes only source files already validated in the project. It does not imply that all 20 countries have national-source coverage yet.
 
@@ -43,12 +43,12 @@ The uniqueness key is `country + indicator + date`. The builder rejects duplicat
 - **France:** INSEE monthly all-items HICP index and published HICP year-on-year rate, quarterly seasonally adjusted ILO unemployment and quarterly/annual real GDP growth. Annual mean measures are kept as distinct indicators.
 - **Netherlands:** CBS monthly seasonally adjusted unemployment, HICP/CPI indices and published year-on-year rates, plus annual GDP growth. Annual unemployment is explicitly the mean of monthly observations; annual HICP/CPI inflation derived from annual mean indices is separately labelled. 2025 GDP vintage remains subject to CBS provisional-status review.
 - **Luxembourg:** STATEC monthly HICP index (ECOICOP v1, 2015=100) and seasonally adjusted unemployment, plus annual means and direct annual chain-linked-volume GDP growth. HICP annual inflation is the mean of monthly year-on-year rates derived from the index.
-- **Belgium:** Statbel monthly all-items CPI on the 2025=100 base and NBB quarterly real chain-linked and nominal current-price GDP, seasonally and calendar adjusted. The Statbel CPI source has a historical gap from 1940-05 through 1946-12 (80 months); the year-on-year inflation series also lacks the periods that cannot be calculated around that gap. These observations remain missing and are not interpolated. The current Statbel unemployment pilot contains only six sex/age subgroups and no national total, so it is intentionally excluded from this country-level layer.
+- **Belgium:** Statbel monthly all-items CPI on the 2025=100 base and NBB quarterly real chain-linked and nominal current-price GDP, seasonally and calendar adjusted. The Statbel CPI source has a historical gap from 1940-05 through 1946-12 (80 months); the year-on-year inflation series also lacks the periods that cannot be calculated around that gap. These observations remain missing and are not interpolated. The current Statbel unemployment pilot contains only six sex/age subgroups and no national total, so it is intentionally excluded from this country-level layer.\n- **Switzerland:** FSO monthly CPI selected on the December 2020=100 base, 72 observations from December 2020 through November 2026. Other index bases from the source workbook are not mixed into this series.\n- **Australia:** RBA G4 CPI and H5 labour tables. The six monthly series preserve the September 2025=100 CPI index, original and seasonally adjusted monthly CPI changes, year-ended CPI change, and separate seasonally adjusted and trend unemployment rates. CPI index and percentage-change measures are distinct.\n- **Canada:** Statistics Canada full-table downloads: monthly all-items CPI (2002=100), seasonally adjusted monthly unemployment, and quarterly real GDP in chained 2017 Canadian dollars at seasonally adjusted annual rates. The three series remain separate and retain their original units.
 
 ## Integration architecture
 
 1. Country adapters download or read previously validated official source files and normalize them into the common ten-column schema.
-2. `scripts/build_national_official_observations.py` combines the Japan intermediate files and the validated France, Netherlands, Luxembourg and Belgium pilots.
+2. `scripts/build_national_official_observations.py` combines the Japan intermediate files and validated France, Netherlands, Luxembourg, Belgium, Switzerland, Australia and Canada inputs. The Switzerland/Australia/Canada source CSVs are reproducibly prepared from the preserved GitHub Actions source artifacts by `scripts/prepare_national_source_batch.py`.
 3. The supplementary table and its metadata summary are committed as reproducible data assets and covered by the processed-data SHA-256 integrity manifest.
 4. `scripts/build_knowledge_graph.py` accepts the supplementary table and includes its source, geography, indicator and observation provenance nodes in the international GraphML.
 5. The Streamlit **Official National Data** page presents the observations at native frequency and displays the aggregation definition.
