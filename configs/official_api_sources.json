@@ -1,5 +1,5 @@
 {
-  "description": "Source-validation batch for Germany and Italy via Eurostat's active HICP dataset, monthly unemployment and quarterly GDP, plus Rosstat's official CPI page and data-showcase descriptor. Austria and Sweden are already integrated and are not repeated. Includes one bounded BLS Public Data API v1 POST probe for the US.",
+  "description": "Source-validation batch for Germany and Italy via Eurostat's active HICP dataset, monthly unemployment and quarterly GDP, plus Rosstat's official CPI page and data-showcase descriptor. Austria and Sweden are already integrated and are not repeated. Includes one bounded BLS Public Data API v1 POST probe for the US. Includes OECD public SDMX CPI fallbacks for Russia and Korea while national portal access is evaluated.",
   "sources": [
     {
       "source_id": "eurostat_deu_hicp_all_indicators_latest",
@@ -119,6 +119,58 @@
         "endyear": "2026"
       },
       "notes": "One unauthenticated v1 request for two monthly series over 2020–2026: CPI-U all items, seasonally adjusted (1982-84=100), and total civilian unemployment rate, seasonally adjusted. BLS v1 public tier is limited to 25 requests/day and 10 years/request; this probe deliberately uses one request. Full extraction should use three non-overlapping year windows for 2000–2026 and preserve M01–M12 only."
+    },
+    {
+      "source_id": "oecd_kor_cpi_index_monthly",
+      "organization": "OECD",
+      "country": "KOR",
+      "protocol": "OECD Data Explorer SDMX REST API",
+      "discovery_url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/KOR.M.N.CPI.IX._T.N.?startPeriod=1996-01&dimensionAtObservation=AllDimensions",
+      "accept": "application/vnd.sdmx.data+json;version=2.0",
+      "expected_content_types": [
+        "application/vnd.sdmx.data+json",
+        "application/json"
+      ],
+      "notes": "OECD official national CPI series from the public SDMX API; no API key. Monthly frequency, national methodology, all-items expenditure. Verify data coverage and transformation before integrating; this is an international-source fallback, not a direct Rosstat/KOSIS national API."
+    },
+    {
+      "source_id": "oecd_kor_cpi_yoy_monthly",
+      "organization": "OECD",
+      "country": "KOR",
+      "protocol": "OECD Data Explorer SDMX REST API",
+      "discovery_url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/KOR.M.N.CPI.PA._T.N.GY?startPeriod=1996-01&dimensionAtObservation=AllDimensions",
+      "accept": "application/vnd.sdmx.data+json;version=2.0",
+      "expected_content_types": [
+        "application/vnd.sdmx.data+json",
+        "application/json"
+      ],
+      "notes": "OECD official national CPI series from the public SDMX API; no API key. Monthly frequency, national methodology, all-items expenditure. Verify data coverage and transformation before integrating; this is an international-source fallback, not a direct Rosstat/KOSIS national API."
+    },
+    {
+      "source_id": "oecd_rus_cpi_index_monthly",
+      "organization": "OECD",
+      "country": "RUS",
+      "protocol": "OECD Data Explorer SDMX REST API",
+      "discovery_url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/RUS.M.N.CPI.IX._T.N.?startPeriod=1996-01&dimensionAtObservation=AllDimensions",
+      "accept": "application/vnd.sdmx.data+json;version=2.0",
+      "expected_content_types": [
+        "application/vnd.sdmx.data+json",
+        "application/json"
+      ],
+      "notes": "OECD official national CPI series from the public SDMX API; no API key. Monthly frequency, national methodology, all-items expenditure. Verify data coverage and transformation before integrating; this is an international-source fallback, not a direct Rosstat/KOSIS national API."
+    },
+    {
+      "source_id": "oecd_rus_cpi_yoy_monthly",
+      "organization": "OECD",
+      "country": "RUS",
+      "protocol": "OECD Data Explorer SDMX REST API",
+      "discovery_url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/RUS.M.N.CPI.PA._T.N.GY?startPeriod=1996-01&dimensionAtObservation=AllDimensions",
+      "accept": "application/vnd.sdmx.data+json;version=2.0",
+      "expected_content_types": [
+        "application/vnd.sdmx.data+json",
+        "application/json"
+      ],
+      "notes": "OECD official national CPI series from the public SDMX API; no API key. Monthly frequency, national methodology, all-items expenditure. Verify data coverage and transformation before integrating; this is an international-source fallback, not a direct Rosstat/KOSIS national API."
     }
   ]
 }
