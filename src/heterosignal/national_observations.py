@@ -7,7 +7,7 @@ import pandas as pd
 
 OFFICIAL_COLUMNS = [
     "country", "indicator", "date", "value", "unit", "source",
-    "frequency", "index_base", "source_url",
+    "frequency", "index_base", "source_url", "aggregation",
 ]
 OBSERVATION_KEY = ["country", "indicator", "date"]
 
@@ -29,7 +29,7 @@ def combine_official_observations(paths: list[str | Path]) -> pd.DataFrame:
         frames.append(frame[OFFICIAL_COLUMNS].copy())
 
     result = pd.concat(frames, ignore_index=True)
-    for column in ("country", "indicator", "unit", "source", "frequency", "source_url"):
+    for column in ("country", "indicator", "unit", "source", "frequency", "source_url", "aggregation"):
         result[column] = result[column].astype("string").str.strip()
         if result[column].isna().any() or result[column].eq("").any():
             raise ValueError(f"Official observation field {column!r} cannot be blank")
