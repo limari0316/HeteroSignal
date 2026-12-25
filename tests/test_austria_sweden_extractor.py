@@ -103,3 +103,21 @@ def test_scb_json_stat2_parser_maps_quarterly_periods():
         pd.Timestamp("2026-01-01"), pd.Timestamp("2026-04-01")
     ]
     assert frame["value"].tolist() == [1634245.0, 1757889.0]
+
+
+def test_scb_json_stat2_parser_returns_empty_frame_for_all_missing_chunk():
+    payload = {
+        "id": ["ContentsCode", "Tid"],
+        "size": [1, 2],
+        "dimension": {
+            "Tid": {
+                "category": {
+                    "index": {"1980M01": 0, "1980M02": 1}
+                }
+            }
+        },
+        "value": [None, None],
+    }
+    frame = _scb_extract_values(payload, table_id="TAB6596", frequency="monthly")
+    assert frame.empty
+    assert frame.columns.tolist() == ["date", "value"]
