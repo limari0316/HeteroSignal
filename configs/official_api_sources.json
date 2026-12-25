@@ -1,113 +1,102 @@
 {
-  "description": "Next source-validation batch: Eurostat country series for Germany and Italy, plus the official Rosstat CPI publication page. The previously validated Austria/Sweden integrations are committed and are not repeated here.",
+  "description": "Source-validation batch for Germany and Italy via Eurostat's active HICP dataset, monthly unemployment and quarterly GDP, plus Rosstat's official CPI page and data-showcase descriptor. Austria and Sweden are already integrated and are not repeated.",
   "sources": [
     {
-      "source_id": "eurostat_deu_hicp_index_latest",
+      "source_id": "eurostat_deu_hicp_all_indicators_latest",
       "organization": "Eurostat",
       "country": "DEU",
       "protocol": "Eurostat Statistics REST API / JSON-stat 2.0",
-      "discovery_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_midx?lang=EN&format=JSON&coicop=CP00&geo=DE&time=2026-11",
+      "discovery_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?lang=EN&format=JSON&coicop=CP00&geo=DE&time=2026-11",
       "accept": "application/json",
       "expected_content_types": [
         "application/json"
       ],
-      "notes": "Latest monthly all-items Harmonised Index of Consumer Prices (HICP) index observation; inspect unit/base and dimension codes before full-series extraction."
+      "notes": "Active HICP dataset prc_hicp_minr; inspect unit codes for index (2015=100/2025=100), annual rate, monthly rate and 12-month average rate. Coverage 1996-01 to 2026-11."
     },
     {
-      "source_id": "eurostat_deu_hicp_annual_rate_latest",
+      "source_id": "eurostat_deu_unemployment_total_sa_latest",
       "organization": "Eurostat",
       "country": "DEU",
       "protocol": "Eurostat Statistics REST API / JSON-stat 2.0",
-      "discovery_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_manr?lang=EN&format=JSON&coicop=CP00&geo=DE&time=2026-11",
+      "discovery_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?lang=EN&format=JSON&freq=M&s_adj=SA&age=TOTAL&unit=PC_ACT&sex=T&geo=DE&time=2026-10",
       "accept": "application/json",
       "expected_content_types": [
         "application/json"
       ],
-      "notes": "Latest monthly all-items HICP annual rate of change; verify the returned unit and time coverage."
+      "notes": "Monthly unemployment rate, total sex, total age group (15–74), seasonally adjusted; verify dimension codes and latest period."
     },
     {
-      "source_id": "eurostat_deu_unemployment_latest",
+      "source_id": "eurostat_deu_gdp_quarterly_cross_section",
       "organization": "Eurostat",
       "country": "DEU",
       "protocol": "Eurostat Statistics REST API / JSON-stat 2.0",
-      "discovery_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?lang=EN&format=JSON&geo=DE&time=2026-10",
+      "discovery_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/namq_10_gdp?lang=EN&format=JSON&freq=Q&na_item=B1GQ&geo=DE",
       "accept": "application/json",
       "expected_content_types": [
         "application/json"
       ],
-      "notes": "Latest monthly unemployment-rate cross-section; inspect age, sex, seasonal-adjustment and unit dimension codes before selecting the national 15–74 total."
+      "notes": "Quarterly GDP at market prices cross-section; inspect unit and seasonal-adjustment dimensions. Time dimension intentionally unfiltered to avoid period-code errors."
     },
     {
-      "source_id": "eurostat_deu_gdp_latest",
-      "organization": "Eurostat",
-      "country": "DEU",
-      "protocol": "Eurostat Statistics REST API / JSON-stat 2.0",
-      "discovery_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/namq_10_gdp?lang=EN&format=JSON&geo=DE&time=2026Q3",
-      "accept": "application/json",
-      "expected_content_types": [
-        "application/json"
-      ],
-      "notes": "Latest quarterly national-accounts cross-section; inspect GDP item, chain-linked volume unit and seasonal-adjustment codes before selecting the real-GDP series."
-    },
-    {
-      "source_id": "eurostat_ita_hicp_index_latest",
+      "source_id": "eurostat_ita_hicp_all_indicators_latest",
       "organization": "Eurostat",
       "country": "ITA",
       "protocol": "Eurostat Statistics REST API / JSON-stat 2.0",
-      "discovery_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_midx?lang=EN&format=JSON&coicop=CP00&geo=IT&time=2026-11",
+      "discovery_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?lang=EN&format=JSON&coicop=CP00&geo=IT&time=2026-11",
       "accept": "application/json",
       "expected_content_types": [
         "application/json"
       ],
-      "notes": "Latest monthly all-items Harmonised Index of Consumer Prices (HICP) index observation; inspect unit/base and dimension codes before full-series extraction."
+      "notes": "Active HICP dataset prc_hicp_minr; inspect unit codes for index (2015=100/2025=100), annual rate, monthly rate and 12-month average rate. Coverage 1996-01 to 2026-11."
     },
     {
-      "source_id": "eurostat_ita_hicp_annual_rate_latest",
+      "source_id": "eurostat_ita_unemployment_total_sa_latest",
       "organization": "Eurostat",
       "country": "ITA",
       "protocol": "Eurostat Statistics REST API / JSON-stat 2.0",
-      "discovery_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_manr?lang=EN&format=JSON&coicop=CP00&geo=IT&time=2026-11",
+      "discovery_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?lang=EN&format=JSON&freq=M&s_adj=SA&age=TOTAL&unit=PC_ACT&sex=T&geo=IT&time=2026-10",
       "accept": "application/json",
       "expected_content_types": [
         "application/json"
       ],
-      "notes": "Latest monthly all-items HICP annual rate of change; verify the returned unit and time coverage."
+      "notes": "Monthly unemployment rate, total sex, total age group (15–74), seasonally adjusted; verify dimension codes and latest period."
     },
     {
-      "source_id": "eurostat_ita_unemployment_latest",
+      "source_id": "eurostat_ita_gdp_quarterly_cross_section",
       "organization": "Eurostat",
       "country": "ITA",
       "protocol": "Eurostat Statistics REST API / JSON-stat 2.0",
-      "discovery_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?lang=EN&format=JSON&geo=IT&time=2026-10",
+      "discovery_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/namq_10_gdp?lang=EN&format=JSON&freq=Q&na_item=B1GQ&geo=IT",
       "accept": "application/json",
       "expected_content_types": [
         "application/json"
       ],
-      "notes": "Latest monthly unemployment-rate cross-section; inspect age, sex, seasonal-adjustment and unit dimension codes before selecting the national 15–74 total."
+      "notes": "Quarterly GDP at market prices cross-section; inspect unit and seasonal-adjustment dimensions. Time dimension intentionally unfiltered to avoid period-code errors."
     },
     {
-      "source_id": "eurostat_ita_gdp_latest",
-      "organization": "Eurostat",
-      "country": "ITA",
-      "protocol": "Eurostat Statistics REST API / JSON-stat 2.0",
-      "discovery_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/namq_10_gdp?lang=EN&format=JSON&geo=IT&time=2026Q3",
-      "accept": "application/json",
-      "expected_content_types": [
-        "application/json"
-      ],
-      "notes": "Latest quarterly national-accounts cross-section; inspect GDP item, chain-linked volume unit and seasonal-adjustment codes before selecting the real-GDP series."
-    },
-    {
-      "source_id": "rosstat_official_price_page",
+      "source_id": "rosstat_official_price_page_www",
       "organization": "Federal State Statistics Service (Rosstat)",
       "country": "RUS",
       "protocol": "Official statistics publication page",
-      "discovery_url": "https://rosstat.gov.ru/statistics/price",
+      "discovery_url": "https://www.rosstat.gov.ru/statistics/price",
       "accept": "text/html",
       "expected_content_types": [
         "text/html"
       ],
-      "notes": "Official CPI publication page lists monthly national CPI XLSX from 1991, updated 2026-10-09, and regional CPI workbooks. Probe page access and extract the direct XLSX URL without repeating prior Rosstat RSS/API work."
+      "notes": "Official CPI page; XLSX national monthly CPI since 1991, updated 2026-10-09. Probe www host for TLS-valid access and extract the published workbook link."
+    },
+    {
+      "source_id": "rosstat_data_showcase_cpi_descriptor",
+      "organization": "Federal State Statistics Service (Rosstat)",
+      "country": "RUS",
+      "protocol": "Official Rosstat data showcase descriptor",
+      "discovery_url": "https://showdata.rosstat.gov.ru/finder/descriptors/277326",
+      "accept": "text/html",
+      "expected_content_types": [
+        "text/html",
+        "application/json"
+      ],
+      "notes": "Official Rosstat data-showcase descriptor referenced by Rosstat CPI methodology documentation; inspect whether the public descriptor endpoint exposes a machine-readable dataset."
     }
   ]
 }
