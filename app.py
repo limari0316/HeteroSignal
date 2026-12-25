@@ -1027,10 +1027,11 @@ elif page == "Official National Data":
             margin=dict(l=10, r=10, t=55, b=10),
         )
         st.plotly_chart(fig, use_container_width=True)
-        display = series[["date", "value", "unit", "frequency", "index_base", "source", "source_url"]].copy()
+        display = series[["date", "value", "unit", "frequency", "index_base", "aggregation", "source", "source_url"]].copy()
         display = display.sort_values("date", ascending=False).rename(columns={
             "date": "Period", "value": "Value", "unit": "Unit",
             "frequency": "Frequency", "index_base": "Index / price base",
+            "aggregation": "Aggregation / definition",
             "source": "Official source", "source_url": "Source URL",
         })
         st.dataframe(display, use_container_width=True, hide_index=True)
