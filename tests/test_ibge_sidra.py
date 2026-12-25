@@ -1,22 +1,16 @@
 from __future__ import annotations
 
+import pandas as pd
 import pytest
 
 from heterosignal.ibge_sidra import normalize_ibge_ipca
 
-
 HEADER = {
-    "NC": "Nível Territorial (Código)",
-    "NN": "Nível Territorial",
-    "MC": "Unidade de Medida (Código)",
-    "MN": "Unidade de Medida",
-    "V": "Valor",
-    "D1C": "Brasil (Código)",
-    "D1N": "Brasil",
-    "D2C": "Variável (Código)",
-    "D2N": "Variável",
-    "D3C": "Mês (Código)",
-    "D3N": "Mês",
+    "NC": "Nível Territorial (Código)", "NN": "Nível Territorial",
+    "MC": "Unidade de Medida (Código)", "MN": "Unidade de Medida",
+    "V": "Valor", "D1C": "Brasil (Código)", "D1N": "Brasil",
+    "D2C": "Variável (Código)", "D2N": "Variável",
+    "D3C": "Mês (Código)", "D3N": "Mês",
 }
 
 
@@ -31,7 +25,7 @@ def test_normalizes_sidra_header_and_monthly_index_observations():
     assert len(result) == 2
     assert result.iloc[0]["country"] == "BRA"
     assert result.iloc[0]["indicator"] == "ipca_index_1993_12"
-    assert result.iloc[0]["date"] == pytest.approx(__import__("pandas").Timestamp("2025-10-01"))
+    assert result.iloc[0]["date"] == pd.Timestamp("2025-10-01")
     assert result.iloc[1]["value"] == pytest.approx(7403.29)
     assert result.iloc[1]["unit"] == "index_points"
     assert result.iloc[1]["index_base"] == "1993-12-01"
