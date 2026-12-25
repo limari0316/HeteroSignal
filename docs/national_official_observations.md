@@ -6,17 +6,23 @@
 
 The canonical `international_indicators.csv` remains the annual six-indicator WDI comparison panel. The supplementary table does not overwrite it and is not automatically used as input to the annual forecasting experiments.
 
-## Current admitted batch
+## Current validated batch
 
-**Current target snapshot after the India/Singapore batch: 11 countries · 14,926 observations · 60 series.**
+**Current verified snapshot: 11 countries · 14,926 observations · 60 series.**
 
 | Country | Observations | Series | Coverage represented |
 |---|---:|---:|---|
+| Australia (AUS) | 1,282 | 6 | Monthly CPI index and changes; seasonally adjusted and trend unemployment |
 | Belgium (BEL) | 2,592 | 4 | Monthly CPI; quarterly nominal and real GDP |
+| Brazil (BRA) | 564 | 1 | Monthly IPCA index, December 1993=100 |
+| Canada (CAN) | 2,229 | 3 | Monthly CPI and unemployment; quarterly real GDP |
 | France (FRA) | 974 | 9 | Monthly HICP; quarterly unemployment and GDP growth; annual national aggregates |
+| India (IND) | 429 | 9 | Monthly CPI and PLFS; annual PLFS unemployment; quarterly nominal and real GDP |
 | Japan (JPN) | 1,701 | 3 | Monthly CPI and unemployment; quarterly real GDP |
 | Luxembourg (LUX) | 727 | 6 | Monthly HICP and unemployment; annual aggregates |
-| Netherlands (NLD) | 1,405 | 11 | Monthly CPI, HICP and unemployment; annual aggregates |\n| Switzerland (CHE) | 72 | 1 | Monthly CPI, December 2020=100; selected base only |\n| Australia (AUS) | 1,282 | 6 | Monthly CPI index and changes; seasonally adjusted and trend unemployment |\n| Canada (CAN) | 2,229 | 3 | Monthly CPI and unemployment; quarterly real GDP |\n| Brazil (BRA) | 564 | 1 | Monthly IPCA index, December 1993=100 |\n| Brazil (BRA) | 564 | 1 | Monthly IPCA index, December 1993=100 |
+| Netherlands (NLD) | 1,405 | 11 | Monthly CPI, HICP and unemployment; annual aggregates |
+| Singapore (SGP) | 2,951 | 7 | Monthly CPI; quarterly unemployment and GDP; annual resident LFPR |
+| Switzerland (CHE) | 72 | 1 | Monthly CPI, December 2020=100; selected base only |
 
 The table includes only source files already validated in the project. It does not imply that all 20 countries have national-source coverage yet.
 
