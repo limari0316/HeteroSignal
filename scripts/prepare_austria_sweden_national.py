@@ -286,9 +286,10 @@ def _scb_frame(
     observations = (
         pd.concat(chunks, ignore_index=True)
         .sort_values("date")
-        .drop_duplicates("date", keep=False)
         .reset_index(drop=True)
     )
+    if observations["date"].duplicated().any():
+        raise ValueError(f"SCB {table_id}: overlapping or duplicate periods across data chunks")
     if observations.empty:
         raise ValueError(f"SCB {table_id} {indicator}: no non-missing observations")
 
