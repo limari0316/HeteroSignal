@@ -52,7 +52,7 @@ evaluated extraction methods and should not be inferred from keyword matches.
 
 ## Latest international export
 
-The latest committed graph contains **14,654 nodes and 43,223 edges**: 464 document nodes, 14,097 numeric observation nodes, 21 geography nodes (20 countries plus the euro-area region), 36 indicator nodes, two signal-category nodes, and 34 source nodes. Numeric observations comprise 3,115 annual WDI records plus 10,982 supplementary national-source records across Belgium, France, Japan, Luxembourg, the Netherlands, Switzerland, Australia and Canada. The graph contains four `has_signal` edges in this snapshot. The separate monthly U.S. graph remains independent.
+The latest committed graph contains **15,220 nodes and 44,915 edges**: 464 document nodes, 14,661 numeric observation nodes, 21 geography nodes (20 countries plus the euro-area region), 37 indicator nodes, two signal-category nodes, and 35 source nodes. Numeric observations comprise 3,115 annual WDI records plus 11,546 supplementary national-source records across Belgium, Brazil, France, Japan, Luxembourg, the Netherlands, Switzerland, Australia and Canada. The graph contains four `has_signal` edges in this snapshot. The separate monthly U.S. graph remains independent.
 
 ## Separate monthly U.S. graph
 
