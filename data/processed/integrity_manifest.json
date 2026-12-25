@@ -1,6 +1,6 @@
 {
   "algorithm": "sha256",
-  "generated_at_utc": "2026-12-25T22:40:56.867254Z",
+  "generated_at_utc": "2026-12-25T22:42:01.032744Z",
   "file_count": 64,
   "files": [
     {
@@ -225,8 +225,8 @@
     },
     {
       "path": "data/processed/official_api_catalogues.json",
-      "size_bytes": 3434,
-      "sha256": "a6f41cbbdb0949e281484f2fbb81f3eeb5846dfdf80f37d84aec69ecba0936c2"
+      "size_bytes": 4567,
+      "sha256": "233c8df6edb4b161bf2638ca3ae28bc570c5d438bef1748d6b938eca4a2439b2"
     },
     {
       "path": "data/processed/official_economic_text_signals.csv",
@@ -240,8 +240,8 @@
     },
     {
       "path": "data/processed/public_api_probe.metadata.json",
-      "size_bytes": 9095,
-      "sha256": "a3aaa0d084fa80621dcc535bf19e7dcba10ada86c9c3cd0c687a7970a71ac935"
+      "size_bytes": 13160,
+      "sha256": "048ab5a8d16fda3e22ac8ab18d942d91d659889602a1ff0f77c81b1c95545472"
     },
     {
       "path": "data/processed/singapore_national_observations.csv",
