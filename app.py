@@ -99,7 +99,7 @@ page = st.sidebar.radio(
 st.sidebar.divider()
 st.sidebar.caption("Dataset mode")
 st.sidebar.info("Official observations are shown by default. Synthetic examples are not mixed into these results.")
-st.sidebar.caption("Sources: World Bank WDI · U.S. BLS · official central-bank feeds")
+st.sidebar.caption("Sources: World Bank WDI · national statistical offices · U.S. BLS · central banks")
 
 st.markdown(
     '<div class="hero"><h1>HeteroSignal</h1>'
