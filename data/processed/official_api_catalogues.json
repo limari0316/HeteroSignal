@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_official_api_catalogue_discovery",
-  "generated_at_utc": "2026-12-25T23:03:38.867609+00:00",
+  "generated_at_utc": "2026-12-25T23:05:39.225109+00:00",
   "selection_keywords": [
     "gross domestic product",
     "gdp",
@@ -66,19 +66,10 @@
       "source_id": "swe_scb_pxwebv2_cpi_metadata",
       "organization": "Statistics Sweden (SCB)",
       "country": "SWE",
-      "catalogue_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/KPI2020M/metadata?lang=en&defaultSelection=true",
+      "catalogue_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB6596/metadata?lang=en&defaultSelection=true",
       "status": "error",
-      "error_type": "HTTPError",
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "source_id": "swe_scb_pxwebv2_cpi_metadata_alt",
-      "organization": "Statistics Sweden (SCB)",
-      "country": "SWE",
-      "catalogue_url": "https://pxapi2.scb.se/api/v2/tables/KPI2020M/metadata?lang=en&defaultSelection=true",
-      "status": "error",
-      "error_type": "URLError",
-      "error": "<urlopen error [Errno -2] Name or service not known>"
+      "error_type": "ValueError",
+      "error": "API response is not valid XML: https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB6596/metadata?lang=en&defaultSelection=true"
     },
     {
       "source_id": "swe_scb_pxwebv2_lfs_metadata",
@@ -106,6 +97,60 @@
       "status": "error",
       "error_type": "ValueError",
       "error": "API response is not valid XML: https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB676/metadata?lang=en&defaultSelection=true"
+    },
+    {
+      "source_id": "aut_statistik_vpi20c18_metadata",
+      "organization": "Statistics Austria",
+      "country": "AUT",
+      "catalogue_url": "https://data.statistik.gv.at/web/meta.jsp?dataset=OGD_vpi20c18_VPI_2020COICOP18_1",
+      "status": "error",
+      "error_type": "ValueError",
+      "error": "API response is not valid XML: https://data.statistik.gv.at/web/meta.jsp?dataset=OGD_vpi20c18_VPI_2020COICOP18_1"
+    },
+    {
+      "source_id": "swe_scb_pxwebv2_cpi_data",
+      "organization": "Statistics Sweden (SCB)",
+      "country": "SWE",
+      "catalogue_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB6596/data?lang=en&outputFormat=json-stat2",
+      "status": "error",
+      "error_type": "ValueError",
+      "error": "API response is not valid XML: https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB6596/data?lang=en&outputFormat=json-stat2"
+    },
+    {
+      "source_id": "swe_scb_pxwebv2_lfs_data_unemployment_sa",
+      "organization": "Statistics Sweden (SCB)",
+      "country": "SWE",
+      "catalogue_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB6387/data?lang=en&outputFormat=json-stat2&valueCodes%5BArbetskraftstillh%5D=AL%C3%96SP&valueCodes%5BTypData%5D=SR_DATA&valueCodes%5BKon%5D=1%2B2&valueCodes%5BAlder%5D=tot15-74&valueCodes%5BContentsCode%5D=000007L9",
+      "status": "error",
+      "error_type": "HTTPError",
+      "error": "HTTP Error 400: Bad Request"
+    },
+    {
+      "source_id": "swe_scb_pxwebv2_gdp_data_real_level",
+      "organization": "Statistics Sweden (SCB)",
+      "country": "SWE",
+      "catalogue_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB3102/data?lang=en&outputFormat=json-stat2&valueCodes%5BAnvandningstyp%5D=BNPM&valueCodes%5BContentsCode%5D=NR0103BW",
+      "status": "error",
+      "error_type": "HTTPError",
+      "error": "HTTP Error 400: Bad Request"
+    },
+    {
+      "source_id": "swe_scb_pxwebv2_gdp_data_yoy_growth",
+      "organization": "Statistics Sweden (SCB)",
+      "country": "SWE",
+      "catalogue_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB3102/data?lang=en&outputFormat=json-stat2&valueCodes%5BAnvandningstyp%5D=BNPM&valueCodes%5BContentsCode%5D=NR0103BX",
+      "status": "error",
+      "error_type": "HTTPError",
+      "error": "HTTP Error 400: Bad Request"
+    },
+    {
+      "source_id": "swe_scb_pxwebv2_gdp_indicator_qoq_sa",
+      "organization": "Statistics Sweden (SCB)",
+      "country": "SWE",
+      "catalogue_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB676/data?lang=en&outputFormat=json-stat2&valueCodes%5BBNPMarknadspris%5D=BNPM&valueCodes%5BContentsCode%5D=000004HH",
+      "status": "error",
+      "error_type": "HTTPError",
+      "error": "HTTP Error 400: Bad Request"
     }
   ],
   "note": "Catalogue discovery only. Selected entries are candidates, not validated indicator mappings or downloaded observations."
