@@ -56,7 +56,7 @@ def probe_sources(config_path: Path, output_path: Path) -> dict[str, object]:
                     "expected_content_types": expected_types,
                     "content_type_matches": type_matches,
                     "response_bytes": len(response.body),
-                    "response_preview": response.body[:2000].decode("utf-8", errors="replace"),
+                    "response_preview": response.body[:50000].decode("utf-8", errors="replace"),
                 }
             )
         except Exception as exc:  # Keep one provider outage from blocking other probes.
