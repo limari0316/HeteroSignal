@@ -1,0 +1,32 @@
+name: Probe India official statistics sources
+
+on:
+  push:
+    paths:
+      - "scripts/probe_india_official_sources.py"
+      - ".github/workflows/probe-india-sources.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe-india:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install probe dependencies
+        run: python -m pip install requests
+      - name: Probe public MoSPI and RBI source pages
+        run: python scripts/probe_india_official_sources.py
+      - name: Upload India source probe
+        uses: actions/upload-artifact@v4
+        with:
+          name: india-official-source-probe
+          path: data/processed/india_official_source_probe.json
+          if-no-files-found: error
