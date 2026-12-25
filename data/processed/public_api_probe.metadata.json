@@ -1,9 +1,9 @@
 {
   "dataset_name": "heterosignal_public_api_probe",
-  "probed_at_utc": "2026-12-25T22:36:23.155962+00:00",
+  "probed_at_utc": "2026-12-25T22:37:55.573036+00:00",
   "configured_sources": 6,
-  "reachable_sources": 6,
-  "failed_sources": 0,
+  "reachable_sources": 5,
+  "failed_sources": 1,
   "results": [
     {
       "source_id": "insee_bdm",
@@ -14,8 +14,12 @@
       "status": "reachable",
       "http_status": 200,
       "content_type": "application/xml;charset=UTF-8",
+      "expected_content_types": [
+        "application/xml"
+      ],
+      "content_type_matches": true,
       "response_bytes": 215976,
-      "response_preview": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<mes:Structure xmlns:mes=\"http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message\" xmlns:com=\"http://www.sdmx.org/resou"
+      "response_preview": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<mes:Structure xmlns:mes=\"http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message\" xmlns:com=\"http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common\" xmlns:str=\"http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure\">\n  <mes:Header>\n    <mes:ID>dataflows_all_1798238251831</mes:ID>\n    <mes:Test>false</mes:Test>\n    <mes:Prepared>2026-12-25T23:37:31.831+01:00</mes:Prepared>\n    <mes:Sender id=\"FR1\">\n      <com:Name xml:lang=\"fr\">Institut national de la statistique et des études économiques</com:Name>\n    </mes:Sender>\n    <mes:Receiver id=\"unknown\"/>\n    <mes:Source xml:lang=\"fr\">Banque de données macro-économiques</mes:Source>\n  </mes:Header>\n  <mes:Structures>\n    <str:Dataflows>\n      <str:Dataflow id=\"BALANCE-PAIEMENTS\" urn=\"urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=FR1:BALANCE-PAIEMENTS(1.0)\" agencyID=\"FR1\" version=\"1.0\">\n        <com:Annotations>\n          <com:Annotation>\n            <com:AnnotationURL>https://www.insee.fr/fr/statistiques/series/103212755</com:AnnotationURL>\n          </com:Annotation>\n          <com:Annotation>\n            <com:AnnotationText xml:lang=\"fr\">Nombre de séries : 197</com:AnnotationText>\n          </com:Annotation>\n        </com:Annotations>\n        <com:Name xml:lang=\"fr\">Balance des paiements</com:Name>\n        <com:Name xml:lang=\"en\">Balance of payments</com:Name>\n        <str:Structure>\n          <Ref id=\"BALANCE-PAIEMENTS\" version=\"1.0\" agencyID=\"FR1\" package=\"datastructure\" class=\"DataStructure\"/>\n        </str:Structure>\n      </str:Dataflow>\n      <str:Dataflow id=\"CHOMAGE-TRIM-NATIONAL\" urn=\"urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=FR1:CHOMAGE-TRIM-NATIONAL(1.0)\" agencyID=\"FR1\" version=\"1.0\">\n        <com:Annotations>\n          <com:Annotation>\n            <com:AnnotationURL>https://www.insee.fr/fr/statistiques/series/103167923</com:AnnotationURL>\n          </com:Annotation>\n          <com:Annotation>\n            <com:AnnotationText xml:lang=\"fr\">Nomb"
     },
     {
       "source_id": "statec_lustat",
@@ -26,8 +30,12 @@
       "status": "reachable",
       "http_status": 200,
       "content_type": "application/vnd.sdmx.structure+xml; version=2.1; charset=utf-8",
+      "expected_content_types": [
+        "application/vnd.sdmx.structure+xml"
+      ],
+      "content_type_matches": true,
       "response_bytes": 2043877,
-      "response_preview": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!--NSI Web Service v8.19.8.1-->\n<message:Structure xmlns:message=\"http://www.sdmx.org/resources/sdmxml/schemas/v2_1/mess"
+      "response_preview": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!--NSI Web Service v8.19.8.1-->\n<message:Structure xmlns:message=\"http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message\" xmlns:structure=\"http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure\" xmlns:common=\"http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common\">\n  <message:Header>\n    <message:ID>IDREF105286</message:ID>\n    <message:Test>false</message:Test>\n    <message:Prepared>2026-12-25T22:37:40.4975049+00:00</message:Prepared>\n    <message:Sender id=\"Unknown\" />\n    <message:Receiver id=\"Unknown\" />\n  </message:Header>\n  <message:Structures>\n    <structure:Dataflows>\n      <structure:Dataflow id=\"DF_A1100\" agencyID=\"LU1\" version=\"1.0\" isFinal=\"true\">\n        <common:Annotations>\n          <common:Annotation>\n            <common:AnnotationType>NonProductionDataflow</common:AnnotationType>\n            <common:AnnotationText xml:lang=\"en\">true</common:AnnotationText>\n          </common:Annotation>\n          <common:Annotation>\n            <common:AnnotationType>EXT_RESOURCE</common:AnnotationType>\n          </common:Annotation>\n          <common:Annotation>\n            <common:AnnotationTitle>VARIABLE</common:AnnotationTitle>\n            <common:AnnotationType>LAYOUT_COLUMN</common:AnnotationType>\n          </common:Annotation>\n          <common:Annotation>\n            <common:AnnotationTitle>VARIABLE=Valeur</common:AnnotationTitle>\n            <common:AnnotationType>DEFAULT</common:AnnotationType>\n          </common:Annotation>\n          <common:Annotation>\n            <common:AnnotationTitle>FREQ,TIME_PERIOD</common:AnnotationTitle>\n            <common:AnnotationType>NOT_DISPLAYED</common:AnnotationType>\n          </common:Annotation>\n        </common:Annotations>\n        <common:Name xml:lang=\"en\">Geographical situation</common:Name>\n        <common:Name xml:lang=\"fr\">Situation géographique</common:Name>\n        <common:Description xml:lang=\"en\">Publication date : 31/08/2009 - Periodicity:  yearly - Author:"
     },
     {
       "source_id": "nbb_stat",
@@ -35,11 +43,9 @@
       "country": "BEL",
       "protocol": "SDMX REST v2",
       "url": "https://nsidisseminate-stat.nbb.be/rest/v2/structure/dataflow/BE2/DF_QNA_DISS/latest",
-      "status": "reachable",
-      "http_status": 200,
-      "content_type": "text/html; charset=utf-8",
-      "response_bytes": 105046,
-      "response_preview": "<!DOCTYPE html>\n<html lang=\"en\" dir=\"ltr\" prefix=\"og: https://ogp.me/ns#\">\n  <head>\n    <meta charset=\"utf-8\" />\n<meta http-equiv=\"cleartype\" content=\"on\" />\n<s"
+      "status": "error",
+      "error_type": "HTTPError",
+      "error": "HTTP Error 403: Forbidden"
     },
     {
       "source_id": "cbs_statline",
@@ -50,8 +56,12 @@
       "status": "reachable",
       "http_status": 200,
       "content_type": "application/json;odata=minimalmetadata;streaming=true;charset=utf-8",
+      "expected_content_types": [
+        "application/json"
+      ],
+      "content_type_matches": true,
       "response_bytes": 18644663,
-      "response_preview": "{\"odata.metadata\":\"https://opendata.cbs.nl/ODataCatalog/$metadata#Tables\",\"value\":[{\"Updated\":\"2026-10-02T02:00:00\",\"ID\":0,\"Identifier\":\"83583NED\",\"Title\":\"Bane"
+      "response_preview": "{\"odata.metadata\":\"https://opendata.cbs.nl/ODataCatalog/$metadata#Tables\",\"value\":[{\"Updated\":\"2026-10-02T02:00:00\",\"ID\":0,\"Identifier\":\"83583NED\",\"Title\":\"Banen van werknemers; bedrijfsgrootte en economische activiteit (SBI2008) \",\"ShortTitle\":\"Banen van werknemers; bedrijfsgrootte\",\"ShortDescription\":\"\\nDeze tabel geeft informatie over het gemiddeld aantal banen van werknemers in december naar bedrijfsgrootte en economische activiteit. \\nHet aantal banen per bedrijfsgrootte en economische activiteit wordt afgeleid op basis van het aantal banen per bedrijfseenheid volgens de Polisadministratie en informatie uit het Algemeen Bedrijvenregister (ABR) van het CBS. De economische activiteit (de Standaard Bedrijfsindeling 2008, SBI2008) en bedrijfsgrootte van de baan zijn afkomstig uit het ABR. In het ABR zijn bedrijfsgegevens per bedrijfseenheid opgenomen. Banen van uitzendkrachten worden geteld onder SBI \\u201878 Uitzendbureaus en arbeidsbemiddeling\\u2019 (tenzij het uitzendbureau werknemers naar slechts \\u00e9\\u00e9n bepaalde SBI uitzendt en het ABR het uitzendbureau in deze SBI heeft ingedeeld; in dat geval worden de banen tot de betreffende SBI geteld).\\nTot en met 2014 werden bij de verwerking van de Polisbestanden enkele correcties uitgevoerd. Dit had vooral betrekking op de SBI 64200 (Financi\\u00eble holdings). Als de branchecode van de Polisbestanden afweek van de SBI 64200 werd deze SBI omgecodeerd naar een code die meer in overeenstemming was met de branchecode. Na 2014 wordt deze hercodering niet meer toegepast. De breuk die hierdoor ontstaat is zichtbaar bij de selectie op sector 'Financi\\u00eble dienstverlening' en betreft vooral Directeur-Grootaandeelhouders. De groei in 2015 in de Financi\\u00eble Dienstverlening wordt veroorzaakt door deze administratieve wijziging.\\n\\nIn 2024 speelt een soortgelijke omboeking in het ABR. Eenheden van financi\\u00eble instellingen zijn omgeboekt naar andere SBI\\u2019s. Het gaat om bedrijfseenheden met SBI 64200 (Financi\\u0"
     },
     {
       "source_id": "gbr_ons_cpih01_metadata",
@@ -62,8 +72,12 @@
       "status": "reachable",
       "http_status": 200,
       "content_type": "application/json",
+      "expected_content_types": [
+        "application/json"
+      ],
+      "content_type_matches": true,
       "response_bytes": 2604,
-      "response_preview": "{\"contacts\":[{\"email\":\"cpi@ons.gov.uk\",\"name\":\"Consumer Price Inflation team\",\"telephone\":\"+44 (0)1633 456900\"}],\"description\":\"CPIH is the most comprehensive m"
+      "response_preview": "{\"contacts\":[{\"email\":\"cpi@ons.gov.uk\",\"name\":\"Consumer Price Inflation team\",\"telephone\":\"+44 (0)1633 456900\"}],\"description\":\"CPIH is the most comprehensive measure of inflation. It extends CPI to include a measure of the costs associated with owning, maintaining and living in one's own home, known as owner occupiers' housing costs (OOH), along with council tax. This dataset provides CPIH time series (2005 to latest published month), allowing users to customise their own selection, view or download.\",\"keywords\":[\"Inflation\"],\"id\":\"cpih01\",\"last_updated\":\"2026-02-18T10:25:05.825Z\",\"license\":\"Open Government Licence v3.0\",\"links\":{\"editions\":{\"href\":\"https://api.beta.ons.gov.uk/v1/datasets/cpih01/editions\"},\"latest_version\":{\"href\":\"https://api.beta.ons.gov.uk/v1/datasets/cpih01/editions/time-series/versions/67\",\"id\":\"67\"},\"self\":{\"href\":\"https://api.beta.ons.gov.uk/v1/datasets/cpih01\"},\"taxonomy\":{\"href\":\"https://api.beta.ons.gov.uk/v1/economy/inflationandpriceindices\"}},\"methodologies\":[{\"href\":\"https://www.ons.gov.uk/economy/inflationandpriceindices/methodologies/consumerpricesindicestechnicalmanual2019\",\"title\":\"Consumer Price Indices Technical Manual 2019 Edition\"},{\"description\":\"From the release of January consumer price inflation data on 16 February 2016, CPI and CPIH indices will be re-referenced and published with 2015=100.\",\"href\":\"https://www.ons.gov.uk/file?uri=/economy/inflationandpriceindices/datasets/consumerpriceinflation/current/cpirereferenceddata2015100tcm77432809.xls\",\"title\":\"Re-referencing of the CPI and CPIH indices to 2015=100\"},{\"description\":\"Provides information on the characteristics of the different measures of consumer price inflation in relation to potential use.\",\"href\":\"https://www.ons.gov.uk/economy/inflationandpriceindices/methodologies/usersandusesofconsumerpriceinflationstatistics\",\"title\":\"Users and uses of consumer price inflation statistics\"}],\"national_statistic\":true,\"next_release\":\"To be announced\",\"publications\":[{\"href\":"
     },
     {
       "source_id": "esp_ine_cpi_series_sample",
@@ -74,8 +88,12 @@
       "status": "reachable",
       "http_status": 200,
       "content_type": "application/json;charset=UTF-8",
+      "expected_content_types": [
+        "application/json"
+      ],
+      "content_type_matches": true,
       "response_bytes": 982,
-      "response_preview": "{\"COD\":\"IPC251856\", \"Nombre\":\"National. Overall index. Annual change. \", \"T3_Unidad\":\"Rates\", \"T3_Escala\":\" \", \"MetaData\":[{\"Id\":16473, \"T3_Variable\":\"Regional "
+      "response_preview": "{\"COD\":\"IPC251856\", \"Nombre\":\"National. Overall index. Annual change. \", \"T3_Unidad\":\"Rates\", \"T3_Escala\":\" \", \"MetaData\":[{\"Id\":16473, \"T3_Variable\":\"Regional totals\", \"Nombre\":\"National\", \"Codigo\":\"00\"}\n,{\"Id\":304092, \"T3_Variable\":\"ECOICOP Groups\", \"Nombre\":\"Overall index\", \"Codigo\":\"00\"}\n,{\"Id\":74, \"T3_Variable\":\"Index and rates\", \"Nombre\":\"Annual change\", \"Codigo\":\"2\"}\n]\n, \"Data\":[{\"Fecha\":\"2025-08-01T00:00:00.000+02:00\", \"T3_TipoDato\":\"Final value\", \"T3_Periodo\":\"M08\", \"Anyo\":2025, \"Valor\":2.7}\n,{\"Fecha\":\"2025-09-01T00:00:00.000+02:00\", \"T3_TipoDato\":\"Final value\", \"T3_Periodo\":\"M09\", \"Anyo\":2025, \"Valor\":3.0}\n,{\"Fecha\":\"2025-10-01T00:00:00.000+02:00\", \"T3_TipoDato\":\"Final value\", \"T3_Periodo\":\"M10\", \"Anyo\":2025, \"Valor\":3.1}\n,{\"Fecha\":\"2025-11-01T00:00:00.000+01:00\", \"T3_TipoDato\":\"Final value\", \"T3_Periodo\":\"M11\", \"Anyo\":2025, \"Valor\":3.0}\n,{\"Fecha\":\"2025-12-01T00:00:00.000+01:00\", \"T3_TipoDato\":\"Final value\", \"T3_Periodo\":\"M12\", \"Anyo\":2025, \"Valor\":2.9}\n]\n}\n"
     }
   ],
   "note": "Reachability is not proof of a complete data integration. Provider-specific dataflow/table selection, pagination, schema mapping, licensing and reproducibility checks remain separate steps."
