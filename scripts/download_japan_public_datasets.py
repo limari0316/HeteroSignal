@@ -28,7 +28,7 @@ SOURCES = {
 
 
 def classify_payload(data: bytes, content_type: str) -> str:
-    if data.startswith(b"PK\\x03\\x04"):
+    if data.startswith(b"PK"):
         return "zip_or_xlsx"
     if data.startswith(bytes.fromhex("D0CF11E0A1B11AE1")):
         return "xls"
