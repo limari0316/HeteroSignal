@@ -12,20 +12,27 @@ OFFICIAL_COLUMNS = [
 OBSERVATION_KEY = ["country", "indicator", "date"]
 
 
-def combine_official_observations(paths: list[str | Path]) -> pd.DataFrame:
+def combine_official_observations(
+    inputs: list[str | Path | pd.DataFrame],
+) -> pd.DataFrame:
     """Combine official national series without collapsing frequency or index metadata."""
-    if not paths:
-        raise ValueError("At least one official observation file is required")
+    if not inputs:
+        raise ValueError("At least one official observation input is required")
 
     frames = []
-    for path in paths:
-        source_path = Path(path)
-        if not source_path.is_file():
-            raise FileNotFoundError(f"Official observation file not found: {source_path}")
-        frame = pd.read_csv(source_path)
+    for item in inputs:
+        if isinstance(item, pd.DataFrame):
+            frame = item.copy()
+            source_name = "dataframe"
+        else:
+            source_path = Path(item)
+            if not source_path.is_file():
+                raise FileNotFoundError(f"Official observation file not found: {source_path}")
+            frame = pd.read_csv(source_path)
+            source_name = source_path.name
         missing = sorted(set(OFFICIAL_COLUMNS) - set(frame.columns))
         if missing:
-            raise ValueError(f"{source_path.name} is missing columns: {missing}")
+            raise ValueError(f"{source_name} is missing columns: {missing}")
         frames.append(frame[OFFICIAL_COLUMNS].copy())
 
     result = pd.concat(frames, ignore_index=True)
