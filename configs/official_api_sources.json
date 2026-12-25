@@ -1,89 +1,30 @@
 {
-  "description": "Official provider-specific API queries under active extraction validation. These are source probes, not yet admitted production datasets.",
+  "description": "Current official CPI source discovery for the UK and Spain. Provider-specific files/catalogues are validated before extraction.",
   "sources": [
     {
-      "source_id": "gbr_ons_cpih01_metadata",
+      "source_id": "gbr_ons_mm23_current_csv",
       "organization": "Office for National Statistics",
       "country": "GBR",
-      "protocol": "ONS REST JSON API",
-      "discovery_url": "https://api.beta.ons.gov.uk/v1/datasets/cpih01",
-      "accept": "application/json",
-      "expected_content_types": [
-        "application/json"
-      ],
-      "notes": "Official CPIH dataset metadata; use links.latest_version to select a version. Metadata endpoint verified HTTP 200."
-    },
-    {
-      "source_id": "gbr_ons_cpih01_version67",
-      "organization": "Office for National Statistics",
-      "country": "GBR",
-      "protocol": "ONS REST JSON API",
-      "discovery_url": "https://api.beta.ons.gov.uk/v1/datasets/cpih01/editions/time-series/versions/67",
-      "accept": "application/json",
-      "expected_content_types": [
-        "application/json"
-      ],
-      "notes": "Specific current version returned by the dataset metadata endpoint on 2026-12-25; inspect dimensions and category codes before bulk observations."
-    },
-    {
-      "source_id": "gbr_ons_cpih01_all_items_observations",
-      "organization": "Office for National Statistics",
-      "country": "GBR",
-      "protocol": "ONS REST JSON API",
-      "discovery_url": "https://api.beta.ons.gov.uk/v1/datasets/cpih01/editions/time-series/versions/67/observations?time=*&geography=K02000001&aggregate=cpih1dim1A0",
-      "accept": "application/json",
-      "expected_content_types": [
-        "application/json"
-      ],
-      "notes": "Sample national all-items CPIH observation query using ONS documented dimension pattern; validate dimension code against version 67 metadata before treating the returned series as final."
-    },
-    {
-      "source_id": "esp_ine_cpi_yoy_sample",
-      "organization": "Instituto Nacional de Estadística (INE)",
-      "country": "ESP",
-      "protocol": "INE Tempus3 JSON API",
-      "discovery_url": "https://servicios.ine.es/wstempus/js/EN/DATOS_SERIE/IPC251856?nult=5&tip=AM",
-      "accept": "application/json",
-      "expected_content_types": [
-        "application/json"
-      ],
-      "notes": "Five-observation request for IPC251856; metadata identifies National / Overall index / Annual change. Verified HTTP 200 with final values Aug-Dec 2025."
-    },
-    {
-      "source_id": "gbr_ons_cpih01_jan2026_observation",
-      "organization": "Office for National Statistics",
-      "country": "GBR",
-      "protocol": "ONS REST JSON API",
-      "discovery_url": "https://api.beta.ons.gov.uk/v1/datasets/cpih01/editions/time-series/versions/67/observations?time=Jan-26&geography=K02000001&aggregate=cpih1dim1A0",
-      "accept": "application/json",
-      "expected_content_types": [
-        "application/json"
-      ],
-      "notes": "Single-period query for Jan-2026; validates whether the legacy beta dataset still returns observations for the latest period it claims to cover."
-    },
-    {
-      "source_id": "esp_ine_cpi_yoy_date_range",
-      "organization": "Instituto Nacional de Estadística (INE)",
-      "country": "ESP",
-      "protocol": "INE Tempus3 JSON API",
-      "discovery_url": "https://servicios.ine.es/wstempus/js/EN/DATOS_SERIE/IPC251856?date=20000101:20261231&tip=AM",
-      "accept": "application/json",
-      "expected_content_types": [
-        "application/json"
-      ],
-      "notes": "Full-history CPI annual-change query using the documented date-range parameter; verify count, first/last dates and no duplicate periods."
-    },
-    {
-      "source_id": "gbr_ons_cpih01_csv_download",
-      "organization": "Office for National Statistics",
-      "country": "GBR",
-      "protocol": "ONS official CSV download",
-      "discovery_url": "https://download.ons.gov.uk/downloads/datasets/cpih01/editions/time-series/versions/67.csv",
+      "protocol": "ONS official current CSV dataset",
+      "discovery_url": "https://www.ons.gov.uk/file?uri=%2Feconomy%2Finflationandpriceindices%2Fdatasets%2Fconsumerpriceindices%2Fcurrent%2Fmm23.csv",
       "accept": "text/csv",
       "expected_content_types": [
-        "text/csv"
+        "text/csv",
+        "application/octet-stream"
       ],
-      "notes": "Version 67 metadata advertises this direct CSV download (4.7 MB); use it only as historical CPIH data through January 2026 unless a newer ONS series is identified."
+      "notes": "Current ONS Consumer price inflation time series dataset MM23, release 16 Dec 2026; includes CPIH, CPI and RPI. Use official source file instead of the deprecated cpih01 beta API (stops at Jan 2026)."
+    },
+    {
+      "source_id": "esp_ine_ipc_series_catalogue",
+      "organization": "Instituto Nacional de Estadística (INE)",
+      "country": "ESP",
+      "protocol": "INE Tempus3 JSON API",
+      "discovery_url": "https://servicios.ine.es/wstempus/js/EN/SERIES_OPERACION/IPC?page=1&tip=AM",
+      "accept": "application/json",
+      "expected_content_types": [
+        "application/json"
+      ],
+      "notes": "Official CPI operation series catalogue. Inspect series IDs, definitions, last published periods and status to identify current national overall CPI index and inflation-rate series."
     }
   ]
 }
