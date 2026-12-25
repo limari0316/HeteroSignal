@@ -40,9 +40,29 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          mkdir -p tmp/rba tmp/canada
+          mkdir -p tmp/rba tmp/canada tmp/japan
           gh run download 51801613844 --dir tmp/rba
           gh run download 51811939584 --dir tmp/canada
+          gh run download 51844683964 --dir tmp/japan
+      - name: Restore validated Japan intermediate files
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import shutil
+
+          source_root = Path("tmp/japan")
+          output = Path("data/processed")
+          names = [
+              "japan_cpi_monthly_integrated.csv",
+              "japan_unemployment_monthly_integrated.csv",
+              "japan_real_gdp_quarterly_integrated.csv",
+          ]
+          for name in names:
+              matches = list(source_root.rglob(name))
+              if len(matches) != 1:
+                  raise FileNotFoundError(f"Expected one {name} in Japan artifact, found {len(matches)}")
+              shutil.copy2(matches[0], output / name)
+          PY
       - name: Prepare and validate national source files
         run: |
           python scripts/prepare_national_source_batch.py \
