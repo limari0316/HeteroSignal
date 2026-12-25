@@ -108,11 +108,22 @@ jobs:
           fi
           git commit -m "Integrate validated Swiss Australian and Canadian observations"
           for attempt in 1 2 3; do
-            git pull --rebase origin main
+            if ! git pull --rebase origin main; then
+              conflicts="$(git diff --name-only --diff-filter=U)"
+              if [ "$conflicts" = "data/processed/integrity_manifest.json" ]; then
+                git checkout --theirs data/processed/integrity_manifest.json
+                git add data/processed/integrity_manifest.json
+                GIT_EDITOR=true git rebase --continue
+              else
+                echo "Unexpected rebase conflict:"
+                printf '%s\n' "$conflicts"
+                exit 1
+              fi
+            fi
             if git push origin HEAD:main; then
               exit 0
             fi
-            echo "Push attempt ${attempt} failed; retrying after rebase."
+            echo "Push attempt ${attempt} failed; fetching latest main."
           done
           echo "Unable to push integration commit after three attempts."
           exit 1
