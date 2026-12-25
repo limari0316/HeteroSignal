@@ -407,6 +407,34 @@ def normalize_belgium_sources(
     return pd.DataFrame.from_records(records, columns=OFFICIAL_COLUMNS)
 
 
+def normalize_flat_national_source(
+    path: str | Path,
+    *,
+    expected_country: str,
+) -> pd.DataFrame:
+    """Load a pre-normalized, validated national source batch file."""
+    frame = pd.read_csv(path, keep_default_na=False)
+    missing = sorted(set(OFFICIAL_COLUMNS) - set(frame.columns))
+    if missing:
+        raise ValueError(f"{path} is missing required columns: {missing}")
+    frame = frame[OFFICIAL_COLUMNS].copy()
+    for column in ("country", "indicator", "unit", "source", "frequency", "source_url", "aggregation"):
+        frame[column] = frame[column].astype("string").str.strip()
+    frame["index_base"] = frame["index_base"].fillna("").astype("string").str.strip()
+    frame["frequency"] = frame["frequency"].str.lower()
+    frame["date"] = pd.to_datetime(frame["date"], errors="raise")
+    frame["value"] = pd.to_numeric(frame["value"], errors="raise")
+    if frame["country"].ne(expected_country).any():
+        raise ValueError(f"{path} contains a country other than {expected_country}")
+    if frame[["date", "value"]].isna().any().any():
+        raise ValueError(f"{path} contains missing dates or numeric values")
+    if frame.duplicated(["country", "indicator", "date"]).any():
+        raise ValueError(f"{path} contains duplicate observation keys")
+    if frame.groupby("indicator")["frequency"].nunique().gt(1).any():
+        raise ValueError(f"{path} mixes frequencies within an indicator")
+    return frame
+
+
 def load_validated_national_sources(data_dir: str | Path) -> list[pd.DataFrame]:
     """Load every committed, previously validated national pilot available in this repo."""
     root = Path(data_dir)
@@ -427,6 +455,15 @@ def load_validated_national_sources(data_dir: str | Path) -> list[pd.DataFrame]:
         normalize_belgium_sources(
             root / "statbel_belgium_cpi.csv",
             root / "nbb_belgium_gdp_pilot.csv",
+        ),
+        normalize_flat_national_source(
+            root / "switzerland_national_observations.csv", expected_country="CHE"
+        ),
+        normalize_flat_national_source(
+            root / "australia_national_observations.csv", expected_country="AUS"
+        ),
+        normalize_flat_national_source(
+            root / "canada_national_observations.csv", expected_country="CAN"
         ),
     ]
     return frames
