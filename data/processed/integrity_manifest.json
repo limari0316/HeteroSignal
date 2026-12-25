@@ -1,6 +1,6 @@
 {
   "algorithm": "sha256",
-  "generated_at_utc": "2026-12-25T07:52:24.547777Z",
+  "generated_at_utc": "2026-12-25T09:10:07.760796Z",
   "file_count": 51,
   "files": [
     {
@@ -155,8 +155,8 @@
     },
     {
       "path": "data/processed/nbb_belgium_dataflow_catalogue.json",
-      "size_bytes": 1044,
-      "sha256": "9aa2c0b7e4786e86766d3926a1b2c4a8654b0cab5d7c51cc89daf5c720c9f79a"
+      "size_bytes": 964,
+      "sha256": "dc21fb6e13c76800c19d5be659eaa984a69a1ef03a8213fb469c51c93d2835cc"
     },
     {
       "path": "data/processed/nbb_belgium_gdp_observation_probe.json",
@@ -176,7 +176,7 @@
     {
       "path": "data/processed/nbb_belgium_schema_probe.json",
       "size_bytes": 443,
-      "sha256": "1918ddc84061d2f8677b9ab6b47042039d2df569e2ad1eb691a6b617c80d2a37"
+      "sha256": "a8f7b3da3e002691f5c745d2d84c6dc08436e8d0bd660e55da9aa10ce40742ce"
     },
     {
       "path": "data/processed/official_api_catalogues.json",
@@ -200,8 +200,8 @@
     },
     {
       "path": "data/processed/statbel_belgium_cpi_archive_probe.json",
-      "size_bytes": 3937,
-      "sha256": "36b83bb3334b4ce798790e20fca5d80d1aeb34e2bd432286377481dee1555a73"
+      "size_bytes": 3936,
+      "sha256": "3cb2b02d2562f94203aef6415b7c0a970303262014238f57c25cc1a2d3b83890"
     },
     {
       "path": "data/processed/statbel_belgium_unemployment.csv",
@@ -211,12 +211,12 @@
     {
       "path": "data/processed/statbel_belgium_unemployment_api_probe.json",
       "size_bytes": 21155,
-      "sha256": "c4992c6a3c2ba31a097e33c086b13a47e056cf9d609e13495cfd3f65dc5c7874"
+      "sha256": "07a6eafaebd793c8a9481d8012cdb8f85bf3f2c45a41ed1f43067ab2c7a4fd54"
     },
     {
       "path": "data/processed/statbel_belgium_unemployment_metadata.json",
       "size_bytes": 1098,
-      "sha256": "88dcfc41469d434d2ea38b3fff326aa0d30c79b70383c840fc271ae1334aaefd"
+      "sha256": "52d0d8741cfef438543474a9d7ad7108c015525fea540ace9c93afb3d2af8367"
     },
     {
       "path": "data/processed/statec_lu_annual_pilot.csv",
