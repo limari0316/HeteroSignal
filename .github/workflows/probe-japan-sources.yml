@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - "scripts/probe_japan_official_sources.py"
+      - "scripts/download_japan_public_datasets.py"
       - ".github/workflows/probe-japan-sources.yml"
   workflow_dispatch:
 
@@ -24,9 +25,13 @@ jobs:
         run: python -m pip install requests beautifulsoup4
       - name: Probe official Japan CPI, labour, GDP and BOJ sources
         run: python scripts/probe_japan_official_sources.py
-      - name: Upload Japan source probe
+      - name: Download public CPI, labour and GDP source files
+        run: python scripts/download_japan_public_datasets.py
+      - name: Upload Japan source probe and raw datasets
         uses: actions/upload-artifact@v4
         with:
-          name: japan-official-source-probe
-          path: data/processed/japan_official_source_probe.json
+          name: japan-public-source-files
+          path: |
+            data/processed/japan_official_source_probe.json
+            data/raw/japan/
           if-no-files-found: error
