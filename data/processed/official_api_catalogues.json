@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_official_api_catalogue_discovery",
-  "generated_at_utc": "2026-12-25T23:22:25.140309+00:00",
+  "generated_at_utc": "2026-12-25T23:40:16.295524+00:00",
   "selection_keywords": [
     "gross domestic product",
     "gdp",
@@ -45,112 +45,76 @@
   "catalogue_search_note": "Multilingual title matching is used for English, French, German and Dutch catalogue labels.",
   "sources": [
     {
-      "source_id": "aut_statistik_vpi20c18_csv",
-      "organization": "Statistics Austria",
-      "country": "AUT",
-      "catalogue_url": "https://data.statistik.gv.at/data/OGD_vpi20c18_VPI_2020COICOP18_1.csv",
+      "source_id": "eurostat_deu_hicp_all_indicators_latest",
+      "organization": "Eurostat",
+      "country": "DEU",
+      "catalogue_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?lang=EN&format=JSON&coicop=CP00&geo=DE&time=2026-11",
       "status": "error",
-      "error_type": "ValueError",
-      "error": "API response is not valid XML: https://data.statistik.gv.at/data/OGD_vpi20c18_VPI_2020COICOP18_1.csv"
+      "error_type": "HTTPError",
+      "error": "HTTP Error 400: Bad Request"
     },
     {
-      "source_id": "aut_statistik_vpi25c18_csv",
-      "organization": "Statistics Austria",
-      "country": "AUT",
-      "catalogue_url": "https://data.statistik.gv.at/data/OGD_vpi25c18_VPI_2025COICOP18_1.csv",
+      "source_id": "eurostat_deu_unemployment_total_sa_latest",
+      "organization": "Eurostat",
+      "country": "DEU",
+      "catalogue_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?lang=EN&format=JSON&freq=M&s_adj=SA&age=TOTAL&unit=PC_ACT&sex=T&geo=DE&time=2026-10",
       "status": "error",
       "error_type": "ValueError",
-      "error": "API response is not valid XML: https://data.statistik.gv.at/data/OGD_vpi25c18_VPI_2025COICOP18_1.csv"
+      "error": "API response is not valid XML: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?lang=EN&format=JSON&freq=M&s_adj=SA&age=TOTAL&unit=PC_ACT&sex=T&geo=DE&time=2026-10"
     },
     {
-      "source_id": "swe_scb_pxwebv2_cpi_metadata",
-      "organization": "Statistics Sweden (SCB)",
-      "country": "SWE",
-      "catalogue_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB6596/metadata?lang=en",
+      "source_id": "eurostat_deu_gdp_quarterly_cross_section",
+      "organization": "Eurostat",
+      "country": "DEU",
+      "catalogue_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/namq_10_gdp?lang=EN&format=JSON&freq=Q&na_item=B1GQ&geo=DE",
       "status": "error",
       "error_type": "ValueError",
-      "error": "API response is not valid XML: https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB6596/metadata?lang=en"
+      "error": "API response is not valid XML: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/namq_10_gdp?lang=EN&format=JSON&freq=Q&na_item=B1GQ&geo=DE"
     },
     {
-      "source_id": "swe_scb_pxwebv2_lfs_metadata",
-      "organization": "Statistics Sweden (SCB)",
-      "country": "SWE",
-      "catalogue_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB6387/metadata?lang=en",
+      "source_id": "eurostat_ita_hicp_all_indicators_latest",
+      "organization": "Eurostat",
+      "country": "ITA",
+      "catalogue_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?lang=EN&format=JSON&coicop=CP00&geo=IT&time=2026-11",
+      "status": "error",
+      "error_type": "HTTPError",
+      "error": "HTTP Error 400: Bad Request"
+    },
+    {
+      "source_id": "eurostat_ita_unemployment_total_sa_latest",
+      "organization": "Eurostat",
+      "country": "ITA",
+      "catalogue_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?lang=EN&format=JSON&freq=M&s_adj=SA&age=TOTAL&unit=PC_ACT&sex=T&geo=IT&time=2026-10",
       "status": "error",
       "error_type": "ValueError",
-      "error": "API response is not valid XML: https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB6387/metadata?lang=en"
+      "error": "API response is not valid XML: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?lang=EN&format=JSON&freq=M&s_adj=SA&age=TOTAL&unit=PC_ACT&sex=T&geo=IT&time=2026-10"
     },
     {
-      "source_id": "swe_scb_pxwebv2_gdp_metadata",
-      "organization": "Statistics Sweden (SCB)",
-      "country": "SWE",
-      "catalogue_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB3102/metadata?lang=en",
-      "status": "error",
-      "error_type": "RemoteDisconnected",
-      "error": "Remote end closed connection without response"
-    },
-    {
-      "source_id": "swe_scb_pxwebv2_gdp_indicator_metadata",
-      "organization": "Statistics Sweden (SCB)",
-      "country": "SWE",
-      "catalogue_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB676/metadata?lang=en",
+      "source_id": "eurostat_ita_gdp_quarterly_cross_section",
+      "organization": "Eurostat",
+      "country": "ITA",
+      "catalogue_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/namq_10_gdp?lang=EN&format=JSON&freq=Q&na_item=B1GQ&geo=IT",
       "status": "error",
       "error_type": "ValueError",
-      "error": "API response is not valid XML: https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB676/metadata?lang=en"
+      "error": "API response is not valid XML: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/namq_10_gdp?lang=EN&format=JSON&freq=Q&na_item=B1GQ&geo=IT"
     },
     {
-      "source_id": "aut_statistik_vpi20c18_metadata",
-      "organization": "Statistics Austria",
-      "country": "AUT",
-      "catalogue_url": "https://data.statistik.gv.at/web/meta.jsp?dataset=OGD_vpi20c18_VPI_2020COICOP18_1",
+      "source_id": "rosstat_official_price_page_www",
+      "organization": "Federal State Statistics Service (Rosstat)",
+      "country": "RUS",
+      "catalogue_url": "https://www.rosstat.gov.ru/statistics/price",
       "status": "error",
-      "error_type": "ValueError",
-      "error": "API response is not valid XML: https://data.statistik.gv.at/web/meta.jsp?dataset=OGD_vpi20c18_VPI_2020COICOP18_1"
+      "error_type": "URLError",
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1018)>"
     },
     {
-      "source_id": "swe_scb_pxwebv2_cpi_data",
-      "organization": "Statistics Sweden (SCB)",
-      "country": "SWE",
-      "catalogue_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB6596/data?lang=en&outputFormat=json-stat2&valueCodes[ContentsCode]=00000808&valueCodes[Tid]=2026M07,2026M08,2026M09,2026M10,2026M11",
+      "source_id": "rosstat_data_showcase_cpi_descriptor",
+      "organization": "Federal State Statistics Service (Rosstat)",
+      "country": "RUS",
+      "catalogue_url": "https://showdata.rosstat.gov.ru/finder/descriptors/277326",
       "status": "error",
-      "error_type": "ValueError",
-      "error": "API response is not valid XML: https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB6596/data?lang=en&outputFormat=json-stat2&valueCodes[ContentsCode]=00000808&valueCodes[Tid]=2026M07,2026M08,2026M09,2026M10,2026M11"
-    },
-    {
-      "source_id": "swe_scb_pxwebv2_lfs_data_unemployment_sa",
-      "organization": "Statistics Sweden (SCB)",
-      "country": "SWE",
-      "catalogue_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB6387/data?lang=en&outputFormat=json-stat2&valueCodes[Arbetskraftstillh]=AL%C3%96SP&valueCodes[TypData]=SR_DATA&valueCodes[Kon]=1%2B2&valueCodes[Alder]=tot15-74&valueCodes[ContentsCode]=000007L9&valueCodes[Tid]=2026M07,2026M08,2026M09,2026M10,2026M11",
-      "status": "error",
-      "error_type": "ValueError",
-      "error": "API response is not valid XML: https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB6387/data?lang=en&outputFormat=json-stat2&valueCodes[Arbetskraftstillh]=AL%C3%96SP&valueCodes[TypData]=SR_DATA&valueCodes[Kon]=1%2B2&valueCodes[Alder]=tot15-74&valueCodes[ContentsCode]=000007L9&valueCodes[Tid]=2026M07,2026M08,2026M09,2026M10,2026M11"
-    },
-    {
-      "source_id": "swe_scb_pxwebv2_gdp_data_real_level",
-      "organization": "Statistics Sweden (SCB)",
-      "country": "SWE",
-      "catalogue_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB3102/data?lang=en&outputFormat=json-stat2&valueCodes[Anvandningstyp]=BNPM&valueCodes[ContentsCode]=NR0103BW&valueCodes[Tid]=2025K3,2025K4,2026K1,2026K2,2026K3",
-      "status": "error",
-      "error_type": "ValueError",
-      "error": "API response is not valid XML: https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB3102/data?lang=en&outputFormat=json-stat2&valueCodes[Anvandningstyp]=BNPM&valueCodes[ContentsCode]=NR0103BW&valueCodes[Tid]=2025K3,2025K4,2026K1,2026K2,2026K3"
-    },
-    {
-      "source_id": "swe_scb_pxwebv2_gdp_data_yoy_growth",
-      "organization": "Statistics Sweden (SCB)",
-      "country": "SWE",
-      "catalogue_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB3102/data?lang=en&outputFormat=json-stat2&valueCodes[Anvandningstyp]=BNPM&valueCodes[ContentsCode]=NR0103BX&valueCodes[Tid]=2025K3,2025K4,2026K1,2026K2,2026K3",
-      "status": "error",
-      "error_type": "ValueError",
-      "error": "API response is not valid XML: https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB3102/data?lang=en&outputFormat=json-stat2&valueCodes[Anvandningstyp]=BNPM&valueCodes[ContentsCode]=NR0103BX&valueCodes[Tid]=2025K3,2025K4,2026K1,2026K2,2026K3"
-    },
-    {
-      "source_id": "swe_scb_pxwebv2_gdp_indicator_qoq_sa",
-      "organization": "Statistics Sweden (SCB)",
-      "country": "SWE",
-      "catalogue_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB676/data?lang=en&outputFormat=json-stat2&valueCodes[BNPMarknadspris]=BNPM&valueCodes[ContentsCode]=000004HH&valueCodes[Tid]=2025K3,2025K4,2026K1,2026K2,2026K3",
-      "status": "error",
-      "error_type": "ValueError",
-      "error": "API response is not valid XML: https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB676/data?lang=en&outputFormat=json-stat2&valueCodes[BNPMarknadspris]=BNPM&valueCodes[ContentsCode]=000004HH&valueCodes[Tid]=2025K3,2025K4,2026K1,2026K2,2026K3"
+      "error_type": "URLError",
+      "error": "<urlopen error timed out>"
     }
   ],
   "note": "Catalogue discovery only. Selected entries are candidates, not validated indicator mappings or downloaded observations."
