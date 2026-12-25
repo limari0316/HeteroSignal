@@ -172,3 +172,31 @@ def test_normalize_flat_national_source_preserves_metadata_and_rejects_wrong_cou
         assert "country" in str(exc)
     else:
         raise AssertionError("Expected wrong-country source file to be rejected")
+
+
+def test_prepare_brazil_keeps_published_small_historical_index_levels(tmp_path):
+    from scripts.prepare_national_source_batch import prepare_brazil
+
+    dates = pd.date_range("1979-12-01", periods=564, freq="MS")
+    values = [1e-9] * len(dates)
+    values[168] = 100.0
+    source = pd.DataFrame(
+        {
+            "country": "BRA",
+            "indicator": "ipca_index_1993_12",
+            "date": dates.strftime("%Y-%m-%d"),
+            "value": values,
+            "unit": "index_points",
+            "source": "Brazilian Institute of Geography and Statistics (IBGE)",
+            "index_base": "1993-12-01",
+            "frequency": "monthly",
+            "source_url": "https://apisidra.ibge.gov.br/values/t/1737/n1/all/v/2266/p/all",
+        }
+    )
+    source.to_csv(tmp_path / "ibge_ipca_monthly_integrated.csv", index=False)
+    result = prepare_brazil(tmp_path)
+    assert len(result) == 564
+    assert result.loc[0, "value"] == 1e-9
+    assert result.loc[168, "date"] == pd.Timestamp("1993-12-01")
+    assert result.loc[168, "value"] == 100.0
+    assert result.loc[0, "index_base"] == "1993-12=100"
