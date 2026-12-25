@@ -26,6 +26,7 @@ python -m pip install -e ".[graph]"
 python scripts/build_knowledge_graph.py \
   --observations data/processed/international_indicators.csv \
   --documents data/processed/official_economic_text_signals.csv \
+  --supplemental-observations data/processed/national_official_observations.csv \
   --graph-output data/processed/heterosignal_provenance.graphml \
   --metadata-output data/processed/heterosignal_provenance_graph.metadata.json
 ```
@@ -51,7 +52,7 @@ evaluated extraction methods and should not be inferred from keyword matches.
 
 ## Latest international export
 
-The latest committed graph contains 11,060 nodes and 32,474 edges: 464 document nodes, 10,514 numeric observation nodes, 21 geography nodes (20 countries plus the euro-area region), 28 indicator nodes, two signal-category nodes, and 31 source nodes. Numeric observations comprise 3,115 annual WDI records plus 7,399 supplementary national-source records across Belgium, France, Japan, Luxembourg and the Netherlands. The graph contains four `has_signal` edges in this snapshot. The separate monthly U.S. graph remains independent.
+The latest committed graph contains **14,654 nodes and 43,223 edges**: 464 document nodes, 14,097 numeric observation nodes, 21 geography nodes (20 countries plus the euro-area region), 36 indicator nodes, two signal-category nodes, and 34 source nodes. Numeric observations comprise 3,115 annual WDI records plus 10,982 supplementary national-source records across Belgium, France, Japan, Luxembourg, the Netherlands, Switzerland, Australia and Canada. The graph contains four `has_signal` edges in this snapshot. The separate monthly U.S. graph remains independent.
 
 ## Separate monthly U.S. graph
 
