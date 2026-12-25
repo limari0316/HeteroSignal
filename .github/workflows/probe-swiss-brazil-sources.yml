@@ -9,7 +9,7 @@ on:
       - "src/heterosignal/ibge_sidra.py"
       - "scripts/extract_abs_australia.py"
       - "scripts/probe_abs_spreadsheet_fallback.py"
-      - "scripts/probe_rba_australia.py"
+      - "scripts/probe_rba_australia.py"\n      - "scripts/extract_rba_australia.py"\n      - "src/heterosignal/rba_tables.py"\n      - "tests/test_rba_tables.py"
       - "src/heterosignal/abs_data_api.py"
       - "tests/test_abs_data_api.py"
       - ".github/workflows/probe-swiss-brazil-sources.yml"
@@ -45,7 +45,7 @@ jobs:
       - name: Probe official RBA inflation and labour statistical tables
         run: python scripts/probe_rba_australia.py
         continue-on-error: true
-      - name: Normalize Swiss CPI indexation tables
+      - name: Extract and normalize Australian RBA CPI and labour indicators\n        run: PYTHONPATH=src python scripts/extract_rba_australia.py\n        continue-on-error: true\n      - name: Normalize Swiss CPI indexation tables
         run: python scripts/normalize_swiss_fso_cpi.py
         continue-on-error: true
       - name: Build single-base Swiss CPI integration dataset
@@ -71,7 +71,7 @@ jobs:
             data/processed/abs_australia_monthly_integrated.metadata.json
             data/processed/abs_spreadsheet_fallback_probe.json
             data/processed/abs_*.xlsx
-            data/processed/rba_australia_tables_probe.json
+            data/processed/rba_australia_tables_probe.json\n            data/processed/rba_australia_monthly_integrated.csv\n            data/processed/rba_australia_monthly_integrated.metadata.json\n            data/processed/rba_g*_source.xlsx\n            data/processed/rba_h*_source.xlsx
             data/processed/rba_*.xlsx
           if-no-files-found: warn
 
