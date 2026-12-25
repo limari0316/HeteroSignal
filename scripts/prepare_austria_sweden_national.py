@@ -183,7 +183,7 @@ def _scb_json(url: str) -> dict[str, object]:
 
 def _scb_metadata(table_id: str) -> dict[str, object]:
     return _scb_json(
-        f"{SCB_BASE}/tables/{table_id}/metadata?lang=en&defaultSelection=true"
+        f"{SCB_BASE}/tables/{table_id}/metadata?lang=en"
     )
 
 
