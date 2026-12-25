@@ -69,6 +69,11 @@ def normalize_japan_unemployment(path: str | Path) -> pd.DataFrame:
             match = re.search(r"(?<!\d)(19\d{2}|20\d{2})(?!\d)", str(year_cell))
             if match:
                 current_year = int(match.group(1))
+            else:
+                era_match = re.search(r"(昭和|平成|令和)\\s*(\\d+)年", str(year_cell))
+                if era_match:
+                    base_year = {"昭和": 1925, "平成": 1988, "令和": 2018}[era_match.group(1)]
+                    current_year = base_year + int(era_match.group(2))
         month_cell = str(row.iloc[1]).strip()
         month_match = re.search(r"(1[0-2]|[1-9])月", month_cell)
         if current_year is None or not month_match:
