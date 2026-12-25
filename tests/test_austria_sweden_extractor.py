@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import pandas as pd
+import pytest
 
 from scripts.prepare_austria_sweden_national import (
     _parse_austria_csv,
@@ -121,3 +122,25 @@ def test_scb_json_stat2_parser_returns_empty_frame_for_all_missing_chunk():
     frame = _scb_extract_values(payload, table_id="TAB6596", frequency="monthly")
     assert frame.empty
     assert frame.columns.tolist() == ["date", "value"]
+
+
+def test_scb_json_stat2_parser_rejects_truncated_period_selection():
+    payload = {
+        "id": ["ContentsCode", "Tid"],
+        "size": [1, 1],
+        "dimension": {
+            "Tid": {
+                "category": {
+                    "index": {"2025M01": 0}
+                }
+            }
+        },
+        "value": [125.1],
+    }
+    with pytest.raises(ValueError, match="response period selection mismatch"):
+        _scb_extract_values(
+            payload,
+            table_id="TAB6596",
+            frequency="monthly",
+            expected_time_codes=["2025M01", "2025M02"],
+        )
