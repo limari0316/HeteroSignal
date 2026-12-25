@@ -61,42 +61,47 @@ def main() -> None:
             page.raise_for_status()
             parser = Links()
             parser.feed(page.text)
-            target = item["anchor_text"].casefold()
             matches = [
                 urljoin(item["page"], href)
                 for href, label in parser.items
-                if target in label.casefold() and href and ".xlsx" in href.casefold()
+                if href and ".xlsx" in href.casefold()
             ]
             if not matches:
-                raise ValueError(f"No XLSX link found for anchor text: {item['anchor_text']}")
-            url = matches[0]
-            response = session.get(url, headers=HEADERS, timeout=TIMEOUT)
-            response.raise_for_status()
-            if not response.content.startswith(b"PK"):
-                raise ValueError(f"Download is not an XLSX/ZIP payload: {response.headers.get('Content-Type')}")
-            filename = f"abs_{item['name']}.xlsx"
-            path = OUT / filename
-            path.write_bytes(response.content)
-            workbook = load_workbook(path, read_only=True, data_only=True)
-            sheets = []
-            for sheet in workbook.worksheets:
-                preview = []
-                for row in sheet.iter_rows(min_row=1, max_row=14, values_only=True):
-                    preview.append([None if value is None else str(value) for value in row[:12]])
-                sheets.append({
-                    "title": sheet.title,
-                    "max_row": sheet.max_row,
-                    "max_column": sheet.max_column,
-                    "preview_first_14_rows_12_cols": preview,
+                raise ValueError("No XLSX links found on the official release page")
+            downloads = []
+            # Inspect several headline spreadsheet candidates before selecting a series.
+            for index, url in enumerate(matches[:4], start=1):
+                response = session.get(url, headers=HEADERS, timeout=TIMEOUT)
+                response.raise_for_status()
+                if not response.content.startswith(b"PK"):
+                    raise ValueError(f"Download is not an XLSX payload: {response.headers.get('Content-Type')}")
+                filename = f"abs_{item['name']}_{index}.xlsx"
+                path = OUT / filename
+                path.write_bytes(response.content)
+                workbook = load_workbook(path, read_only=True, data_only=True)
+                sheets = []
+                for sheet in workbook.worksheets:
+                    preview = []
+                    for row in sheet.iter_rows(min_row=1, max_row=14, values_only=True):
+                        preview.append([None if value is None else str(value) for value in row[:12]])
+                    sheets.append({
+                        "title": sheet.title,
+                        "max_row": sheet.max_row,
+                        "max_column": sheet.max_column,
+                        "preview_first_14_rows_12_cols": preview,
+                    })
+                workbook.close()
+                downloads.append({
+                    "download_url": url,
+                    "http_status": response.status_code,
+                    "bytes": len(response.content),
+                    "filename": filename,
+                    "sheets": sheets,
                 })
-            workbook.close()
             record.update({
                 "status": "downloaded_and_opened",
-                "download_url": url,
-                "http_status": response.status_code,
-                "bytes": len(response.content),
-                "filename": filename,
-                "sheets": sheets,
+                "candidate_count_on_page": len(matches),
+                "inspected_downloads": downloads,
             })
         except (requests.RequestException, OSError, ValueError, KeyError) as exc:
             record["error"] = f"{type(exc).__name__}: {exc}"
