@@ -1,6 +1,6 @@
 {
   "algorithm": "sha256",
-  "generated_at_utc": "2026-12-25T22:55:59.444863Z",
+  "generated_at_utc": "2026-12-25T22:58:06.729256Z",
   "file_count": 66,
   "files": [
     {
@@ -66,7 +66,7 @@
     {
       "path": "data/processed/heterosignal_provenance_graph.metadata.json",
       "size_bytes": 780,
-      "sha256": "1893ff9ccb1969ed7706882432cb9804ac260aba26982d847b90e81e49173e45"
+      "sha256": "93851ff90a0dd735ba7bc6c491483883847952175aac974a63711fbb223f39c2"
     },
     {
       "path": "data/processed/heterosignal_us_monthly_provenance.graphml",
@@ -191,7 +191,7 @@
     {
       "path": "data/processed/national_official_observations.metadata.json",
       "size_bytes": 37798,
-      "sha256": "ce7c2c4b14ed625bf51191b7a32ed84ebbc7e5ed4dd6cbd30caa6bdd6622905f"
+      "sha256": "79495850ecb7f80af74bc78f96821df07f6c273826e1f84ba570057bf1b29e8a"
     },
     {
       "path": "data/processed/national_wdi_reconciliation.csv",
