@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_official_api_catalogue_discovery",
-  "generated_at_utc": "2026-12-25T22:39:59.051025+00:00",
+  "generated_at_utc": "2026-12-25T22:41:03.927983+00:00",
   "selection_keywords": [
     "gross domestic product",
     "gdp",
@@ -81,13 +81,22 @@
       "error": "API response is not valid XML: https://servicios.ine.es/wstempus/js/EN/DATOS_SERIE/IPC251856?nult=5&tip=AM"
     },
     {
-      "source_id": "esp_ine_cpi_yoy_full",
+      "source_id": "gbr_ons_cpih01_jan2026_observation",
+      "organization": "Office for National Statistics",
+      "country": "GBR",
+      "catalogue_url": "https://api.beta.ons.gov.uk/v1/datasets/cpih01/editions/time-series/versions/67/observations?time=Jan-26&geography=K02000001&aggregate=cpih1dim1A0",
+      "status": "error",
+      "error_type": "ValueError",
+      "error": "API response is not valid XML: https://api.beta.ons.gov.uk/v1/datasets/cpih01/editions/time-series/versions/67/observations?time=Jan-26&geography=K02000001&aggregate=cpih1dim1A0"
+    },
+    {
+      "source_id": "esp_ine_cpi_yoy_date_range",
       "organization": "Instituto Nacional de Estadística (INE)",
       "country": "ESP",
-      "catalogue_url": "https://servicios.ine.es/wstempus/js/EN/DATOS_SERIE/IPC251856?tip=AM",
+      "catalogue_url": "https://servicios.ine.es/wstempus/js/EN/DATOS_SERIE/IPC251856?date=20000101:20261231&tip=AM",
       "status": "error",
-      "error_type": "HTTPError",
-      "error": "HTTP Error 404: Not Found"
+      "error_type": "ValueError",
+      "error": "API response is not valid XML: https://servicios.ine.es/wstempus/js/EN/DATOS_SERIE/IPC251856?date=20000101:20261231&tip=AM"
     }
   ],
   "note": "Catalogue discovery only. Selected entries are candidates, not validated indicator mappings or downloaded observations."
