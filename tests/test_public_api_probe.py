@@ -62,3 +62,23 @@ def test_ine_catalogue_selects_only_national_overall_index_series():
     ]).encode("utf-8")
     result = _select_ine_national_overall_cpi_series(body)
     assert [item["series_id"] for item in result] == ["IPC1", "IPC2"]
+
+
+def test_austria_vpi_inspector_filters_all_items_and_parses_decimal_comma():
+    from scripts.probe_public_apis import _inspect_austria_vpi_csv
+
+    body = (
+        b"C-VPIZR-0;C-VPICOICOP18_5-0;F-VPIMZBM;F-VPIPZVM;F-VPIPZVJM\n"
+        b"VPIZR-202501;VPICOICOP18-0;125,10000;0,20000;2,50000\n"
+        b"VPIZR-202501;VPICOICOP18-01;120,00000;0,10000;1,90000\n"
+        b"VPIZR-202502;VPICOICOP18-0;125,40000;0,30000;2,70000\n"
+    )
+    result = _inspect_austria_vpi_csv(body)
+    assert result["monthly_observations"] == 2
+    assert result["first_month"] == "2025-01"
+    assert result["last_month"] == "2025-02"
+    assert result["first_index_value"] == 125.1
+    assert result["last_index_value"] == 125.4
+    assert result["last_monthly_change_percent"] == 0.3
+    assert result["last_annual_change_percent"] == 2.7
+    assert result["missing_months_within_range"] == 0
