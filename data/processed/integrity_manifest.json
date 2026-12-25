@@ -1,6 +1,6 @@
 {
   "algorithm": "sha256",
-  "generated_at_utc": "2026-12-25T09:35:25.494579Z",
+  "generated_at_utc": "2026-12-25T09:53:10.337348Z",
   "file_count": 53,
   "files": [
     {
@@ -156,7 +156,7 @@
     {
       "path": "data/processed/nbb_belgium_dataflow_catalogue.json",
       "size_bytes": 964,
-      "sha256": "6e94fa6d46f145107291ec800a0383447bb23919cf3c1ac645a58531e0221850"
+      "sha256": "f385c0b875d315e7632bdb262aee8c3b3dc51552bf184b5016e558c9a52c86cb"
     },
     {
       "path": "data/processed/nbb_belgium_gdp_observation_probe.json",
@@ -176,7 +176,7 @@
     {
       "path": "data/processed/nbb_belgium_schema_probe.json",
       "size_bytes": 443,
-      "sha256": "3db37ba4dadf47fca55c466233dd2794474e1c1a4512b909a2d48a91bc886cfc"
+      "sha256": "71d87b16d7f6fb19764858c05ed5a6ef3bcfcdd9b0f09c55ca908183b66a6744"
     },
     {
       "path": "data/processed/official_api_catalogues.json",
@@ -206,12 +206,12 @@
     {
       "path": "data/processed/statbel_belgium_cpi_archive_probe.json",
       "size_bytes": 3936,
-      "sha256": "e308f503771eb42e7f77dbfd362069e18f6859f1e3e9a53834879e1beb3360e2"
+      "sha256": "3c68fd887b5a636ce0febab561ffa11fe689552a1c32e393daa847bb3ca2af85"
     },
     {
       "path": "data/processed/statbel_belgium_cpi_metadata.json",
       "size_bytes": 2107,
-      "sha256": "5809d0a317508c89741891be13e9eb26168c868a6cbe1051b644cb65d87a9735"
+      "sha256": "dfc81476d46c684b07d179ec01b5f1570d5e4d9fa553324c2b6520c12ded4fd4"
     },
     {
       "path": "data/processed/statbel_belgium_unemployment.csv",
@@ -221,12 +221,12 @@
     {
       "path": "data/processed/statbel_belgium_unemployment_api_probe.json",
       "size_bytes": 21155,
-      "sha256": "aa25b2413f7ca1deb825a5e1457e936fd288e64a8c95048b3771f4e321e0b58c"
+      "sha256": "2b8501f7f9eeff61c539a1dcaf66835187f43a452d7541c3c144e10b8775c895"
     },
     {
       "path": "data/processed/statbel_belgium_unemployment_metadata.json",
       "size_bytes": 1098,
-      "sha256": "087bfaa4c25cb2ef188c39bd94d406bb1b7d6fb84881f3c05b3553b995609fc8"
+      "sha256": "598075e8ab99795c115de23558838212fac804bbc7fda3715fb0d887d3f9f173"
     },
     {
       "path": "data/processed/statec_lu_annual_pilot.csv",
