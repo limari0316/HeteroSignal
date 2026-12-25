@@ -94,6 +94,7 @@ jobs:
           git add -f data/processed/switzerland_national_observations.csv \
             data/processed/australia_national_observations.csv \
             data/processed/canada_national_observations.csv \
+            data/processed/brazil_national_observations.csv \
             data/processed/japan_cpi_monthly_integrated.csv \
             data/processed/japan_unemployment_monthly_integrated.csv \
             data/processed/japan_real_gdp_quarterly_integrated.csv \
