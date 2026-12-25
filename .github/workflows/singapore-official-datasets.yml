@@ -1,0 +1,45 @@
+name: Extract Singapore official macroeconomic datasets
+
+on:
+  push:
+    paths:
+      - "scripts/download_singapore_public_datasets.py"
+      - "scripts/extract_singapore_official.py"
+      - "src/heterosignal/singapore_official.py"
+      - "tests/test_singapore_official.py"
+      - ".github/workflows/singapore-official-datasets.yml"
+      - "pyproject.toml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  extract-singapore:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install project and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+      - name: Download official SingStat tables
+        run: python scripts/download_singapore_public_datasets.py
+      - name: Normalize and validate Singapore datasets
+        run: python scripts/extract_singapore_official.py
+      - name: Run Singapore adapter tests
+        run: pytest -q tests/test_singapore_official.py
+      - name: Upload raw and normalized Singapore datasets
+        uses: actions/upload-artifact@v4
+        with:
+          name: singapore-official-national-datasets
+          path: |
+            data/raw/singapore/
+            data/processed/singapore_*.csv
+            data/processed/singapore_official_integrated.metadata.json
+          if-no-files-found: error
