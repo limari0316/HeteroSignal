@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_official_api_catalogue_discovery",
-  "generated_at_utc": "2026-12-23T14:47:46.552262+00:00",
+  "generated_at_utc": "2026-12-25T22:36:08.186523+00:00",
   "selection_keywords": [
     "gross domestic product",
     "gdp",
@@ -1183,18 +1183,9 @@
       "organization": "National Bank of Belgium",
       "country": "BEL",
       "catalogue_url": "https://nsidisseminate-stat.nbb.be/rest/v2/structure/dataflow/BE2/DF_QNA_DISS/latest",
-      "status": "success",
-      "http_status": 200,
-      "catalogue_entries": 1,
-      "matched_entries": 1,
-      "selected_entries": [
-        {
-          "dataflow_id": "DF_QNA_DISS",
-          "agency_id": "BE2",
-          "version": "1.0",
-          "name": "GDP according to the 3 approaches – quarterly and annual data"
-        }
-      ]
+      "status": "error",
+      "error_type": "ValueError",
+      "error": "API response is not valid XML: https://www.nbb.be/en/maintenance"
     },
     {
       "source_id": "cbs_statline",
@@ -2107,6 +2098,24 @@
           "Updated": "2001-06-18T02:00:00"
         }
       ]
+    },
+    {
+      "source_id": "gbr_ons_cpih01_metadata",
+      "organization": "Office for National Statistics",
+      "country": "GBR",
+      "catalogue_url": "https://api.beta.ons.gov.uk/v1/datasets/cpih01",
+      "status": "error",
+      "error_type": "ValueError",
+      "error": "API response is not valid XML: https://api.beta.ons.gov.uk/v1/datasets/cpih01"
+    },
+    {
+      "source_id": "esp_ine_cpi_series_sample",
+      "organization": "Instituto Nacional de Estadística (INE)",
+      "country": "ESP",
+      "catalogue_url": "https://servicios.ine.es/wstempus/js/EN/DATOS_SERIE/IPC251856?nult=5&tip=AM",
+      "status": "error",
+      "error_type": "ValueError",
+      "error": "API response is not valid XML: https://servicios.ine.es/wstempus/js/EN/DATOS_SERIE/IPC251856?nult=5&tip=AM"
     }
   ],
   "note": "Catalogue discovery only. Selected entries are candidates, not validated indicator mappings or downloaded observations."
