@@ -1,6 +1,6 @@
 # India official macroeconomic data integration
 
-**Status:** extraction and normalization verified. Raw API responses and normalized CSVs are generated as GitHub Actions artifacts. They are not yet merged into the global international_indicators.csv panel or Knowledge Graph.
+**Status:** extraction, normalization and integration into the supplementary national observations layer and Knowledge Graph are verified. The canonical annual international_indicators.csv WDI panel remains separate and unchanged.
 
 ## Official sources and access
 
@@ -82,4 +82,4 @@ Code:
 Successful extraction workflow:
 https://github.com/limari0316/HeteroSignal/actions/runs/51840249079
 
-The raw API pages, manifest, normalized CSVs and metadata are available in the workflow artifact india-official-national-datasets. Source code, tests, workflow and documentation are committed. This stage does not claim that India data have already been merged into the global panel or Knowledge Graph.
+The raw API pages, manifest, normalized CSVs and metadata are available in the workflow artifact india-official-national-datasets. Source code, tests, workflow and documentation are committed. India contributes 429 observations across nine series to data/processed/national_official_observations.csv and to the provenance graph. The 429 observations remain outside the canonical WDI panel.
