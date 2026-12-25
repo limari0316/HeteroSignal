@@ -352,11 +352,11 @@ def _inspect_cbr_category_json(body: bytes) -> dict[str, object]:
 def _inspect_cbr_inflation_html(body: bytes) -> dict[str, object]:
     html = body.decode("utf-8", errors="replace")
     links = re.findall(
-        r'href=["\\']([^"\\']*DownloadExcel[^"\\']*)["\\']',
+        r"""href=["']([^"']*DownloadExcel[^"']*)["']""",
         html,
         flags=re.IGNORECASE,
     )
-    table_dates = re.findall(r">([0-3]?[0-9]\\.[01]?[0-9]\\.20[0-9]{2})<", html)
+    table_dates = re.findall(r">([0-3]?[0-9]\.[01]?[0-9]\.20[0-9]{2})<", html)
     return {
         "xlsx_links": links[:5],
         "table_date_labels": table_dates[:5],
