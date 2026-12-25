@@ -22,7 +22,7 @@ HEADERS = {"User-Agent": "HeteroSignal/0.1 (official-statistics research)"}
 
 def save_json(name: str, payload: dict) -> None:
     (OUT / name).write_text(
-        json.dumps(payload, ensure_ascii=False, indent=2, default=str) + "\\n",
+        json.dumps(payload, ensure_ascii=False, indent=2, default=str) + "\n",
         encoding="utf-8",
     )
 
