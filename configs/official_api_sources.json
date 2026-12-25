@@ -92,7 +92,7 @@
       "organization": "Statistics Sweden (SCB)",
       "country": "SWE",
       "protocol": "PxWebApi v2 JSON",
-      "discovery_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB6596/data?lang=en&outputFormat=json-stat2",
+      "discovery_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB6596/data?lang=en&valueCodes[ContentsCode]=00000808&valueCodes[Tid]=2026M07,2026M08,2026M09,2026M10,2026M11",
       "accept": "application/json",
       "expected_content_types": [
         "application/json"
@@ -104,7 +104,7 @@
       "organization": "Statistics Sweden (SCB)",
       "country": "SWE",
       "protocol": "PxWebApi v2 JSON",
-      "discovery_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB6387/data?lang=en&outputFormat=json-stat2&valueCodes%5BArbetskraftstillh%5D=AL%C3%96SP&valueCodes%5BTypData%5D=SR_DATA&valueCodes%5BKon%5D=1%2B2&valueCodes%5BAlder%5D=tot15-74&valueCodes%5BContentsCode%5D=000007L9",
+      "discovery_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB6387/data?lang=en&valueCodes[Arbetskraftstillh]=ALÖSP&valueCodes[TypData]=SR_DATA&valueCodes[Kon]=1%2B2&valueCodes[Alder]=tot15-74&valueCodes[ContentsCode]=000007L9&valueCodes[Tid]=2026M07,2026M08,2026M09,2026M10,2026M11",
       "accept": "application/json",
       "expected_content_types": [
         "application/json"
@@ -116,7 +116,7 @@
       "organization": "Statistics Sweden (SCB)",
       "country": "SWE",
       "protocol": "PxWebApi v2 JSON",
-      "discovery_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB3102/data?lang=en&outputFormat=json-stat2&valueCodes%5BAnvandningstyp%5D=BNPM&valueCodes%5BContentsCode%5D=NR0103BW",
+      "discovery_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB3102/data?lang=en&valueCodes[Anvandningstyp]=BNPM&valueCodes[ContentsCode]=NR0103BW&valueCodes[Tid]=2025K3,2025K4,2026K1,2026K2,2026K3",
       "accept": "application/json",
       "expected_content_types": [
         "application/json"
@@ -128,7 +128,7 @@
       "organization": "Statistics Sweden (SCB)",
       "country": "SWE",
       "protocol": "PxWebApi v2 JSON",
-      "discovery_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB3102/data?lang=en&outputFormat=json-stat2&valueCodes%5BAnvandningstyp%5D=BNPM&valueCodes%5BContentsCode%5D=NR0103BX",
+      "discovery_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB3102/data?lang=en&valueCodes[Anvandningstyp]=BNPM&valueCodes[ContentsCode]=NR0103BX&valueCodes[Tid]=2025K3,2025K4,2026K1,2026K2,2026K3",
       "accept": "application/json",
       "expected_content_types": [
         "application/json"
@@ -140,7 +140,7 @@
       "organization": "Statistics Sweden (SCB)",
       "country": "SWE",
       "protocol": "PxWebApi v2 JSON",
-      "discovery_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB676/data?lang=en&outputFormat=json-stat2&valueCodes%5BBNPMarknadspris%5D=BNPM&valueCodes%5BContentsCode%5D=000004HH",
+      "discovery_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB676/data?lang=en&valueCodes[BNPMarknadspris]=BNPM&valueCodes[ContentsCode]=000004HH&valueCodes[Tid]=2025K3,2025K4,2026K1,2026K2,2026K3",
       "accept": "application/json",
       "expected_content_types": [
         "application/json"
