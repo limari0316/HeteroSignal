@@ -25,6 +25,54 @@
         "application/json"
       ],
       "notes": "Official CPI operation series catalogue. Inspect series IDs, definitions, last published periods and status to identify current national overall CPI index and inflation-rate series."
+    },
+    {
+      "source_id": "esp_ine_ipc_series_page2",
+      "organization": "Instituto Nacional de Estadística (INE)",
+      "country": "ESP",
+      "protocol": "INE Tempus3 JSON API",
+      "discovery_url": "https://servicios.ine.es/wstempus/js/EN/SERIES_OPERACION/IPC?page=2&tip=A",
+      "accept": "application/json",
+      "expected_content_types": [
+        "application/json"
+      ],
+      "notes": "Second page of 500 CPI operation series; scan for current national overall index and rate series."
+    },
+    {
+      "source_id": "esp_ine_ipc_series_page3",
+      "organization": "Instituto Nacional de Estadística (INE)",
+      "country": "ESP",
+      "protocol": "INE Tempus3 JSON API",
+      "discovery_url": "https://servicios.ine.es/wstempus/js/EN/SERIES_OPERACION/IPC?page=3&tip=A",
+      "accept": "application/json",
+      "expected_content_types": [
+        "application/json"
+      ],
+      "notes": "Third page of 500 CPI operation series; scan for current national overall index and rate series."
+    },
+    {
+      "source_id": "esp_ine_ipc_known_series_251852",
+      "organization": "Instituto Nacional de Estadística (INE)",
+      "country": "ESP",
+      "protocol": "INE Tempus3 JSON API",
+      "discovery_url": "https://servicios.ine.es/wstempus/js/EN/SERIE/IPC251852?tip=AM",
+      "accept": "application/json",
+      "expected_content_types": [
+        "application/json"
+      ],
+      "notes": "Official API documentation uses IPC251852 as an example series for the overall CPI; inspect current series definition and base."
+    },
+    {
+      "source_id": "esp_ine_ipc_monthly_change_latest_251852",
+      "organization": "Instituto Nacional de Estadística (INE)",
+      "country": "ESP",
+      "protocol": "INE Tempus3 JSON API",
+      "discovery_url": "https://servicios.ine.es/wstempus/js/EN/DATOS_SERIE/IPC251852?nult=5",
+      "accept": "application/json",
+      "expected_content_types": [
+        "application/json"
+      ],
+      "notes": "Latest five values for official documentation's CPI monthly-change series IPC251852; verify latest period and whether the series is current."
     }
   ]
 }
