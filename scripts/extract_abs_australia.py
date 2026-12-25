@@ -1,4 +1,4 @@
-""""Extract Australian CPI inflation and unemployment from the keyless ABS Data API."""
+"""Extract Australian CPI inflation and unemployment from the keyless ABS Data API."""
 from __future__ import annotations
 
 import json
@@ -21,11 +21,11 @@ HEADERS = {
 TIMEOUT = 60
 
 RETRY = Retry(
-    total=4,
-    connect=4,
-    read=4,
-    status=4,
-    backoff_factor=1.0,
+    total=5,
+    connect=5,
+    read=5,
+    status=5,
+    backoff_factor=2.0,
     status_forcelist=(429, 500, 502, 503, 504),
     allowed_methods=frozenset({"GET"}),
     respect_retry_after_header=True,
@@ -33,6 +33,8 @@ RETRY = Retry(
 SESSION = requests.Session()
 SESSION.mount("https://", HTTPAdapter(max_retries=RETRY))
 
+# The project baseline starts in 2000. Limiting the request avoids needlessly
+# requesting the entire ABS series; each series is fetched independently.
 SERIES = [
     {
         "indicator": "cpi_yoy_change",
@@ -41,7 +43,7 @@ SERIES = [
         "key": "3.10001.10.50.M",
         "unit": "percent",
         "frequency": "monthly",
-        "source_url": f"{BASE}/ABS,CPI,2.0.0/3.10001.10.50.M?format=csv",
+        "source_url": f"{BASE}/ABS,CPI,2.0.0/3.10001.10.50.M?startPeriod=2000-01&format=csvfilewithlabels",
     },
     {
         "indicator": "unemployment_rate_sa",
@@ -50,7 +52,7 @@ SERIES = [
         "key": "M13.3.1599.20.AUS.M",
         "unit": "percent",
         "frequency": "monthly",
-        "source_url": f"{BASE}/ABS,LF,1.0.0/M13.3.1599.20.AUS.M?format=csv",
+        "source_url": f"{BASE}/ABS,LF,1.0.0/M13.3.1599.20.AUS.M?startPeriod=2000-01&format=csvfilewithlabels",
     },
 ]
 
@@ -84,9 +86,7 @@ def main() -> None:
     for series in SERIES:
         try:
             frame, summary = extract_series(series)
-            frames.append(frame)
-            summaries.append(summary)
-        except (requests.RequestException, ValueError) as exc:
+        except (requests.RequestException, ValueError, pd.errors.ParserError) as exc:
             summaries.append(
                 {
                     "indicator": series["indicator"],
@@ -100,6 +100,9 @@ def main() -> None:
                     "error": f"{type(exc).__name__}: {exc}",
                 }
             )
+            continue
+        frames.append(frame)
+        summaries.append(summary)
 
     if frames:
         combined = pd.concat(frames, ignore_index=True)
@@ -126,9 +129,9 @@ def main() -> None:
             "The ABS Data API is documented as beta. CPI is a year-on-year "
             "percentage-change series, not an index level. The unemployment "
             "series is seasonally adjusted. Series definitions are retained "
-            "separately; do not combine unlike indicators. HTTP 429/5xx "
-            "responses are retried with backoff; a failure in one series "
-            "does not prevent attempting the other."
+            "separately; do not combine unlike indicators. Requests start in "
+            "January 2000. HTTP 429/5xx responses are retried with exponential "
+            "backoff; failure of one series does not prevent attempting the other."
         ),
     }
     (OUT / "abs_australia_monthly_integrated.metadata.json").write_text(
