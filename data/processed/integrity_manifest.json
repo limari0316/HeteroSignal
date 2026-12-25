@@ -1,12 +1,17 @@
 {
   "algorithm": "sha256",
-  "generated_at_utc": "2026-12-25T22:07:24.977097Z",
-  "file_count": 61,
+  "generated_at_utc": "2026-12-25T22:07:30.730708Z",
+  "file_count": 62,
   "files": [
     {
       "path": "data/processed/australia_national_observations.csv",
       "size_bytes": 261036,
       "sha256": "3fad1bb347aa065cd8fd9b5ee12de51192be7b0b28a0009e26852ca2acac9447"
+    },
+    {
+      "path": "data/processed/brazil_national_observations.csv",
+      "size_bytes": 171952,
+      "sha256": "0cbe72ea3558b55342da1f690ae8ca164bd93941aad5360895c0d948cb6a506e"
     },
     {
       "path": "data/processed/canada_national_observations.csv",
@@ -61,7 +66,7 @@
     {
       "path": "data/processed/heterosignal_provenance_graph.metadata.json",
       "size_bytes": 780,
-      "sha256": "b9c06c7ddd2c8be8cf06da1709dc3aa3bc6fb9e47a71105294dc5a09034055a6"
+      "sha256": "6efbd45abf735c949736a4509508e81b36470a56e30025a7788646358a533456"
     },
     {
       "path": "data/processed/heterosignal_us_monthly_provenance.graphml",
@@ -181,7 +186,7 @@
     {
       "path": "data/processed/national_official_observations.metadata.json",
       "size_bytes": 25522,
-      "sha256": "94fd87a8e93c9444434572d65f29cd2c5886740565238831db9e24f9cabe33b0"
+      "sha256": "5e8faf78d5bdad41fda85eddc5f48608be8068af816057ba6d214a4e52e4d561"
     },
     {
       "path": "data/processed/national_wdi_reconciliation.csv",
