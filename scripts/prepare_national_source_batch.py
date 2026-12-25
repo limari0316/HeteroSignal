@@ -95,6 +95,17 @@ def prepare_australia(rba_dir: Path) -> pd.DataFrame:
     return _validate(frame, "AUS", 1282)
 
 
+def prepare_brazil(rba_dir: Path) -> pd.DataFrame:
+    """Preserve the official long-run IBGE IPCA index on its published base."""
+    frame = pd.read_csv(_source_file(rba_dir, "ibge_ipca_monthly_integrated.csv"))
+    frame["index_base"] = "1993-12=100"
+    frame["aggregation"] = (
+        "published monthly national IPCA index number; December 1993=100; "
+        "index levels are not monthly inflation rates"
+    )
+    return _validate(frame, "BRA", 564)
+
+
 def prepare_canada(canada_dir: Path) -> pd.DataFrame:
     definitions = {
         "statcan_canada_cpi_integrated.csv": (
@@ -137,6 +148,7 @@ def main() -> None:
         "switzerland_national_observations.csv": prepare_swiss(args.rba_dir),
         "australia_national_observations.csv": prepare_australia(args.rba_dir),
         "canada_national_observations.csv": prepare_canada(args.canada_dir),
+        "brazil_national_observations.csv": prepare_brazil(args.rba_dir),
     }
     for filename, frame in outputs.items():
         path = args.output_dir / filename
