@@ -1,0 +1,45 @@
+name: Extract India official macroeconomic datasets
+
+on:
+  push:
+    paths:
+      - "scripts/download_india_public_datasets.py"
+      - "scripts/extract_india_official.py"
+      - "src/heterosignal/india_official.py"
+      - "tests/test_india_official.py"
+      - ".github/workflows/india-official-datasets.yml"
+      - "pyproject.toml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  extract-india:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install project and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+      - name: Download official MoSPI API datasets
+        run: python scripts/download_india_public_datasets.py
+      - name: Normalize and validate India datasets
+        run: python scripts/extract_india_official.py
+      - name: Run India adapter tests
+        run: pytest -q tests/test_india_official.py
+      - name: Upload raw and normalized India datasets
+        uses: actions/upload-artifact@v4
+        with:
+          name: india-official-national-datasets
+          path: |
+            data/raw/india/
+            data/processed/india_*.csv
+            data/processed/india_official_integrated.metadata.json
+          if-no-files-found: error
