@@ -1,21 +1,23 @@
 {
   "dataset": "national_official_observations",
-  "generated_at_utc": "2026-12-25T22:15:25.986455+00:00",
-  "rows": 14926,
+  "generated_at_utc": "2026-12-25T22:55:51.661097+00:00",
+  "rows": 15993,
   "countries": [
     "AUS",
     "BEL",
     "BRA",
     "CAN",
     "CHE",
+    "ESP",
     "FRA",
+    "GBR",
     "IND",
     "JPN",
     "LUX",
     "NLD",
     "SGP"
   ],
-  "series_count": 60,
+  "series_count": 63,
   "series": [
     {
       "country": "AUS",
@@ -243,6 +245,36 @@
       "last_date": "2026-11-01"
     },
     {
+      "country": "ESP",
+      "indicator": "cpi_all_items_2021_100",
+      "frequency": "monthly",
+      "unit": "index_points",
+      "index_base": "2021=100",
+      "source": "Instituto Nacional de Estadística (INE)",
+      "source_url": "https://servicios.ine.es/wstempus/js/EN/DATOS_SERIE/IPC251852?date=20000101:20251231&tip=AM",
+      "aggregation": "published monthly national all-items CPI index; base 2021=100; final values; INE series IPC251852",
+      "observations": 288,
+      "expected_periods_within_range": 288,
+      "missing_periods_within_range": 0,
+      "first_date": "2002-01-01",
+      "last_date": "2025-12-01"
+    },
+    {
+      "country": "ESP",
+      "indicator": "cpi_inflation_yoy_published_2021base",
+      "frequency": "monthly",
+      "unit": "percent",
+      "index_base": null,
+      "source": "Instituto Nacional de Estadística (INE)",
+      "source_url": "https://servicios.ine.es/wstempus/js/EN/DATOS_SERIE/IPC251856?date=20000101:20251231&tip=AM",
+      "aggregation": "published monthly national all-items CPI annual-change rate; final values; INE series IPC251856; not recalculated from the index",
+      "observations": 312,
+      "expected_periods_within_range": 312,
+      "missing_periods_within_range": 0,
+      "first_date": "2000-01-01",
+      "last_date": "2025-12-01"
+    },
+    {
       "country": "FRA",
       "indicator": "hicp_index_annual_mean_2025_100",
       "frequency": "annual",
@@ -376,6 +408,21 @@
       "missing_periods_within_range": 0,
       "first_date": "2000-01-01",
       "last_date": "2025-10-01"
+    },
+    {
+      "country": "GBR",
+      "indicator": "cpi_all_items_2015_100",
+      "frequency": "monthly",
+      "unit": "index_points",
+      "index_base": "2015=100",
+      "source": "Office for National Statistics (ONS)",
+      "source_url": "https://www.ons.gov.uk/file?uri=%2Feconomy%2Finflationandpriceindices%2Fdatasets%2Fconsumerpriceindices%2Fcurrent%2Fmm23.csv",
+      "aggregation": "published monthly UK all-items Consumer Prices Index level; CPI INDEX 00; reference year 2015=100; index level, not an inflation rate",
+      "observations": 467,
+      "expected_periods_within_range": 467,
+      "missing_periods_within_range": 0,
+      "first_date": "1988-01-01",
+      "last_date": "2026-11-01"
     },
     {
       "country": "IND",

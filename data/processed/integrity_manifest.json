@@ -1,7 +1,7 @@
 {
   "algorithm": "sha256",
-  "generated_at_utc": "2026-12-25T22:53:54.732617Z",
-  "file_count": 64,
+  "generated_at_utc": "2026-12-25T22:55:59.444863Z",
+  "file_count": 66,
   "files": [
     {
       "path": "data/processed/australia_national_observations.csv",
@@ -60,13 +60,13 @@
     },
     {
       "path": "data/processed/heterosignal_provenance.graphml",
-      "size_bytes": 15499185,
-      "sha256": "efd9f8bd2d8e2abe35767f3013268da81fdcf16584e9a21cfb35953335069899"
+      "size_bytes": 16418432,
+      "sha256": "a18d13d1c268ecd22815e01634fb19de32d71fbb62b12628cb799758aa59501a"
     },
     {
       "path": "data/processed/heterosignal_provenance_graph.metadata.json",
       "size_bytes": 780,
-      "sha256": "85c39485a3a65e3db808edcdac3d3b81dd5ea9f5d761af898c1f2c986808f444"
+      "sha256": "1893ff9ccb1969ed7706882432cb9804ac260aba26982d847b90e81e49173e45"
     },
     {
       "path": "data/processed/heterosignal_us_monthly_provenance.graphml",
@@ -185,13 +185,13 @@
     },
     {
       "path": "data/processed/national_official_observations.csv",
-      "size_bytes": 3660064,
-      "sha256": "b1bc2a7b11da7ace408dc13aa4058e48514e2b57f31945aad5a49e9358140a21"
+      "size_bytes": 4026184,
+      "sha256": "52e4465500e03af4db30a3fa085f803c8073523b34ed4b549e99b68841cc7956"
     },
     {
       "path": "data/processed/national_official_observations.metadata.json",
-      "size_bytes": 35730,
-      "sha256": "c905efbefe36b8630f6a94e98c15cac33a89bac9fe51c391dc1558bdb8ac3696"
+      "size_bytes": 37798,
+      "sha256": "ce7c2c4b14ed625bf51191b7a32ed84ebbc7e5ed4dd6cbd30caa6bdd6622905f"
     },
     {
       "path": "data/processed/national_wdi_reconciliation.csv",
@@ -249,6 +249,11 @@
       "sha256": "63520736ce5457871a4e93b84b4fe6ad2035f727cbda616111e545aeff3073dc"
     },
     {
+      "path": "data/processed/spain_national_observations.csv",
+      "size_bytes": 192803,
+      "sha256": "dbf2764c20de0b437df3a470a5266307b512c08ec01481a2a83c22e10cc5e479"
+    },
+    {
       "path": "data/processed/statbel_belgium_cpi.csv",
       "size_bytes": 3109194,
       "sha256": "d64a09acf61b64fa24ed41ee15e3cf608f2299fef46a2fde8d2d45ff7cb7745e"
@@ -302,6 +307,11 @@
       "path": "data/processed/switzerland_national_observations.csv",
       "size_bytes": 17005,
       "sha256": "fb93baa30a49aeb09342bcdb0df165f5f707903de028bcc446588dee46d4deb4"
+    },
+    {
+      "path": "data/processed/uk_national_observations.csv",
+      "size_bytes": 173487,
+      "sha256": "b6fa2347873e908d341d1756fb20769d2e9100af78db9d9182e7bdb76d1a1dfa"
     },
     {
       "path": "data/processed/us_monthly_indicators.csv",
