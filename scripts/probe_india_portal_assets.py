@@ -31,7 +31,11 @@ def main() -> None:
         try:
             response = session.get(url, timeout=30)
             body = response.text
-            api_matches = sorted({\n                match.split("?")[0].split("#")[0]\n                for match in API_PATTERN.findall(body)\n                if not re.search(r"token|secret|key=", match, re.IGNORECASE)\n            })
+            api_matches = sorted({
+                match.split("?")[0].split("#")[0]
+                for match in API_PATTERN.findall(body)
+                if not re.search(r"token|secret|key=", match, re.IGNORECASE)
+            })
             domains = sorted(set(DOMAIN_PATTERN.findall(body)))
             results[name] = {
                 "requested_url": url,
