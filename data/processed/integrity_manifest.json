@@ -1,12 +1,17 @@
 {
   "algorithm": "sha256",
-  "generated_at_utc": "2026-12-25T22:06:23.236295Z",
-  "file_count": 61,
+  "generated_at_utc": "2026-12-25T22:06:35.122605Z",
+  "file_count": 62,
   "files": [
     {
       "path": "data/processed/australia_national_observations.csv",
       "size_bytes": 261036,
       "sha256": "3fad1bb347aa065cd8fd9b5ee12de51192be7b0b28a0009e26852ca2acac9447"
+    },
+    {
+      "path": "data/processed/brazil_national_observations.csv",
+      "size_bytes": 171952,
+      "sha256": "0cbe72ea3558b55342da1f690ae8ca164bd93941aad5360895c0d948cb6a506e"
     },
     {
       "path": "data/processed/canada_national_observations.csv",
@@ -55,13 +60,13 @@
     },
     {
       "path": "data/processed/heterosignal_provenance.graphml",
-      "size_bytes": 12028677,
-      "sha256": "97460ffe3eea2179c2fc1a9b9d15f0852a3473838feaaad351132e77bff57556"
+      "size_bytes": 12493781,
+      "sha256": "799dd881aff6cce53a041744f41b7d089405b701d679b5bdf1eeb16b6c2b52ca"
     },
     {
       "path": "data/processed/heterosignal_provenance_graph.metadata.json",
       "size_bytes": 780,
-      "sha256": "5bc46438c95e4e1c1ea2de0f6d6f3946c5948d4804db17bfed1851884648eb8b"
+      "sha256": "b9c06c7ddd2c8be8cf06da1709dc3aa3bc6fb9e47a71105294dc5a09034055a6"
     },
     {
       "path": "data/processed/heterosignal_us_monthly_provenance.graphml",
@@ -175,13 +180,13 @@
     },
     {
       "path": "data/processed/national_official_observations.csv",
-      "size_bytes": 2556415,
-      "sha256": "7d18483c49856a9d37cee7032b3389c167d2869dc1b2a17dfc7f8e53eb0fd18d"
+      "size_bytes": 2728282,
+      "sha256": "d04b72c39ebdc275978a1572afc2248289cff8aefdf137caaca8273e735a51df"
     },
     {
       "path": "data/processed/national_official_observations.metadata.json",
-      "size_bytes": 24866,
-      "sha256": "5566fb58817afc95b8690d5cc83cc96fcdb494639a79d42b266e839f91bf5dc0"
+      "size_bytes": 25522,
+      "sha256": "94fd87a8e93c9444434572d65f29cd2c5886740565238831db9e24f9cabe33b0"
     },
     {
       "path": "data/processed/national_wdi_reconciliation.csv",

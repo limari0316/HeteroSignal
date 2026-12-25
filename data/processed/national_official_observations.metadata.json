@@ -1,10 +1,11 @@
 {
   "dataset": "national_official_observations",
-  "generated_at_utc": "2026-12-25T22:05:00.982380+00:00",
-  "rows": 10982,
+  "generated_at_utc": "2026-12-25T22:06:33.891442+00:00",
+  "rows": 11546,
   "countries": [
     "AUS",
     "BEL",
+    "BRA",
     "CAN",
     "CHE",
     "FRA",
@@ -12,7 +13,7 @@
     "LUX",
     "NLD"
   ],
-  "series_count": 43,
+  "series_count": 44,
   "series": [
     {
       "country": "AUS",
@@ -163,6 +164,21 @@
       "missing_periods_within_range": 0,
       "first_date": "2000-01-01",
       "last_date": "2025-10-01"
+    },
+    {
+      "country": "BRA",
+      "indicator": "ipca_index_1993_12",
+      "frequency": "monthly",
+      "unit": "index_points",
+      "index_base": "1993-12=100",
+      "source": "Brazilian Institute of Geography and Statistics (IBGE)",
+      "source_url": "https://apisidra.ibge.gov.br/values/t/1737/n1/all/v/2266/p/all",
+      "aggregation": "published monthly national IPCA index number; December 1993=100; index levels are not monthly inflation rates",
+      "observations": 564,
+      "expected_periods_within_range": 564,
+      "missing_periods_within_range": 0,
+      "first_date": "1979-12-01",
+      "last_date": "2026-11-01"
     },
     {
       "country": "CAN",

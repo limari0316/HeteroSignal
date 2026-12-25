@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_provenance_graph",
-  "retrieved_at_utc": "2026-12-25T22:05:02.489795+00:00",
+  "retrieved_at_utc": "2026-12-25T22:06:34.962702+00:00",
   "numeric_source_file": "international_indicators.csv",
   "supplemental_numeric_source_files": [
     "national_official_observations.csv"
@@ -8,22 +8,22 @@
   "text_source_file": "official_economic_text_signals.csv",
   "graph_file": "heterosignal_provenance.graphml",
   "raw_text_stored": false,
-  "node_count": 14654,
-  "edge_count": 43223,
+  "node_count": 15220,
+  "edge_count": 44915,
   "node_type_counts": {
     "document": 464,
     "geography": 21,
-    "indicator": 36,
-    "observation": 14097,
+    "indicator": 37,
+    "observation": 14661,
     "signal_category": 2,
-    "source": 34
+    "source": 35
   },
   "edge_type_counts": {
     "has_document": 464,
-    "has_observation": 14097,
+    "has_observation": 14661,
     "has_signal": 4,
-    "measures": 14097,
-    "provided_by": 14097,
+    "measures": 14661,
+    "provided_by": 14661,
     "published_by": 464
   }
 }
