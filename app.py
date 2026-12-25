@@ -1058,21 +1058,33 @@ elif page == "Official National Data":
             "source": "Official source", "source_url": "Source URL",
         })
         st.dataframe(display, use_container_width=True, hide_index=True)
-        if selected_indicator == "cpi_all_items_2025_100":
+        if "index" in selected_indicator or selected_indicator.endswith("_2025_100") or selected_indicator.endswith("_2015_100"):
             st.warning(
-                "This is a CPI index level (2025=100), not an inflation rate. "
-                "Do not splice it with older-base CPI indices without explicit rebasing."
+                "This is a price-index level, not an inflation rate. Keep its index base visible "
+                "and do not splice it with a different base without explicit rebasing."
             )
         elif selected_indicator == "real_gdp_chained_2020_sa_annual_rate":
             st.warning(
                 "This is real GDP in chained 2020 prices, seasonally adjusted and presented at an annual rate. "
                 "It is not nominal GDP; quarter-start dates label quarterly observations."
             )
-        else:
-            st.info(
-                "This is the seasonally adjusted national unemployment rate for both sexes. "
-                "Values are percentages, not percentage-point changes."
+        elif "gdp_level" in selected_indicator:
+            st.warning(
+                "This is a GDP level. Price basis and seasonal/calendar adjustment are part of its definition; "
+                "do not compare it directly with a growth rate or nominal series."
             )
+        elif "inflation" in selected_indicator:
+            st.info(
+                "This is a percentage inflation rate. HICP and CPI are distinct price concepts; "
+                "do not treat them as interchangeable."
+            )
+        elif "unemployment" in selected_indicator:
+            st.info(
+                "This is a national unemployment-rate series. Its frequency and adjustment method "
+                "are shown in the aggregation metadata; population definitions can differ by source."
+            )
+        else:
+            st.info("Interpret the series using its official source and aggregation metadata below.")
         st.caption(
             "This supplementary national-source layer does not replace the six-indicator annual World Bank WDI panel."
         )
