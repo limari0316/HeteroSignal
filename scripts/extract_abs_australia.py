@@ -1,4 +1,4 @@
-"""Run reproducible Australia CPI and unemployment extraction."""
+"""Extract Australian CPI inflation and unemployment from the keyless ABS Data API."""
 from __future__ import annotations
 
 import json
@@ -8,6 +8,8 @@ from pathlib import Path
 import pandas as pd
 import requests
 
+from heterosignal.abs_data_api import normalize_abs_csv
+
 BASE = "https://data.api.abs.gov.au/rest/data"
 OUT = Path("data/processed")
 HEADERS = {"User-Agent": "HeteroSignal/0.1 (official statistics research)", "Accept": "text/csv"}
@@ -16,7 +18,7 @@ TIMEOUT = 60
 SERIES = [
     {
         "indicator": "cpi_yoy_change",
-        "label": "CPI all-groups percentage change from same quarter/month a year earlier",
+        "label": "CPI all-groups percentage change from same period a year earlier",
         "dataflow": "ABS,CPI,2.0.0",
         "key": "3.10001.10.50.M",
         "unit": "percent",
@@ -33,36 +35,6 @@ SERIES = [
         "source_url": f"{BASE}/ABS,LF,1.0.0/M13.3.1599.20.AUS.M?format=csv",
     },
 ]
-
-
-def normalize_abs_csv(text: str, series: dict) -> pd.DataFrame:
-    """Convert an ABS SDMX-CSV response to the project's long observation shape."""
-    from io import StringIO
-
-    frame = pd.read_csv(StringIO(text))
-    required = {"TIME_PERIOD", "OBS_VALUE"}
-    missing = required.difference(frame.columns)
-    if missing:
-        raise ValueError(f"ABS response missing columns: {sorted(missing)}")
-    frame = frame.loc[:, ["TIME_PERIOD", "OBS_VALUE"]].copy()
-    frame["date"] = pd.to_datetime(frame["TIME_PERIOD"], errors="coerce")
-    frame["value"] = pd.to_numeric(frame["OBS_VALUE"], errors="coerce")
-    frame = frame.dropna(subset=["date", "value"])
-    if frame.empty:
-        raise ValueError(f"No valid observations returned for {series['indicator']}")
-    if frame["date"].duplicated().any():
-        raise ValueError(f"Duplicate periods returned for {series['indicator']}")
-    frame["country"] = "AUS"
-    frame["indicator"] = series["indicator"]
-    frame["unit"] = series["unit"]
-    frame["frequency"] = series["frequency"]
-    frame["source"] = "Australian Bureau of Statistics"
-    frame["source_url"] = series["source_url"]
-    frame["series_key"] = series["key"]
-    return frame[[
-        "country", "indicator", "date", "value", "unit", "frequency",
-        "source", "source_url", "series_key",
-    ]].sort_values("date").reset_index(drop=True)
 
 
 def extract_series(series: dict) -> tuple[pd.DataFrame, dict]:
@@ -95,8 +67,11 @@ def main() -> None:
         frames.append(frame)
         summaries.append(summary)
     combined = pd.concat(frames, ignore_index=True)
-    output = OUT / "abs_australia_monthly_integrated.csv"
-    combined.to_csv(output, index=False, date_format="%Y-%m-%d")
+    combined.to_csv(
+        OUT / "abs_australia_monthly_integrated.csv",
+        index=False,
+        date_format="%Y-%m-%d",
+    )
     metadata = {
         "country": "AUS",
         "provider": "Australian Bureau of Statistics",
@@ -106,8 +81,8 @@ def main() -> None:
         "observations": len(combined),
         "series": summaries,
         "caveat": (
-            "The ABS Data API is documented as beta. CPI is the year-on-year "
-            "percentage change series, not an index level. The unemployment "
+            "The ABS Data API is documented as beta. CPI is a year-on-year "
+            "percentage-change series, not an index level. The unemployment "
             "series is seasonally adjusted. Series definitions are retained "
             "separately; do not combine unlike indicators."
         ),
