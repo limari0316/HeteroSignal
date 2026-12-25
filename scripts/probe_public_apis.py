@@ -279,6 +279,44 @@ def _inspect_eurostat_jsonstat(body: bytes) -> dict[str, object]:
         "first_values": list(values.items())[:8] if isinstance(values, dict) else values[:8],
     }
 
+
+def _inspect_oecd_sdmx_json(body: bytes) -> dict[str, object]:
+    payload = json.loads(body.decode("utf-8-sig"))
+    data = payload.get("data", {})
+    structures = data.get("structures", [])
+    datasets = data.get("dataSets", [])
+    if not structures or not datasets:
+        raise ValueError("OECD SDMX-JSON response has no structure or dataset")
+    observation_dimensions = (
+        structures[0].get("dimensions", {}).get("observation", [])
+    )
+    dimension_summary = []
+    time_values = []
+    for dimension in observation_dimensions:
+        values = dimension.get("values", [])
+        summary = {
+            "id": dimension.get("id", ""),
+            "name": dimension.get("name", ""),
+            "count": len(values),
+            "first_values": [
+                {"id": item.get("id", ""), "name": item.get("name", "")}
+                for item in values[:8]
+            ],
+        }
+        dimension_summary.append(summary)
+        if dimension.get("id") in {"TIME_PERIOD", "TIME"}:
+            time_values = [item.get("id", "") for item in values]
+    observations = datasets[0].get("observations", {})
+    first = list(observations.items())[:5]
+    return {
+        "dimension_summary": dimension_summary,
+        "observation_count": len(observations),
+        "time_count": len(time_values),
+        "first_time_periods": time_values[:3],
+        "last_time_periods": time_values[-3:],
+        "first_observations": first,
+    }
+
 def probe_sources(config_path: Path, output_path: Path) -> dict[str, object]:
     config = json.loads(config_path.read_text(encoding="utf-8"))
     client = SDMXClient(timeout=45)
@@ -314,7 +352,9 @@ def probe_sources(config_path: Path, output_path: Path) -> dict[str, object]:
                     "response_preview": response.body[:50000].decode("utf-8", errors="replace"),
                 }
             )
-            if source["source_id"].startswith("eurostat_") and status == "reachable":
+            if source["source_id"].startswith("oecd_") and status == "reachable":
+                record["oecd_inspection"] = _inspect_oecd_sdmx_json(response.body)
+            elif source["source_id"].startswith("eurostat_") and status == "reachable":
                 record["eurostat_inspection"] = _inspect_eurostat_jsonstat(response.body)
             elif source["source_id"].startswith("usa_bls_api") and status == "reachable":
                 record["bls_api_inspection"] = _inspect_bls_v1_response(response.body)
