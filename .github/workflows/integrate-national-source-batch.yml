@@ -12,7 +12,6 @@ on:
       - "tests/test_national_source_adapters.py"
       - "tests/test_uk_spain_extractor.py"
       - "tests/test_public_api_probe.py"
-      - "docs/national_official_observations.md"
   workflow_dispatch:
 
 permissions:
