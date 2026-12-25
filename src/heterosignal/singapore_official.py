@@ -75,6 +75,7 @@ def _assert_continuous(frame: pd.DataFrame, frequency: str, label: str) -> None:
 def normalize_singstat_table(
     payload: dict[str, Any],
     *,
+    resource_id: str,
     indicator: str,
     frequency: str,
     unit: str,
@@ -90,7 +91,7 @@ def normalize_singstat_table(
         raise ValueError("SingStat response has no Data object")
     rows = data.get("row", [])
     if not isinstance(rows, list) or not rows:
-        raise ValueError(f"SingStat table {data.get('id')} has no data rows")
+        raise ValueError(f"SingStat table {resource_id} has no data rows")
     selected = [row for row in rows if str(row.get("seriesNo")) == "1"]
     if len(selected) != 1:
         raise ValueError(
@@ -135,6 +136,7 @@ def normalize_singapore_cpi(payload: dict[str, Any], *, seasonally_adjusted: boo
     table_id = TABLES["cpi_monthly_sa" if seasonally_adjusted else "cpi_monthly"]
     return normalize_singstat_table(
         payload,
+        resource_id=table_id,
         indicator="cpi_all_items_2024_100_sa" if seasonally_adjusted else "cpi_all_items_2024_100",
         frequency="monthly",
         unit="index_points",
@@ -147,6 +149,7 @@ def normalize_singapore_cpi(payload: dict[str, Any], *, seasonally_adjusted: boo
 def normalize_singapore_cpi_yoy(payload: dict[str, Any]) -> pd.DataFrame:
     return normalize_singstat_table(
         payload,
+        resource_id=TABLES["cpi_yoy_monthly"],
         indicator="cpi_inflation_yoy_2024_base",
         frequency="monthly",
         unit="percent",
@@ -159,6 +162,7 @@ def normalize_singapore_cpi_yoy(payload: dict[str, Any]) -> pd.DataFrame:
 def normalize_singapore_unemployment(payload: dict[str, Any]) -> pd.DataFrame:
     return normalize_singstat_table(
         payload,
+        resource_id=TABLES["unemployment_quarterly_sa"],
         indicator="unemployment_rate_quarterly_sa",
         frequency="quarterly",
         unit="percent",
@@ -171,6 +175,7 @@ def normalize_singapore_unemployment(payload: dict[str, Any]) -> pd.DataFrame:
 def normalize_singapore_lfpr(payload: dict[str, Any]) -> pd.DataFrame:
     return normalize_singstat_table(
         payload,
+        resource_id=TABLES["lfpr_annual"],
         indicator="resident_labour_force_participation_rate_15plus",
         frequency="annual",
         unit="percent",
@@ -183,6 +188,7 @@ def normalize_singapore_lfpr(payload: dict[str, Any]) -> pd.DataFrame:
 def normalize_singapore_gdp(payload: dict[str, Any], *, real: bool) -> pd.DataFrame:
     return normalize_singstat_table(
         payload,
+        resource_id=TABLES["real_gdp_quarterly_sa"] if real else TABLES["nominal_gdp_quarterly"],
         indicator="real_gdp_chained_2015_dollars_sa" if real else "nominal_gdp_current_prices",
         frequency="quarterly",
         unit="SGD_million",
