@@ -1,0 +1,32 @@
+name: Probe Singapore official statistics APIs
+
+on:
+  push:
+    paths:
+      - "scripts/probe_singapore_official_sources.py"
+      - ".github/workflows/probe-singapore-sources.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe-singapore:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install probe dependency
+        run: python -m pip install requests
+      - name: Probe SingStat and data.gov.sg APIs
+        run: python scripts/probe_singapore_official_sources.py
+      - name: Upload Singapore source probe
+        uses: actions/upload-artifact@v4
+        with:
+          name: singapore-official-source-probe
+          path: data/processed/singapore_official_source_probe.json
+          if-no-files-found: error
