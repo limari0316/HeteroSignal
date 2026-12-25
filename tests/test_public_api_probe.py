@@ -188,3 +188,36 @@ def test_oecd_sdmx_json_inspector_reads_observation_time_dimension():
     assert result["time_count"] == 2
     assert result["first_time_periods"] == ["2025-01", "2025-02"]
     assert result["dimension_summary"][0]["first_values"][0]["id"] == "RUS"
+
+
+def test_cbr_category_inspector_finds_inflation_and_policy_rate_indicators():
+    import json
+    from scripts.probe_public_apis import _inspect_cbr_category_json
+
+    body = json.dumps({
+        "category": [
+            {"category_id": 1, "category_name": "Денежно-кредитная статистика",
+             "indicator_name": "Денежный агрегат М2"},
+            {"category_id": 2, "category_name": "Инфляция и ключевая ставка",
+             "indicator_name": "Инфляция, % г/г"},
+            {"category_id": 2, "category_name": "Инфляция и ключевая ставка",
+             "indicator_name": "Ключевая ставка, % годовых"},
+        ]
+    }, ensure_ascii=False).encode("utf-8")
+    result = _inspect_cbr_category_json(body)
+    assert result["category_rows"] == 3
+    assert len(result["matching_indicators"]) == 2
+
+
+def test_cbr_inflation_page_inspector_extracts_xlsx_download():
+    from scripts.probe_public_apis import _inspect_cbr_inflation_html
+
+    html = (
+        '<a href="/Queries/UniDbQuery/DownloadExcel/200266?From=01.01.2021">XLSX</a>'
+        '<table><tr><td>11.2026</td><td>14.00</td><td>7.29</td></tr></table>'
+        '<a href="https://rosstat.gov.ru">Rosstat</a>'
+    ).encode("utf-8")
+    result = _inspect_cbr_inflation_html(html)
+    assert result["xlsx_links"][0].endswith("From=01.01.2021")
+    assert result["table_date_label_count"] == 1
+    assert result["has_rosstat_source"] is True
