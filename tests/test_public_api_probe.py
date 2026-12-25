@@ -117,3 +117,38 @@ def test_bls_v1_inspector_keeps_monthly_periods_and_ignores_annual_average():
     assert result["series"]["CUSR0000SA0"]["first_month"] == "2025-01"
     assert result["series"]["CUSR0000SA0"]["last_month"] == "2025-02"
     assert result["series"]["LNS14000000"]["last_value"] == 4.1
+
+
+def test_eurostat_jsonstat_inspector_reports_dimension_codes_and_values():
+    import json
+    from scripts.probe_public_apis import _inspect_eurostat_jsonstat
+
+    body = json.dumps({
+        "class": "dataset",
+        "label": "HICP monthly data",
+        "updated": "2026-12-17T23:00:00+0100",
+        "id": ["unit", "coicop", "geo", "time"],
+        "size": [2, 2, 1, 1],
+        "dimension": {
+            "unit": {"label": "Unit", "category": {
+                "index": {"I25": 0, "RCH_A": 1},
+                "label": {"I25": "Index, 2025=100", "RCH_A": "Annual rate of change"}
+            }},
+            "coicop": {"label": "COICOP", "category": {
+                "index": {"TOTAL": 0, "CP01": 1},
+                "label": {"TOTAL": "All-items HICP", "CP01": "Food and non-alcoholic beverages"}
+            }},
+            "geo": {"label": "Geopolitical entity", "category": {
+                "index": {"DE": 0}, "label": {"DE": "Germany"}
+            }},
+            "time": {"label": "Time", "category": {
+                "index": {"2026-11": 0}, "label": {"2026-11": "November 2026"}
+            }},
+        },
+        "value": {"0": 126.7, "1": 2.1, "2": 119.4, "3": 1.8}
+    }).encode("utf-8")
+    result = _inspect_eurostat_jsonstat(body)
+    assert result["dataset_label"] == "HICP monthly data"
+    assert result["dimensions"]["coicop"]["first_categories"][0]["code"] == "TOTAL"
+    assert result["dimensions"]["unit"]["category_count"] == 2
+    assert result["value_count"] == 4
