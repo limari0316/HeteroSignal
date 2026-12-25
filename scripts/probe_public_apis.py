@@ -99,7 +99,10 @@ def _inspect_austria_vpi_csv(body: bytes) -> dict[str, object]:
         period_code = row["C-VPIZR-0"].strip()
         if not period_code.startswith("VPIZR-"):
             raise ValueError(f"Unexpected Austria VPI period code: {period_code!r}")
-        period = datetime.strptime(period_code.removeprefix("VPIZR-"), "%Y%m")
+        month_code = period_code.removeprefix("VPIZR-")
+        if len(month_code) != 6 or not month_code.isdigit():
+            continue
+        period = datetime.strptime(month_code, "%Y%m")
         values = {}
         for column in ("F-VPIMZBM", "F-VPIPZVM", "F-VPIPZVJM"):
             raw = row[column].strip()
