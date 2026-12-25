@@ -1,0 +1,33 @@
+name: Probe Swiss FSO and Brazil BCB sources
+
+on:
+  push:
+    paths:
+      - "scripts/probe_swiss_brazil_sources.py"
+      - ".github/workflows/probe-swiss-brazil-sources.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe-official-sources:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install probe dependency
+        run: python -m pip install requests
+      - name: Probe Swiss and Brazilian endpoints
+        run: python scripts/probe_swiss_brazil_sources.py
+      - name: Upload source probe results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: swiss-brazil-source-probes
+          path: data/processed/*probe*.json
+          if-no-files-found: warn
