@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_public_api_probe",
-  "probed_at_utc": "2026-12-25T22:49:34.197710+00:00",
+  "probed_at_utc": "2026-12-25T22:51:09.520315+00:00",
   "configured_sources": 6,
   "reachable_sources": 6,
   "failed_sources": 0,
