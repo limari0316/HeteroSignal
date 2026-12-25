@@ -33,7 +33,7 @@ def test_combine_preserves_frequency_and_index_metadata(tmp_path):
 def test_combine_rejects_duplicate_observation_keys(tmp_path):
     path = tmp_path / "duplicate.csv"
     row = ["JPN", "cpi_index", "2025-01-01", 100.0, "index_points",
-           "Statistics Bureau", "monthly", "2025=100", "https://example.test/cpi"]
+           "Statistics Bureau", "monthly", "2025=100", "https://example.test/cpi", "published monthly CPI index"]
     _write(path, [row, row])
     with pytest.raises(ValueError, match="Duplicate country/indicator/date"):
         combine_official_observations([path])
