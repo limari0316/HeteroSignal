@@ -50,16 +50,28 @@
       "notes": "Five-observation request for IPC251856; metadata identifies National / Overall index / Annual change. Verified HTTP 200 with final values Aug-Dec 2025."
     },
     {
-      "source_id": "esp_ine_cpi_yoy_full",
-      "organization": "Instituto Nacional de Estadística (INE)",
-      "country": "ESP",
-      "protocol": "INE Tempus3 JSON API",
-      "discovery_url": "https://servicios.ine.es/wstempus/js/EN/DATOS_SERIE/IPC251856?tip=AM",
+      "source_id": "gbr_ons_cpih01_jan2026_observation",
+      "organization": "Office for National Statistics",
+      "country": "GBR",
+      "protocol": "ONS REST JSON API",
+      "discovery_url": "https://api.beta.ons.gov.uk/v1/datasets/cpih01/editions/time-series/versions/67/observations?time=Jan-26&geography=K02000001&aggregate=cpih1dim1A0",
       "accept": "application/json",
       "expected_content_types": [
         "application/json"
       ],
-      "notes": "Full-history request for the official national all-items CPI annual-change series; verify date range, observation count and metadata before extraction."
+      "notes": "Single-period query for Jan-2026; validates whether the legacy beta dataset still returns observations for the latest period it claims to cover."
+    },
+    {
+      "source_id": "esp_ine_cpi_yoy_date_range",
+      "organization": "Instituto Nacional de Estadística (INE)",
+      "country": "ESP",
+      "protocol": "INE Tempus3 JSON API",
+      "discovery_url": "https://servicios.ine.es/wstempus/js/EN/DATOS_SERIE/IPC251856?date=20000101:20261231&tip=AM",
+      "accept": "application/json",
+      "expected_content_types": [
+        "application/json"
+      ],
+      "notes": "Full-history CPI annual-change query using the documented date-range parameter; verify count, first/last dates and no duplicate periods."
     }
   ]
 }
