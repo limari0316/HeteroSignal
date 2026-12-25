@@ -6,7 +6,7 @@
     "https://nsidisseminate-stat.nbb.be/rest/v1/structure/dataflow/BE2/all/latest?references=none",
     "https://nsidisseminate-stat.nbb.be/rest/v2/structure/dataflow/BE2/all/latest?references=none"
   ],
-  "generated_at_utc": "2026-12-25T09:35:15.596361+00:00",
+  "generated_at_utc": "2026-12-25T09:36:09.649885+00:00",
   "status": "error",
   "attempts": [
     {
