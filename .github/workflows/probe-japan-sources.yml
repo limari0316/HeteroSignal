@@ -8,6 +8,7 @@ on:
       - "scripts/extract_japan_official.py"
       - "src/heterosignal/japan_official.py"
       - "src/heterosignal/national_observations.py"
+      - "src/heterosignal/national_source_adapters.py"
       - "scripts/build_national_official_observations.py"
       - "tests/test_japan_official.py"
       - ".github/workflows/probe-japan-sources.yml"
