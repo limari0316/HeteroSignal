@@ -7,12 +7,14 @@ on:
       - "scripts/download_japan_public_datasets.py"
       - "scripts/extract_japan_official.py"
       - "src/heterosignal/japan_official.py"
+      - "src/heterosignal/national_observations.py"
+      - "scripts/build_national_official_observations.py"
       - "tests/test_japan_official.py"
       - ".github/workflows/probe-japan-sources.yml"
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   probe-japan:
@@ -32,6 +34,28 @@ jobs:
         run: python scripts/download_japan_public_datasets.py
       - name: Normalize Japan CPI, unemployment and real GDP
         run: PYTHONPATH=src python scripts/extract_japan_official.py
+      - name: Build supplementary national official observations table
+        run: PYTHONPATH=src python scripts/build_national_official_observations.py
+      - name: Commit validated national official observations
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/processed/national_official_observations.csv \
+            data/processed/national_official_observations.metadata.json
+          if git diff --cached --quiet; then
+            echo "National official observations are unchanged."
+            exit 0
+          fi
+          git commit -m "Add validated Japan official observations"
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push attempt ${attempt} failed; retrying after rebase."
+          done
+          echo "Unable to commit national official observations."
+          exit 1
       - name: Upload Japan source probe, raw and normalized datasets
 
         uses: actions/upload-artifact@v4
