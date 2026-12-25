@@ -5,6 +5,8 @@ aggregates explicitly labelled. They do not replace the canonical WDI panel.
 """
 from __future__ import annotations
 
+from pathlib import Path
+
 import pandas as pd
 
 from heterosignal.national_observations import OFFICIAL_COLUMNS
