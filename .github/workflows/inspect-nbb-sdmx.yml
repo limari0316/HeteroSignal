@@ -9,8 +9,11 @@ on:
       - "scripts/probe_statbel_unemployment_api.py"
       - "scripts/build_statbel_belgium_unemployment.py"
       - "scripts/probe_statbel_belgium_cpi_archive.py"
+      - "scripts/build_statbel_belgium_cpi.py"
       - "src/heterosignal/statbel_belgium.py"
+      - "src/heterosignal/statbel_cpi.py"
       - "src/heterosignal/sdmx.py"
+      - "tests/test_statbel_cpi.py"
       - ".github/workflows/inspect-nbb-sdmx.yml"
   workflow_dispatch:
 
@@ -56,7 +59,12 @@ jobs:
         run: |
           python scripts/probe_statbel_belgium_cpi_archive.py \
             --output data/processed/statbel_belgium_cpi_archive_probe.json
-      - name: Commit NBB and Statbel discovery metadata
+      - name: Build official Statbel CPI and health-index dataset
+        run: |
+          python scripts/build_statbel_belgium_cpi.py \
+            --output data/processed/statbel_belgium_cpi.csv \
+            --metadata-output data/processed/statbel_belgium_cpi_metadata.json
+      - name: Commit NBB and Statbel discovery datasets
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -66,10 +74,12 @@ jobs:
           git add -f data/processed/statbel_belgium_unemployment.csv
           git add -f data/processed/statbel_belgium_unemployment_metadata.json
           git add -f data/processed/statbel_belgium_cpi_archive_probe.json
+          git add -f data/processed/statbel_belgium_cpi.csv
+          git add -f data/processed/statbel_belgium_cpi_metadata.json
           if git diff --cached --quiet; then
-            echo "No NBB schema metadata changes."
+            echo "No NBB or Statbel data changes."
           else
-            git commit -m "Inspect National Bank of Belgium SDMX structure"
+            git commit -m "Build Belgian Statbel CPI and health index dataset"
             git pull --rebase origin main
             git push
           fi
