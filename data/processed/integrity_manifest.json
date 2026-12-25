@@ -1,17 +1,12 @@
 {
   "algorithm": "sha256",
-  "generated_at_utc": "2026-12-25T22:06:35.122605Z",
-  "file_count": 62,
+  "generated_at_utc": "2026-12-25T22:06:57.419309Z",
+  "file_count": 61,
   "files": [
     {
       "path": "data/processed/australia_national_observations.csv",
       "size_bytes": 261036,
       "sha256": "3fad1bb347aa065cd8fd9b5ee12de51192be7b0b28a0009e26852ca2acac9447"
-    },
-    {
-      "path": "data/processed/brazil_national_observations.csv",
-      "size_bytes": 171952,
-      "sha256": "0cbe72ea3558b55342da1f690ae8ca164bd93941aad5360895c0d948cb6a506e"
     },
     {
       "path": "data/processed/canada_national_observations.csv",
