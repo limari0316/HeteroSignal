@@ -1,6 +1,6 @@
 {
   "algorithm": "sha256",
-  "generated_at_utc": "2026-12-25T23:40:46.617369Z",
+  "generated_at_utc": "2026-12-25T23:43:34.626389Z",
   "file_count": 68,
   "files": [
     {
@@ -71,7 +71,7 @@
     {
       "path": "data/processed/heterosignal_provenance_graph.metadata.json",
       "size_bytes": 780,
-      "sha256": "0498fec336353fa0c7cef1f260095ff1a94582cc36172202fb9eb1f8614922d0"
+      "sha256": "17b3ce8b0c3ffedaade86d1fe0a3f086b97e84862cf04bbbab0d1d269e2a7d50"
     },
     {
       "path": "data/processed/heterosignal_us_monthly_provenance.graphml",
@@ -196,7 +196,7 @@
     {
       "path": "data/processed/national_official_observations.metadata.json",
       "size_bytes": 46420,
-      "sha256": "5e73550e875c403f6852fc2748e22a4bf332eed35c027c63bda676affdc5f7bd"
+      "sha256": "99706414b23f8e882decfdfc030a9172d4f099291c8f5b7b3d0240120f15f816"
     },
     {
       "path": "data/processed/national_wdi_reconciliation.csv",
@@ -245,8 +245,8 @@
     },
     {
       "path": "data/processed/public_api_probe.metadata.json",
-      "size_bytes": 125269,
-      "sha256": "1bc3eb292b2c719f4249cd4ad85cb6d8f75a1b163ab9a39eab6956c72d226575"
+      "size_bytes": 370448,
+      "sha256": "492ff4c3ba9e0d4be821f848ab7b418d4e8c24665d577a7ffec81dc0c098202c"
     },
     {
       "path": "data/processed/singapore_national_observations.csv",
