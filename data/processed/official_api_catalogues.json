@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_official_api_catalogue_discovery",
-  "generated_at_utc": "2026-12-25T23:40:16.295524+00:00",
+  "generated_at_utc": "2026-12-25T23:43:53.633786+00:00",
   "selection_keywords": [
     "gross domestic product",
     "gdp",
@@ -115,6 +115,51 @@
       "status": "error",
       "error_type": "URLError",
       "error": "<urlopen error timed out>"
+    },
+    {
+      "source_id": "usa_bls_api_v1_recent",
+      "organization": "U.S. Bureau of Labor Statistics",
+      "country": "USA",
+      "catalogue_url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
+      "status": "error",
+      "error_type": "HTTPError",
+      "error": "HTTP Error 415: Unsupported Media Type"
+    },
+    {
+      "source_id": "oecd_kor_cpi_index_monthly",
+      "organization": "OECD",
+      "country": "KOR",
+      "catalogue_url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/KOR.M.N.CPI.IX._T.N.?startPeriod=1996-01&dimensionAtObservation=AllDimensions",
+      "status": "error",
+      "error_type": "ValueError",
+      "error": "API response is not valid XML: https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/KOR.M.N.CPI.IX._T.N.?startPeriod=1996-01&dimensionAtObservation=AllDimensions"
+    },
+    {
+      "source_id": "oecd_kor_cpi_yoy_monthly",
+      "organization": "OECD",
+      "country": "KOR",
+      "catalogue_url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/KOR.M.N.CPI.PA._T.N.GY?startPeriod=1996-01&dimensionAtObservation=AllDimensions",
+      "status": "error",
+      "error_type": "ValueError",
+      "error": "API response is not valid XML: https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/KOR.M.N.CPI.PA._T.N.GY?startPeriod=1996-01&dimensionAtObservation=AllDimensions"
+    },
+    {
+      "source_id": "oecd_rus_cpi_index_monthly",
+      "organization": "OECD",
+      "country": "RUS",
+      "catalogue_url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/RUS.M.N.CPI.IX._T.N.?startPeriod=1996-01&dimensionAtObservation=AllDimensions",
+      "status": "error",
+      "error_type": "ValueError",
+      "error": "API response is not valid XML: https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/RUS.M.N.CPI.IX._T.N.?startPeriod=1996-01&dimensionAtObservation=AllDimensions"
+    },
+    {
+      "source_id": "oecd_rus_cpi_yoy_monthly",
+      "organization": "OECD",
+      "country": "RUS",
+      "catalogue_url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/RUS.M.N.CPI.PA._T.N.GY?startPeriod=1996-01&dimensionAtObservation=AllDimensions",
+      "status": "error",
+      "error_type": "ValueError",
+      "error": "API response is not valid XML: https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/RUS.M.N.CPI.PA._T.N.GY?startPeriod=1996-01&dimensionAtObservation=AllDimensions"
     }
   ],
   "note": "Catalogue discovery only. Selected entries are candidates, not validated indicator mappings or downloaded observations."
