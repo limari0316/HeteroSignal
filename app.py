@@ -988,7 +988,10 @@ elif page == "Official National Data":
     if official_national.empty:
         st.warning("No supplementary official national observations are available in this repository snapshot.")
     else:
-        country_labels = {"JPN": "Japan"}
+        country_labels = {
+            "BEL": "Belgium", "FRA": "France", "JPN": "Japan",
+            "LUX": "Luxembourg", "NLD": "Netherlands",
+        }
         available_countries = sorted(official_national["country"].dropna().unique().tolist())
         selected_code = st.selectbox(
             "Country", available_countries,
@@ -998,7 +1001,27 @@ elif page == "Official National Data":
         indicator_labels = {
             "cpi_all_items_2025_100": "Consumer price index · All items (2025=100)",
             "unemployment_rate_sa": "Unemployment rate · seasonally adjusted",
-            "real_gdp_chained_2020_sa_annual_rate": "Real GDP · chained 2020 prices, seasonally adjusted",
+            "real_gdp_chained_2020_sa_annual_rate": "Japan real GDP · chained 2020 prices, seasonally adjusted",
+            "hicp_index_monthly_2025_100": "HICP index · monthly (2025=100)",
+            "hicp_index_annual_mean_2025_100": "HICP index · annual mean (2025=100)",
+            "hicp_index_monthly_2015_100": "HICP index · monthly (2015=100)",
+            "hicp_index_annual_mean_2015_100": "HICP index · annual mean (2015=100)",
+            "hicp_inflation_yoy_monthly": "HICP inflation · monthly year-on-year",
+            "hicp_inflation_yoy_annual_mean": "HICP inflation · annual mean of monthly rates",
+            "hicp_inflation_from_annual_mean_index": "HICP inflation · change in annual mean index",
+            "cpi_index_monthly_2025_100": "CPI index · monthly (2025=100)",
+            "cpi_index_annual_mean_2025_100": "CPI index · annual mean (2025=100)",
+            "cpi_all_items_2025_100": "CPI All items · monthly (2025=100)",
+            "cpi_inflation_yoy_monthly": "CPI inflation · monthly year-on-year",
+            "cpi_inflation_from_annual_mean_index": "CPI inflation · change in annual mean index",
+            "unemployment_rate_monthly_sa": "Unemployment rate · monthly, seasonally adjusted",
+            "unemployment_rate_quarterly_sa": "Unemployment rate · quarterly, seasonally adjusted",
+            "unemployment_rate_annual_mean_monthly_sa": "Unemployment rate · annual mean of monthly rates",
+            "unemployment_rate_annual_mean_quarterly_sa": "Unemployment rate · annual mean of quarterly rates",
+            "real_gdp_growth_annual": "Real GDP growth · annual",
+            "real_gdp_growth_quarterly": "Real GDP growth · quarterly",
+            "real_gdp_level_chain_linked_quarterly_sa_ca": "Real GDP level · quarterly, chain-linked",
+            "nominal_gdp_current_prices_quarterly_sa_ca": "Nominal GDP level · quarterly, current prices",
         }
         available_series = sorted(country_frame["indicator"].unique().tolist())
         selected_indicator = st.selectbox(
