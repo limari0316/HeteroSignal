@@ -1,8 +1,18 @@
 {
   "algorithm": "sha256",
-  "generated_at_utc": "2026-12-25T22:03:23.053511Z",
-  "file_count": 55,
+  "generated_at_utc": "2026-12-25T22:04:08.870023Z",
+  "file_count": 61,
   "files": [
+    {
+      "path": "data/processed/australia_national_observations.csv",
+      "size_bytes": 261036,
+      "sha256": "3fad1bb347aa065cd8fd9b5ee12de51192be7b0b28a0009e26852ca2acac9447"
+    },
+    {
+      "path": "data/processed/canada_national_observations.csv",
+      "size_bytes": 494543,
+      "sha256": "d81c9d9cc72d886a02be0f62609f75f4ef41722b0329199f3c616788bbbcb529"
+    },
     {
       "path": "data/processed/cbs_nld_annual_gdp_raw.csv",
       "size_bytes": 2851,
@@ -45,13 +55,13 @@
     },
     {
       "path": "data/processed/heterosignal_provenance.graphml",
-      "size_bytes": 9095689,
-      "sha256": "25eb9e890c7395026dcb1bd7241b7b33f396737eccf38fc1af2ca567acdc9134"
+      "size_bytes": 12028677,
+      "sha256": "97460ffe3eea2179c2fc1a9b9d15f0852a3473838feaaad351132e77bff57556"
     },
     {
       "path": "data/processed/heterosignal_provenance_graph.metadata.json",
       "size_bytes": 780,
-      "sha256": "1acd39c7aaac394dc0ed30275d53a05956845929ccdd20c1374948827477cd10"
+      "sha256": "75a1be95ab6ddbdc9af483f9f673776cf55f1bd1dbbc14b1e50447d5920e5e59"
     },
     {
       "path": "data/processed/heterosignal_us_monthly_provenance.graphml",
@@ -119,6 +129,21 @@
       "sha256": "b42b8cf54b85a0f1fdc2f960302d19fd8b9540b450b6e1a3c83ba0c66980ed9d"
     },
     {
+      "path": "data/processed/japan_cpi_monthly_integrated.csv",
+      "size_bytes": 171536,
+      "sha256": "74a5792d9877adeaa185d94b782103748ee851dd13c9cb9b0a970a3f964cd1c9"
+    },
+    {
+      "path": "data/processed/japan_real_gdp_quarterly_integrated.csv",
+      "size_bytes": 43839,
+      "sha256": "cc39f785cd3750b0ab31d95b070778248d08343baf62d72b20201c0534d3950b"
+    },
+    {
+      "path": "data/processed/japan_unemployment_monthly_integrated.csv",
+      "size_bytes": 227157,
+      "sha256": "4b7e45fd04ffe9407fde57949ffa87456bfc2b52b8110e889f53c2caab410970"
+    },
+    {
       "path": "data/processed/ml_gdp_growth_diagnostics.csv",
       "size_bytes": 10853,
       "sha256": "efdc7b82b3cbb9975ed4da91879ece591bb600c4c4f493bb0993678957c57286"
@@ -150,13 +175,13 @@
     },
     {
       "path": "data/processed/national_official_observations.csv",
-      "size_bytes": 1784086,
-      "sha256": "80ba442cfdf855bde7f81479804c373be85d1410fa76354b8fd3232793a00bbc"
+      "size_bytes": 2556415,
+      "sha256": "7d18483c49856a9d37cee7032b3389c167d2869dc1b2a17dfc7f8e53eb0fd18d"
     },
     {
       "path": "data/processed/national_official_observations.metadata.json",
-      "size_bytes": 19172,
-      "sha256": "b2d7a81eaaf9e574537a744c03dbc9602ed4b2d45540545e2a8b888b58af8118"
+      "size_bytes": 24866,
+      "sha256": "18861021afc9c81d3a40d7f786c317d49d5e22f9545fa7c5228b8b20fd2eaa51"
     },
     {
       "path": "data/processed/national_wdi_reconciliation.csv",
@@ -257,6 +282,11 @@
       "path": "data/processed/statec_luxembourg_schema_probe.json",
       "size_bytes": 917332,
       "sha256": "e4589080e4448271b37e7fbc7910c7e53ca2945b21acc61e0828d908fba4ce06"
+    },
+    {
+      "path": "data/processed/switzerland_national_observations.csv",
+      "size_bytes": 17005,
+      "sha256": "fb93baa30a49aeb09342bcdb0df165f5f707903de028bcc446588dee46d4deb4"
     },
     {
       "path": "data/processed/us_monthly_indicators.csv",
