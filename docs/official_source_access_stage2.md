@@ -15,9 +15,9 @@ Scope: first-pass public endpoint checks and access constraints for the 20-count
 
 | ISO-3 | Provider / endpoint | Stage 2 result | Next technical action |
 |---|---|---|---|
-| GBR | ONS REST API https://api.beta.ons.gov.uk/v1 | Reachable at root; JSON response observed by web fetch. Beta API; no key stated in registry. | Query catalogue and a chosen dataset, then test in GitHub Actions. |
+| GBR | ONS current MM23 CSV https://www.ons.gov.uk/file?uri=%2Feconomy%2Finflationandpriceindices%2Fdatasets%2Fconsumerpriceindices%2Fcurrent%2Fmm23.csv | HTTP 200; CSV; 4,054 columns; selected CPI all-items CDID D7BT; 467 complete monthly observations, 1988-01 to 2026-11. The older cpih01 beta API is stale through 2026-01 and was not used. | CPI source integrated; next test official ONS GDP and labour series. |
 | ITA | Istat SDMX | Prior exploration returned no observations / timeout; do not repeat. Banca d'Italia RSS already configured. | Keep Istat out of repeat work; identify an alternative official MEF/MIMIT/labour dataset only if it fills a missing topic. |
-| ESP | INE JSON API | Docs confirmed; exact query route and data request not yet validated. | Select an INE series/table and run one small JSON request; preserve existing INE RSS. |
+| ESP | INE Tempus3 JSON API series IPC251852 and IPC251856 | HTTP 200 JSON; national all-items CPI index base 2021=100 (288 complete months, 2002-01 to 2025-12) and published annual-change rate (312 complete months, 2000-01 to 2025-12); final values, no gaps or duplicate dates. | CPI source integrated; exact series stop in 2025-12, so identify current 2026 series and then select GDP/labour tables. |
 | BEL | NBB REST v2 / Statbel Open Data | Existing NBB GDP and Statbel unemployment/CPI pilots; preserve. | Do not rerun extraction. Check workflow/manifest integrity only; explore missing federal topics separately. |
 | AUT | Statistics Austria open data portal | Docs confirmed; machine-readable downloads documented. STATcube API requires subscription and is not a free fallback. | Select one free downloadable dataset and test direct retrieval; do not use subscription API without credentials. |
 | FRA | INSEE Melodi/BDM | Existing numeric pilots and mappings validated 2026-12-23; preserve. | No repeat extraction. Discover only missing topics from Banque de France/DARES/France Travail. |
