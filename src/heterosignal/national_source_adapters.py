@@ -224,7 +224,7 @@ def normalize_netherlands_sources(
             "cpi_index_annual_mean_2025_100", "annual_value", "index_points", "2025=100", "86141NED", "aggregation"
         ),
         "real_gdp_growth_annual": (
-            "real_gdp_growth_annual", "annual_value", "percent", "", "85865ENG", "aggregation"
+            "real_gdp_growth_annual", "annual_value", "percent", "", gdp_table, "aggregation"
         ),
     }
     for row in annual.to_dict("records"):
