@@ -84,6 +84,41 @@ REQUESTS = {
             "format": "JSON",
         },
     },
+    "plfs_monthly_ur_minimal": {
+        "url": f"{BASE}/api/plfs/getData",
+        "params": {"frequency_code": "3", "indicator_code": "3", "limit": "100", "format": "JSON"},
+    },
+    "plfs_monthly_ur_all_india_latest_month": {
+        "url": f"{BASE}/api/plfs/getData",
+        "params": {
+            "year_type_code": "2",
+            "frequency_code": "3",
+            "indicator_code": "3",
+            "state_code": "99",
+            "gender_code": "3",
+            "sector_code": "3",
+            "age_code": "1",
+            "weekly_status_code": "2",
+            "month_code": "11",
+            "limit": "100",
+            "format": "JSON",
+        },
+    },
+    "plfs_calendar_year_ur_all_india": {
+        "url": f"{BASE}/api/plfs/getData",
+        "params": {
+            "year_type_code": "2",
+            "frequency_code": "1",
+            "indicator_code": "3",
+            "state_code": "99",
+            "gender_code": "3",
+            "sector_code": "3",
+            "age_code": "1",
+            "weekly_status_code": "2",
+            "limit": "100",
+            "format": "JSON",
+        },
+    },
     "plfs_monthly_ur_all_india": {
         "url": f"{BASE}/api/plfs/getData",
         "params": {
