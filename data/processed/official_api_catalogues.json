@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_official_api_catalogue_discovery",
-  "generated_at_utc": "2026-12-25T23:07:43.455995+00:00",
+  "generated_at_utc": "2026-12-25T23:09:14.870317+00:00",
   "selection_keywords": [
     "gross domestic product",
     "gdp",
@@ -111,46 +111,46 @@
       "source_id": "swe_scb_pxwebv2_cpi_data",
       "organization": "Statistics Sweden (SCB)",
       "country": "SWE",
-      "catalogue_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB6596/data?lang=en&valueCodes[ContentsCode]=00000808&valueCodes[Tid]=2026M07,2026M08,2026M09,2026M10,2026M11",
+      "catalogue_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB6596/data?lang=en&outputFormat=json-stat2&valueCodes[ContentsCode]=00000808&valueCodes[Tid]=2026M07,2026M08,2026M09,2026M10,2026M11",
       "status": "error",
       "error_type": "ValueError",
-      "error": "API response is not valid XML: https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB6596/data?lang=en&valueCodes[ContentsCode]=00000808&valueCodes[Tid]=2026M07,2026M08,2026M09,2026M10,2026M11"
+      "error": "API response is not valid XML: https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB6596/data?lang=en&outputFormat=json-stat2&valueCodes[ContentsCode]=00000808&valueCodes[Tid]=2026M07,2026M08,2026M09,2026M10,2026M11"
     },
     {
       "source_id": "swe_scb_pxwebv2_lfs_data_unemployment_sa",
       "organization": "Statistics Sweden (SCB)",
       "country": "SWE",
-      "catalogue_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB6387/data?lang=en&valueCodes[Arbetskraftstillh]=ALÖSP&valueCodes[TypData]=SR_DATA&valueCodes[Kon]=1%2B2&valueCodes[Alder]=tot15-74&valueCodes[ContentsCode]=000007L9&valueCodes[Tid]=2026M07,2026M08,2026M09,2026M10,2026M11",
+      "catalogue_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB6387/data?lang=en&outputFormat=json-stat2&valueCodes[Arbetskraftstillh]=AL%C3%96SP&valueCodes[TypData]=SR_DATA&valueCodes[Kon]=1%2B2&valueCodes[Alder]=tot15-74&valueCodes[ContentsCode]=000007L9&valueCodes[Tid]=2026M07,2026M08,2026M09,2026M10,2026M11",
       "status": "error",
-      "error_type": "UnicodeEncodeError",
-      "error": "'ascii' codec can't encode character '\\xd6' in position 86: ordinal not in range(128)"
+      "error_type": "ValueError",
+      "error": "API response is not valid XML: https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB6387/data?lang=en&outputFormat=json-stat2&valueCodes[Arbetskraftstillh]=AL%C3%96SP&valueCodes[TypData]=SR_DATA&valueCodes[Kon]=1%2B2&valueCodes[Alder]=tot15-74&valueCodes[ContentsCode]=000007L9&valueCodes[Tid]=2026M07,2026M08,2026M09,2026M10,2026M11"
     },
     {
       "source_id": "swe_scb_pxwebv2_gdp_data_real_level",
       "organization": "Statistics Sweden (SCB)",
       "country": "SWE",
-      "catalogue_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB3102/data?lang=en&valueCodes[Anvandningstyp]=BNPM&valueCodes[ContentsCode]=NR0103BW&valueCodes[Tid]=2025K3,2025K4,2026K1,2026K2,2026K3",
+      "catalogue_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB3102/data?lang=en&outputFormat=json-stat2&valueCodes[Anvandningstyp]=BNPM&valueCodes[ContentsCode]=NR0103BW&valueCodes[Tid]=2025K3,2025K4,2026K1,2026K2,2026K3",
       "status": "error",
       "error_type": "ValueError",
-      "error": "API response is not valid XML: https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB3102/data?lang=en&valueCodes[Anvandningstyp]=BNPM&valueCodes[ContentsCode]=NR0103BW&valueCodes[Tid]=2025K3,2025K4,2026K1,2026K2,2026K3"
+      "error": "API response is not valid XML: https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB3102/data?lang=en&outputFormat=json-stat2&valueCodes[Anvandningstyp]=BNPM&valueCodes[ContentsCode]=NR0103BW&valueCodes[Tid]=2025K3,2025K4,2026K1,2026K2,2026K3"
     },
     {
       "source_id": "swe_scb_pxwebv2_gdp_data_yoy_growth",
       "organization": "Statistics Sweden (SCB)",
       "country": "SWE",
-      "catalogue_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB3102/data?lang=en&valueCodes[Anvandningstyp]=BNPM&valueCodes[ContentsCode]=NR0103BX&valueCodes[Tid]=2025K3,2025K4,2026K1,2026K2,2026K3",
+      "catalogue_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB3102/data?lang=en&outputFormat=json-stat2&valueCodes[Anvandningstyp]=BNPM&valueCodes[ContentsCode]=NR0103BX&valueCodes[Tid]=2025K3,2025K4,2026K1,2026K2,2026K3",
       "status": "error",
       "error_type": "ValueError",
-      "error": "API response is not valid XML: https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB3102/data?lang=en&valueCodes[Anvandningstyp]=BNPM&valueCodes[ContentsCode]=NR0103BX&valueCodes[Tid]=2025K3,2025K4,2026K1,2026K2,2026K3"
+      "error": "API response is not valid XML: https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB3102/data?lang=en&outputFormat=json-stat2&valueCodes[Anvandningstyp]=BNPM&valueCodes[ContentsCode]=NR0103BX&valueCodes[Tid]=2025K3,2025K4,2026K1,2026K2,2026K3"
     },
     {
       "source_id": "swe_scb_pxwebv2_gdp_indicator_qoq_sa",
       "organization": "Statistics Sweden (SCB)",
       "country": "SWE",
-      "catalogue_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB676/data?lang=en&valueCodes[BNPMarknadspris]=BNPM&valueCodes[ContentsCode]=000004HH&valueCodes[Tid]=2025K3,2025K4,2026K1,2026K2,2026K3",
+      "catalogue_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB676/data?lang=en&outputFormat=json-stat2&valueCodes[BNPMarknadspris]=BNPM&valueCodes[ContentsCode]=000004HH&valueCodes[Tid]=2025K3,2025K4,2026K1,2026K2,2026K3",
       "status": "error",
       "error_type": "ValueError",
-      "error": "API response is not valid XML: https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB676/data?lang=en&valueCodes[BNPMarknadspris]=BNPM&valueCodes[ContentsCode]=000004HH&valueCodes[Tid]=2025K3,2025K4,2026K1,2026K2,2026K3"
+      "error": "API response is not valid XML: https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB676/data?lang=en&outputFormat=json-stat2&valueCodes[BNPMarknadspris]=BNPM&valueCodes[ContentsCode]=000004HH&valueCodes[Tid]=2025K3,2025K4,2026K1,2026K2,2026K3"
     }
   ],
   "note": "Catalogue discovery only. Selected entries are candidates, not validated indicator mappings or downloaded observations."
