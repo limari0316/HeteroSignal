@@ -41,11 +41,14 @@ def extract_sheet(ws, frequency):
     return out
 
 def main():
+    OUT.mkdir(parents=True, exist_ok=True)
     if not SOURCE.exists(): raise FileNotFoundError(SOURCE)
     wb=load_workbook(SOURCE,read_only=True,data_only=True)
     monthly=extract_sheet(wb["Index_m"],"monthly")
     annual=extract_sheet(wb["Index_y"],"annual")
     wb.close()
+    if not monthly or not annual:
+        raise ValueError(f"Empty extraction: monthly={len(monthly)}, annual={len(annual)}")
     for name,rows in [("swiss_fso_cpi_monthly_long.csv",monthly),("swiss_fso_cpi_annual_long.csv",annual)]:
         with (OUT/name).open("w",newline="",encoding="utf-8") as f:
             w=csv.DictWriter(f,fieldnames=FIELDS); w.writeheader(); w.writerows(rows)
