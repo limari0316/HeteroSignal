@@ -1,6 +1,14 @@
 name: Integrate validated national data batch
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/integrate-national-source-batch.yml"
+      - "scripts/prepare_national_source_batch.py"
+      - "src/heterosignal/national_source_adapters.py"
+      - "tests/test_national_source_adapters.py"
+      - "docs/national_official_observations.md"
   workflow_dispatch:
 
 permissions:
