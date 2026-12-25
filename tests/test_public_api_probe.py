@@ -72,6 +72,7 @@ def test_austria_vpi_inspector_filters_all_items_and_parses_decimal_comma():
         b"VPIZR-202501;VPICOICOP18-0;125,10000;0,20000;2,50000\n"
         b"VPIZR-202501;VPICOICOP18-01;120,00000;0,10000;1,90000\n"
         b"VPIZR-202502;VPICOICOP18-0;125,40000;0,30000;2,70000\n"
+        b"VPIZR-2025;VPICOICOP18-0;125,20000;0,00000;2,60000\n"
     )
     result = _inspect_austria_vpi_csv(body)
     assert result["monthly_observations"] == 2
