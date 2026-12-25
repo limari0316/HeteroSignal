@@ -8,6 +8,7 @@ on:
       - "scripts/extract_ibge_sidra_ipca.py"
       - "src/heterosignal/ibge_sidra.py"
       - "scripts/extract_abs_australia.py"
+      - "scripts/probe_abs_spreadsheet_fallback.py"
       - "src/heterosignal/abs_data_api.py"
       - "tests/test_abs_data_api.py"
       - ".github/workflows/probe-swiss-brazil-sources.yml"
@@ -37,6 +38,9 @@ jobs:
       - name: Extract and normalize Australian CPI and unemployment series
         run: PYTHONPATH=src python scripts/extract_abs_australia.py
         continue-on-error: true
+      - name: Probe official ABS XLSX fallback downloads
+        run: python scripts/probe_abs_spreadsheet_fallback.py
+        continue-on-error: true
       - name: Normalize Swiss CPI indexation tables
         run: python scripts/normalize_swiss_fso_cpi.py
         continue-on-error: true
@@ -61,6 +65,9 @@ jobs:
             data/processed/ibge_ipca_monthly_integrated.metadata.json
             data/processed/abs_australia_monthly_integrated.csv
             data/processed/abs_australia_monthly_integrated.metadata.json
+            data/processed/abs_spreadsheet_fallback_probe.json
+            data/processed/abs_cpi_table_1.xlsx
+            data/processed/abs_labour_force_table_001.xlsx
           if-no-files-found: warn
 
 # ABS extraction writes per-series status metadata even when a request fails.
