@@ -6,6 +6,7 @@ on:
     paths:
       - ".github/workflows/integrate-national-source-batch.yml"
       - "scripts/prepare_national_source_batch.py"
+      - "scripts/prepare_india_singapore_national.py"
       - "src/heterosignal/national_source_adapters.py"
       - "tests/test_national_source_adapters.py"
       - "docs/national_official_observations.md"
@@ -40,10 +41,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          mkdir -p tmp/rba tmp/canada tmp/japan
+          mkdir -p tmp/rba tmp/canada tmp/japan tmp/india tmp/singapore
           gh run download 51801613844 --dir tmp/rba
           gh run download 51811939584 --dir tmp/canada
           gh run download 51844683964 --dir tmp/japan
+          gh run download 51840249079 --dir tmp/india
+          gh run download 51841274402 --dir tmp/singapore
       - name: Restore validated Japan intermediate files
         run: |
           python - <<'PY'
@@ -68,6 +71,12 @@ jobs:
           python scripts/prepare_national_source_batch.py \
             --rba-dir tmp/rba \
             --canada-dir tmp/canada \
+            --output-dir data/processed
+      - name: Prepare India and Singapore national observations
+        run: |
+          python scripts/prepare_india_singapore_national.py \\
+            --india-dir tmp/india \\
+            --singapore-dir tmp/singapore \\
             --output-dir data/processed
       - name: Compile Python modules
         run: python -m compileall -q src scripts app.py
@@ -95,6 +104,8 @@ jobs:
             data/processed/australia_national_observations.csv \
             data/processed/canada_national_observations.csv \
             data/processed/brazil_national_observations.csv \
+            data/processed/india_national_observations.csv \
+            data/processed/singapore_national_observations.csv \
             data/processed/japan_cpi_monthly_integrated.csv \
             data/processed/japan_unemployment_monthly_integrated.csv \
             data/processed/japan_real_gdp_quarterly_integrated.csv \
@@ -107,7 +118,7 @@ jobs:
             echo "No integration changes to commit."
             exit 0
           fi
-          git commit -m "Integrate validated Swiss Australian and Canadian observations"
+          git commit -m "Integrate validated India and Singapore national observations"
           for attempt in 1 2 3; do
             if ! git pull --rebase origin main; then
               conflicts="$(git diff --name-only --diff-filter=U)"

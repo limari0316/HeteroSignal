@@ -8,7 +8,7 @@ The canonical `international_indicators.csv` remains the annual six-indicator WD
 
 ## Current admitted batch
 
-**Current snapshot after the validated national batch: 9 countries · 11,546 observations · 44 series.**
+**Current target snapshot after the India/Singapore batch: 11 countries · 14,926 observations · 60 series.**
 
 | Country | Observations | Series | Coverage represented |
 |---|---:|---:|---|
@@ -39,6 +39,8 @@ The uniqueness key is `country + indicator + date`. The builder rejects duplicat
 
 ## Source-specific admission and caveats
 
+- **India:** MoSPI/eSankhyiki public APIs for CPI, PLFS and National Accounts Statistics. CPI is 2024=100; PLFS annual usual-status (July-June), annual CWS (calendar year) and monthly CWS measures remain separate across the January 2025 survey redesign. Quarterly GDP is on the 2022-23 base; seasonal adjustment is not stated. See [India integration](india_official_integration.md).
+- **Singapore:** SingStat Table Builder API tables for CPI, unemployment, resident LFPR and GDP. CPI is 2024=100; original and seasonally adjusted indices remain separate. Resident LFPR is measured at end-June; real GDP is chained 2015 dollars and seasonally adjusted, while nominal GDP's seasonal adjustment is not stated. See [Singapore integration](singapore_official_integration.md).
 - **Japan:** official e-Stat CPI and Labour Force Survey downloads plus Cabinet Office/ESRI real GDP. The e-Stat direct files did not require an API key; the separate e-Stat API does. Full source notes: [Japan integration](japan_official_integration.md).
 - **France:** INSEE monthly all-items HICP index and published HICP year-on-year rate, quarterly seasonally adjusted ILO unemployment and quarterly/annual real GDP growth. Annual mean measures are kept as distinct indicators.
 - **Netherlands:** CBS monthly seasonally adjusted unemployment, HICP/CPI indices and published year-on-year rates, plus annual GDP growth. Annual unemployment is explicitly the mean of monthly observations; annual HICP/CPI inflation derived from annual mean indices is separately labelled. 2025 GDP vintage remains subject to CBS provisional-status review.
@@ -48,7 +50,7 @@ The uniqueness key is `country + indicator + date`. The builder rejects duplicat
 ## Integration architecture
 
 1. Country adapters download or read previously validated official source files and normalize them into the common ten-column schema.
-2. `scripts/build_national_official_observations.py` combines the Japan intermediate files and validated France, Netherlands, Luxembourg, Belgium, Switzerland, Australia, Canada and Brazil inputs. The Switzerland/Australia/Canada source CSVs are reproducibly prepared from the preserved GitHub Actions source artifacts by `scripts/prepare_national_source_batch.py`.
+2. `scripts/build_national_official_observations.py` combines the Japan intermediate files and validated France, Netherlands, Luxembourg, Belgium, Switzerland, Australia, Canada, Brazil, India and Singapore inputs. India and Singapore are normalized from their previously validated extraction artifacts by `scripts/prepare_india_singapore_national.py`.
 3. The supplementary table and its metadata summary are committed as reproducible data assets and covered by the processed-data SHA-256 integrity manifest.
 4. `scripts/build_knowledge_graph.py` accepts the supplementary table and includes its source, geography, indicator and observation provenance nodes in the international GraphML.
 5. The Streamlit **Official National Data** page presents the observations at native frequency and displays the aggregation definition.

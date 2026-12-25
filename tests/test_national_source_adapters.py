@@ -200,3 +200,45 @@ def test_prepare_brazil_keeps_published_small_historical_index_levels(tmp_path):
     assert result.loc[168, "date"] == pd.Timestamp("1993-12-01")
     assert result.loc[168, "value"] == 100.0
     assert result.loc[0, "index_base"] == "1993-12=100"
+
+
+def test_india_singapore_converter_preserves_common_schema(tmp_path):
+    from scripts.prepare_india_singapore_national import _convert_country
+
+    pd.DataFrame({
+        "country": ["IND", "IND"], "indicator": ["cpi_test", "cpi_test"],
+        "date": ["2025-01-01", "2025-02-01"], "value": [100.0, 101.0],
+        "unit": ["index_points", "index_points"], "source": ["MoSPI", "MoSPI"],
+        "frequency": ["monthly", "monthly"],
+        "source_url": ["https://example.test/cpi", "https://example.test/cpi"],
+    }).to_csv(tmp_path / "source.csv", index=False)
+    result = _convert_country(tmp_path, country="IND", definitions={
+        "source.csv": ("cpi_test", "index_points", "monthly", "2024=100",
+                       "published monthly CPI index; 2024=100")
+    }, expected_rows=2)
+    assert result.columns.tolist() == [
+        "country", "indicator", "date", "value", "unit", "source",
+        "frequency", "index_base", "source_url", "aggregation",
+    ]
+    assert result["index_base"].unique().tolist() == ["2024=100"]
+    assert len(result) == 2
+
+
+def test_india_singapore_converter_rejects_duplicate_dates(tmp_path):
+    from scripts.prepare_india_singapore_national import _convert_country
+
+    pd.DataFrame({
+        "country": ["SGP", "SGP"], "indicator": ["test_rate", "test_rate"],
+        "date": ["2025-01-01", "2025-01-01"], "value": [2.0, 2.1],
+        "unit": ["percent", "percent"], "source": ["SingStat", "SingStat"],
+        "frequency": ["monthly", "monthly"],
+        "source_url": ["https://example.test/rate", "https://example.test/rate"],
+    }).to_csv(tmp_path / "source.csv", index=False)
+    try:
+        _convert_country(tmp_path, country="SGP", definitions={
+            "source.csv": ("test_rate", "percent", "monthly", "", "published rate")
+        }, expected_rows=2)
+    except ValueError as exc:
+        assert "duplicate dates" in str(exc)
+    else:
+        raise AssertionError("Expected duplicate dates to be rejected")
