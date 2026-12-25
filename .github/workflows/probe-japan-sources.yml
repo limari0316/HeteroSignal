@@ -22,16 +22,23 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install probe dependencies
-        run: python -m pip install requests beautifulsoup4
+        run: python -m pip install requests beautifulsoup4 openpyxl
       - name: Probe official Japan CPI, labour, GDP and BOJ sources
         run: python scripts/probe_japan_official_sources.py
       - name: Download public CPI, labour and GDP source files
         run: python scripts/download_japan_public_datasets.py
-      - name: Upload Japan source probe and raw datasets
+      - name: Normalize Japan CPI, unemployment and real GDP
+        run: PYTHONPATH=src python scripts/extract_japan_official.py
+      - name: Upload Japan source probe, raw and normalized datasets
+
         uses: actions/upload-artifact@v4
         with:
           name: japan-public-source-files
           path: |
             data/processed/japan_official_source_probe.json
             data/raw/japan/
+            data/processed/japan_cpi_monthly_integrated.csv
+            data/processed/japan_unemployment_monthly_integrated.csv
+            data/processed/japan_real_gdp_quarterly_integrated.csv
+            data/processed/japan_official_integrated.metadata.json
           if-no-files-found: error
