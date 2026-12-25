@@ -15,7 +15,7 @@ SOURCES = {
         "expected": ("csv", "zip", "xlsx"),
     },
     "labour_force_monthly_history": {
-        "url": "https://www.e-stat.go.jp/en/stat-search/file-download?fileKind=0&statInfId=000031831364",
+        "url": "https://www.e-stat.go.jp/en/stat-search/file-download?fileKind=0&statInfId=000031831358",
         "filename": "japan_labour_force_monthly_history.xlsx",
         "expected": ("xlsx", "xls", "zip"),
     },
