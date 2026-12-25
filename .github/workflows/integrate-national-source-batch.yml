@@ -7,6 +7,7 @@ on:
       - ".github/workflows/integrate-national-source-batch.yml"
       - "scripts/prepare_national_source_batch.py"
       - "scripts/prepare_india_singapore_national.py"
+      - "scripts/prepare_uk_spain_national.py"
       - "src/heterosignal/national_source_adapters.py"
       - "tests/test_national_source_adapters.py"
       - "docs/national_official_observations.md"
@@ -74,6 +75,8 @@ jobs:
             --output-dir data/processed
       - name: Prepare India and Singapore national observations
         run: python scripts/prepare_india_singapore_national.py --india-dir tmp/india --singapore-dir tmp/singapore --output-dir data/processed
+      - name: Prepare UK and Spain national observations
+        run: python scripts/prepare_uk_spain_national.py --output-dir data/processed
       - name: Compile Python modules
         run: python -m compileall -q src scripts app.py
       - name: Run test suite
@@ -102,6 +105,8 @@ jobs:
             data/processed/brazil_national_observations.csv \
             data/processed/india_national_observations.csv \
             data/processed/singapore_national_observations.csv \
+            data/processed/uk_national_observations.csv \
+            data/processed/spain_national_observations.csv \
             data/processed/japan_cpi_monthly_integrated.csv \
             data/processed/japan_unemployment_monthly_integrated.csv \
             data/processed/japan_real_gdp_quarterly_integrated.csv \
