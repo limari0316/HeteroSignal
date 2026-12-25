@@ -1,9 +1,9 @@
 {
   "dataset_name": "heterosignal_public_api_probe",
-  "probed_at_utc": "2026-12-25T22:40:05.736491+00:00",
-  "configured_sources": 5,
-  "reachable_sources": 4,
-  "failed_sources": 1,
+  "probed_at_utc": "2026-12-25T22:40:58.769300+00:00",
+  "configured_sources": 6,
+  "reachable_sources": 6,
+  "failed_sources": 0,
   "results": [
     {
       "source_id": "gbr_ons_cpih01_metadata",
@@ -70,14 +70,36 @@
       "response_preview": "{\"COD\":\"IPC251856\", \"Nombre\":\"National. Overall index. Annual change. \", \"T3_Unidad\":\"Rates\", \"T3_Escala\":\" \", \"MetaData\":[{\"Id\":16473, \"T3_Variable\":\"Regional totals\", \"Nombre\":\"National\", \"Codigo\":\"00\"}\n,{\"Id\":304092, \"T3_Variable\":\"ECOICOP Groups\", \"Nombre\":\"Overall index\", \"Codigo\":\"00\"}\n,{\"Id\":74, \"T3_Variable\":\"Index and rates\", \"Nombre\":\"Annual change\", \"Codigo\":\"2\"}\n]\n, \"Data\":[{\"Fecha\":\"2025-08-01T00:00:00.000+02:00\", \"T3_TipoDato\":\"Final value\", \"T3_Periodo\":\"M08\", \"Anyo\":2025, \"Valor\":2.7}\n,{\"Fecha\":\"2025-09-01T00:00:00.000+02:00\", \"T3_TipoDato\":\"Final value\", \"T3_Periodo\":\"M09\", \"Anyo\":2025, \"Valor\":3.0}\n,{\"Fecha\":\"2025-10-01T00:00:00.000+02:00\", \"T3_TipoDato\":\"Final value\", \"T3_Periodo\":\"M10\", \"Anyo\":2025, \"Valor\":3.1}\n,{\"Fecha\":\"2025-11-01T00:00:00.000+01:00\", \"T3_TipoDato\":\"Final value\", \"T3_Periodo\":\"M11\", \"Anyo\":2025, \"Valor\":3.0}\n,{\"Fecha\":\"2025-12-01T00:00:00.000+01:00\", \"T3_TipoDato\":\"Final value\", \"T3_Periodo\":\"M12\", \"Anyo\":2025, \"Valor\":2.9}\n]\n}\n"
     },
     {
-      "source_id": "esp_ine_cpi_yoy_full",
+      "source_id": "gbr_ons_cpih01_jan2026_observation",
+      "organization": "Office for National Statistics",
+      "country": "GBR",
+      "protocol": "ONS REST JSON API",
+      "url": "https://api.beta.ons.gov.uk/v1/datasets/cpih01/editions/time-series/versions/67/observations?time=Jan-26&geography=K02000001&aggregate=cpih1dim1A0",
+      "status": "reachable",
+      "http_status": 200,
+      "content_type": "application/json",
+      "expected_content_types": [
+        "application/json"
+      ],
+      "content_type_matches": true,
+      "response_bytes": 876,
+      "response_preview": "{\"dimensions\":{\"aggregate\":{\"option\":{\"href\":\"https://api.beta.ons.gov.uk/v1/code-lists/cpih1dim1aggid/codes/cpih1dim1A0\",\"id\":\"cpih1dim1A0\"}},\"geography\":{\"option\":{\"href\":\"https://api.beta.ons.gov.uk/v1/code-lists/uk-only/codes/K02000001\",\"id\":\"K02000001\"}},\"time\":{\"option\":{\"href\":\"https://api.beta.ons.gov.uk/v1/code-lists/mmm-yy/codes/Jan-26\",\"id\":\"Jan-26\"}}},\"limit\":10000,\"links\":{\"dataset_metadata\":{\"href\":\"https://api.beta.ons.gov.uk/v1/datasets/cpih01/editions/time-series/versions/67/metadata\"},\"self\":{\"href\":\"https://api.beta.ons.gov.uk/v1/datasets/cpih01/editions/time-series/versions/67/observations?time=Jan-26&geography=K02000001&aggregate=cpih1dim1A0\"},\"version\":{\"href\":\"https://api.beta.ons.gov.uk/v1/datasets/cpih01/editions/time-series/versions/67\",\"id\":\"67\"}},\"observations\":null,\"offset\":0,\"total_observations\":0,\"unit_of_measure\":\"Index: 2015=100\"}\n"
+    },
+    {
+      "source_id": "esp_ine_cpi_yoy_date_range",
       "organization": "Instituto Nacional de Estadística (INE)",
       "country": "ESP",
       "protocol": "INE Tempus3 JSON API",
-      "url": "https://servicios.ine.es/wstempus/js/EN/DATOS_SERIE/IPC251856?tip=AM",
-      "status": "error",
-      "error_type": "HTTPError",
-      "error": "HTTP Error 404: Not Found"
+      "url": "https://servicios.ine.es/wstempus/js/EN/DATOS_SERIE/IPC251856?date=20000101:20261231&tip=AM",
+      "status": "reachable",
+      "http_status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "expected_content_types": [
+        "application/json"
+      ],
+      "content_type_matches": true,
+      "response_bytes": 37253,
+      "response_preview": "{\"COD\":\"IPC251856\", \"Nombre\":\"National. Overall index. Annual change. \", \"T3_Unidad\":\"Rates\", \"T3_Escala\":\" \", \"MetaData\":[{\"Id\":16473, \"T3_Variable\":\"Regional totals\", \"Nombre\":\"National\", \"Codigo\":\"00\"}\n,{\"Id\":304092, \"T3_Variable\":\"ECOICOP Groups\", \"Nombre\":\"Overall index\", \"Codigo\":\"00\"}\n,{\"Id\":74, \"T3_Variable\":\"Index and rates\", \"Nombre\":\"Annual change\", \"Codigo\":\"2\"}\n]\n, \"Data\":[{\"Fecha\":\"2000-01-01T00:00:00.000+01:00\", \"T3_TipoDato\":\"Final value\", \"T3_Periodo\":\"M01\", \"Anyo\":2000, \"Valor\":2.9}\n,{\"Fecha\":\"2000-02-01T00:00:00.000+01:00\", \"T3_TipoDato\":\"Final value\", \"T3_Periodo\":\"M02\", \"Anyo\":2000, \"Valor\":3.0}\n,{\"Fecha\":\"2000-03-01T00:00:00.000+01:00\", \"T3_TipoDato\":\"Final value\", \"T3_Periodo\":\"M03\", \"Anyo\":2000, \"Valor\":2.9}\n,{\"Fecha\":\"2000-04-01T00:00:00.000+02:00\", \"T3_TipoDato\":\"Final value\", \"T3_Periodo\":\"M04\", \"Anyo\":2000, \"Valor\":3.0}\n,{\"Fecha\":\"2000-05-01T00:00:00.000+02:00\", \"T3_TipoDato\":\"Final value\", \"T3_Periodo\":\"M05\", \"Anyo\":2000, \"Valor\":3.1}\n,{\"Fecha\":\"2000-06-01T00:00:00.000+02:00\", \"T3_TipoDato\":\"Final value\", \"T3_Periodo\":\"M06\", \"Anyo\":2000, \"Valor\":3.4}\n,{\"Fecha\":\"2000-07-01T00:00:00.000+02:00\", \"T3_TipoDato\":\"Final value\", \"T3_Periodo\":\"M07\", \"Anyo\":2000, \"Valor\":3.6}\n,{\"Fecha\":\"2000-08-01T00:00:00.000+02:00\", \"T3_TipoDato\":\"Final value\", \"T3_Periodo\":\"M08\", \"Anyo\":2000, \"Valor\":3.6}\n,{\"Fecha\":\"2000-09-01T00:00:00.000+02:00\", \"T3_TipoDato\":\"Final value\", \"T3_Periodo\":\"M09\", \"Anyo\":2000, \"Valor\":3.7}\n,{\"Fecha\":\"2000-10-01T00:00:00.000+02:00\", \"T3_TipoDato\":\"Final value\", \"T3_Periodo\":\"M10\", \"Anyo\":2000, \"Valor\":4.0}\n,{\"Fecha\":\"2000-11-01T00:00:00.000+01:00\", \"T3_TipoDato\":\"Final value\", \"T3_Periodo\":\"M11\", \"Anyo\":2000, \"Valor\":4.1}\n,{\"Fecha\":\"2000-12-01T00:00:00.000+01:00\", \"T3_TipoDato\":\"Final value\", \"T3_Periodo\":\"M12\", \"Anyo\":2000, \"Valor\":4.0}\n,{\"Fecha\":\"2001-01-01T00:00:00.000+01:00\", \"T3_TipoDato\":\"Final value\", \"T3_Periodo\":\"M01\", \"Anyo\":2001, \"Valor\":3.7}\n,{\"Fecha\":\"2001-02-01T00:00:00.000+01:00\", \"T3_TipoDato\":\"Final value\", \"T3_Pe"
     }
   ],
   "note": "Reachability is not proof of a complete data integration. Provider-specific dataflow/table selection, pagination, schema mapping, licensing and reproducibility checks remain separate steps."
