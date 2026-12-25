@@ -76,6 +76,65 @@ def _inspect_ons_mm23_csv(body: bytes) -> dict[str, object]:
     }
 
 
+def _inspect_austria_vpi_csv(body: bytes) -> dict[str, object]:
+    reader = csv.DictReader(
+        io.StringIO(body.decode("utf-8-sig")),
+        delimiter=";",
+    )
+    required = {
+        "C-VPIZR-0",
+        "C-VPICOICOP18_5-0",
+        "F-VPIMZBM",
+        "F-VPIPZVM",
+        "F-VPIPZVJM",
+    }
+    missing = sorted(required - set(reader.fieldnames or []))
+    if missing:
+        raise ValueError(f"Statistics Austria VPI CSV missing columns: {missing}")
+
+    observations = []
+    for row in reader:
+        if row["C-VPICOICOP18_5-0"].strip() != "VPICOICOP18-0":
+            continue
+        period_code = row["C-VPIZR-0"].strip()
+        if not period_code.startswith("VPIZR-"):
+            raise ValueError(f"Unexpected Austria VPI period code: {period_code!r}")
+        period = datetime.strptime(period_code.removeprefix("VPIZR-"), "%Y%m")
+        values = {}
+        for column in ("F-VPIMZBM", "F-VPIPZVM", "F-VPIPZVJM"):
+            raw = row[column].strip()
+            try:
+                value = float(raw.replace(",", "."))
+            except ValueError as exc:
+                raise ValueError(f"Non-numeric Austria VPI value for {period_code}: {raw!r}") from exc
+            if not math.isfinite(value):
+                raise ValueError(f"Non-finite Austria VPI value for {period_code}")
+            values[column] = value
+        observations.append((period, values))
+
+    if not observations:
+        raise ValueError("Statistics Austria VPI CSV has no all-items observations")
+    observations.sort(key=lambda item: item[0])
+    labels = [period.strftime("%Y-%m") for period, _ in observations]
+    unique = len(set(labels))
+    first, last = observations[0], observations[-1]
+    expected = (last[0].year - first[0].year) * 12 + last[0].month - first[0].month + 1
+    return {
+        "monthly_observations": len(observations),
+        "first_month": labels[0],
+        "last_month": labels[-1],
+        "first_index_value": first[1]["F-VPIMZBM"],
+        "last_index_value": last[1]["F-VPIMZBM"],
+        "first_monthly_change_percent": first[1]["F-VPIPZVM"],
+        "last_monthly_change_percent": last[1]["F-VPIPZVM"],
+        "first_annual_change_percent": first[1]["F-VPIPZVJM"],
+        "last_annual_change_percent": last[1]["F-VPIPZVJM"],
+        "duplicate_months": len(labels) - unique,
+        "missing_months_within_range": expected - unique,
+        "selected_coicop_code": "VPICOICOP18-0",
+    }
+
+
 def _select_ine_national_overall_cpi_series(body: bytes) -> list[dict[str, object]]:
     payload = json.loads(body.decode("utf-8-sig"))
     if not isinstance(payload, list):
@@ -135,6 +194,8 @@ def probe_sources(config_path: Path, output_path: Path) -> dict[str, object]:
             )
             if source["source_id"] == "gbr_ons_mm23_current_csv" and status == "reachable":
                 record["ons_csv_inspection"] = _inspect_ons_mm23_csv(response.body)
+            elif source["source_id"].startswith("aut_statistik_vpi") and source["source_id"].endswith("_csv") and status == "reachable":
+                record["austria_vpi_inspection"] = _inspect_austria_vpi_csv(response.body)
             elif source["source_id"].startswith("esp_ine_ipc_series_page") and status == "reachable":
                 record["matched_series"] = _select_ine_national_overall_cpi_series(response.body)
         except Exception as exc:  # Keep one provider outage from blocking other probes.
