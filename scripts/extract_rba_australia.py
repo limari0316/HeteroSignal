@@ -92,7 +92,7 @@ def main() -> None:
     metadata["first_date"] = combined["date"].min()
     metadata["last_date"] = combined["date"].max()
     (OUT / "rba_australia_monthly_integrated.metadata.json").write_text(
-        json.dumps(metadata, ensure_ascii=False, indent=2) + "\\n",
+        json.dumps(metadata, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
     print(json.dumps(metadata, ensure_ascii=False, indent=2))
