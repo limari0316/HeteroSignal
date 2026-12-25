@@ -9,6 +9,9 @@ import json
 import math
 from datetime import datetime, timezone
 from pathlib import Path
+from types import SimpleNamespace
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen
 
 from heterosignal.sdmx import SDMXClient
 
@@ -157,6 +160,90 @@ def _select_ine_national_overall_cpi_series(body: bytes) -> list[dict[str, objec
     return matches
 
 
+
+def _request_source(source: dict[str, object], client: SDMXClient):
+    method = str(source.get("method", "GET")).upper()
+    if method == "GET":
+        return client.get(
+            source["discovery_url"],
+            accept=source.get("accept", "*/*"),
+            headers=source.get("headers"),
+        )
+    if method != "POST":
+        raise ValueError(f"Unsupported probe method: {method}")
+
+    body = json.dumps(source.get("body_json", {})).encode("utf-8")
+    headers = {
+        "Accept": source.get("accept", "application/json"),
+        "Content-Type": source.get("content_type", "application/json"),
+        "User-Agent": "HeteroSignal public API probe/1.0",
+    }
+    headers.update(source.get("headers", {}))
+    request = Request(
+        source["discovery_url"], data=body, headers=headers, method="POST"
+    )
+    try:
+        with urlopen(request, timeout=45) as response:
+            return SimpleNamespace(
+                status_code=response.status,
+                content_type=response.headers.get_content_type(),
+                body=response.read(),
+            )
+    except HTTPError as exc:
+        return SimpleNamespace(
+            status_code=exc.code,
+            content_type=exc.headers.get_content_type() if exc.headers else "",
+            body=exc.read(),
+        )
+
+
+def _inspect_bls_v1_response(body: bytes) -> dict[str, object]:
+    payload = json.loads(body.decode("utf-8-sig"))
+    if payload.get("status") != "REQUEST_SUCCEEDED":
+        raise ValueError(
+            f"BLS API did not succeed: {payload.get('status')}; "
+            f"{payload.get('message', [])}"
+        )
+    series_items = payload.get("Results", {}).get("series", [])
+    inspected = {}
+    for series in series_items:
+        series_id = str(series.get("seriesID", ""))
+        monthly = []
+        for item in series.get("data", []):
+            period_code = str(item.get("period", ""))
+            if len(period_code) != 3 or not period_code.startswith("M"):
+                continue
+            month = int(period_code[1:])
+            if not 1 <= month <= 12:
+                continue
+            period = datetime(int(item["year"]), month, 1)
+            raw = str(item.get("value", "")).strip()
+            if raw in {"", "-", "N.A."}:
+                continue
+            value = float(raw.replace(",", ""))
+            if not math.isfinite(value):
+                raise ValueError(f"BLS {series_id}: non-finite value for {period:%Y-%m}")
+            monthly.append((period, value))
+        monthly.sort(key=lambda pair: pair[0])
+        if not monthly:
+            raise ValueError(f"BLS {series_id}: no monthly observations")
+        labels = [period.strftime("%Y-%m") for period, _ in monthly]
+        unique = len(set(labels))
+        first, last = monthly[0][0], monthly[-1][0]
+        expected = (last.year - first.year) * 12 + last.month - first.month + 1
+        inspected[series_id] = {
+            "monthly_observations": len(monthly),
+            "first_month": labels[0],
+            "last_month": labels[-1],
+            "first_value": monthly[0][1],
+            "last_value": monthly[-1][1],
+            "duplicate_months": len(labels) - unique,
+            "missing_months_within_range": expected - unique,
+        }
+    if not inspected:
+        raise ValueError("BLS API response contains no series")
+    return {"series": inspected}
+
 def probe_sources(config_path: Path, output_path: Path) -> dict[str, object]:
     config = json.loads(config_path.read_text(encoding="utf-8"))
     client = SDMXClient(timeout=45)
@@ -168,13 +255,10 @@ def probe_sources(config_path: Path, output_path: Path) -> dict[str, object]:
             "country": source["country"],
             "protocol": source["protocol"],
             "url": source["discovery_url"],
+            "method": str(source.get("method", "GET")).upper(),
         }
         try:
-            response = client.get(
-                source["discovery_url"],
-                accept=source.get("accept", "*/*"),
-                headers=source.get("headers"),
-            )
+            response = _request_source(source, client)
             expected_types = source.get("expected_content_types", [])
             type_matches = _content_type_matches(response.content_type, expected_types)
             status = (
@@ -195,7 +279,9 @@ def probe_sources(config_path: Path, output_path: Path) -> dict[str, object]:
                     "response_preview": response.body[:50000].decode("utf-8", errors="replace"),
                 }
             )
-            if source["source_id"] == "gbr_ons_mm23_current_csv" and status == "reachable":
+            if source["source_id"].startswith("usa_bls_api") and status == "reachable":
+                record["bls_api_inspection"] = _inspect_bls_v1_response(response.body)
+            elif source["source_id"] == "gbr_ons_mm23_current_csv" and status == "reachable":
                 record["ons_csv_inspection"] = _inspect_ons_mm23_csv(response.body)
             elif source["source_id"].startswith("aut_statistik_vpi") and source["source_id"].endswith("_csv") and status == "reachable":
                 record["austria_vpi_inspection"] = _inspect_austria_vpi_csv(response.body)
