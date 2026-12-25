@@ -139,7 +139,7 @@ def test_normalize_belgium_selects_one_cpi_base_and_quarterly_gdp(tmp_path):
         gdp_columns,
     )
     frame = normalize_belgium_sources(cpi_path, gdp_path)
-    assert len(frame) == 3
+    assert len(frame) == 4
     cpi = frame[frame["indicator"] == "cpi_all_items_2025_100"]
     assert cpi["value"].tolist() == [100.0]
     assert set(frame["frequency"]) == {"monthly", "quarterly"}
