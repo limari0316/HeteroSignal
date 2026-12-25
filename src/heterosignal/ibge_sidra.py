@@ -1,7 +1,6 @@
 """IBGE SIDRA adapter for Brazil's historical monthly IPCA index."""
 from __future__ import annotations
 
-from datetime import datetime
 from pathlib import Path
 
 import pandas as pd
@@ -12,18 +11,13 @@ REQUIRED_FIELDS = {"V", "D1C", "D2C", "D3C"}
 
 
 def normalize_ibge_ipca(rows: list[dict]) -> pd.DataFrame:
-    """Normalize SIDRA table 1737 / variable 2266 to monthly index points.
-
-    SIDRA's first row contains column labels. Remaining rows are observations.
-    D3C is YYYYMM and V is the index number (Dec 1993=100).
-    """
+    """Normalize SIDRA table 1737 / variable 2266 to monthly index points."""
     if not isinstance(rows, list) or len(rows) < 2:
         raise ValueError("SIDRA response must contain a header and observations")
     header = rows[0]
     if not isinstance(header, dict) or not REQUIRED_FIELDS.issubset(header):
         raise ValueError("Unexpected SIDRA response header")
-    observations = rows[1:]
-    frame = pd.DataFrame(observations)
+    frame = pd.DataFrame(rows[1:])
     missing = REQUIRED_FIELDS.difference(frame.columns)
     if missing:
         raise ValueError(f"SIDRA observations are missing fields: {sorted(missing)}")
@@ -31,7 +25,7 @@ def normalize_ibge_ipca(rows: list[dict]) -> pd.DataFrame:
         raise ValueError("SIDRA response contains no observations")
 
     period = frame["D3C"].astype(str).str.strip()
-    if not period.str.fullmatch(r"\\d{6}").all():
+    if not period.str.fullmatch(r"\d{6}").all():
         raise ValueError("SIDRA D3C period must use YYYYMM")
     frame["date"] = pd.to_datetime(period, format="%Y%m", errors="raise")
     frame["value"] = pd.to_numeric(frame["V"], errors="raise")
