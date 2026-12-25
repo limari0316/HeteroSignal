@@ -56,9 +56,12 @@ def main() -> None:
         load_pages("cpi_back", manifest),
         load_pages("cpi_current", manifest),
     )
-    plfs_annual, plfs_annual_metadata = normalize_india_plfs(
-        load_pages("plfs_annual_usual_ur", manifest)[0]
-    )
+    annual_pages = load_pages("plfs_annual_usual_ur", manifest)
+    annual_payload = {
+        **annual_pages[0],
+        "data": [row for page in annual_pages for row in page.get("data", [])],
+    }
+    plfs_annual, plfs_annual_metadata = normalize_india_plfs(annual_payload)
     monthly_rows = {}
     for code, label in (("1", "lfpr"), ("2", "wpr"), ("3", "ur")):
         monthly_rows[code] = [
