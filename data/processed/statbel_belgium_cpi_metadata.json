@@ -134,7 +134,7 @@
     "index_without_petroleum"
   ],
   "methodology_note": "Observations are preserved by published base year. Do not combine index levels across different base years. Null source values remain null.",
-  "generated_at_utc": "2026-12-25T09:36:14.504386+00:00",
+  "generated_at_utc": "2026-12-25T09:53:24.677425+00:00",
   "http_content_type": "application/zip",
   "archive_size_bytes": 93165,
   "status": "downloaded_and_parsed"
