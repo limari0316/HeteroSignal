@@ -37,7 +37,7 @@ def test_parses_observations_and_preserves_base_years() -> None:
 
 
 def test_parses_percent_suffixed_inflation_values() -> None:
-    text = HEADER + "2025|1|165.72|.|2.85%|1000|.|M|2025|.|.|.\\n"
+    text = HEADER + "2025|1|165.72|.|2.85%|1000|.|M|2025|.|.|.\n"
     rows, _ = parse_statbel_cpi_zip(make_zip(text))
     assert rows[0]["cpi_inflation"] == 2.85
 
