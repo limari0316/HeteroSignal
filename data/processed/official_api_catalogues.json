@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_official_api_catalogue_discovery",
-  "generated_at_utc": "2026-12-25T22:41:03.927983+00:00",
+  "generated_at_utc": "2026-12-25T22:41:54.183833+00:00",
   "selection_keywords": [
     "gross domestic product",
     "gdp",
@@ -97,6 +97,15 @@
       "status": "error",
       "error_type": "ValueError",
       "error": "API response is not valid XML: https://servicios.ine.es/wstempus/js/EN/DATOS_SERIE/IPC251856?date=20000101:20261231&tip=AM"
+    },
+    {
+      "source_id": "gbr_ons_cpih01_csv_download",
+      "organization": "Office for National Statistics",
+      "country": "GBR",
+      "catalogue_url": "https://download.ons.gov.uk/downloads/datasets/cpih01/editions/time-series/versions/67.csv",
+      "status": "error",
+      "error_type": "ValueError",
+      "error": "API response is not valid XML: https://static.ons.gov.uk/datasets/cpih01-time-series-v67.csv"
     }
   ],
   "note": "Catalogue discovery only. Selected entries are candidates, not validated indicator mappings or downloaded observations."
