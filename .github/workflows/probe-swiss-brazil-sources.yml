@@ -6,7 +6,10 @@ on:
       - "scripts/probe_swiss_brazil_sources.py"
       - "scripts/normalize_swiss_fso_cpi.py"
       - "scripts/extract_ibge_sidra_ipca.py"
-      - "src/heterosignal/ibge_sidra.py"\n      - "scripts/extract_abs_australia.py"\n      - "src/heterosignal/abs_data_api.py"\n      - "tests/test_abs_data_api.py"
+      - "src/heterosignal/ibge_sidra.py"
+      - "scripts/extract_abs_australia.py"
+      - "src/heterosignal/abs_data_api.py"
+      - "tests/test_abs_data_api.py"
       - ".github/workflows/probe-swiss-brazil-sources.yml"
   workflow_dispatch:
 
@@ -29,7 +32,9 @@ jobs:
         run: python scripts/probe_swiss_brazil_sources.py
       - name: Extract and normalize full Brazil IPCA history
         run: PYTHONPATH=src python scripts/extract_ibge_sidra_ipca.py
-      - name: Extract and normalize Australian CPI and unemployment series\n        run: PYTHONPATH=src python scripts/extract_abs_australia.py\n      - name: Normalize Swiss CPI indexation tables
+      - name: Extract and normalize Australian CPI and unemployment series
+        run: PYTHONPATH=src python scripts/extract_abs_australia.py
+      - name: Normalize Swiss CPI indexation tables
         run: python scripts/normalize_swiss_fso_cpi.py
       - name: Build single-base Swiss CPI integration dataset
         run: PYTHONPATH=src python scripts/integrate_swiss_fso_cpi.py
@@ -48,5 +53,7 @@ jobs:
             data/processed/swiss_fso_cpi_monthly_integrated.metadata.json
             data/processed/ibge_sidra_ipca_source.json
             data/processed/ibge_ipca_monthly_integrated.csv
-            data/processed/ibge_ipca_monthly_integrated.metadata.json\n            data/processed/abs_australia_monthly_integrated.csv\n            data/processed/abs_australia_monthly_integrated.metadata.json
+            data/processed/ibge_ipca_monthly_integrated.metadata.json
+            data/processed/abs_australia_monthly_integrated.csv
+            data/processed/abs_australia_monthly_integrated.metadata.json
           if-no-files-found: warn
