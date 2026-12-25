@@ -239,7 +239,10 @@ def _scb_extract_values(
     if expected_time_codes is not None and set(ordered_codes) != set(expected_time_codes):
         raise ValueError(
             f"SCB {table_id}: response period selection mismatch; "
-            f"requested {len(expected_time_codes)}, returned {len(ordered_codes)}"
+            f"requested {len(expected_time_codes)} periods "
+            f"{expected_time_codes[:2]}...{expected_time_codes[-2:]}, "
+            f"returned {len(ordered_codes)} periods "
+            f"{ordered_codes[:2]}...{ordered_codes[-2:]}"
         )
     if len(values) != len(ordered_codes):
         raise ValueError(
@@ -281,7 +284,7 @@ def _scb_frame(
     metadata = _scb_metadata(table_id)
     time_codes = _scb_time_codes(metadata)
     chunks = []
-    chunk_size = 10
+    chunk_size = 5
     for start in range(0, len(time_codes), chunk_size):
         chunk_codes = time_codes[start : start + chunk_size]
         data_url = _scb_data_url(
