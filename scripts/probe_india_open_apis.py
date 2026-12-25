@@ -12,15 +12,49 @@ OUT = Path("data/processed/india_open_api_probe.json")
 RAW_DIR = Path("data/raw/india/api_probe")
 BASE = "https://api.mospi.gov.in"
 REQUESTS = {
-    "cpi_all_india_combined_2026": {
+    "cpi_2024_base_unfiltered": {
+        "url": f"{BASE}/api/cpi/getCPIData",
+        "params": {"base_year": "2024", "limit": "100", "format": "JSON"},
+    },
+    "cpi_2024_base_all_india_code_1": {
         "url": f"{BASE}/api/cpi/getCPIData",
         "params": {
             "base_year": "2024",
             "series": "Current",
-            "Year": "2026",
+            "state_code": "1",
+            "sector_code": "3",
+            "division_code": "0",
+            "limit": "100",
+            "format": "JSON",
+        },
+    },
+    "cpi_2024_base_all_india_code_00_2025": {
+        "url": f"{BASE}/api/cpi/getCPIData",
+        "params": {
+            "base_year": "2024",
+            "series": "Current",
+            "year": "2025",
             "state_code": "00",
             "sector_code": "3",
             "division_code": "0",
+            "limit": "100",
+            "format": "JSON",
+        },
+    },
+    "plfs_annual_ur_all_india_total": {
+        "url": f"{BASE}/api/plfs/getData",
+        "params": {
+            "year_type_code": "1",
+            "frequency_code": "1",
+            "indicator_code": "3",
+            "state_code": "99",
+            "gender_code": "3",
+            "sector_code": "3",
+            "age_code": "1",
+            "weekly_status_code": "1",
+            "religion_code": "1",
+            "social_group_code": "1",
+            "general_education_code": "0",
             "limit": "100",
             "format": "JSON",
         },
@@ -36,36 +70,9 @@ REQUESTS = {
             "sector_code": "3",
             "age_code": "1",
             "weekly_status_code": "2",
-            "limit": "100",
-            "format": "JSON",
-        },
-    },
-    "plfs_quarterly_ur_all_india": {
-        "url": f"{BASE}/api/plfs/getData",
-        "params": {
-            "year_type_code": "1",
-            "frequency_code": "2",
-            "indicator_code": "3",
-            "state_code": "99",
-            "gender_code": "3",
-            "sector_code": "3",
-            "age_code": "1",
-            "weekly_status_code": "2",
-            "limit": "100",
-            "format": "JSON",
-        },
-    },
-    "plfs_annual_ur_all_india": {
-        "url": f"{BASE}/api/plfs/getData",
-        "params": {
-            "year_type_code": "1",
-            "frequency_code": "1",
-            "indicator_code": "3",
-            "state_code": "99",
-            "gender_code": "3",
-            "sector_code": "3",
-            "age_code": "1",
-            "weekly_status_code": "1",
+            "religion_code": "1",
+            "social_group_code": "1",
+            "general_education_code": "0",
             "limit": "100",
             "format": "JSON",
         },
@@ -95,10 +102,7 @@ def summarize_payload(payload: Any) -> dict:
             "sample": payload[:3],
         }
     if isinstance(payload, dict):
-        summary = {
-            "top_level_type": "object",
-            "keys": sorted(payload.keys()),
-        }
+        summary = {"top_level_type": "object", "keys": sorted(payload.keys())}
         for key, value in payload.items():
             if isinstance(value, list):
                 summary["data_key"] = key
@@ -106,6 +110,9 @@ def summarize_payload(payload: Any) -> dict:
                 summary["row_keys"] = sorted(value[0].keys()) if value and isinstance(value[0], dict) else []
                 summary["sample"] = value[:3]
                 break
+        for key in ("meta_data", "msg", "message", "error", "statusCode"):
+            if key in payload:
+                summary[key] = payload[key]
         return summary
     return {"top_level_type": type(payload).__name__, "sample": str(payload)[:500]}
 
