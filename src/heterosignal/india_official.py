@@ -230,7 +230,7 @@ def normalize_india_plfs(payload: dict[str, Any]) -> tuple[pd.DataFrame, dict[st
         "last_date": frame["date"].max().strftime("%Y-%m-%d"),
         "definition": "All India, person, rural+urban, age 15+, usual status principal+subsidiary (PS+SS), all education/social/religion groups",
         "year_type": "Agriculture Year (July-June)",
-        "note": "The API also lists monthly and quarterly frequencies in metadata, but the tested UR queries returned No Data Found; only the annual series is included.",
+        "note": "This is the pre-2025 July-June annual usual-status (PS+SS) series; keep it separate from the calendar-year and monthly CWS series introduced under the revised PLFS design.",
     }
     return frame, metadata
 
