@@ -256,6 +256,8 @@ def _scb_extract_values(
             raise ValueError(f"Unsupported SCB frequency: {frequency}")
         records.append({"date": period, "value": value})
 
+    if not records:
+        return pd.DataFrame(columns=["date", "value"])
     return pd.DataFrame(records).sort_values("date").reset_index(drop=True)
 
 
