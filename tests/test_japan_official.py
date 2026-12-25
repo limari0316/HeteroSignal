@@ -11,12 +11,12 @@ from heterosignal.japan_official import (
 def test_normalize_japan_cpi_selects_all_items_and_keeps_base(tmp_path):
     path = tmp_path / "cpi.csv"
     rows = [
+        ["Statistics Bureau of Japan", "", ""],
         ["Group/Item", "All items", "Food"],
         ["code", "0001", "0002"],
         ["serial", "001", "002"],
         ["weight", "100", "20"],
         ["weight per 10000", "10000", "2000"],
-        ["reserved metadata row", "", ""],
         ["202501", "100.0", "102.0"],
         ["202502", "100.2", "102.3"],
     ]
@@ -67,13 +67,19 @@ def test_normalize_japan_gdp_maps_quarters_and_units(tmp_path):
 def test_rejects_duplicate_months_in_japan_cpi(tmp_path):
     path = tmp_path / "duplicate.csv"
     rows = [
-        ["Group/Item", "All items"], ["code", "0001"], ["serial", "001"],
-        ["weight", "100"], ["weight per 10000", "10000"],
-        ["202501", "100.0"], ["202501", "100.1"],
+        ["Statistics Bureau of Japan", ""],
+        ["Group/Item", "All items"],
+        ["code", "0001"],
+        ["serial", "001"],
+        ["weight", "100"],
+        ["weight per 10000", "10000"],
+        ["202501", "100.0"],
+        ["202501", "100.1"],
     ]
     pd.DataFrame(rows).to_csv(path, index=False, header=False, encoding="cp932")
     with pytest.raises(ValueError, match="duplicate periods"):
         normalize_japan_cpi(path)
+
 
 def test_normalize_japan_unemployment_handles_first_heisei_year(tmp_path):
     path = tmp_path / "labour_heisei.xlsx"
@@ -87,4 +93,3 @@ def test_normalize_japan_unemployment_handles_first_heisei_year(tmp_path):
     assert frame["date"].tolist() == [
         pd.Timestamp("1988-12-01"), pd.Timestamp("1989-01-01"), pd.Timestamp("1989-02-01")
     ]
-
