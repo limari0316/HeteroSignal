@@ -6,6 +6,7 @@ import argparse
 import csv
 import io
 import json
+import math
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -35,36 +36,42 @@ def _inspect_ons_mm23_csv(body: bytes) -> dict[str, object]:
             f"found {len(matching_columns)}"
         )
     column = matching_columns[0]
-    first_label = None
-    last_label = None
-    first_value = None
-    last_value = None
-    row_count = 0
-    sample_rows = []
+    monthly: list[tuple[datetime, float]] = []
     for row in reader:
-        if not row:
+        if not row or len(row) <= column:
             continue
-        if len(row) <= column:
-            raise ValueError("ONS MM23 CSV contains a row shorter than its header")
-        if not row[0].strip():
+        label = row[0].strip()
+        try:
+            period = datetime.strptime(label, "%Y %b")
+        except ValueError:
             continue
-        row_count += 1
-        if len(sample_rows) < 20:
-            sample_rows.append({"label": row[0].strip(), "value": row[column].strip()})
-        if first_label is None:
-            first_label, first_value = row[0].strip(), row[column].strip()
-        last_label, last_value = row[0].strip(), row[column].strip()
-    if row_count == 0:
-        raise ValueError("ONS MM23 CSV contains no data rows")
+        raw_value = row[column].strip()
+        if not raw_value:
+            continue
+        try:
+            value = float(raw_value)
+        except ValueError as exc:
+            raise ValueError(f"ONS CPI value is not numeric for {label}: {raw_value!r}") from exc
+        if not math.isfinite(value):
+            raise ValueError(f"ONS CPI value is not finite for {label}")
+        monthly.append((period, value))
+    if not monthly:
+        raise ValueError("ONS MM23 CSV contains no monthly CPI all-items observations")
+    monthly.sort(key=lambda item: item[0])
+    labels = [period.strftime("%Y-%m") for period, _ in monthly]
+    first = monthly[0][0]
+    last = monthly[-1][0]
+    expected_months = (last.year - first.year) * 12 + last.month - first.month + 1
+    unique_months = len(set(labels))
     return {
         "column_count": len(header),
-        "data_rows": row_count,
-        "date_label_column": header[0],
-        "first_row_label": first_label,
-        "last_row_label": last_label,
-        "first_index_value": first_value,
-        "last_index_value": last_value,
-        "sample_rows": sample_rows,
+        "monthly_observations": len(monthly),
+        "first_month": labels[0],
+        "last_month": labels[-1],
+        "first_index_value": monthly[0][1],
+        "last_index_value": monthly[-1][1],
+        "duplicate_months": len(labels) - unique_months,
+        "missing_months_within_range": expected_months - unique_months,
         "selected_series_column": target,
     }
 
