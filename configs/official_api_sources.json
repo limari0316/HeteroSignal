@@ -221,6 +221,19 @@
         "text/html"
       ],
       "notes": "Official page publishes monthly CPI annual inflation rate and key rate; source states data available from 2013-09 to 2026-11 and attributes inflation data to Rosstat. Inspect page and its XLSX download link."
+    },
+    {
+      "source_id": "cbr_inflation_xlsx_2021_2026",
+      "organization": "Bank of Russia",
+      "country": "RUS",
+      "protocol": "Official XLSX download",
+      "discovery_url": "https://www.cbr.ru/Queries/UniDbQuery/DownloadExcel/200266?From=01.01.2021&FromDate=01%2F01%2F2021&Posted=True&To=30.11.2026&ToDate=11%2F30%2F2026&backUrl=%2Feng%2Fhd_base%2Finfl%2F%3FUniDbQuery.From%3D01.01.2021%26UniDbQuery.Posted%3DTrue%26UniDbQuery.To%3D30.11.2026",
+      "accept": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "expected_content_types": [
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "application/octet-stream"
+      ],
+      "notes": "Official XLSX download linked from the Bank of Russia inflation/key-rate page for Jan 2021–Nov 2026. Workbook contains monthly inflation YoY, key rate and inflation target; the page identifies Rosstat as the inflation source."
     }
   ]
 }
