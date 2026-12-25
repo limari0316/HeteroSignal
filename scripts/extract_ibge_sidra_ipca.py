@@ -19,7 +19,7 @@ def main() -> None:
     response.raise_for_status()
     rows = response.json()
     raw_path = OUT / "ibge_sidra_ipca_source.json"
-    raw_path.write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    raw_path.write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     normalized = normalize_ibge_ipca(rows)
     output = OUT / "ibge_ipca_monthly_integrated.csv"
@@ -44,7 +44,7 @@ def main() -> None:
         "notes": "Index level only; not a monthly inflation rate. No rebasing or cross-base splicing performed.",
     }
     (OUT / "ibge_ipca_monthly_integrated.metadata.json").write_text(
-        json.dumps(metadata, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8"
+        json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     print(json.dumps(metadata, ensure_ascii=False, indent=2))
 
