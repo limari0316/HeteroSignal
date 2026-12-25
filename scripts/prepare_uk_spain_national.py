@@ -72,7 +72,7 @@ def _validate_monthly(frame: pd.DataFrame, *, label: str, minimum_rows: int) -> 
         )
 
 
-def _parse_ons_mm23_csv(body: bytes) -> pd.DataFrame:
+def _parse_ons_mm23_csv(body: bytes, *, minimum_rows: int = 400) -> pd.DataFrame:
     reader = csv.reader(io.StringIO(body.decode("utf-8-sig")))
     header = next(reader, [])
     target = "CPI INDEX 00: ALL ITEMS 2015=100"
@@ -117,7 +117,7 @@ def _parse_ons_mm23_csv(body: bytes) -> pd.DataFrame:
         "CPI INDEX 00; reference year 2015=100; index level, not an inflation rate"
     )
     frame = frame[COLUMNS]
-    _validate_monthly(frame, label="GBR ONS CPI", minimum_rows=400)
+    _validate_monthly(frame, label="GBR ONS CPI", minimum_rows=minimum_rows)
     return frame
 
 
