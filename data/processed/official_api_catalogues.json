@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_official_api_catalogue_discovery",
-  "generated_at_utc": "2026-12-25T22:51:03.640580+00:00",
+  "generated_at_utc": "2026-12-25T23:03:38.867609+00:00",
   "selection_keywords": [
     "gross domestic product",
     "gdp",
@@ -45,40 +45,67 @@
   "catalogue_search_note": "Multilingual title matching is used for English, French, German and Dutch catalogue labels.",
   "sources": [
     {
-      "source_id": "gbr_ons_mm23_current_csv",
-      "organization": "Office for National Statistics",
-      "country": "GBR",
-      "catalogue_url": "https://www.ons.gov.uk/file?uri=%2Feconomy%2Finflationandpriceindices%2Fdatasets%2Fconsumerpriceindices%2Fcurrent%2Fmm23.csv",
+      "source_id": "aut_statistik_vpi20c18_csv",
+      "organization": "Statistics Austria",
+      "country": "AUT",
+      "catalogue_url": "https://data.statistik.gv.at/data/OGD_vpi20c18_VPI_2020COICOP18_1.csv",
       "status": "error",
       "error_type": "ValueError",
-      "error": "API response is not valid XML: https://www.ons.gov.uk/file?uri=%2Feconomy%2Finflationandpriceindices%2Fdatasets%2Fconsumerpriceindices%2Fcurrent%2Fmm23.csv"
+      "error": "API response is not valid XML: https://data.statistik.gv.at/data/OGD_vpi20c18_VPI_2020COICOP18_1.csv"
     },
     {
-      "source_id": "esp_ine_ipc_known_series_251852",
-      "organization": "Instituto Nacional de Estadística (INE)",
-      "country": "ESP",
-      "catalogue_url": "https://servicios.ine.es/wstempus/js/EN/SERIE/IPC251852?tip=AM",
+      "source_id": "aut_statistik_vpi25c18_csv",
+      "organization": "Statistics Austria",
+      "country": "AUT",
+      "catalogue_url": "https://data.statistik.gv.at/data/OGD_vpi25c18_VPI_2025COICOP18_1.csv",
       "status": "error",
       "error_type": "ValueError",
-      "error": "API response is not valid XML: https://servicios.ine.es/wstempus/js/EN/SERIE/IPC251852?tip=AM"
+      "error": "API response is not valid XML: https://data.statistik.gv.at/data/OGD_vpi25c18_VPI_2025COICOP18_1.csv"
     },
     {
-      "source_id": "esp_ine_ipc_index_full_251852",
-      "organization": "Instituto Nacional de Estadística (INE)",
-      "country": "ESP",
-      "catalogue_url": "https://servicios.ine.es/wstempus/js/EN/DATOS_SERIE/IPC251852?date=20000101:20251231&tip=AM",
+      "source_id": "swe_scb_pxwebv2_cpi_metadata",
+      "organization": "Statistics Sweden (SCB)",
+      "country": "SWE",
+      "catalogue_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/KPI2020M/metadata?lang=en&defaultSelection=true",
       "status": "error",
-      "error_type": "ValueError",
-      "error": "API response is not valid XML: https://servicios.ine.es/wstempus/js/EN/DATOS_SERIE/IPC251852?date=20000101:20251231&tip=AM"
+      "error_type": "HTTPError",
+      "error": "HTTP Error 404: Not Found"
     },
     {
-      "source_id": "esp_ine_ipc_yoy_full_251856",
-      "organization": "Instituto Nacional de Estadística (INE)",
-      "country": "ESP",
-      "catalogue_url": "https://servicios.ine.es/wstempus/js/EN/DATOS_SERIE/IPC251856?date=20000101:20251231&tip=AM",
+      "source_id": "swe_scb_pxwebv2_cpi_metadata_alt",
+      "organization": "Statistics Sweden (SCB)",
+      "country": "SWE",
+      "catalogue_url": "https://pxapi2.scb.se/api/v2/tables/KPI2020M/metadata?lang=en&defaultSelection=true",
+      "status": "error",
+      "error_type": "URLError",
+      "error": "<urlopen error [Errno -2] Name or service not known>"
+    },
+    {
+      "source_id": "swe_scb_pxwebv2_lfs_metadata",
+      "organization": "Statistics Sweden (SCB)",
+      "country": "SWE",
+      "catalogue_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB6387/metadata?lang=en&defaultSelection=true",
       "status": "error",
       "error_type": "ValueError",
-      "error": "API response is not valid XML: https://servicios.ine.es/wstempus/js/EN/DATOS_SERIE/IPC251856?date=20000101:20251231&tip=AM"
+      "error": "API response is not valid XML: https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB6387/metadata?lang=en&defaultSelection=true"
+    },
+    {
+      "source_id": "swe_scb_pxwebv2_gdp_metadata",
+      "organization": "Statistics Sweden (SCB)",
+      "country": "SWE",
+      "catalogue_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB3102/metadata?lang=en&defaultSelection=true",
+      "status": "error",
+      "error_type": "ValueError",
+      "error": "API response is not valid XML: https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB3102/metadata?lang=en&defaultSelection=true"
+    },
+    {
+      "source_id": "swe_scb_pxwebv2_gdp_indicator_metadata",
+      "organization": "Statistics Sweden (SCB)",
+      "country": "SWE",
+      "catalogue_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB676/metadata?lang=en&defaultSelection=true",
+      "status": "error",
+      "error_type": "ValueError",
+      "error": "API response is not valid XML: https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB676/metadata?lang=en&defaultSelection=true"
     }
   ],
   "note": "Catalogue discovery only. Selected entries are candidates, not validated indicator mappings or downloaded observations."
