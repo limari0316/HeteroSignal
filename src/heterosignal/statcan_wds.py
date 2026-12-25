@@ -19,7 +19,7 @@ PROVIDER = "Statistics Canada"
 
 COMMON_COLUMNS = [
     "country", "indicator", "date", "value", "unit", "source",
-    "frequency", "source_url",
+    "frequency", "index_base", "source_url",
 ]
 
 
@@ -79,6 +79,7 @@ def normalize_statcan_rows(rows: Iterable[dict[str, str]], dataset: str) -> pd.D
             "unit": unit,
             "source": PROVIDER,
             "frequency": frequency,
+            "index_base": "2002=100" if dataset == "cpi" else None,
             "source_url": WDS_CSV_URL.format(pid=TABLES[dataset]["pid"]),
         })
     if not records:
