@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_official_api_catalogue_discovery",
-  "generated_at_utc": "2026-12-25T23:52:38.756580+00:00",
+  "generated_at_utc": "2026-12-25T23:54:48.382402+00:00",
   "selection_keywords": [
     "gross domestic product",
     "gdp",
@@ -196,6 +196,15 @@
       "status": "error",
       "error_type": "ValueError",
       "error": "API response is not valid XML: https://www.cbr.ru/eng/hd_base/infl/?UniDbQuery.From=01.09.2013&UniDbQuery.Posted=True&UniDbQuery.To=30.11.2026"
+    },
+    {
+      "source_id": "cbr_inflation_xlsx_2021_2026",
+      "organization": "Bank of Russia",
+      "country": "RUS",
+      "catalogue_url": "https://www.cbr.ru/Queries/UniDbQuery/DownloadExcel/200266?From=01.01.2021&FromDate=01%2F01%2F2021&Posted=True&To=30.11.2026&ToDate=11%2F30%2F2026&backUrl=%2Feng%2Fhd_base%2Finfl%2F%3FUniDbQuery.From%3D01.01.2021%26UniDbQuery.Posted%3DTrue%26UniDbQuery.To%3D30.11.2026",
+      "status": "error",
+      "error_type": "ValueError",
+      "error": "API response is not valid XML: https://www.cbr.ru/Queries/UniDbQuery/DownloadExcel/200266?From=01.01.2021&FromDate=01%2F01%2F2021&Posted=True&To=30.11.2026&ToDate=11%2F30%2F2026&backUrl=%2Feng%2Fhd_base%2Finfl%2F%3FUniDbQuery.From%3D01.01.2021%26UniDbQuery.Posted%3DTrue%26UniDbQuery.To%3D30.11.2026"
     }
   ],
   "note": "Catalogue discovery only. Selected entries are candidates, not validated indicator mappings or downloaded observations."
