@@ -1,54 +1,91 @@
 {
-  "description": "Current official CPI source discovery for the UK and Spain. Provider-specific files/catalogues are validated before extraction.",
+  "description": "Active official-source probes for the next national integration batch: Austria and Sweden. Existing UK and Spain CPI integrations are preserved in the national observations layer and source registry.",
   "sources": [
     {
-      "source_id": "gbr_ons_mm23_current_csv",
-      "organization": "Office for National Statistics",
-      "country": "GBR",
-      "protocol": "ONS official current CSV dataset",
-      "discovery_url": "https://www.ons.gov.uk/file?uri=%2Feconomy%2Finflationandpriceindices%2Fdatasets%2Fconsumerpriceindices%2Fcurrent%2Fmm23.csv",
+      "source_id": "aut_statistik_vpi20c18_csv",
+      "organization": "Statistics Austria",
+      "country": "AUT",
+      "protocol": "Open Data Portal CSV",
+      "discovery_url": "https://data.statistik.gv.at/data/OGD_vpi20c18_VPI_2020COICOP18_1.csv",
       "accept": "text/csv",
       "expected_content_types": [
         "text/csv",
         "application/octet-stream"
       ],
-      "notes": "Current ONS Consumer price inflation time series dataset MM23, release 16 Dec 2026; includes CPIH, CPI and RPI. Use official source file instead of the deprecated cpih01 beta API (stops at Jan 2026)."
+      "notes": "Official monthly CPI dataset, COICOP 2018, 2020=100; portal metadata indicates update 2026-12-17. Verify full date coverage and exact national all-items column."
     },
     {
-      "source_id": "esp_ine_ipc_known_series_251852",
-      "organization": "Instituto Nacional de Estadística (INE)",
-      "country": "ESP",
-      "protocol": "INE Tempus3 JSON API",
-      "discovery_url": "https://servicios.ine.es/wstempus/js/EN/SERIE/IPC251852?tip=AM",
+      "source_id": "aut_statistik_vpi25c18_csv",
+      "organization": "Statistics Austria",
+      "country": "AUT",
+      "protocol": "Open Data Portal CSV",
+      "discovery_url": "https://data.statistik.gv.at/data/OGD_vpi25c18_VPI_2025COICOP18_1.csv",
+      "accept": "text/csv",
+      "expected_content_types": [
+        "text/csv",
+        "application/octet-stream"
+      ],
+      "notes": "Official monthly CPI dataset on 2025=100 base; expected to cover the new base period. Validate dates and whether it can be kept as a separate base from the 2020=100 series."
+    },
+    {
+      "source_id": "swe_scb_pxwebv2_cpi_metadata",
+      "organization": "Statistics Sweden (SCB)",
+      "country": "SWE",
+      "protocol": "PxWebApi v2 JSON",
+      "discovery_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/KPI2020M/metadata?lang=en&defaultSelection=true",
       "accept": "application/json",
       "expected_content_types": [
         "application/json"
       ],
-      "notes": "Official API documentation uses IPC251852 as an example series for the overall CPI; inspect current series definition and base."
+      "notes": "Official monthly CPI table KPI2020M, total CPI 2020=100, 1980M01–2026M11 per SCB page. Verify current PxWebApi v2 production endpoint and variable codes."
     },
     {
-      "source_id": "esp_ine_ipc_index_full_251852",
-      "organization": "Instituto Nacional de Estadística (INE)",
-      "country": "ESP",
-      "protocol": "INE Tempus3 JSON API",
-      "discovery_url": "https://servicios.ine.es/wstempus/js/EN/DATOS_SERIE/IPC251852?date=20000101:20251231&tip=AM",
+      "source_id": "swe_scb_pxwebv2_cpi_metadata_alt",
+      "organization": "Statistics Sweden (SCB)",
+      "country": "SWE",
+      "protocol": "PxWebApi v2 JSON",
+      "discovery_url": "https://pxapi2.scb.se/api/v2/tables/KPI2020M/metadata?lang=en&defaultSelection=true",
       "accept": "application/json",
       "expected_content_types": [
         "application/json"
       ],
-      "notes": "Full monthly national all-items CPI index series IPC251852; metadata reports base 2021 (IPC). Preserve index base and published periods."
+      "notes": "Alternative SCB PxWebApi v2 production host; test against the documented KPI2020M CPI table."
     },
     {
-      "source_id": "esp_ine_ipc_yoy_full_251856",
-      "organization": "Instituto Nacional de Estadística (INE)",
-      "country": "ESP",
-      "protocol": "INE Tempus3 JSON API",
-      "discovery_url": "https://servicios.ine.es/wstempus/js/EN/DATOS_SERIE/IPC251856?date=20000101:20251231&tip=AM",
+      "source_id": "swe_scb_pxwebv2_lfs_metadata",
+      "organization": "Statistics Sweden (SCB)",
+      "country": "SWE",
+      "protocol": "PxWebApi v2 JSON",
+      "discovery_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB6387/metadata?lang=en&defaultSelection=true",
       "accept": "application/json",
       "expected_content_types": [
         "application/json"
       ],
-      "notes": "Full monthly national all-items CPI annual-change series IPC251856; preserve the published rate as percent and do not derive it again."
+      "notes": "Official monthly LFS table TAB6387, population aged 15–74 by labour status, type of data, sex and age; includes unemployment rate percent and seasonally adjusted variants; 2001M01–2026M11."
+    },
+    {
+      "source_id": "swe_scb_pxwebv2_gdp_metadata",
+      "organization": "Statistics Sweden (SCB)",
+      "country": "SWE",
+      "protocol": "PxWebApi v2 JSON",
+      "discovery_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB3102/metadata?lang=en&defaultSelection=true",
+      "accept": "application/json",
+      "expected_content_types": [
+        "application/json"
+      ],
+      "notes": "Official quarterly GDP expenditure table TAB3102; inspect whether the latest quarterly observations extend through 2026K3 and preserve constant-price reference year."
+    },
+    {
+      "source_id": "swe_scb_pxwebv2_gdp_indicator_metadata",
+      "organization": "Statistics Sweden (SCB)",
+      "country": "SWE",
+      "protocol": "PxWebApi v2 JSON",
+      "discovery_url": "https://api.scb.se/OV0104/v2beta/api/v2/tables/TAB676/metadata?lang=en&defaultSelection=true",
+      "accept": "application/json",
+      "expected_content_types": [
+        "application/json"
+      ],
+      "notes": "Official quarterly GDP indicator table TAB676, 2016K1–2026K3, including seasonally adjusted quarter-on-quarter volume change and calendar-adjusted year-on-year change."
     }
   ]
 }
