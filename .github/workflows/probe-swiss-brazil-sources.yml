@@ -8,7 +8,7 @@ on:
       - "scripts/extract_ibge_sidra_ipca.py"
       - "src/heterosignal/ibge_sidra.py"
       - "scripts/extract_abs_australia.py"
-      - "scripts/probe_abs_spreadsheet_fallback.py"
+      - "scripts/probe_abs_spreadsheet_fallback.py"\n      - "scripts/probe_rba_australia.py"
       - "src/heterosignal/abs_data_api.py"
       - "tests/test_abs_data_api.py"
       - ".github/workflows/probe-swiss-brazil-sources.yml"
@@ -41,7 +41,7 @@ jobs:
       - name: Probe official ABS XLSX fallback downloads
         run: python scripts/probe_abs_spreadsheet_fallback.py
         continue-on-error: true
-      - name: Normalize Swiss CPI indexation tables
+      - name: Probe official RBA inflation and labour statistical tables\n        run: python scripts/probe_rba_australia.py\n        continue-on-error: true\n      - name: Normalize Swiss CPI indexation tables
         run: python scripts/normalize_swiss_fso_cpi.py
         continue-on-error: true
       - name: Build single-base Swiss CPI integration dataset
@@ -66,7 +66,7 @@ jobs:
             data/processed/abs_australia_monthly_integrated.csv
             data/processed/abs_australia_monthly_integrated.metadata.json
             data/processed/abs_spreadsheet_fallback_probe.json
-            data/processed/abs_*.xlsx
+            data/processed/abs_*.xlsx\n            data/processed/rba_australia_tables_probe.json\n            data/processed/rba_*.xlsx
           if-no-files-found: warn
 
 # ABS extraction writes per-series status metadata even when a request fails.
