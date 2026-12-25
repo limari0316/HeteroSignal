@@ -7,7 +7,6 @@ source schema and index-base semantics have been explicitly mapped.
 from __future__ import annotations
 
 import json
-import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -16,7 +15,7 @@ from openpyxl import load_workbook
 
 OUT = Path("data/processed")
 OUT.mkdir(parents=True, exist_ok=True)
-TIMEOUT = 45
+TIMEOUT = 25
 HEADERS = {"User-Agent": "HeteroSignal/0.1 (official-statistics research)"}
 
 
@@ -170,5 +169,4 @@ def probe_ibge_sidra() -> dict:
 if __name__ == "__main__":
     outputs = [probe_swiss(), probe_brazil(), probe_ibge_sidra()]
     print(json.dumps(outputs, ensure_ascii=False, indent=2))
-    if outputs[0].get("status") == "request_error":
-        sys.exit(1)
+    # A single source timeout must not block independent country extractions.
