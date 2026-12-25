@@ -1,7 +1,7 @@
 {
   "algorithm": "sha256",
-  "generated_at_utc": "2026-12-25T22:15:00.910162Z",
-  "file_count": 62,
+  "generated_at_utc": "2026-12-25T22:15:27.536231Z",
+  "file_count": 64,
   "files": [
     {
       "path": "data/processed/australia_national_observations.csv",
@@ -60,13 +60,13 @@
     },
     {
       "path": "data/processed/heterosignal_provenance.graphml",
-      "size_bytes": 12493781,
-      "sha256": "799dd881aff6cce53a041744f41b7d089405b701d679b5bdf1eeb16b6c2b52ca"
+      "size_bytes": 15499185,
+      "sha256": "efd9f8bd2d8e2abe35767f3013268da81fdcf16584e9a21cfb35953335069899"
     },
     {
       "path": "data/processed/heterosignal_provenance_graph.metadata.json",
       "size_bytes": 780,
-      "sha256": "b014580178bc574d64d0d008eaecd113034eee879769648b71472b59a43a42a7"
+      "sha256": "39096db0d15175e54a802606678caf710700a664541f86dd354a3adcf638a873"
     },
     {
       "path": "data/processed/heterosignal_us_monthly_provenance.graphml",
@@ -77,6 +77,11 @@
       "path": "data/processed/heterosignal_us_monthly_provenance_graph.metadata.json",
       "size_bytes": 732,
       "sha256": "c2f50913cd140f10304425dcd4f0653cf58859b09186ea5b11e92a686e110e07"
+    },
+    {
+      "path": "data/processed/india_national_observations.csv",
+      "size_bytes": 131619,
+      "sha256": "eb9d77e0bc18269e5e43e52903fab2abf8fdddda3008388580a739fc43989a63"
     },
     {
       "path": "data/processed/insee_fr_annual_pilot.csv",
@@ -180,13 +185,13 @@
     },
     {
       "path": "data/processed/national_official_observations.csv",
-      "size_bytes": 2728282,
-      "sha256": "d04b72c39ebdc275978a1572afc2248289cff8aefdf137caaca8273e735a51df"
+      "size_bytes": 3660064,
+      "sha256": "b1bc2a7b11da7ace408dc13aa4058e48514e2b57f31945aad5a49e9358140a21"
     },
     {
       "path": "data/processed/national_official_observations.metadata.json",
-      "size_bytes": 25522,
-      "sha256": "5e8faf78d5bdad41fda85eddc5f48608be8068af816057ba6d214a4e52e4d561"
+      "size_bytes": 35730,
+      "sha256": "c905efbefe36b8630f6a94e98c15cac33a89bac9fe51c391dc1558bdb8ac3696"
     },
     {
       "path": "data/processed/national_wdi_reconciliation.csv",
@@ -237,6 +242,11 @@
       "path": "data/processed/public_api_probe.metadata.json",
       "size_bytes": 2754,
       "sha256": "ee806970a17f2898eb5ae332fb6f45886236b2b54726e620a4d7322ca0471eaf"
+    },
+    {
+      "path": "data/processed/singapore_national_observations.csv",
+      "size_bytes": 800333,
+      "sha256": "63520736ce5457871a4e93b84b4fe6ad2035f727cbda616111e545aeff3073dc"
     },
     {
       "path": "data/processed/statbel_belgium_cpi.csv",
