@@ -12,8 +12,9 @@ import requests
 OUT = Path("data/processed/korea_official_source_probe.json")
 SOURCES = {
     "kosis_current_cpi_listing": "https://kosis.kr/serviceInfo/newContrainDataDetail.do?boardIdx=1964001&boardOrgId=101",
-    "kosis_labour_table": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1DA7004S&language=en",
-    "kosis_legacy_cpi_table": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1J20003&language=en",
+    "kosis_labour_national_table": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1DA7001S&language=en",
+    "kosis_cpi_2025_base_table": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1M25003&language=en",
+    "kosis_statistical_trend_rss": "https://kosis.kr/rss/trendRss.do?menuId=B",
     "kosis_open_api_guide": "https://kosis.kr/serviceInfo/openAPIGuide.do",
     "kosis_download_guide": "https://kosis.kr/eng/guide/How%20to%20View%20Statistical%20Tables.pdf",
     "bok_ecos_api_portal": "https://ecos.bok.or.kr/api/",
