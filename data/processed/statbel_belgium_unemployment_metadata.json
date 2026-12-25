@@ -26,7 +26,7 @@
     "The HVD series begins in 2021 and is not a long historical series.",
     "The dataset remains separate from the canonical WDI panel pending integration checks."
   ],
-  "generated_at_utc": "2026-12-24T22:53:19.639095+00:00",
+  "generated_at_utc": "2026-12-25T07:52:17.480914+00:00",
   "api_rows_retrieved": 72,
   "api_query": "ID_CUBE=eq.10"
 }
