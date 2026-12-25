@@ -6,12 +6,12 @@
       "organization": "Eurostat",
       "country": "DEU",
       "protocol": "Eurostat Statistics REST API / JSON-stat 2.0",
-      "discovery_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?lang=EN&format=JSON&geo=DE&time=2026-11",
+      "discovery_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?lang=EN&format=JSON&geo=DE&freq=M&coicop18=TOTAL",
       "accept": "application/json",
       "expected_content_types": [
         "application/json"
       ],
-      "notes": "Active HICP dataset prc_hicp_minr; query all COICOP categories for one country and latest month to inspect the exact all-items code and unit codes (2015=100/2025=100, annual, monthly and 12-month average rates)."
+      "notes": "Active HICP dataset prc_hicp_minr; complete monthly all-items series. Unit dimension includes I25 (index 2025=100), I15 (index 2015=100), RCH_M (monthly rate), RCH_A (annual rate), RCH_MV12MAVR (moving 12-month average rate)."
     },
     {
       "source_id": "eurostat_deu_unemployment_total_sa_latest",
@@ -30,24 +30,24 @@
       "organization": "Eurostat",
       "country": "DEU",
       "protocol": "Eurostat Statistics REST API / JSON-stat 2.0",
-      "discovery_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/namq_10_gdp?lang=EN&format=JSON&freq=Q&na_item=B1GQ&geo=DE",
+      "discovery_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/namq_10_gdp?lang=EN&format=JSON&freq=Q&na_item=B1GQ&unit=CLV20_MEUR&s_adj=SCA&geo=DE",
       "accept": "application/json",
       "expected_content_types": [
         "application/json"
       ],
-      "notes": "Quarterly GDP at market prices cross-section; inspect unit and seasonal-adjustment dimensions. Time dimension intentionally unfiltered to avoid period-code errors."
+      "notes": "Quarterly GDP at market prices, chain-linked volumes 2020, million euro, seasonally and calendar adjusted; complete native-frequency series."
     },
     {
       "source_id": "eurostat_ita_hicp_all_indicators_latest",
       "organization": "Eurostat",
       "country": "ITA",
       "protocol": "Eurostat Statistics REST API / JSON-stat 2.0",
-      "discovery_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?lang=EN&format=JSON&geo=IT&time=2026-11",
+      "discovery_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?lang=EN&format=JSON&geo=IT&freq=M&coicop18=TOTAL",
       "accept": "application/json",
       "expected_content_types": [
         "application/json"
       ],
-      "notes": "Active HICP dataset prc_hicp_minr; query all COICOP categories for one country and latest month to inspect the exact all-items code and unit codes (2015=100/2025=100, annual, monthly and 12-month average rates)."
+      "notes": "Active HICP dataset prc_hicp_minr; complete monthly all-items series. Unit dimension includes I25 (index 2025=100), I15 (index 2015=100), RCH_M (monthly rate), RCH_A (annual rate), RCH_MV12MAVR (moving 12-month average rate)."
     },
     {
       "source_id": "eurostat_ita_unemployment_total_sa_latest",
@@ -66,12 +66,12 @@
       "organization": "Eurostat",
       "country": "ITA",
       "protocol": "Eurostat Statistics REST API / JSON-stat 2.0",
-      "discovery_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/namq_10_gdp?lang=EN&format=JSON&freq=Q&na_item=B1GQ&geo=IT",
+      "discovery_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/namq_10_gdp?lang=EN&format=JSON&freq=Q&na_item=B1GQ&unit=CLV20_MEUR&s_adj=SCA&geo=IT",
       "accept": "application/json",
       "expected_content_types": [
         "application/json"
       ],
-      "notes": "Quarterly GDP at market prices cross-section; inspect unit and seasonal-adjustment dimensions. Time dimension intentionally unfiltered to avoid period-code errors."
+      "notes": "Quarterly GDP at market prices, chain-linked volumes 2020, million euro, seasonally and calendar adjusted; complete native-frequency series."
     },
     {
       "source_id": "rosstat_official_price_page_www",
@@ -113,12 +113,13 @@
       "body_json": {
         "seriesid": [
           "CUSR0000SA0",
+          "CUUR0000SA0",
           "LNS14000000"
         ],
         "startyear": "2020",
         "endyear": "2026"
       },
-      "notes": "One unauthenticated v1 request for two monthly series over 2020–2026: CPI-U all items, seasonally adjusted (1982-84=100), and total civilian unemployment rate, seasonally adjusted. BLS v1 public tier is limited to 25 requests/day and 10 years/request; this probe deliberately uses one request. Full extraction should use three non-overlapping year windows for 2000–2026 and preserve M01–M12 only."
+      "notes": "One unauthenticated v1 request for three monthly series over 2020–2026: CPI-U all items seasonally adjusted and not seasonally adjusted (1982-84=100), and total civilian unemployment rate seasonally adjusted. BLS v1 public tier is limited to 25 requests/day and 10 years/request; full extraction uses three non-overlapping year windows for 2000–2026 and preserves M01–M12 only."
     },
     {
       "source_id": "oecd_kor_cpi_index_monthly",
