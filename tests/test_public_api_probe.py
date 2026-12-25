@@ -20,3 +20,44 @@ def test_content_type_rejects_html_for_expected_sdmx_xml() -> None:
 
 def test_content_type_without_expectation_is_permitted() -> None:
     assert _content_type_matches("application/octet-stream", [])
+
+
+def test_ons_mm23_inspection_selects_national_cpi_index_column():
+    from scripts.probe_public_apis import _inspect_ons_mm23_csv
+
+    body = (
+        b'"Title","CPI INDEX 00: ALL ITEMS 2015=100","Other series"\n'
+        b'"Jan-25","135.1","12.0"\n'
+        b'"Feb-25","135.4","12.1"\n'
+    )
+    result = _inspect_ons_mm23_csv(body)
+    assert result["data_rows"] == 2
+    assert result["first_row_label"] == "Jan-25"
+    assert result["last_row_label"] == "Feb-25"
+    assert result["first_index_value"] == "135.1"
+    assert result["last_index_value"] == "135.4"
+
+
+def test_ine_catalogue_selects_only_national_overall_index_series():
+    import json
+    from scripts.probe_public_apis import _select_ine_national_overall_cpi_series
+
+    body = json.dumps([
+        {
+            "COD": "IPC1", "Nombre": "National. Overall index. Index.",
+            "T3_Unidad": "Index", "T3_Periodicidad": "Monthly",
+            "T3_Clasificacion": "Base 2025",
+        },
+        {
+            "COD": "IPC2", "Nombre": "National. Overall index. Annual change.",
+            "T3_Unidad": "Rates", "T3_Periodicidad": "Monthly",
+            "T3_Clasificacion": "Base 2025",
+        },
+        {
+            "COD": "IPC3", "Nombre": "National. Balears (Illes). Overall index. Index.",
+            "T3_Unidad": "Index", "T3_Periodicidad": "Monthly",
+            "T3_Clasificacion": "Base 2025",
+        },
+    ]).encode("utf-8")
+    result = _select_ine_national_overall_cpi_series(body)
+    assert [item["series_id"] for item in result] == ["IPC1", "IPC2"]
