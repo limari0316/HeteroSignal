@@ -1,0 +1,87 @@
+name: Integrate validated national data batch
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: national-observations-integration
+  cancel-in-progress: false
+
+jobs:
+  integrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install project dependencies
+        run: |
+          python -m pip install -e ".[dev,graph]"
+          python -m pip install "openpyxl>=3.1"
+      - name: Download previously validated source artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p tmp/rba tmp/canada
+          gh run download 51801613844 --dir tmp/rba
+          gh run download 51811939584 --dir tmp/canada
+      - name: Prepare and validate national source files
+        run: |
+          python scripts/prepare_national_source_batch.py \
+            --rba-dir tmp/rba \
+            --canada-dir tmp/canada \
+            --output-dir data/processed
+      - name: Compile Python modules
+        run: python -m compileall -q src scripts app.py
+      - name: Run test suite
+        run: python -m pytest
+      - name: Build national observations
+        run: python scripts/build_national_official_observations.py
+      - name: Build integrated provenance graph
+        run: |
+          python scripts/build_knowledge_graph.py \
+            --observations data/processed/international_indicators.csv \
+            --documents data/processed/official_economic_text_signals.csv \
+            --supplemental-observations data/processed/national_official_observations.csv \
+            --graph-output data/processed/heterosignal_provenance.graphml \
+            --metadata-output data/processed/heterosignal_provenance_graph.metadata.json
+      - name: Build and verify processed-data integrity manifest
+        run: |
+          python scripts/build_integrity_manifest.py
+          python scripts/verify_integrity_manifest.py
+      - name: Commit integrated datasets and provenance graph
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/processed/switzerland_national_observations.csv \
+            data/processed/australia_national_observations.csv \
+            data/processed/canada_national_observations.csv \
+            data/processed/national_official_observations.csv \
+            data/processed/national_official_observations.metadata.json \
+            data/processed/heterosignal_provenance.graphml \
+            data/processed/heterosignal_provenance_graph.metadata.json \
+            data/processed/integrity_manifest.json
+          if git diff --cached --quiet; then
+            echo "No integration changes to commit."
+            exit 0
+          fi
+          git commit -m "Integrate validated Swiss Australian and Canadian observations"
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push attempt ${attempt} failed; retrying after rebase."
+          done
+          echo "Unable to push integration commit after three attempts."
+          exit 1
