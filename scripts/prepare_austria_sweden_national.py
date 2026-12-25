@@ -93,7 +93,9 @@ def _validate_periods(
         )
 
 
-def _parse_austria_csv(\n    body: bytes, *, base: str, source_url: str, minimum_rows: int | None = None\n) -> pd.DataFrame:
+def _parse_austria_csv(
+    body: bytes, *, base: str, source_url: str, minimum_rows: int | None = None
+) -> pd.DataFrame:
     reader = csv.DictReader(io.StringIO(body.decode("utf-8-sig")), delimiter=";")
     required = {
         "C-VPIZR-0",
