@@ -70,7 +70,7 @@ def normalize_japan_unemployment(path: str | Path) -> pd.DataFrame:
             if match:
                 current_year = int(match.group(1))
             else:
-                era_match = re.search(r"(昭和|平成|令和)\\s*(\\d+)年", str(year_cell))
+                era_match = re.search(r"(昭和|平成|令和)\s*(\d+)年", str(year_cell))
                 if era_match:
                     base_year = {"昭和": 1925, "平成": 1988, "令和": 2018}[era_match.group(1)]
                     current_year = base_year + int(era_match.group(2))
