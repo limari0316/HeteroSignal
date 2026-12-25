@@ -130,7 +130,7 @@ def main():
             "errors": errors,
         }
     output = OUT / "rba_australia_tables_probe.json"
-    output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
 
