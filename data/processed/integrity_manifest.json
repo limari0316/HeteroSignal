@@ -1,7 +1,7 @@
 {
   "algorithm": "sha256",
-  "generated_at_utc": "2026-12-25T20:25:00.682264Z",
-  "file_count": 53,
+  "generated_at_utc": "2026-12-25T20:25:27.551858Z",
+  "file_count": 55,
   "files": [
     {
       "path": "data/processed/cbs_nld_annual_gdp_raw.csv",
@@ -55,13 +55,13 @@
     },
     {
       "path": "data/processed/heterosignal_us_monthly_provenance.graphml",
-      "size_bytes": 196029,
-      "sha256": "1632f3265d3f4a078ed9f0d6bd6336bf4fa5b048ac9777c21f3131b35f8c8d56"
+      "size_bytes": 512362,
+      "sha256": "77e449a7f1ef815da0a67bba293f483014570a8c565cb38379b1b3e83a65d9d0"
     },
     {
       "path": "data/processed/heterosignal_us_monthly_provenance_graph.metadata.json",
-      "size_bytes": 688,
-      "sha256": "eb7572a582384818cf305d77355bd4075bac35e2ef6a4f74f9e48d5a88042670"
+      "size_bytes": 732,
+      "sha256": "c2f50913cd140f10304425dcd4f0653cf58859b09186ea5b11e92a686e110e07"
     },
     {
       "path": "data/processed/insee_fr_annual_pilot.csv",
@@ -147,6 +147,16 @@
       "path": "data/processed/ml_gdp_growth_temporal_validation.csv",
       "size_bytes": 1887,
       "sha256": "c5f9f548a8349639cd89286e257e8d8165e55846651736ed179c5dc20f8357f8"
+    },
+    {
+      "path": "data/processed/national_official_observations.csv",
+      "size_bytes": 314071,
+      "sha256": "533c562fff23178d89c405bb524a1e7baaad10208ecf91d6fcf082b778734fb2"
+    },
+    {
+      "path": "data/processed/national_official_observations.metadata.json",
+      "size_bytes": 1673,
+      "sha256": "c5d19e36f3fb97c05bf3c069c8105a3158fa2c5bfd5acdca84e250972b2e9276"
     },
     {
       "path": "data/processed/national_wdi_reconciliation.csv",
@@ -256,17 +266,17 @@
     {
       "path": "data/processed/us_monthly_indicators.metadata.json",
       "size_bytes": 1564,
-      "sha256": "421c9cb83cff1a22a640d3aa1c655110ca3d72315a1533160acee9f902c8d80e"
+      "sha256": "d3e03f6df8408fa01b9f3d91c79cd054e742a4540f3afefb3e9e33cd123ecf46"
     },
     {
       "path": "data/processed/us_monthly_integrated_features.csv",
-      "size_bytes": 3386,
-      "sha256": "024c946f9c442c093cdf5b097f031650b31dc6c4056ff37fce95118c379f78b3"
+      "size_bytes": 3202,
+      "sha256": "1684ce8a0deef1bd48be06e681ad47da542ba00f193b9501a0c0730fa89c8bc9"
     },
     {
       "path": "data/processed/us_monthly_integrated_features.metadata.json",
-      "size_bytes": 802,
-      "sha256": "7ff3c2ba2a6aa86d9b701e288b00a9a8de2578e0635b0f4aea47365d660136dc"
+      "size_bytes": 879,
+      "sha256": "8996b689ca0c09613c8c3b0f1361f4bfd90d1f9762031e252e361ab144fd9a32"
     }
   ]
 }
