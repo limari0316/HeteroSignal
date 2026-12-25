@@ -96,7 +96,7 @@ def normalize_singstat_table(
     selected = [row for row in rows if str(row.get("seriesNo")) == "1"]
     if len(selected) != 1:
         raise ValueError(
-            f"SingStat table {data.get('id')} expected one seriesNo=1 row; found {len(selected)}"
+            f"SingStat table {resource_id} expected one seriesNo=1 row; found {len(selected)}"
         )
     row = selected[0]
     records = []
@@ -104,7 +104,7 @@ def normalize_singstat_table(
         date = _parse_period(str(column.get("key")), period_frequency)
         value = pd.to_numeric(column.get("value"), errors="coerce")
         if pd.isna(value):
-            raise ValueError(f"SingStat {data.get('id')} has a missing value at {column.get('key')!r}")
+            raise ValueError(f"SingStat {resource_id} has a missing value at {column.get('key')!r}")
         records.append({
             "country": "SGP",
             "indicator": indicator,
@@ -114,21 +114,21 @@ def normalize_singstat_table(
             "source": SOURCE,
             "frequency": frequency,
             "index_base": index_base,
-            "source_url": f"{SINGSTAT_API_BASE}/tabledata/{data.get('id')}",
+            "source_url": f"{SINGSTAT_API_BASE}/tabledata/{resource_id}",
             "series_variant": str(row.get("rowText") or ""),
             "period_definition": period_frequency,
             "seasonal_adjustment": seasonal_adjustment,
         })
     if not records:
-        raise ValueError(f"SingStat table {data.get('id')} returned no period columns")
+        raise ValueError(f"SingStat table {resource_id} returned no period columns")
     frame = pd.DataFrame.from_records(records, columns=COMMON_COLUMNS)
     frame["date"] = pd.to_datetime(frame["date"], errors="raise")
     frame["value"] = pd.to_numeric(frame["value"], errors="raise")
     frame = frame.sort_values("date").reset_index(drop=True)
     if frame["date"].duplicated().any():
-        raise ValueError(f"SingStat table {data.get('id')} contains duplicate periods")
+        raise ValueError(f"SingStat table {resource_id} contains duplicate periods")
     if frame[["date", "value"]].isna().any().any():
-        raise ValueError(f"SingStat table {data.get('id')} contains missing dates or values")
+        raise ValueError(f"SingStat table {resource_id} contains missing dates or values")
     _assert_continuous(frame, period_frequency, str(data.get("title") or data.get("id")))
     return frame
 
