@@ -8,7 +8,7 @@ The canonical `international_indicators.csv` remains the annual six-indicator WD
 
 ## Current admitted batch
 
-<badge color="success">5 countries · 7,399 observations · 33 series</badge>
+**Current snapshot: 5 countries · 7,399 observations · 33 series.**
 
 | Country | Observations | Series | Coverage represented |
 |---|---:|---:|---|
