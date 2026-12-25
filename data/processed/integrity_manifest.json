@@ -1,6 +1,6 @@
 {
   "algorithm": "sha256",
-  "generated_at_utc": "2026-12-25T23:00:02.561602Z",
+  "generated_at_utc": "2026-12-25T23:06:27.807499Z",
   "file_count": 66,
   "files": [
     {
@@ -66,7 +66,7 @@
     {
       "path": "data/processed/heterosignal_provenance_graph.metadata.json",
       "size_bytes": 780,
-      "sha256": "05417814a1d8ae72caee7c3058ad581edf923d3622783b4b1e328254bee41727"
+      "sha256": "6eddb32857bb6d8fd4e1055ecd66d1088c353e43cabf2230d560bed3ccbd5216"
     },
     {
       "path": "data/processed/heterosignal_us_monthly_provenance.graphml",
@@ -191,7 +191,7 @@
     {
       "path": "data/processed/national_official_observations.metadata.json",
       "size_bytes": 37798,
-      "sha256": "4b0dfbef655c18677cacadb503a6b498af0a91e7eaca6f08a5d9d51e9dd2fc33"
+      "sha256": "ace01c26ac1a65d927b0ffc0e87a8591b384716843190dbc6d0171851a25070d"
     },
     {
       "path": "data/processed/national_wdi_reconciliation.csv",
@@ -225,8 +225,8 @@
     },
     {
       "path": "data/processed/official_api_catalogues.json",
-      "size_bytes": 3171,
-      "sha256": "44b10beba552af0ac7fc63ed96a06c101d56bfcefb184f8281f3d43f8971a947"
+      "size_bytes": 6678,
+      "sha256": "12fbeeb40c5ae5facfc2841d3af60b9b4cea84d0235d90c39900b5f3428d64e3"
     },
     {
       "path": "data/processed/official_economic_text_signals.csv",
@@ -240,8 +240,8 @@
     },
     {
       "path": "data/processed/public_api_probe.metadata.json",
-      "size_bytes": 138650,
-      "sha256": "8806f0ad52c187306924c8cffd708fda156b7f27dc4cf71001d9371ffbdecc91"
+      "size_bytes": 198234,
+      "sha256": "d25b9d0970c083369cffc37693b7916f8a03ca9d79e8ccc012b18a4cba2996ba"
     },
     {
       "path": "data/processed/singapore_national_observations.csv",
