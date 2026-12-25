@@ -31,11 +31,12 @@ def test_ons_mm23_inspection_selects_national_cpi_index_column():
         b'"Feb-25","135.4","12.1"\n'
     )
     result = _inspect_ons_mm23_csv(body)
-    assert result["data_rows"] == 2
-    assert result["first_row_label"] == "Jan-25"
-    assert result["last_row_label"] == "Feb-25"
-    assert result["first_index_value"] == "135.1"
-    assert result["last_index_value"] == "135.4"
+    assert result["monthly_observations"] == 2
+    assert result["first_month"] == "2025-01"
+    assert result["last_month"] == "2025-02"
+    assert result["first_index_value"] == 135.1
+    assert result["last_index_value"] == 135.4
+    assert result["missing_months_within_range"] == 0
 
 
 def test_ine_catalogue_selects_only_national_overall_index_series():
