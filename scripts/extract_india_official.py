@@ -23,7 +23,7 @@ def load_pages(dataset_name: str, manifest: dict[str, Any]) -> list[dict[str, An
     dataset = manifest["datasets"][dataset_name]
     payloads = []
     for page in range(1, int(dataset["total_pages"]) + 1):
-        path = RAW / f"{dataset_name}_page_{page}.json"
+        path = RAW / f"india_{dataset_name}_page_{page}.json"
         if not path.exists():
             raise FileNotFoundError(f"Missing India source API page: {path}")
         payloads.append(json.loads(path.read_text(encoding="utf-8")))
@@ -53,25 +53,25 @@ def main() -> None:
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
 
     cpi_index, cpi_inflation, cpi_metadata = normalize_india_cpi(
-        load_pages("india_cpi_back", manifest),
-        load_pages("india_cpi_current", manifest),
+        load_pages("cpi_back", manifest),
+        load_pages("cpi_current", manifest),
     )
     plfs_annual, plfs_annual_metadata = normalize_india_plfs(
-        load_pages("india_plfs_annual_usual_ur", manifest)[0]
+        load_pages("plfs_annual_usual_ur", manifest)[0]
     )
     monthly_rows = {}
     for code, label in (("1", "lfpr"), ("2", "wpr"), ("3", "ur")):
         monthly_rows[code] = [
             row
-            for payload in load_pages(f"india_plfs_monthly_{label}", manifest)
+            for payload in load_pages(f"plfs_monthly_{label}", manifest)
             for row in payload.get("data", [])
         ]
     plfs_monthly = normalize_india_plfs_monthly(monthly_rows)
     plfs_calendar_cws, plfs_calendar_metadata = normalize_india_plfs_calendar_cws(
-        load_pages("india_plfs_calendar_cws_ur", manifest)[0]
+        load_pages("plfs_calendar_cws_ur", manifest)[0]
     )
     gdp_real, gdp_nominal, gdp_metadata = normalize_india_nas(
-        load_pages("india_nas_quarterly_gdp", manifest)[0]
+        load_pages("nas_quarterly_gdp", manifest)[0]
     )
 
     datasets = {
