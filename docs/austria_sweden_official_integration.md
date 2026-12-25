@@ -45,7 +45,7 @@ Metadata is retrieved without `defaultSelection=true` so the full time dimension
 
 ### CPI — table TAB6596
 
-- [Official CPI table](https://www.statistikdatabasen.scb.se/pxweb/en/ssd/TAB6596/), updated 11 December 2026.
+- [Official CPI table](https://statistikdatabasen2.scb.se/en/table/TAB6596), updated 11 December 2026.
 - Coverage in the table: January 1980–November 2026.
 - The fixed index (2020=100) is available in this table from January 2026: 11 observations.
 - The shadow index (2020=100) is the continuous historical series: 563 observations, January 1980–November 2026.
@@ -56,14 +56,14 @@ SCB explains that annual and monthly changes are calculated from the shadow inde
 
 ### Labour Force Survey — table TAB6387
 
-- Official table: [Population aged 15–74 by labour status, type of data, sex and age](https://www.statistikdatabasen.scb.se/pxweb/en/ssd/TAB6387/).
+- Official table: [Population aged 15–74 by labour status, type of data, sex and age](https://statistikdatabasen2.scb.se/en/table/TAB6387).
 - Selected dimensions: unemployment rate (percent), seasonally adjusted (not smoothed), total sex, ages 15–74.
 - Coverage: January 2001–November 2026, 311 monthly observations.
 - The source notes that the 2001–2020 linked series has no margins of error and unavailable estimates are marked as missing. The selected national total series has no missing periods in the integrated range.
 
 ### Quarterly GDP — table TAB3102
 
-- Official table: [GDP by expenditure and use](https://www.statistikdatabasen.scb.se/pxweb/en/ssd/TAB3102/).
+- Official table: [GDP by expenditure and use](https://statistikdatabasen2.scb.se/en/table/TAB3102).
 - Selected series: GDP at market prices, constant prices with reference year 2025, SEK million; not seasonally adjusted.
 - Real GDP level: 183 quarterly observations, Q1 1981–Q3 2026.
 - Published change in volume compared with the corresponding quarter of the previous year: 179 quarterly observations, Q1 1982–Q3 2026, percent; not seasonally adjusted.
