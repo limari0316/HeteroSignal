@@ -8,7 +8,7 @@ import pandas as pd
 
 COMMON_COLUMNS = [
     "country", "indicator", "date", "value", "unit", "source",
-    "frequency", "index_base", "source_url",
+    "frequency", "index_base", "source_url", "aggregation",
 ]
 CPI_SOURCE = "https://www.e-stat.go.jp/en/stat-search/file-download?fileKind=1&statInfId=000040482943"
 LABOUR_SOURCE = "https://www.e-stat.go.jp/en/stat-search/file-download?fileKind=0&statInfId=000031831358"
@@ -51,6 +51,7 @@ def normalize_japan_cpi(path: str | Path) -> pd.DataFrame:
             "date": date, "value": float(value), "unit": "index_points",
             "source": CPI_PROVIDER, "frequency": "monthly",
             "index_base": "2025=100", "source_url": CPI_SOURCE,
+            "aggregation": "published monthly All-items CPI index; annual average 2025=100",
         })
     result = _frame(records, "Japan CPI")
     if (result["value"] <= 0).any():
@@ -89,6 +90,7 @@ def normalize_japan_unemployment(path: str | Path) -> pd.DataFrame:
             "value": float(value), "unit": "percent",
             "source": LABOUR_PROVIDER, "frequency": "monthly",
             "index_base": None, "source_url": LABOUR_SOURCE,
+            "aggregation": "published seasonally adjusted monthly unemployment rate; both sexes; national total",
         })
     return _frame(records, "Japan unemployment")
 
@@ -125,6 +127,7 @@ def normalize_japan_real_gdp(path: str | Path) -> pd.DataFrame:
             "value": float(value), "unit": "billion_2020_jpy",
             "source": GDP_PROVIDER, "frequency": "quarterly",
             "index_base": "2020 chained prices", "source_url": GDP_SOURCE,
+            "aggregation": "published quarterly real GDP level; seasonally adjusted; annual-rate presentation",
         })
     result = _frame(records, "Japan real GDP")
     if (result["value"] <= 0).any():
