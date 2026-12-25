@@ -1,6 +1,6 @@
 {
   "algorithm": "sha256",
-  "generated_at_utc": "2026-12-25T22:51:21.542031Z",
+  "generated_at_utc": "2026-12-25T22:52:48.155603Z",
   "file_count": 64,
   "files": [
     {
@@ -240,8 +240,8 @@
     },
     {
       "path": "data/processed/public_api_probe.metadata.json",
-      "size_bytes": 227681,
-      "sha256": "d5c1e60a37f81abfe94451dcb57c31302658dcf5916904d8627d042d530d8421"
+      "size_bytes": 138650,
+      "sha256": "8806f0ad52c187306924c8cffd708fda156b7f27dc4cf71001d9371ffbdecc91"
     },
     {
       "path": "data/processed/singapore_national_observations.csv",
