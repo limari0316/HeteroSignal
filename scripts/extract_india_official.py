@@ -118,7 +118,7 @@ def main() -> None:
             "CPI All-items index uses the 2024=100 base. The official Back series (2013-01 to 2024-12) and Current series (2025-01 onward) are preserved in the series_variant column and have no overlapping months.",
             "CPI YoY inflation is calculated from the continuous index as 100 * (index[t] / index[t-12] - 1). The API's own inflation field is missing for 2025; calculated values reconcile with non-null API values within 0.20 percentage points.",
             "PLFS annual usual-status unemployment is PS+SS, age 15+, All India, person, rural+urban, July-June agriculture year. Do not splice with calendar-year CWS or monthly CWS series.",
-            "PLFS calendar-year CWS annual unemployment and monthly CWS LFPR/WPR/UR are separate series. The survey design and reporting cycle changed from January 2025; the monthly API currently returns 2025 observations only.",
+            "PLFS calendar-year CWS annual unemployment and monthly CWS LFPR/WPR/UR are separate series. The survey design and reporting cycle changed from January 2025; the monthly API currently returns observations from 2025-04 through 2026-11; no Jan-Mar 2025 rows were returned.",
             "PLFS monthly records are retrieved without demographic filters and filtered locally to All India, persons, age 15+, rural+urban to avoid the API filter combination returning no data.",
             "NAS GDP is national quarterly GDP under the 2022-23 base series. Real GDP uses constant_price; nominal GDP uses current_price. Units are INR crore. Seasonal adjustment is not stated by the API and is not assumed.",
             "All normalized outputs are CI artifacts at this stage; they have not been merged into international_indicators.csv or the Knowledge Graph.",
