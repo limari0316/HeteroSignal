@@ -391,7 +391,7 @@ def normalize_india_plfs_calendar_cws(
     records = []
     for row in selected:
         year_text = str(row.get("year", ""))
-        match = __import__("re").search(r"(20\d{2})", year_text)
+        match = re.search(r"(20\d{2})", year_text)
         if not match:
             raise ValueError(f"Unexpected PLFS calendar-year label: {year_text!r}")
         year = int(match.group(1))
