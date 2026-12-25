@@ -22,13 +22,13 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install probe dependencies
-        run: python -m pip install -e . requests openpyxl
+        run: python -m pip install pandas requests openpyxl
       - name: Probe Swiss and Brazilian endpoints
         run: python scripts/probe_swiss_brazil_sources.py
       - name: Normalize Swiss CPI indexation tables
         run: python scripts/normalize_swiss_fso_cpi.py
       - name: Build single-base Swiss CPI integration dataset
-        run: python scripts/integrate_swiss_fso_cpi.py
+        run: PYTHONPATH=src python scripts/integrate_swiss_fso_cpi.py
       - name: Upload source files, normalized data and probe results
         if: always()
         uses: actions/upload-artifact@v4
