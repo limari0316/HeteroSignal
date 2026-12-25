@@ -83,3 +83,37 @@ def test_austria_vpi_inspector_filters_all_items_and_parses_decimal_comma():
     assert result["last_monthly_change_percent"] == 0.3
     assert result["last_annual_change_percent"] == 2.7
     assert result["missing_months_within_range"] == 0
+
+
+def test_bls_v1_inspector_keeps_monthly_periods_and_ignores_annual_average():
+    import json
+    from scripts.probe_public_apis import _inspect_bls_v1_response
+
+    body = json.dumps({
+        "status": "REQUEST_SUCCEEDED",
+        "Results": {
+            "series": [
+                {
+                    "seriesID": "CUSR0000SA0",
+                    "data": [
+                        {"year": "2025", "period": "M01", "value": "317.671"},
+                        {"year": "2025", "period": "M02", "value": "318.120"},
+                        {"year": "2025", "period": "M13", "value": "317.9"},
+                    ],
+                },
+                {
+                    "seriesID": "LNS14000000",
+                    "data": [
+                        {"year": "2025", "period": "M01", "value": "4.0"},
+                        {"year": "2025", "period": "M02", "value": "4.1"},
+                        {"year": "2025", "period": "M13", "value": "4.0"},
+                    ],
+                },
+            ]
+        },
+    }).encode("utf-8")
+    result = _inspect_bls_v1_response(body)
+    assert result["series"]["CUSR0000SA0"]["monthly_observations"] == 2
+    assert result["series"]["CUSR0000SA0"]["first_month"] == "2025-01"
+    assert result["series"]["CUSR0000SA0"]["last_month"] == "2025-02"
+    assert result["series"]["LNS14000000"]["last_value"] == 4.1
