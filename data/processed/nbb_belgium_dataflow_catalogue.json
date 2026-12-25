@@ -6,18 +6,18 @@
     "https://nsidisseminate-stat.nbb.be/rest/v1/structure/dataflow/BE2/all/latest?references=none",
     "https://nsidisseminate-stat.nbb.be/rest/v2/structure/dataflow/BE2/all/latest?references=none"
   ],
-  "generated_at_utc": "2026-12-25T07:52:12.966734+00:00",
+  "generated_at_utc": "2026-12-25T07:53:07.123881+00:00",
   "status": "error",
   "attempts": [
     {
       "url": "https://nsidisseminate-stat.nbb.be/rest/v1/structure/dataflow/BE2/all/latest?references=none",
       "status": "error",
-      "error": "ValueError: API response is not valid XML: https://www.nbb.be/en/maintenance"
+      "error": "HTTPError: HTTP Error 403: Forbidden"
     },
     {
       "url": "https://nsidisseminate-stat.nbb.be/rest/v2/structure/dataflow/BE2/all/latest?references=none",
       "status": "error",
-      "error": "ValueError: API response is not valid XML: https://www.nbb.be/en/maintenance"
+      "error": "HTTPError: HTTP Error 403: Forbidden"
     }
   ],
   "error": "RuntimeError: No NBB SDMX dataflow catalogue endpoint returned valid XML"
