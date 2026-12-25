@@ -31,7 +31,7 @@ TABLES = [
             "GLFSURTR": "unemployment_rate_trend",
         },
     },
-}
+]
 
 
 def main() -> None:
@@ -46,24 +46,32 @@ def main() -> None:
         "tables": [],
         "observations": 0,
     }
+
     for table in TABLES:
         response = session.get(table["url"], timeout=60)
         response.raise_for_status()
         if not response.content.startswith(b"PK"):
             raise ValueError(f"RBA table {table['code']} did not return an XLSX workbook")
+
         workbook_path = OUT / f"rba_{table['code'].lower()}_source.xlsx"
         workbook_path.write_bytes(response.content)
         workbook = load_workbook(workbook_path, read_only=True, data_only=True)
-        if "Data" not in workbook.sheetnames:
-            raise ValueError(f"RBA workbook {table['code']} has no Data sheet")
-        sheet = workbook["Data"]
-        normalized = normalize_rba_rows(
-            sheet.iter_rows(values_only=True),
-            table_code=table["code"],
-            source_url=table["url"],
-            selected_series=table["series"],
-        )
-        workbook.close()
+        try:
+            if "Data" not in workbook.sheetnames:
+                raise ValueError(f"RBA workbook {table['code']} has no Data sheet")
+            sheet = workbook["Data"]
+            # Some RBA XLSX files declare an incorrect A1-only worksheet dimension.
+            # Reset it so openpyxl streams the actual XML rows and columns.
+            sheet.reset_dimensions()
+            normalized = normalize_rba_rows(
+                sheet.iter_rows(values_only=True),
+                table_code=table["code"],
+                source_url=table["url"],
+                selected_series=table["series"],
+            )
+        finally:
+            workbook.close()
+
         frames.append(normalized)
         metadata["tables"].append({
             "table_code": table["code"],
@@ -73,15 +81,19 @@ def main() -> None:
             "first_date": normalized["date"].min().strftime("%Y-%m-%d"),
             "last_date": normalized["date"].max().strftime("%Y-%m-%d"),
         })
+
     combined = pd.concat(frames, ignore_index=True).sort_values(["indicator", "date"])
     combined["date"] = combined["date"].dt.strftime("%Y-%m-%d")
-    combined.to_csv(OUT / "rba_australia_monthly_integrated.csv", index=False)
+    output_csv = OUT / "rba_australia_monthly_integrated.csv"
+    combined.to_csv(output_csv, index=False)
+
     metadata["observations"] = len(combined)
     metadata["indicators"] = sorted(combined["indicator"].unique().tolist())
     metadata["first_date"] = combined["date"].min()
     metadata["last_date"] = combined["date"].max()
     (OUT / "rba_australia_monthly_integrated.metadata.json").write_text(
-        json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps(metadata, ensure_ascii=False, indent=2) + "\\n",
+        encoding="utf-8",
     )
     print(json.dumps(metadata, ensure_ascii=False, indent=2))
 
