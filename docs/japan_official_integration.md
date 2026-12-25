@@ -2,7 +2,7 @@
 
 **Validation date:** 2026-12-25  
 **Country code:** `JPN`  
-**Status:** source files downloaded and normalized; the extracted outputs passed independent period-continuity and value-integrity checks. The three Japan series are separate normalized outputs and have **not yet been merged into the global common panel or Knowledge Graph**.
+**Status:** source files downloaded and normalized; the extracted outputs passed period-continuity and value-integrity checks. The three Japan series are assembled into the committed supplementary `national_official_observations.csv` layer and included in the international provenance graph. They remain separate from the canonical annual WDI panel and its modelling inputs.
 
 ## Validated series
 
@@ -47,12 +47,12 @@ All three series have continuous monthly or quarterly period coverage within the
 
 ## Reproducibility and artifact handling
 
-The GitHub Actions workflow `.github/workflows/probe-japan-sources.yml` downloads the source files, runs the normalizers, and uploads raw and normalized files as workflow artifacts. The normalized CSVs from this run are **CI artifacts**, not committed files in `data/processed`. The scripts, adapter, tests, documentation, and source-registry records are committed separately.
+The GitHub Actions workflow `.github/workflows/probe-japan-sources.yml` downloads the source files, runs the normalizers, and uploads raw and normalized files as workflow artifacts. The raw source files and source-specific normalized CSVs are retained as CI artifacts. The validated combined observations are also assembled into `data/processed/national_official_observations.csv` and committed to the repository, together with a metadata summary. The annual WDI panel remains unchanged.
 
 A source URL or release-specific file identifier can change when a statistical agency publishes a new release. Before scheduling recurring refreshes, the source-discovery step should confirm the current downloadable file and update the release URL/identifier where necessary. In particular, the ESRI CSV path is release-specific.
 
 ## Remaining work
 
-1. Merge these three normalized series into the global country-indicator schema with explicit unit/base/frequency compatibility checks.
-2. Add Japan to the cross-country coverage and provenance graph only after the common-panel merge passes validation.
-3. Add a refresh-aware source locator for release-specific files and evaluate selected BOJ time series separately.
+1. Extend the supplementary national-observation layer to other validated national sources, preserving native frequency, units and source metadata.
+2. Add a refresh-aware source locator for release-specific files and evaluate selected BOJ time series separately.
+3. Keep cross-country modelling restricted to conceptually comparable annual indicators unless frequency conversion and methodological comparability are explicitly justified.
