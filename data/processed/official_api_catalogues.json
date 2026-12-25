@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_official_api_catalogue_discovery",
-  "generated_at_utc": "2026-12-25T22:50:13.383762+00:00",
+  "generated_at_utc": "2026-12-25T22:51:03.640580+00:00",
   "selection_keywords": [
     "gross domestic product",
     "gdp",
@@ -54,33 +54,6 @@
       "error": "API response is not valid XML: https://www.ons.gov.uk/file?uri=%2Feconomy%2Finflationandpriceindices%2Fdatasets%2Fconsumerpriceindices%2Fcurrent%2Fmm23.csv"
     },
     {
-      "source_id": "esp_ine_ipc_series_catalogue",
-      "organization": "Instituto Nacional de Estadística (INE)",
-      "country": "ESP",
-      "catalogue_url": "https://servicios.ine.es/wstempus/js/EN/SERIES_OPERACION/IPC?page=1&tip=AM",
-      "status": "error",
-      "error_type": "ValueError",
-      "error": "API response is not valid XML: https://servicios.ine.es/wstempus/js/EN/SERIES_OPERACION/IPC?page=1&tip=AM"
-    },
-    {
-      "source_id": "esp_ine_ipc_series_page2",
-      "organization": "Instituto Nacional de Estadística (INE)",
-      "country": "ESP",
-      "catalogue_url": "https://servicios.ine.es/wstempus/js/EN/SERIES_OPERACION/IPC?page=2&tip=A",
-      "status": "error",
-      "error_type": "ValueError",
-      "error": "API response is not valid XML: https://servicios.ine.es/wstempus/js/EN/SERIES_OPERACION/IPC?page=2&tip=A"
-    },
-    {
-      "source_id": "esp_ine_ipc_series_page3",
-      "organization": "Instituto Nacional de Estadística (INE)",
-      "country": "ESP",
-      "catalogue_url": "https://servicios.ine.es/wstempus/js/EN/SERIES_OPERACION/IPC?page=3&tip=A",
-      "status": "error",
-      "error_type": "ValueError",
-      "error": "API response is not valid XML: https://servicios.ine.es/wstempus/js/EN/SERIES_OPERACION/IPC?page=3&tip=A"
-    },
-    {
       "source_id": "esp_ine_ipc_known_series_251852",
       "organization": "Instituto Nacional de Estadística (INE)",
       "country": "ESP",
@@ -90,13 +63,22 @@
       "error": "API response is not valid XML: https://servicios.ine.es/wstempus/js/EN/SERIE/IPC251852?tip=AM"
     },
     {
-      "source_id": "esp_ine_ipc_monthly_change_latest_251852",
+      "source_id": "esp_ine_ipc_index_full_251852",
       "organization": "Instituto Nacional de Estadística (INE)",
       "country": "ESP",
-      "catalogue_url": "https://servicios.ine.es/wstempus/js/EN/DATOS_SERIE/IPC251852?nult=5",
+      "catalogue_url": "https://servicios.ine.es/wstempus/js/EN/DATOS_SERIE/IPC251852?date=20000101:20251231&tip=AM",
       "status": "error",
       "error_type": "ValueError",
-      "error": "API response is not valid XML: https://servicios.ine.es/wstempus/js/EN/DATOS_SERIE/IPC251852?nult=5"
+      "error": "API response is not valid XML: https://servicios.ine.es/wstempus/js/EN/DATOS_SERIE/IPC251852?date=20000101:20251231&tip=AM"
+    },
+    {
+      "source_id": "esp_ine_ipc_yoy_full_251856",
+      "organization": "Instituto Nacional de Estadística (INE)",
+      "country": "ESP",
+      "catalogue_url": "https://servicios.ine.es/wstempus/js/EN/DATOS_SERIE/IPC251856?date=20000101:20251231&tip=AM",
+      "status": "error",
+      "error_type": "ValueError",
+      "error": "API response is not valid XML: https://servicios.ine.es/wstempus/js/EN/DATOS_SERIE/IPC251856?date=20000101:20251231&tip=AM"
     }
   ],
   "note": "Catalogue discovery only. Selected entries are candidates, not validated indicator mappings or downloaded observations."
