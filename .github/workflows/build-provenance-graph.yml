@@ -1,6 +1,12 @@
 name: Build integrated provenance graph
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "data/processed/national_official_observations.csv"
+      - "scripts/build_knowledge_graph.py"
+      - ".github/workflows/build-provenance-graph.yml"
   workflow_run:
     workflows:
       - Retrieve World Bank comparison data
@@ -17,7 +23,7 @@ concurrency:
 
 jobs:
   build:
-    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - name: Check out latest main
@@ -36,7 +42,8 @@ jobs:
             --observations data/processed/international_indicators.csv \
             --documents data/processed/official_economic_text_signals.csv \
             --graph-output data/processed/heterosignal_provenance.graphml \
-            --metadata-output data/processed/heterosignal_provenance_graph.metadata.json
+            --metadata-output data/processed/heterosignal_provenance_graph.metadata.json \
+            --supplemental-observations data/processed/national_official_observations.csv
       - name: Commit graph and metadata
         run: |
           git config user.name "github-actions[bot]"
