@@ -8,10 +8,13 @@ import io
 import json
 import math
 from datetime import datetime, timezone
+from io import BytesIO
 from pathlib import Path
 from types import SimpleNamespace
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
+
+from openpyxl import load_workbook
 
 from heterosignal.sdmx import SDMXClient
 
@@ -329,6 +332,58 @@ def _inspect_oecd_sdmx_json(body: bytes) -> dict[str, object]:
         "first_observations": first,
     }
 
+
+def _inspect_cbr_category_json(body: bytes) -> dict[str, object]:
+    payload = json.loads(body.decode("utf-8-sig"))
+    rows = payload.get("category", payload if isinstance(payload, list) else [])
+    matches = []
+    for row in rows:
+        text_value = " ".join(
+            str(row.get(key, "")) for key in ("category_name", "indicator_name", "link")
+        ).lower()
+        if any(term in text_value for term in ("инфляц", "ставк", "inflation", "key rate")):
+            matches.append(row)
+    return {
+        "category_rows": len(rows),
+        "matching_indicators": matches,
+    }
+
+
+def _inspect_cbr_inflation_html(body: bytes) -> dict[str, object]:
+    html = body.decode("utf-8", errors="replace")
+    links = re.findall(
+        r'href=["\\']([^"\\']*DownloadExcel[^"\\']*)["\\']',
+        html,
+        flags=re.IGNORECASE,
+    )
+    table_dates = re.findall(r">([0-3]?[0-9]\\.[01]?[0-9]\\.20[0-9]{2})<", html)
+    return {
+        "xlsx_links": links[:5],
+        "table_date_labels": table_dates[:5],
+        "table_date_label_count": len(table_dates),
+        "has_rosstat_source": "rosstat" in html.lower(),
+    }
+
+
+def _inspect_cbr_xlsx(body: bytes) -> dict[str, object]:
+    workbook = load_workbook(BytesIO(body), read_only=True, data_only=True)
+    sheets = {}
+    for worksheet in workbook.worksheets:
+        if hasattr(worksheet, "reset_dimensions"):
+            worksheet.reset_dimensions()
+        rows = []
+        row_count = 0
+        for row in worksheet.iter_rows(values_only=True):
+            row_count += 1
+            if len(rows) < 6:
+                rows.append([None if value is None else str(value) for value in row[:8]])
+        sheets[worksheet.title] = {
+            "row_count": row_count,
+            "first_rows": rows,
+        }
+    workbook.close()
+    return {"sheet_names": list(sheets), "sheets": sheets}
+
 def probe_sources(config_path: Path, output_path: Path) -> dict[str, object]:
     config = json.loads(config_path.read_text(encoding="utf-8"))
     client = SDMXClient(timeout=45)
@@ -364,7 +419,13 @@ def probe_sources(config_path: Path, output_path: Path) -> dict[str, object]:
                     "response_preview": response.body[:50000].decode("utf-8", errors="replace"),
                 }
             )
-            if source["source_id"].startswith("oecd_") and status == "reachable":
+            if source["source_id"] == "cbr_statistics_categories" and status == "reachable":
+                record["cbr_category_inspection"] = _inspect_cbr_category_json(response.body)
+            elif source["source_id"] == "cbr_inflation_key_rate_page" and status == "reachable":
+                record["cbr_page_inspection"] = _inspect_cbr_inflation_html(response.body)
+            elif source["source_id"].startswith("cbr_inflation_xlsx") and status == "reachable":
+                record["cbr_xlsx_inspection"] = _inspect_cbr_xlsx(response.body)
+            elif source["source_id"].startswith("oecd_") and status == "reachable":
                 record["oecd_inspection"] = _inspect_oecd_sdmx_json(response.body)
             elif source["source_id"].startswith("eurostat_") and status == "reachable":
                 record["eurostat_inspection"] = _inspect_eurostat_jsonstat(response.body)
