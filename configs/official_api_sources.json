@@ -1,5 +1,5 @@
 {
-  "description": "Source-validation batch for Germany and Italy via Eurostat's active HICP dataset, monthly unemployment and quarterly GDP, plus Rosstat's official CPI page and data-showcase descriptor. Austria and Sweden are already integrated and are not repeated.",
+  "description": "Source-validation batch for Germany and Italy via Eurostat's active HICP dataset, monthly unemployment and quarterly GDP, plus Rosstat's official CPI page and data-showcase descriptor. Austria and Sweden are already integrated and are not repeated. Includes one bounded BLS Public Data API v1 POST probe for the US.",
   "sources": [
     {
       "source_id": "eurostat_deu_hicp_all_indicators_latest",
@@ -97,6 +97,28 @@
         "application/json"
       ],
       "notes": "Official Rosstat data-showcase descriptor referenced by Rosstat CPI methodology documentation; inspect whether the public descriptor endpoint exposes a machine-readable dataset."
+    },
+    {
+      "source_id": "usa_bls_api_v1_recent",
+      "organization": "U.S. Bureau of Labor Statistics",
+      "country": "USA",
+      "protocol": "BLS Public Data API v1 / POST JSON",
+      "discovery_url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
+      "method": "POST",
+      "content_type": "application/json",
+      "accept": "application/json",
+      "expected_content_types": [
+        "application/json"
+      ],
+      "body_json": {
+        "seriesid": [
+          "CUSR0000SA0",
+          "LNS14000000"
+        ],
+        "startyear": "2020",
+        "endyear": "2026"
+      },
+      "notes": "One unauthenticated v1 request for two monthly series over 2020–2026: CPI-U all items, seasonally adjusted (1982-84=100), and total civilian unemployment rate, seasonally adjusted. BLS v1 public tier is limited to 25 requests/day and 10 years/request; this probe deliberately uses one request. Full extraction should use three non-overlapping year windows for 2000–2026 and preserve M01–M12 only."
     }
   ]
 }
