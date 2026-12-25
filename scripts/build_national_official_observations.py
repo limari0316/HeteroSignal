@@ -8,6 +8,7 @@ from pathlib import Path
 import pandas as pd
 
 from heterosignal.national_observations import combine_official_observations
+from heterosignal.national_source_adapters import load_validated_national_sources
 
 DATA = Path("data/processed")
 INPUTS = [
@@ -18,7 +19,8 @@ INPUTS = [
 
 
 def main() -> None:
-    observations = combine_official_observations(INPUTS)
+    national_source_frames = load_validated_national_sources(DATA)
+    observations = combine_official_observations([*INPUTS, *national_source_frames])
     output = DATA / "national_official_observations.csv"
     observations.to_csv(output, index=False, date_format="%Y-%m-%d")
 
@@ -32,6 +34,7 @@ def main() -> None:
             "index_base": str(frame["index_base"].iloc[0]) or None,
             "source": str(frame["source"].iloc[0]),
             "source_url": str(frame["source_url"].iloc[0]),
+            "aggregation": str(frame["aggregation"].iloc[0]),
             "observations": int(len(frame)),
             "first_date": frame["date"].min().date().isoformat(),
             "last_date": frame["date"].max().date().isoformat(),
