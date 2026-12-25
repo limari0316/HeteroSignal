@@ -5,6 +5,9 @@ on:
     paths:
       - "scripts/probe_japan_official_sources.py"
       - "scripts/download_japan_public_datasets.py"
+      - "scripts/extract_japan_official.py"
+      - "src/heterosignal/japan_official.py"
+      - "tests/test_japan_official.py"
       - ".github/workflows/probe-japan-sources.yml"
   workflow_dispatch:
 
