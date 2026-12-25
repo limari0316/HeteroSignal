@@ -143,3 +143,32 @@ def test_normalize_belgium_selects_one_cpi_base_and_quarterly_gdp(tmp_path):
     cpi = frame[frame["indicator"] == "cpi_all_items_2025_100"]
     assert cpi["value"].tolist() == [100.0]
     assert set(frame["frequency"]) == {"monthly", "quarterly"}
+
+
+def test_normalize_flat_national_source_preserves_metadata_and_rejects_wrong_country(tmp_path):
+    from heterosignal.national_source_adapters import normalize_flat_national_source
+
+    path = tmp_path / "swiss.csv"
+    pd.DataFrame(
+        [[
+            "CHE", "cpi_index_2020_12", "2020-12-01", 100.0, "index_points",
+            "Swiss Federal Statistical Office", "monthly", "2020-12=100",
+            "https://example.test/cpi",
+            "published monthly all-items CPI index; December 2020=100",
+        ]],
+        columns=[
+            "country", "indicator", "date", "value", "unit", "source",
+            "frequency", "index_base", "source_url", "aggregation",
+        ],
+    ).to_csv(path, index=False)
+    frame = normalize_flat_national_source(path, expected_country="CHE")
+    assert frame.loc[0, "index_base"] == "2020-12=100"
+    assert frame.loc[0, "frequency"] == "monthly"
+    assert frame.loc[0, "value"] == 100.0
+
+    try:
+        normalize_flat_national_source(path, expected_country="AUS")
+    except ValueError as exc:
+        assert "country" in str(exc)
+    else:
+        raise AssertionError("Expected wrong-country source file to be rejected")
