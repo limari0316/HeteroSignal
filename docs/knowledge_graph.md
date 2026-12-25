@@ -14,7 +14,7 @@ relationships from article content. Signal edges are created when at least one r
 
 ## Export
 
-The World Bank retrieval workflow rebuilds the graph from the full international WDI panel and the official text-signal snapshot. It writes:
+The graph is rebuilt by the WDI/text graph workflow and the national-data integration workflow from the full international WDI panel, the supplementary native-frequency national observations layer and the official text-signal snapshot. It writes:
 
 - `data/processed/heterosignal_provenance.graphml`
 - `data/processed/heterosignal_provenance_graph.metadata.json`
@@ -52,7 +52,7 @@ evaluated extraction methods and should not be inferred from keyword matches.
 
 ## Latest international export
 
-The latest committed graph contains **15,220 nodes and 44,915 edges**: 464 document nodes, 14,661 numeric observation nodes, 21 geography nodes (20 countries plus the euro-area region), 37 indicator nodes, two signal-category nodes, and 35 source nodes. Numeric observations comprise 3,115 annual WDI records plus 11,546 supplementary national-source records across Belgium, Brazil, France, Japan, Luxembourg, the Netherlands, Switzerland, Australia and Canada. The graph contains four `has_signal` edges in this snapshot. The separate monthly U.S. graph remains independent.
+The latest committed graph contains **19,690 nodes and 58,256 edges**: 464 document nodes, 19,108 numeric observation nodes, 21 geography nodes (20 countries plus the euro-area region), 53 indicator nodes, two signal-category nodes and 42 source nodes. Numeric observations comprise 3,115 annual WDI records plus 15,993 supplementary national-source records across 13 countries. The graph contains four `has_signal` edges in this snapshot. The separate monthly U.S. graph remains independent.
 
 ## Separate monthly U.S. graph
 
