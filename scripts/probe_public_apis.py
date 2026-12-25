@@ -10,6 +10,17 @@ from pathlib import Path
 from heterosignal.sdmx import SDMXClient
 
 
+def _content_type_matches(actual: str, expected: list[str]) -> bool:
+    if not expected:
+        return True
+    normalized = actual.split(";", 1)[0].strip().lower()
+    return any(
+        normalized == item.strip().lower()
+        or normalized.startswith(item.strip().lower() + "+")
+        for item in expected
+    )
+
+
 def probe_sources(config_path: Path, output_path: Path) -> dict[str, object]:
     config = json.loads(config_path.read_text(encoding="utf-8"))
     client = SDMXClient(timeout=45)
@@ -28,13 +39,24 @@ def probe_sources(config_path: Path, output_path: Path) -> dict[str, object]:
                 accept=source.get("accept", "*/*"),
                 headers=source.get("headers"),
             )
+            expected_types = source.get("expected_content_types", [])
+            type_matches = _content_type_matches(response.content_type, expected_types)
+            status = (
+                "reachable"
+                if 200 <= response.status_code < 300 and type_matches
+                else "unexpected_content_type"
+                if 200 <= response.status_code < 300
+                else "http_error"
+            )
             record.update(
                 {
-                    "status": "reachable",
+                    "status": status,
                     "http_status": response.status_code,
                     "content_type": response.content_type,
+                    "expected_content_types": expected_types,
+                    "content_type_matches": type_matches,
                     "response_bytes": len(response.body),
-                    "response_preview": response.body[:160].decode("utf-8", errors="replace"),
+                    "response_preview": response.body[:2000].decode("utf-8", errors="replace"),
                 }
             )
         except Exception as exc:  # Keep one provider outage from blocking other probes.
@@ -52,7 +74,7 @@ def probe_sources(config_path: Path, output_path: Path) -> dict[str, object]:
         "probed_at_utc": datetime.now(timezone.utc).isoformat(),
         "configured_sources": len(results),
         "reachable_sources": sum(item["status"] == "reachable" for item in results),
-        "failed_sources": sum(item["status"] == "error" for item in results),
+        "failed_sources": sum(item["status"] != "reachable" for item in results),
         "results": results,
         "note": (
             "Reachability is not proof of a complete data integration. "
