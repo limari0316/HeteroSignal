@@ -40,6 +40,7 @@ def _inspect_ons_mm23_csv(body: bytes) -> dict[str, object]:
     first_value = None
     last_value = None
     row_count = 0
+    sample_rows = []
     for row in reader:
         if not row:
             continue
@@ -48,6 +49,8 @@ def _inspect_ons_mm23_csv(body: bytes) -> dict[str, object]:
         if not row[0].strip():
             continue
         row_count += 1
+        if len(sample_rows) < 20:
+            sample_rows.append({"label": row[0].strip(), "value": row[column].strip()})
         if first_label is None:
             first_label, first_value = row[0].strip(), row[column].strip()
         last_label, last_value = row[0].strip(), row[column].strip()
@@ -61,6 +64,7 @@ def _inspect_ons_mm23_csv(body: bytes) -> dict[str, object]:
         "last_row_label": last_label,
         "first_index_value": first_value,
         "last_index_value": last_value,
+        "sample_rows": sample_rows,
         "selected_series_column": target,
     }
 
@@ -124,7 +128,7 @@ def probe_sources(config_path: Path, output_path: Path) -> dict[str, object]:
             )
             if source["source_id"] == "gbr_ons_mm23_current_csv" and status == "reachable":
                 record["ons_csv_inspection"] = _inspect_ons_mm23_csv(response.body)
-            elif source["source_id"] == "esp_ine_ipc_series_catalogue" and status == "reachable":
+            elif source["source_id"].startswith("esp_ine_ipc_series_page") and status == "reachable":
                 record["matched_series"] = _select_ine_national_overall_cpi_series(response.body)
         except Exception as exc:  # Keep one provider outage from blocking other probes.
             record.update(
