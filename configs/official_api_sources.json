@@ -39,6 +39,24 @@
       "discovery_url": "https://opendata.cbs.nl/ODataCatalog/Tables?$format=json",
       "accept": "application/json",
       "notes": "CBS OData v3 Catalog service; catalog endpoint for table IDs. The previously probed OData service root returned 404, so this catalog route is used for the next probe."
+    },
+    {
+      "source_id": "gbr_ons_cpih01_metadata",
+      "organization": "Office for National Statistics",
+      "country": "GBR",
+      "protocol": "ONS REST JSON API",
+      "discovery_url": "https://api.beta.ons.gov.uk/v1/datasets/cpih01",
+      "accept": "application/json",
+      "notes": "Dataset-specific metadata request for the official monthly CPIH dataset; confirms release frequency, latest version link, unit/base and licence. Observation query selection remains a separate step."
+    },
+    {
+      "source_id": "esp_ine_cpi_series_sample",
+      "organization": "Instituto Nacional de Estadística (INE)",
+      "country": "ESP",
+      "protocol": "INE Tempus3 JSON API",
+      "discovery_url": "https://servicios.ine.es/wstempus/js/EN/DATOS_SERIE/IPC251856?nult=5&tip=AM",
+      "accept": "application/json",
+      "notes": "Official API reference documents DATOS_SERIE and uses IPC251856 as its CPI example series. Small five-observation request tests a concrete national CPI series; verify series definition and metadata before bulk extraction."
     }
   ]
 }
