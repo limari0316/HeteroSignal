@@ -53,6 +53,21 @@ def test_parse_cbr_workbook_rejects_unexpected_schema():
         parse_cbr_workbook(buffer.getvalue(), "https://www.cbr.ru/test.xlsx")
 
 
+def test_parse_cbr_workbook_allows_indicator_specific_missing_values():
+    frame = parse_cbr_workbook(
+        _workbook_bytes([
+            ["11.2026", 7.29, 14.0, 4.0],
+            ["10.2026", None, 6.87, 4.0],
+        ]),
+        "https://www.cbr.ru/test.xlsx",
+    )
+    assert frame.groupby("indicator").size().to_dict() == {
+        "inflation_target": 2,
+        "inflation_yoy_monthly": 1,
+        "key_rate_month_end": 2,
+    }
+
+
 def test_parse_cbr_workbook_rejects_duplicate_months():
     with pytest.raises(ValueError, match="Duplicate country/indicator/date"):
         parse_cbr_workbook(
