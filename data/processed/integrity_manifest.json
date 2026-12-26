@@ -1,7 +1,7 @@
 {
   "algorithm": "sha256",
-  "generated_at_utc": "2026-12-25T23:46:32.384903Z",
-  "file_count": 68,
+  "generated_at_utc": "2026-12-26T19:36:41.420145Z",
+  "file_count": 69,
   "files": [
     {
       "path": "data/processed/australia_national_observations.csv",
@@ -64,6 +64,11 @@
       "sha256": "b43eedf82f6def1d26fbef6cf7a7a4ada6f10aa8e47abae24a42361603e03213"
     },
     {
+      "path": "data/processed/germany_national_observations.csv",
+      "size_bytes": 298771,
+      "sha256": "a5b9be642120924d56bdbff8f205296953b1c08b41a86d2143e944190eeffe73"
+    },
+    {
       "path": "data/processed/heterosignal_provenance.graphml",
       "size_bytes": 18665511,
       "sha256": "aaa6c7f0252ee5e559333ea35783cce704cc8dfa7998665bb6fedc4a4b5879bc"
@@ -71,7 +76,7 @@
     {
       "path": "data/processed/heterosignal_provenance_graph.metadata.json",
       "size_bytes": 780,
-      "sha256": "3e6e6db90ea6fc8f2c8c13bd49c456a1ce28351cc6a712fad5838321666a19e7"
+      "sha256": "cb0ae120adf33c0334ee82d882e7c4526bfe61a2adb566b008f01fde9dc14005"
     },
     {
       "path": "data/processed/heterosignal_us_monthly_provenance.graphml",
@@ -196,7 +201,7 @@
     {
       "path": "data/processed/national_official_observations.metadata.json",
       "size_bytes": 46420,
-      "sha256": "2dd2c978775262b4571383d79c51cc87948a268c5fda0cacd192a2be6ebeab49"
+      "sha256": "cfb0945a8cf0e061299c347868049d37e6918ba7071cb8a5a557d6a6e841d888"
     },
     {
       "path": "data/processed/national_wdi_reconciliation.csv",
@@ -230,8 +235,8 @@
     },
     {
       "path": "data/processed/official_api_catalogues.json",
-      "size_bytes": 7918,
-      "sha256": "65dee7b2ca84fe4199aef6bd50d072c76f8c49e4fb70c80ad9efa4bb9e4535db"
+      "size_bytes": 10590,
+      "sha256": "e9ac2129021d9fcc3634c2237354e0161fe6ba3bc15adf4293689396feb64581"
     },
     {
       "path": "data/processed/official_economic_text_signals.csv",
@@ -245,8 +250,8 @@
     },
     {
       "path": "data/processed/public_api_probe.metadata.json",
-      "size_bytes": 428091,
-      "sha256": "a4e9241b0cddd83f1f8a326308986e68bd7109d353d0a21877f027b854c3709e"
+      "size_bytes": 613802,
+      "sha256": "0117e86217f8e3ef0d5b1919da49bcb2c75384a03485b940253bb01f42ee3695"
     },
     {
       "path": "data/processed/singapore_national_observations.csv",
