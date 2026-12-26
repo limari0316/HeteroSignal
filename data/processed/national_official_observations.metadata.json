@@ -1,7 +1,7 @@
 {
   "dataset": "national_official_observations",
-  "generated_at_utc": "2026-12-26T19:36:36.532286+00:00",
-  "rows": 18599,
+  "generated_at_utc": "2026-12-26T20:05:29.369534+00:00",
+  "rows": 19543,
   "countries": [
     "AUS",
     "AUT",
@@ -9,6 +9,7 @@
     "BRA",
     "CAN",
     "CHE",
+    "DEU",
     "ESP",
     "FRA",
     "GBR",
@@ -19,7 +20,7 @@
     "SGP",
     "SWE"
   ],
-  "series_count": 76,
+  "series_count": 79,
   "series": [
     {
       "country": "AUS",
@@ -335,6 +336,51 @@
       "missing_periods_within_range": 0,
       "first_date": "2020-12-01",
       "last_date": "2026-11-01"
+    },
+    {
+      "country": "DEU",
+      "indicator": "hicp_index_monthly_2025_100",
+      "frequency": "monthly",
+      "unit": "index_points",
+      "index_base": "2025=100",
+      "source": "Eurostat",
+      "source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?lang=EN&format=JSON&geo=DE&freq=M&coicop18=TOTAL&unit=I25",
+      "aggregation": "Published monthly all-items HICP index; unit I25, 2025=100.",
+      "observations": 371,
+      "expected_periods_within_range": 371,
+      "missing_periods_within_range": 0,
+      "first_date": "1996-01-01",
+      "last_date": "2026-11-01"
+    },
+    {
+      "country": "DEU",
+      "indicator": "real_gdp_quarterly_clv2020",
+      "frequency": "quarterly",
+      "unit": "million_euro",
+      "index_base": null,
+      "source": "Eurostat",
+      "source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/namq_10_gdp?lang=EN&format=JSON&freq=Q&na_item=B1GQ&unit=CLV20_MEUR&s_adj=SCA&geo=DE",
+      "aggregation": "Published quarterly GDP at market prices; chain-linked volumes 2020, seasonally and calendar adjusted, million euro.",
+      "observations": 143,
+      "expected_periods_within_range": 143,
+      "missing_periods_within_range": 0,
+      "first_date": "1991-01-01",
+      "last_date": "2026-07-01"
+    },
+    {
+      "country": "DEU",
+      "indicator": "unemployment_rate_monthly_sa",
+      "frequency": "monthly",
+      "unit": "percent",
+      "index_base": null,
+      "source": "Eurostat",
+      "source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?lang=EN&format=JSON&freq=M&s_adj=SA&age=TOTAL&unit=PC_ACT&sex=T&geo=DE",
+      "aggregation": "Published monthly unemployment rate; total sex and age, seasonally adjusted, percent of labour force.",
+      "observations": 430,
+      "expected_periods_within_range": 430,
+      "missing_periods_within_range": 0,
+      "first_date": "1991-01-01",
+      "last_date": "2026-10-01"
     },
     {
       "country": "ESP",
