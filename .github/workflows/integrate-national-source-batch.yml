@@ -16,7 +16,9 @@ on:
       - "scripts/prepare_germany_national.py"
       - "tests/test_germany_official.py"
       - "scripts/prepare_italy_national.py"
+      - "scripts/prepare_russia_national.py"
       - "tests/test_italy_official.py"
+      - "tests/test_russia_national.py"
       - "tests/test_us_bls_national.py"
       - "tests/test_public_api_probe.py"
   workflow_dispatch:
@@ -91,6 +93,8 @@ jobs:
         run: python scripts/prepare_germany_national.py --output-dir data/processed
       - name: Prepare Italy Eurostat national observations
         run: python scripts/prepare_italy_national.py --output-dir data/processed
+      - name: Prepare Russia Bank of Russia monthly observations
+        run: python scripts/prepare_russia_national.py --output-dir data/processed
       - name: Compile Python modules
         run: python -m compileall -q src scripts app.py
       - name: Run test suite
@@ -127,6 +131,7 @@ jobs:
             data/processed/sweden_national_observations.csv \
             data/processed/germany_national_observations.csv \
             data/processed/italy_national_observations.csv \
+            data/processed/russia_national_observations.csv \
             data/processed/japan_cpi_monthly_integrated.csv \
             data/processed/japan_unemployment_monthly_integrated.csv \
             data/processed/japan_real_gdp_quarterly_integrated.csv \
@@ -140,7 +145,7 @@ jobs:
             echo "No integration changes to commit."
             exit 0
           fi
-          git commit -m "Integrate validated Austria and Sweden national observations"
+          git commit -m "Integrate Russia official monthly inflation and policy rates"
           for attempt in 1 2 3; do
             if ! git pull --rebase origin main; then
               conflicts="$(git diff --name-only --diff-filter=U | sort)"
