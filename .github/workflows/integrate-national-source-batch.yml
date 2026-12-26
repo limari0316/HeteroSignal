@@ -144,7 +144,7 @@ jobs:
               fi
               while IFS= read -r path; do
                 case "$path" in
-                  data/processed/heterosignal_provenance.graphml|data/processed/heterosignal_provenance_graph.metadata.json|data/processed/integrity_manifest.json|data/processed/national_wdi_reconciliation.csv)
+                  data/processed/heterosignal_provenance.graphml|data/processed/heterosignal_provenance_graph.metadata.json|data/processed/integrity_manifest.json|data/processed/national_wdi_reconciliation.csv|data/processed/national_official_observations.metadata.json)
                     git checkout --theirs "$path"
                     git add "$path"
                     ;;
@@ -157,6 +157,7 @@ jobs:
               GIT_EDITOR=true git rebase --continue
             fi
 
+            python scripts/build_national_official_observations.py
             python scripts/build_national_wdi_reconciliation.py
             python scripts/build_knowledge_graph.py \
               --observations data/processed/international_indicators.csv \
