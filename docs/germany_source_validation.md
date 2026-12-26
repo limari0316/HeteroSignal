@@ -2,7 +2,7 @@
 
 ## Scope and status
 
-Germany (DEU) is not yet present in `data/processed/national_official_observations.csv`. The current work is source validation and query correction only; it must not be reported as an integrated national dataset.
+Germany (DEU) is integrated in `data/processed/national_official_observations.csv` through the reproducible Eurostat extractor. The latest successful integration run is GitHub Actions run 52004506794. The integrated layer contains 371 monthly HICP observations, 430 monthly unemployment observations and 143 quarterly real-GDP observations (944 total).
 
 The selected public source for the first comparable macroeconomic series is Eurostat's Statistics REST API. Eurostat documents that this API is free, open for public use, and returns JSON-stat 2.0 data. This makes it suitable for a consistent cross-country panel. Destatis GENESIS-Online remains the national-source alternative for a later source-level reconciliation.
 
@@ -26,7 +26,7 @@ Commit `0cab078379492f6de8ff5d83268e8f2dfe39e779` corrected the query parameters
 - Unemployment: remove the single-period `time=2026-10` filter so the API returns the full available monthly history.
 - GDP: retain the validated quarterly real-GDP query.
 
-The follow-up API probe was queued after the configuration commit. Until that run completes, the corrected HICP and unemployment queries are not marked as re-verified.
+The corrected queries were executed by the integration workflow. The resulting national layer metadata reports 371 HICP observations, 430 unemployment observations and 143 GDP observations. Missing source periods are not interpolated.
 
 ## Next steps before integration
 
