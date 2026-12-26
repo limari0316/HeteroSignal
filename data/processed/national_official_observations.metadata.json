@@ -1,7 +1,7 @@
 {
   "dataset": "national_official_observations",
-  "generated_at_utc": "2026-12-26T20:32:21.921472+00:00",
-  "rows": 19543,
+  "generated_at_utc": "2026-12-26T20:48:45.660985+00:00",
+  "rows": 20563,
   "countries": [
     "AUS",
     "AUT",
@@ -14,13 +14,14 @@
     "FRA",
     "GBR",
     "IND",
+    "ITA",
     "JPN",
     "LUX",
     "NLD",
     "SGP",
     "SWE"
   ],
-  "series_count": 79,
+  "series_count": 82,
   "series": [
     {
       "country": "AUS",
@@ -696,6 +697,51 @@
       "missing_periods_within_range": 0,
       "first_date": "2025-04-01",
       "last_date": "2026-11-01"
+    },
+    {
+      "country": "ITA",
+      "indicator": "hicp_index_monthly_2025_100",
+      "frequency": "monthly",
+      "unit": "index_points",
+      "index_base": "2025=100",
+      "source": "Eurostat",
+      "source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?lang=EN&format=JSON&geo=IT&freq=M&coicop18=TOTAL&unit=I25",
+      "aggregation": "Published monthly all-items HICP index; unit I25, 2025=100.",
+      "observations": 371,
+      "expected_periods_within_range": 371,
+      "missing_periods_within_range": 0,
+      "first_date": "1996-01-01",
+      "last_date": "2026-11-01"
+    },
+    {
+      "country": "ITA",
+      "indicator": "real_gdp_quarterly_clv2020",
+      "frequency": "quarterly",
+      "unit": "million_euro",
+      "index_base": null,
+      "source": "Eurostat",
+      "source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/namq_10_gdp?lang=EN&format=JSON&freq=Q&na_item=B1GQ&unit=CLV20_MEUR&s_adj=SCA&geo=IT",
+      "aggregation": "Published quarterly GDP at market prices; chain-linked volumes 2020, seasonally and calendar adjusted, million euro.",
+      "observations": 123,
+      "expected_periods_within_range": 123,
+      "missing_periods_within_range": 0,
+      "first_date": "1996-01-01",
+      "last_date": "2026-07-01"
+    },
+    {
+      "country": "ITA",
+      "indicator": "unemployment_rate_monthly_sa",
+      "frequency": "monthly",
+      "unit": "percent",
+      "index_base": null,
+      "source": "Eurostat",
+      "source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?lang=EN&format=JSON&freq=M&s_adj=SA&age=TOTAL&unit=PC_ACT&sex=T&geo=IT",
+      "aggregation": "Published monthly unemployment rate; total sex and age, seasonally adjusted, percent of labour force.",
+      "observations": 526,
+      "expected_periods_within_range": 526,
+      "missing_periods_within_range": 0,
+      "first_date": "1983-01-01",
+      "last_date": "2026-10-01"
     },
     {
       "country": "JPN",
