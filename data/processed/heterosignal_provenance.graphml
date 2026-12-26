@@ -190072,6 +190072,847 @@
       <data key="d10">2026-11-01</data>
       <data key="d11">8.6</data>
     </node>
+    <node id="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d2">source</data>
+      <data key="d5">U.S. Bureau of Labor Statistics (BLS)</data>
+      <data key="d6">U.S. Bureau of Labor Statistics (BLS)</data>
+    </node>
+    <node id="indicator:cpi_u_sa">
+      <data key="d2">indicator</data>
+      <data key="d3">cpi_u_sa</data>
+      <data key="d5">cpi_u_sa</data>
+      <data key="d7">index_points</data>
+    </node>
+    <node id="observation:USA:cpi_u_sa:2024-01-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA cpi_u_sa 2024-01-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">cpi_u_sa</data>
+      <data key="d10">2024-01-01</data>
+      <data key="d11">309.698</data>
+    </node>
+    <node id="observation:USA:cpi_u_sa:2024-02-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA cpi_u_sa 2024-02-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">cpi_u_sa</data>
+      <data key="d10">2024-02-01</data>
+      <data key="d11">310.967</data>
+    </node>
+    <node id="observation:USA:cpi_u_sa:2024-03-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA cpi_u_sa 2024-03-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">cpi_u_sa</data>
+      <data key="d10">2024-03-01</data>
+      <data key="d11">312.345</data>
+    </node>
+    <node id="observation:USA:cpi_u_sa:2024-04-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA cpi_u_sa 2024-04-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">cpi_u_sa</data>
+      <data key="d10">2024-04-01</data>
+      <data key="d11">313.023</data>
+    </node>
+    <node id="observation:USA:cpi_u_sa:2024-05-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA cpi_u_sa 2024-05-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">cpi_u_sa</data>
+      <data key="d10">2024-05-01</data>
+      <data key="d11">313.175</data>
+    </node>
+    <node id="observation:USA:cpi_u_sa:2024-06-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA cpi_u_sa 2024-06-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">cpi_u_sa</data>
+      <data key="d10">2024-06-01</data>
+      <data key="d11">313.044</data>
+    </node>
+    <node id="observation:USA:cpi_u_sa:2024-07-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA cpi_u_sa 2024-07-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">cpi_u_sa</data>
+      <data key="d10">2024-07-01</data>
+      <data key="d11">313.569</data>
+    </node>
+    <node id="observation:USA:cpi_u_sa:2024-08-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA cpi_u_sa 2024-08-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">cpi_u_sa</data>
+      <data key="d10">2024-08-01</data>
+      <data key="d11">314.062</data>
+    </node>
+    <node id="observation:USA:cpi_u_sa:2024-09-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA cpi_u_sa 2024-09-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">cpi_u_sa</data>
+      <data key="d10">2024-09-01</data>
+      <data key="d11">314.732</data>
+    </node>
+    <node id="observation:USA:cpi_u_sa:2024-10-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA cpi_u_sa 2024-10-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">cpi_u_sa</data>
+      <data key="d10">2024-10-01</data>
+      <data key="d11">315.631</data>
+    </node>
+    <node id="observation:USA:cpi_u_sa:2024-11-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA cpi_u_sa 2024-11-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">cpi_u_sa</data>
+      <data key="d10">2024-11-01</data>
+      <data key="d11">316.528</data>
+    </node>
+    <node id="observation:USA:cpi_u_sa:2024-12-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA cpi_u_sa 2024-12-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">cpi_u_sa</data>
+      <data key="d10">2024-12-01</data>
+      <data key="d11">317.604</data>
+    </node>
+    <node id="observation:USA:cpi_u_sa:2025-01-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA cpi_u_sa 2025-01-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">cpi_u_sa</data>
+      <data key="d10">2025-01-01</data>
+      <data key="d11">318.961</data>
+    </node>
+    <node id="observation:USA:cpi_u_sa:2025-02-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA cpi_u_sa 2025-02-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">cpi_u_sa</data>
+      <data key="d10">2025-02-01</data>
+      <data key="d11">319.679</data>
+    </node>
+    <node id="observation:USA:cpi_u_sa:2025-03-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA cpi_u_sa 2025-03-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">cpi_u_sa</data>
+      <data key="d10">2025-03-01</data>
+      <data key="d11">319.785</data>
+    </node>
+    <node id="observation:USA:cpi_u_sa:2025-04-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA cpi_u_sa 2025-04-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">cpi_u_sa</data>
+      <data key="d10">2025-04-01</data>
+      <data key="d11">320.302</data>
+    </node>
+    <node id="observation:USA:cpi_u_sa:2025-05-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA cpi_u_sa 2025-05-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">cpi_u_sa</data>
+      <data key="d10">2025-05-01</data>
+      <data key="d11">320.62</data>
+    </node>
+    <node id="observation:USA:cpi_u_sa:2025-06-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA cpi_u_sa 2025-06-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">cpi_u_sa</data>
+      <data key="d10">2025-06-01</data>
+      <data key="d11">321.435</data>
+    </node>
+    <node id="observation:USA:cpi_u_sa:2025-07-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA cpi_u_sa 2025-07-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">cpi_u_sa</data>
+      <data key="d10">2025-07-01</data>
+      <data key="d11">322.169</data>
+    </node>
+    <node id="observation:USA:cpi_u_sa:2025-08-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA cpi_u_sa 2025-08-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">cpi_u_sa</data>
+      <data key="d10">2025-08-01</data>
+      <data key="d11">323.291</data>
+    </node>
+    <node id="observation:USA:cpi_u_sa:2025-09-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA cpi_u_sa 2025-09-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">cpi_u_sa</data>
+      <data key="d10">2025-09-01</data>
+      <data key="d11">324.245</data>
+    </node>
+    <node id="observation:USA:cpi_u_sa:2025-11-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA cpi_u_sa 2025-11-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">cpi_u_sa</data>
+      <data key="d10">2025-11-01</data>
+      <data key="d11">325.063</data>
+    </node>
+    <node id="observation:USA:cpi_u_sa:2025-12-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA cpi_u_sa 2025-12-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">cpi_u_sa</data>
+      <data key="d10">2025-12-01</data>
+      <data key="d11">326.031</data>
+    </node>
+    <node id="observation:USA:cpi_u_sa:2026-01-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA cpi_u_sa 2026-01-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">cpi_u_sa</data>
+      <data key="d10">2026-01-01</data>
+      <data key="d11">326.588</data>
+    </node>
+    <node id="observation:USA:cpi_u_sa:2026-02-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA cpi_u_sa 2026-02-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">cpi_u_sa</data>
+      <data key="d10">2026-02-01</data>
+      <data key="d11">327.46</data>
+    </node>
+    <node id="observation:USA:cpi_u_sa:2026-03-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA cpi_u_sa 2026-03-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">cpi_u_sa</data>
+      <data key="d10">2026-03-01</data>
+      <data key="d11">330.293</data>
+    </node>
+    <node id="observation:USA:cpi_u_sa:2026-04-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA cpi_u_sa 2026-04-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">cpi_u_sa</data>
+      <data key="d10">2026-04-01</data>
+      <data key="d11">332.407</data>
+    </node>
+    <node id="observation:USA:cpi_u_sa:2026-05-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA cpi_u_sa 2026-05-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">cpi_u_sa</data>
+      <data key="d10">2026-05-01</data>
+      <data key="d11">333.979</data>
+    </node>
+    <node id="observation:USA:cpi_u_sa:2026-06-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA cpi_u_sa 2026-06-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">cpi_u_sa</data>
+      <data key="d10">2026-06-01</data>
+      <data key="d11">332.568</data>
+    </node>
+    <node id="observation:USA:cpi_u_sa:2026-07-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA cpi_u_sa 2026-07-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">cpi_u_sa</data>
+      <data key="d10">2026-07-01</data>
+      <data key="d11">332.813</data>
+    </node>
+    <node id="observation:USA:cpi_u_sa:2026-08-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA cpi_u_sa 2026-08-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">cpi_u_sa</data>
+      <data key="d10">2026-08-01</data>
+      <data key="d11">334.131</data>
+    </node>
+    <node id="observation:USA:cpi_u_sa:2026-09-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA cpi_u_sa 2026-09-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">cpi_u_sa</data>
+      <data key="d10">2026-09-01</data>
+      <data key="d11">336.298</data>
+    </node>
+    <node id="observation:USA:cpi_u_sa:2026-10-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA cpi_u_sa 2026-10-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">cpi_u_sa</data>
+      <data key="d10">2026-10-01</data>
+      <data key="d11">337.476</data>
+    </node>
+    <node id="observation:USA:cpi_u_sa:2026-11-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA cpi_u_sa 2026-11-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">cpi_u_sa</data>
+      <data key="d10">2026-11-01</data>
+      <data key="d11">337.196</data>
+    </node>
+    <node id="indicator:nonfarm_employment_sa">
+      <data key="d2">indicator</data>
+      <data key="d3">nonfarm_employment_sa</data>
+      <data key="d5">nonfarm_employment_sa</data>
+      <data key="d7">thousand_jobs</data>
+    </node>
+    <node id="observation:USA:nonfarm_employment_sa:2024-01-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA nonfarm_employment_sa 2024-01-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">nonfarm_employment_sa</data>
+      <data key="d10">2024-01-01</data>
+      <data key="d11">157032.0</data>
+    </node>
+    <node id="observation:USA:nonfarm_employment_sa:2024-02-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA nonfarm_employment_sa 2024-02-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">nonfarm_employment_sa</data>
+      <data key="d10">2024-02-01</data>
+      <data key="d11">157238.0</data>
+    </node>
+    <node id="observation:USA:nonfarm_employment_sa:2024-03-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA nonfarm_employment_sa 2024-03-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">nonfarm_employment_sa</data>
+      <data key="d10">2024-03-01</data>
+      <data key="d11">157466.0</data>
+    </node>
+    <node id="observation:USA:nonfarm_employment_sa:2024-04-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA nonfarm_employment_sa 2024-04-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">nonfarm_employment_sa</data>
+      <data key="d10">2024-04-01</data>
+      <data key="d11">157530.0</data>
+    </node>
+    <node id="observation:USA:nonfarm_employment_sa:2024-05-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA nonfarm_employment_sa 2024-05-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">nonfarm_employment_sa</data>
+      <data key="d10">2024-05-01</data>
+      <data key="d11">157608.0</data>
+    </node>
+    <node id="observation:USA:nonfarm_employment_sa:2024-06-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA nonfarm_employment_sa 2024-06-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">nonfarm_employment_sa</data>
+      <data key="d10">2024-06-01</data>
+      <data key="d11">157695.0</data>
+    </node>
+    <node id="observation:USA:nonfarm_employment_sa:2024-07-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA nonfarm_employment_sa 2024-07-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">nonfarm_employment_sa</data>
+      <data key="d10">2024-07-01</data>
+      <data key="d11">157748.0</data>
+    </node>
+    <node id="observation:USA:nonfarm_employment_sa:2024-08-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA nonfarm_employment_sa 2024-08-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">nonfarm_employment_sa</data>
+      <data key="d10">2024-08-01</data>
+      <data key="d11">157757.0</data>
+    </node>
+    <node id="observation:USA:nonfarm_employment_sa:2024-09-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA nonfarm_employment_sa 2024-09-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">nonfarm_employment_sa</data>
+      <data key="d10">2024-09-01</data>
+      <data key="d11">157912.0</data>
+    </node>
+    <node id="observation:USA:nonfarm_employment_sa:2024-10-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA nonfarm_employment_sa 2024-10-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">nonfarm_employment_sa</data>
+      <data key="d10">2024-10-01</data>
+      <data key="d11">157945.0</data>
+    </node>
+    <node id="observation:USA:nonfarm_employment_sa:2024-11-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA nonfarm_employment_sa 2024-11-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">nonfarm_employment_sa</data>
+      <data key="d10">2024-11-01</data>
+      <data key="d11">158079.0</data>
+    </node>
+    <node id="observation:USA:nonfarm_employment_sa:2024-12-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA nonfarm_employment_sa 2024-12-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">nonfarm_employment_sa</data>
+      <data key="d10">2024-12-01</data>
+      <data key="d11">158316.0</data>
+    </node>
+    <node id="observation:USA:nonfarm_employment_sa:2025-01-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA nonfarm_employment_sa 2025-01-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">nonfarm_employment_sa</data>
+      <data key="d10">2025-01-01</data>
+      <data key="d11">158268.0</data>
+    </node>
+    <node id="observation:USA:nonfarm_employment_sa:2025-02-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA nonfarm_employment_sa 2025-02-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">nonfarm_employment_sa</data>
+      <data key="d10">2025-02-01</data>
+      <data key="d11">158310.0</data>
+    </node>
+    <node id="observation:USA:nonfarm_employment_sa:2025-03-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA nonfarm_employment_sa 2025-03-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">nonfarm_employment_sa</data>
+      <data key="d10">2025-03-01</data>
+      <data key="d11">158377.0</data>
+    </node>
+    <node id="observation:USA:nonfarm_employment_sa:2025-04-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA nonfarm_employment_sa 2025-04-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">nonfarm_employment_sa</data>
+      <data key="d10">2025-04-01</data>
+      <data key="d11">158485.0</data>
+    </node>
+    <node id="observation:USA:nonfarm_employment_sa:2025-05-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA nonfarm_employment_sa 2025-05-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">nonfarm_employment_sa</data>
+      <data key="d10">2025-05-01</data>
+      <data key="d11">158498.0</data>
+    </node>
+    <node id="observation:USA:nonfarm_employment_sa:2025-06-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA nonfarm_employment_sa 2025-06-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">nonfarm_employment_sa</data>
+      <data key="d10">2025-06-01</data>
+      <data key="d11">158478.0</data>
+    </node>
+    <node id="observation:USA:nonfarm_employment_sa:2025-07-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA nonfarm_employment_sa 2025-07-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">nonfarm_employment_sa</data>
+      <data key="d10">2025-07-01</data>
+      <data key="d11">158542.0</data>
+    </node>
+    <node id="observation:USA:nonfarm_employment_sa:2025-08-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA nonfarm_employment_sa 2025-08-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">nonfarm_employment_sa</data>
+      <data key="d10">2025-08-01</data>
+      <data key="d11">158472.0</data>
+    </node>
+    <node id="observation:USA:nonfarm_employment_sa:2025-09-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA nonfarm_employment_sa 2025-09-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">nonfarm_employment_sa</data>
+      <data key="d10">2025-09-01</data>
+      <data key="d11">158548.0</data>
+    </node>
+    <node id="observation:USA:nonfarm_employment_sa:2025-10-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA nonfarm_employment_sa 2025-10-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">nonfarm_employment_sa</data>
+      <data key="d10">2025-10-01</data>
+      <data key="d11">158408.0</data>
+    </node>
+    <node id="observation:USA:nonfarm_employment_sa:2025-11-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA nonfarm_employment_sa 2025-11-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">nonfarm_employment_sa</data>
+      <data key="d10">2025-11-01</data>
+      <data key="d11">158449.0</data>
+    </node>
+    <node id="observation:USA:nonfarm_employment_sa:2025-12-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA nonfarm_employment_sa 2025-12-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">nonfarm_employment_sa</data>
+      <data key="d10">2025-12-01</data>
+      <data key="d11">158432.0</data>
+    </node>
+    <node id="observation:USA:nonfarm_employment_sa:2026-01-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA nonfarm_employment_sa 2026-01-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">nonfarm_employment_sa</data>
+      <data key="d10">2026-01-01</data>
+      <data key="d11">158592.0</data>
+    </node>
+    <node id="observation:USA:nonfarm_employment_sa:2026-02-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA nonfarm_employment_sa 2026-02-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">nonfarm_employment_sa</data>
+      <data key="d10">2026-02-01</data>
+      <data key="d11">158436.0</data>
+    </node>
+    <node id="observation:USA:nonfarm_employment_sa:2026-03-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA nonfarm_employment_sa 2026-03-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">nonfarm_employment_sa</data>
+      <data key="d10">2026-03-01</data>
+      <data key="d11">158650.0</data>
+    </node>
+    <node id="observation:USA:nonfarm_employment_sa:2026-04-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA nonfarm_employment_sa 2026-04-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">nonfarm_employment_sa</data>
+      <data key="d10">2026-04-01</data>
+      <data key="d11">158798.0</data>
+    </node>
+    <node id="observation:USA:nonfarm_employment_sa:2026-05-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA nonfarm_employment_sa 2026-05-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">nonfarm_employment_sa</data>
+      <data key="d10">2026-05-01</data>
+      <data key="d11">158861.0</data>
+    </node>
+    <node id="observation:USA:nonfarm_employment_sa:2026-06-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA nonfarm_employment_sa 2026-06-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">nonfarm_employment_sa</data>
+      <data key="d10">2026-06-01</data>
+      <data key="d11">158892.0</data>
+    </node>
+    <node id="observation:USA:nonfarm_employment_sa:2026-07-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA nonfarm_employment_sa 2026-07-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">nonfarm_employment_sa</data>
+      <data key="d10">2026-07-01</data>
+      <data key="d11">158882.0</data>
+    </node>
+    <node id="observation:USA:nonfarm_employment_sa:2026-08-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA nonfarm_employment_sa 2026-08-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">nonfarm_employment_sa</data>
+      <data key="d10">2026-08-01</data>
+      <data key="d11">159068.0</data>
+    </node>
+    <node id="observation:USA:nonfarm_employment_sa:2026-09-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA nonfarm_employment_sa 2026-09-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">nonfarm_employment_sa</data>
+      <data key="d10">2026-09-01</data>
+      <data key="d11">159071.0</data>
+    </node>
+    <node id="observation:USA:nonfarm_employment_sa:2026-10-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA nonfarm_employment_sa 2026-10-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">nonfarm_employment_sa</data>
+      <data key="d10">2026-10-01</data>
+      <data key="d11">159215.0</data>
+    </node>
+    <node id="observation:USA:nonfarm_employment_sa:2026-11-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA nonfarm_employment_sa 2026-11-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">nonfarm_employment_sa</data>
+      <data key="d10">2026-11-01</data>
+      <data key="d11">159209.0</data>
+    </node>
+    <node id="observation:USA:unemployment_rate_sa:2024-01-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA unemployment_rate_sa 2024-01-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">unemployment_rate_sa</data>
+      <data key="d10">2024-01-01</data>
+      <data key="d11">3.7</data>
+    </node>
+    <node id="observation:USA:unemployment_rate_sa:2024-02-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA unemployment_rate_sa 2024-02-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">unemployment_rate_sa</data>
+      <data key="d10">2024-02-01</data>
+      <data key="d11">3.9</data>
+    </node>
+    <node id="observation:USA:unemployment_rate_sa:2024-03-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA unemployment_rate_sa 2024-03-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">unemployment_rate_sa</data>
+      <data key="d10">2024-03-01</data>
+      <data key="d11">3.9</data>
+    </node>
+    <node id="observation:USA:unemployment_rate_sa:2024-04-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA unemployment_rate_sa 2024-04-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">unemployment_rate_sa</data>
+      <data key="d10">2024-04-01</data>
+      <data key="d11">3.9</data>
+    </node>
+    <node id="observation:USA:unemployment_rate_sa:2024-05-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA unemployment_rate_sa 2024-05-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">unemployment_rate_sa</data>
+      <data key="d10">2024-05-01</data>
+      <data key="d11">3.9</data>
+    </node>
+    <node id="observation:USA:unemployment_rate_sa:2024-06-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA unemployment_rate_sa 2024-06-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">unemployment_rate_sa</data>
+      <data key="d10">2024-06-01</data>
+      <data key="d11">4.1</data>
+    </node>
+    <node id="observation:USA:unemployment_rate_sa:2024-07-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA unemployment_rate_sa 2024-07-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">unemployment_rate_sa</data>
+      <data key="d10">2024-07-01</data>
+      <data key="d11">4.2</data>
+    </node>
+    <node id="observation:USA:unemployment_rate_sa:2024-08-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA unemployment_rate_sa 2024-08-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">unemployment_rate_sa</data>
+      <data key="d10">2024-08-01</data>
+      <data key="d11">4.2</data>
+    </node>
+    <node id="observation:USA:unemployment_rate_sa:2024-09-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA unemployment_rate_sa 2024-09-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">unemployment_rate_sa</data>
+      <data key="d10">2024-09-01</data>
+      <data key="d11">4.1</data>
+    </node>
+    <node id="observation:USA:unemployment_rate_sa:2024-10-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA unemployment_rate_sa 2024-10-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">unemployment_rate_sa</data>
+      <data key="d10">2024-10-01</data>
+      <data key="d11">4.1</data>
+    </node>
+    <node id="observation:USA:unemployment_rate_sa:2024-11-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA unemployment_rate_sa 2024-11-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">unemployment_rate_sa</data>
+      <data key="d10">2024-11-01</data>
+      <data key="d11">4.2</data>
+    </node>
+    <node id="observation:USA:unemployment_rate_sa:2024-12-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA unemployment_rate_sa 2024-12-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">unemployment_rate_sa</data>
+      <data key="d10">2024-12-01</data>
+      <data key="d11">4.1</data>
+    </node>
+    <node id="observation:USA:unemployment_rate_sa:2025-01-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA unemployment_rate_sa 2025-01-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">unemployment_rate_sa</data>
+      <data key="d10">2025-01-01</data>
+      <data key="d11">4.0</data>
+    </node>
+    <node id="observation:USA:unemployment_rate_sa:2025-02-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA unemployment_rate_sa 2025-02-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">unemployment_rate_sa</data>
+      <data key="d10">2025-02-01</data>
+      <data key="d11">4.2</data>
+    </node>
+    <node id="observation:USA:unemployment_rate_sa:2025-03-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA unemployment_rate_sa 2025-03-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">unemployment_rate_sa</data>
+      <data key="d10">2025-03-01</data>
+      <data key="d11">4.2</data>
+    </node>
+    <node id="observation:USA:unemployment_rate_sa:2025-04-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA unemployment_rate_sa 2025-04-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">unemployment_rate_sa</data>
+      <data key="d10">2025-04-01</data>
+      <data key="d11">4.2</data>
+    </node>
+    <node id="observation:USA:unemployment_rate_sa:2025-05-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA unemployment_rate_sa 2025-05-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">unemployment_rate_sa</data>
+      <data key="d10">2025-05-01</data>
+      <data key="d11">4.3</data>
+    </node>
+    <node id="observation:USA:unemployment_rate_sa:2025-06-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA unemployment_rate_sa 2025-06-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">unemployment_rate_sa</data>
+      <data key="d10">2025-06-01</data>
+      <data key="d11">4.1</data>
+    </node>
+    <node id="observation:USA:unemployment_rate_sa:2025-07-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA unemployment_rate_sa 2025-07-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">unemployment_rate_sa</data>
+      <data key="d10">2025-07-01</data>
+      <data key="d11">4.3</data>
+    </node>
+    <node id="observation:USA:unemployment_rate_sa:2025-08-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA unemployment_rate_sa 2025-08-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">unemployment_rate_sa</data>
+      <data key="d10">2025-08-01</data>
+      <data key="d11">4.3</data>
+    </node>
+    <node id="observation:USA:unemployment_rate_sa:2025-09-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA unemployment_rate_sa 2025-09-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">unemployment_rate_sa</data>
+      <data key="d10">2025-09-01</data>
+      <data key="d11">4.4</data>
+    </node>
+    <node id="observation:USA:unemployment_rate_sa:2025-11-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA unemployment_rate_sa 2025-11-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">unemployment_rate_sa</data>
+      <data key="d10">2025-11-01</data>
+      <data key="d11">4.5</data>
+    </node>
+    <node id="observation:USA:unemployment_rate_sa:2025-12-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA unemployment_rate_sa 2025-12-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">unemployment_rate_sa</data>
+      <data key="d10">2025-12-01</data>
+      <data key="d11">4.4</data>
+    </node>
+    <node id="observation:USA:unemployment_rate_sa:2026-01-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA unemployment_rate_sa 2026-01-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">unemployment_rate_sa</data>
+      <data key="d10">2026-01-01</data>
+      <data key="d11">4.3</data>
+    </node>
+    <node id="observation:USA:unemployment_rate_sa:2026-02-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA unemployment_rate_sa 2026-02-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">unemployment_rate_sa</data>
+      <data key="d10">2026-02-01</data>
+      <data key="d11">4.4</data>
+    </node>
+    <node id="observation:USA:unemployment_rate_sa:2026-03-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA unemployment_rate_sa 2026-03-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">unemployment_rate_sa</data>
+      <data key="d10">2026-03-01</data>
+      <data key="d11">4.3</data>
+    </node>
+    <node id="observation:USA:unemployment_rate_sa:2026-04-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA unemployment_rate_sa 2026-04-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">unemployment_rate_sa</data>
+      <data key="d10">2026-04-01</data>
+      <data key="d11">4.3</data>
+    </node>
+    <node id="observation:USA:unemployment_rate_sa:2026-05-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA unemployment_rate_sa 2026-05-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">unemployment_rate_sa</data>
+      <data key="d10">2026-05-01</data>
+      <data key="d11">4.3</data>
+    </node>
+    <node id="observation:USA:unemployment_rate_sa:2026-06-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA unemployment_rate_sa 2026-06-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">unemployment_rate_sa</data>
+      <data key="d10">2026-06-01</data>
+      <data key="d11">4.2</data>
+    </node>
+    <node id="observation:USA:unemployment_rate_sa:2026-07-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA unemployment_rate_sa 2026-07-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">unemployment_rate_sa</data>
+      <data key="d10">2026-07-01</data>
+      <data key="d11">4.1</data>
+    </node>
+    <node id="observation:USA:unemployment_rate_sa:2026-08-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA unemployment_rate_sa 2026-08-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">unemployment_rate_sa</data>
+      <data key="d10">2026-08-01</data>
+      <data key="d11">4.1</data>
+    </node>
+    <node id="observation:USA:unemployment_rate_sa:2026-09-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA unemployment_rate_sa 2026-09-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">unemployment_rate_sa</data>
+      <data key="d10">2026-09-01</data>
+      <data key="d11">4.2</data>
+    </node>
+    <node id="observation:USA:unemployment_rate_sa:2026-10-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA unemployment_rate_sa 2026-10-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">unemployment_rate_sa</data>
+      <data key="d10">2026-10-01</data>
+      <data key="d11">4.1</data>
+    </node>
+    <node id="observation:USA:unemployment_rate_sa:2026-11-01">
+      <data key="d2">observation</data>
+      <data key="d5">USA unemployment_rate_sa 2026-11-01</data>
+      <data key="d8">USA</data>
+      <data key="d9">unemployment_rate_sa</data>
+      <data key="d10">2026-11-01</data>
+      <data key="d11">4.0</data>
+    </node>
     <node id="geography:EMU">
       <data key="d2">geography</data>
       <data key="d3">EMU</data>
@@ -283928,6 +284769,315 @@
       <data key="d17">has_observation</data>
     </edge>
     <edge source="geography:USA" target="observation:USA:SP.POP.TOTL:2025-01-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:cpi_u_sa:2024-01-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:cpi_u_sa:2024-02-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:cpi_u_sa:2024-03-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:cpi_u_sa:2024-04-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:cpi_u_sa:2024-05-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:cpi_u_sa:2024-06-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:cpi_u_sa:2024-07-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:cpi_u_sa:2024-08-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:cpi_u_sa:2024-09-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:cpi_u_sa:2024-10-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:cpi_u_sa:2024-11-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:cpi_u_sa:2024-12-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:cpi_u_sa:2025-01-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:cpi_u_sa:2025-02-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:cpi_u_sa:2025-03-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:cpi_u_sa:2025-04-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:cpi_u_sa:2025-05-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:cpi_u_sa:2025-06-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:cpi_u_sa:2025-07-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:cpi_u_sa:2025-08-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:cpi_u_sa:2025-09-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:cpi_u_sa:2025-11-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:cpi_u_sa:2025-12-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:cpi_u_sa:2026-01-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:cpi_u_sa:2026-02-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:cpi_u_sa:2026-03-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:cpi_u_sa:2026-04-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:cpi_u_sa:2026-05-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:cpi_u_sa:2026-06-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:cpi_u_sa:2026-07-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:cpi_u_sa:2026-08-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:cpi_u_sa:2026-09-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:cpi_u_sa:2026-10-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:cpi_u_sa:2026-11-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:nonfarm_employment_sa:2024-01-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:nonfarm_employment_sa:2024-02-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:nonfarm_employment_sa:2024-03-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:nonfarm_employment_sa:2024-04-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:nonfarm_employment_sa:2024-05-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:nonfarm_employment_sa:2024-06-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:nonfarm_employment_sa:2024-07-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:nonfarm_employment_sa:2024-08-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:nonfarm_employment_sa:2024-09-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:nonfarm_employment_sa:2024-10-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:nonfarm_employment_sa:2024-11-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:nonfarm_employment_sa:2024-12-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:nonfarm_employment_sa:2025-01-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:nonfarm_employment_sa:2025-02-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:nonfarm_employment_sa:2025-03-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:nonfarm_employment_sa:2025-04-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:nonfarm_employment_sa:2025-05-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:nonfarm_employment_sa:2025-06-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:nonfarm_employment_sa:2025-07-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:nonfarm_employment_sa:2025-08-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:nonfarm_employment_sa:2025-09-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:nonfarm_employment_sa:2025-10-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:nonfarm_employment_sa:2025-11-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:nonfarm_employment_sa:2025-12-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:nonfarm_employment_sa:2026-01-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:nonfarm_employment_sa:2026-02-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:nonfarm_employment_sa:2026-03-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:nonfarm_employment_sa:2026-04-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:nonfarm_employment_sa:2026-05-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:nonfarm_employment_sa:2026-06-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:nonfarm_employment_sa:2026-07-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:nonfarm_employment_sa:2026-08-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:nonfarm_employment_sa:2026-09-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:nonfarm_employment_sa:2026-10-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:nonfarm_employment_sa:2026-11-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:unemployment_rate_sa:2024-01-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:unemployment_rate_sa:2024-02-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:unemployment_rate_sa:2024-03-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:unemployment_rate_sa:2024-04-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:unemployment_rate_sa:2024-05-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:unemployment_rate_sa:2024-06-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:unemployment_rate_sa:2024-07-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:unemployment_rate_sa:2024-08-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:unemployment_rate_sa:2024-09-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:unemployment_rate_sa:2024-10-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:unemployment_rate_sa:2024-11-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:unemployment_rate_sa:2024-12-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:unemployment_rate_sa:2025-01-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:unemployment_rate_sa:2025-02-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:unemployment_rate_sa:2025-03-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:unemployment_rate_sa:2025-04-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:unemployment_rate_sa:2025-05-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:unemployment_rate_sa:2025-06-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:unemployment_rate_sa:2025-07-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:unemployment_rate_sa:2025-08-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:unemployment_rate_sa:2025-09-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:unemployment_rate_sa:2025-11-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:unemployment_rate_sa:2025-12-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:unemployment_rate_sa:2026-01-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:unemployment_rate_sa:2026-02-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:unemployment_rate_sa:2026-03-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:unemployment_rate_sa:2026-04-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:unemployment_rate_sa:2026-05-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:unemployment_rate_sa:2026-06-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:unemployment_rate_sa:2026-07-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:unemployment_rate_sa:2026-08-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:unemployment_rate_sa:2026-09-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:unemployment_rate_sa:2026-10-01">
+      <data key="d17">has_observation</data>
+    </edge>
+    <edge source="geography:USA" target="observation:USA:unemployment_rate_sa:2026-11-01">
       <data key="d17">has_observation</data>
     </edge>
     <edge source="geography:USA" target="document:d8eb23ec51675ca5d705c62ca53336642b91961b58080f3cf8471f976a0f6dcc">
@@ -408320,6 +409470,624 @@
       <data key="d17">measures</data>
     </edge>
     <edge source="observation:SWE:unemployment_rate_lfs_sa_15_74:2026-11-01" target="source:Statistics Sweden (SCB)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2024-01-01" target="indicator:cpi_u_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2024-01-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2024-02-01" target="indicator:cpi_u_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2024-02-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2024-03-01" target="indicator:cpi_u_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2024-03-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2024-04-01" target="indicator:cpi_u_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2024-04-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2024-05-01" target="indicator:cpi_u_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2024-05-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2024-06-01" target="indicator:cpi_u_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2024-06-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2024-07-01" target="indicator:cpi_u_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2024-07-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2024-08-01" target="indicator:cpi_u_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2024-08-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2024-09-01" target="indicator:cpi_u_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2024-09-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2024-10-01" target="indicator:cpi_u_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2024-10-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2024-11-01" target="indicator:cpi_u_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2024-11-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2024-12-01" target="indicator:cpi_u_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2024-12-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2025-01-01" target="indicator:cpi_u_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2025-01-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2025-02-01" target="indicator:cpi_u_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2025-02-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2025-03-01" target="indicator:cpi_u_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2025-03-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2025-04-01" target="indicator:cpi_u_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2025-04-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2025-05-01" target="indicator:cpi_u_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2025-05-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2025-06-01" target="indicator:cpi_u_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2025-06-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2025-07-01" target="indicator:cpi_u_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2025-07-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2025-08-01" target="indicator:cpi_u_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2025-08-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2025-09-01" target="indicator:cpi_u_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2025-09-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2025-11-01" target="indicator:cpi_u_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2025-11-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2025-12-01" target="indicator:cpi_u_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2025-12-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2026-01-01" target="indicator:cpi_u_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2026-01-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2026-02-01" target="indicator:cpi_u_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2026-02-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2026-03-01" target="indicator:cpi_u_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2026-03-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2026-04-01" target="indicator:cpi_u_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2026-04-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2026-05-01" target="indicator:cpi_u_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2026-05-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2026-06-01" target="indicator:cpi_u_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2026-06-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2026-07-01" target="indicator:cpi_u_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2026-07-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2026-08-01" target="indicator:cpi_u_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2026-08-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2026-09-01" target="indicator:cpi_u_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2026-09-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2026-10-01" target="indicator:cpi_u_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2026-10-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2026-11-01" target="indicator:cpi_u_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:cpi_u_sa:2026-11-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2024-01-01" target="indicator:nonfarm_employment_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2024-01-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2024-02-01" target="indicator:nonfarm_employment_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2024-02-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2024-03-01" target="indicator:nonfarm_employment_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2024-03-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2024-04-01" target="indicator:nonfarm_employment_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2024-04-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2024-05-01" target="indicator:nonfarm_employment_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2024-05-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2024-06-01" target="indicator:nonfarm_employment_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2024-06-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2024-07-01" target="indicator:nonfarm_employment_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2024-07-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2024-08-01" target="indicator:nonfarm_employment_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2024-08-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2024-09-01" target="indicator:nonfarm_employment_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2024-09-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2024-10-01" target="indicator:nonfarm_employment_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2024-10-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2024-11-01" target="indicator:nonfarm_employment_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2024-11-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2024-12-01" target="indicator:nonfarm_employment_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2024-12-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2025-01-01" target="indicator:nonfarm_employment_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2025-01-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2025-02-01" target="indicator:nonfarm_employment_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2025-02-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2025-03-01" target="indicator:nonfarm_employment_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2025-03-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2025-04-01" target="indicator:nonfarm_employment_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2025-04-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2025-05-01" target="indicator:nonfarm_employment_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2025-05-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2025-06-01" target="indicator:nonfarm_employment_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2025-06-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2025-07-01" target="indicator:nonfarm_employment_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2025-07-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2025-08-01" target="indicator:nonfarm_employment_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2025-08-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2025-09-01" target="indicator:nonfarm_employment_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2025-09-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2025-10-01" target="indicator:nonfarm_employment_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2025-10-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2025-11-01" target="indicator:nonfarm_employment_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2025-11-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2025-12-01" target="indicator:nonfarm_employment_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2025-12-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2026-01-01" target="indicator:nonfarm_employment_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2026-01-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2026-02-01" target="indicator:nonfarm_employment_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2026-02-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2026-03-01" target="indicator:nonfarm_employment_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2026-03-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2026-04-01" target="indicator:nonfarm_employment_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2026-04-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2026-05-01" target="indicator:nonfarm_employment_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2026-05-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2026-06-01" target="indicator:nonfarm_employment_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2026-06-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2026-07-01" target="indicator:nonfarm_employment_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2026-07-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2026-08-01" target="indicator:nonfarm_employment_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2026-08-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2026-09-01" target="indicator:nonfarm_employment_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2026-09-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2026-10-01" target="indicator:nonfarm_employment_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2026-10-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2026-11-01" target="indicator:nonfarm_employment_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:nonfarm_employment_sa:2026-11-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2024-01-01" target="indicator:unemployment_rate_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2024-01-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2024-02-01" target="indicator:unemployment_rate_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2024-02-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2024-03-01" target="indicator:unemployment_rate_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2024-03-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2024-04-01" target="indicator:unemployment_rate_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2024-04-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2024-05-01" target="indicator:unemployment_rate_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2024-05-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2024-06-01" target="indicator:unemployment_rate_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2024-06-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2024-07-01" target="indicator:unemployment_rate_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2024-07-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2024-08-01" target="indicator:unemployment_rate_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2024-08-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2024-09-01" target="indicator:unemployment_rate_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2024-09-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2024-10-01" target="indicator:unemployment_rate_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2024-10-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2024-11-01" target="indicator:unemployment_rate_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2024-11-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2024-12-01" target="indicator:unemployment_rate_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2024-12-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2025-01-01" target="indicator:unemployment_rate_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2025-01-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2025-02-01" target="indicator:unemployment_rate_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2025-02-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2025-03-01" target="indicator:unemployment_rate_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2025-03-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2025-04-01" target="indicator:unemployment_rate_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2025-04-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2025-05-01" target="indicator:unemployment_rate_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2025-05-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2025-06-01" target="indicator:unemployment_rate_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2025-06-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2025-07-01" target="indicator:unemployment_rate_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2025-07-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2025-08-01" target="indicator:unemployment_rate_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2025-08-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2025-09-01" target="indicator:unemployment_rate_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2025-09-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2025-11-01" target="indicator:unemployment_rate_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2025-11-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2025-12-01" target="indicator:unemployment_rate_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2025-12-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2026-01-01" target="indicator:unemployment_rate_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2026-01-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2026-02-01" target="indicator:unemployment_rate_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2026-02-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2026-03-01" target="indicator:unemployment_rate_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2026-03-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2026-04-01" target="indicator:unemployment_rate_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2026-04-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2026-05-01" target="indicator:unemployment_rate_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2026-05-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2026-06-01" target="indicator:unemployment_rate_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2026-06-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2026-07-01" target="indicator:unemployment_rate_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2026-07-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2026-08-01" target="indicator:unemployment_rate_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2026-08-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2026-09-01" target="indicator:unemployment_rate_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2026-09-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2026-10-01" target="indicator:unemployment_rate_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2026-10-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
+      <data key="d17">provided_by</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2026-11-01" target="indicator:unemployment_rate_sa">
+      <data key="d17">measures</data>
+    </edge>
+    <edge source="observation:USA:unemployment_rate_sa:2026-11-01" target="source:U.S. Bureau of Labor Statistics (BLS)">
       <data key="d17">provided_by</data>
     </edge>
     <edge source="geography:EMU" target="document:95044244732e1f7c5800b87b4b9ab4628a98209fd2f2ce7c7b0f846aad26a842">
