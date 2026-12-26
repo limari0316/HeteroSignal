@@ -435,10 +435,76 @@ def normalize_flat_national_source(
     return frame
 
 
+
+
+def normalize_us_bls_monthly(path: str | Path) -> pd.DataFrame:
+    """Normalize the existing BLS monthly panel into the national observations schema."""
+    frame = pd.read_csv(path, keep_default_na=False)
+    required = {
+        "country", "indicator", "date", "value", "unit", "source",
+        "source_series_id", "series_name", "frequency", "status", "footnotes",
+    }
+    missing = sorted(required - set(frame.columns))
+    if missing:
+        raise ValueError(f"{path} is missing required BLS columns: {missing}")
+    if frame["country"].astype(str).str.upper().ne("USA").any():
+        raise ValueError(f"{path} contains a country other than USA")
+
+    mappings = {
+        "cpi_u_sa": (
+            "cpi_u_sa", "index_points", "1982-84=100",
+            "CPI-U all-items index; seasonally adjusted; series CUSR0000SA0",
+        ),
+        "unemployment_rate_sa": (
+            "unemployment_rate_sa", "percent", "",
+            "U-3 unemployment rate; seasonally adjusted; series LNS14000000",
+        ),
+        "nonfarm_employment_sa": (
+            "nonfarm_employment_sa", "thousand_jobs", "",
+            "All employees, total nonfarm; seasonally adjusted; series CES0000000001",
+        ),
+    }
+    records: list[dict] = []
+    for row in frame.to_dict("records"):
+        indicator = str(row["indicator"])
+        if indicator not in mappings:
+            raise ValueError(f"Unexpected BLS indicator: {indicator}")
+        output_indicator, unit, index_base, description = mappings[indicator]
+        date = pd.to_datetime(row["date"], errors="raise")
+        if date.day != 1:
+            raise ValueError(f"BLS monthly date must be first of month: {row['date']}")
+        status = str(row["status"]).strip().lower()
+        aggregation = description
+        if status and status != "observed":
+            aggregation += f"; observation status={status}"
+        footnotes = str(row["footnotes"]).strip()
+        if footnotes:
+            aggregation += f"; footnotes={footnotes}"
+        _append(
+            records,
+            country="USA",
+            indicator=output_indicator,
+            date=date,
+            value=row["value"],
+            unit=unit,
+            source="U.S. Bureau of Labor Statistics (BLS)",
+            frequency="monthly",
+            index_base=index_base,
+            source_url="https://api.bls.gov/publicAPI/v1/timeseries/data/",
+            aggregation=aggregation,
+        )
+
+    result = pd.DataFrame.from_records(records, columns=OFFICIAL_COLUMNS)
+    if result.duplicated(["country", "indicator", "date"]).any():
+        raise ValueError(f"{path} contains duplicate BLS observation keys")
+    return result
+
+
 def load_validated_national_sources(data_dir: str | Path) -> list[pd.DataFrame]:
     """Load every committed, previously validated national pilot available in this repo."""
     root = Path(data_dir)
     frames = [
+        normalize_us_bls_monthly(root / "us_monthly_indicators.csv"),
         normalize_france_sources(
             root / "insee_fr_annual_pilot.csv",
             root / "insee_fr_monthly_quarterly_raw.csv",
