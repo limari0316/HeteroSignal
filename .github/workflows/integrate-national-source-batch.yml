@@ -17,6 +17,7 @@ on:
       - "tests/test_germany_official.py"
       - "scripts/prepare_italy_national.py"
       - "tests/test_italy_official.py"
+      - "tests/test_us_bls_national.py"
       - "tests/test_public_api_probe.py"
   workflow_dispatch:
 
