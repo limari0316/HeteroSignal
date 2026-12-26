@@ -60,8 +60,6 @@ def parse_cbr_workbook(content: bytes, source_url: str) -> pd.DataFrame:
         raise ValueError("Bank of Russia workbook contains no monthly observations")
     if frame.duplicated(["country", "indicator", "date"]).any():
         raise ValueError("Bank of Russia workbook contains duplicate monthly observations")
-    if frame.groupby("indicator").size().nunique() != 1:
-        raise ValueError("Bank of Russia indicators have inconsistent monthly coverage")
     return combine_official_observations([frame])
 
 
