@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_official_api_catalogue_discovery",
-  "generated_at_utc": "2026-12-26T07:22:15.196804+00:00",
+  "generated_at_utc": "2026-12-26T20:48:11.125712+00:00",
   "selection_keywords": [
     "gross domestic product",
     "gdp",
@@ -75,19 +75,19 @@
       "source_id": "eurostat_ita_hicp_all_indicators_latest",
       "organization": "Eurostat",
       "country": "ITA",
-      "catalogue_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?lang=EN&format=JSON&geo=IT&freq=M&coicop18=TOTAL",
+      "catalogue_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?lang=EN&format=JSON&geo=IT&freq=M&coicop18=TOTAL&unit=I25",
       "status": "error",
       "error_type": "ValueError",
-      "error": "API response is not valid XML: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?lang=EN&format=JSON&geo=IT&freq=M&coicop18=TOTAL"
+      "error": "API response is not valid XML: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?lang=EN&format=JSON&geo=IT&freq=M&coicop18=TOTAL&unit=I25"
     },
     {
       "source_id": "eurostat_ita_unemployment_total_sa_latest",
       "organization": "Eurostat",
       "country": "ITA",
-      "catalogue_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?lang=EN&format=JSON&freq=M&s_adj=SA&age=TOTAL&unit=PC_ACT&sex=T&geo=IT&time=2026-10",
+      "catalogue_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?lang=EN&format=JSON&freq=M&s_adj=SA&age=TOTAL&unit=PC_ACT&sex=T&geo=IT",
       "status": "error",
       "error_type": "ValueError",
-      "error": "API response is not valid XML: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?lang=EN&format=JSON&freq=M&s_adj=SA&age=TOTAL&unit=PC_ACT&sex=T&geo=IT&time=2026-10"
+      "error": "API response is not valid XML: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?lang=EN&format=JSON&freq=M&s_adj=SA&age=TOTAL&unit=PC_ACT&sex=T&geo=IT"
     },
     {
       "source_id": "eurostat_ita_gdp_quarterly_cross_section",
