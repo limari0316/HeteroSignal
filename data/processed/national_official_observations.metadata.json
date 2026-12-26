@@ -1,7 +1,7 @@
 {
   "dataset": "national_official_observations",
-  "generated_at_utc": "2026-12-26T20:48:45.660985+00:00",
-  "rows": 20563,
+  "generated_at_utc": "2026-12-26T21:24:16.194648+00:00",
+  "rows": 20666,
   "countries": [
     "AUS",
     "AUT",
@@ -19,9 +19,10 @@
     "LUX",
     "NLD",
     "SGP",
-    "SWE"
+    "SWE",
+    "USA"
   ],
-  "series_count": 82,
+  "series_count": 85,
   "series": [
     {
       "country": "AUS",
@@ -1251,6 +1252,51 @@
       "expected_periods_within_range": 311,
       "missing_periods_within_range": 0,
       "first_date": "2001-01-01",
+      "last_date": "2026-11-01"
+    },
+    {
+      "country": "USA",
+      "indicator": "cpi_u_sa",
+      "frequency": "monthly",
+      "unit": "index_points",
+      "index_base": "1982-84=100",
+      "source": "U.S. Bureau of Labor Statistics (BLS)",
+      "source_url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
+      "aggregation": "CPI-U all-items index; seasonally adjusted; series CUSR0000SA0",
+      "observations": 34,
+      "expected_periods_within_range": 35,
+      "missing_periods_within_range": 1,
+      "first_date": "2024-01-01",
+      "last_date": "2026-11-01"
+    },
+    {
+      "country": "USA",
+      "indicator": "nonfarm_employment_sa",
+      "frequency": "monthly",
+      "unit": "thousand_jobs",
+      "index_base": null,
+      "source": "U.S. Bureau of Labor Statistics (BLS)",
+      "source_url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
+      "aggregation": "All employees, total nonfarm; seasonally adjusted; series CES0000000001",
+      "observations": 35,
+      "expected_periods_within_range": 35,
+      "missing_periods_within_range": 0,
+      "first_date": "2024-01-01",
+      "last_date": "2026-11-01"
+    },
+    {
+      "country": "USA",
+      "indicator": "unemployment_rate_sa",
+      "frequency": "monthly",
+      "unit": "percent",
+      "index_base": null,
+      "source": "U.S. Bureau of Labor Statistics (BLS)",
+      "source_url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
+      "aggregation": "U-3 unemployment rate; seasonally adjusted; series LNS14000000",
+      "observations": 34,
+      "expected_periods_within_range": 35,
+      "missing_periods_within_range": 1,
+      "first_date": "2024-01-01",
       "last_date": "2026-11-01"
     }
   ],
