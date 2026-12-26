@@ -6,24 +6,24 @@
       "organization": "Eurostat",
       "country": "DEU",
       "protocol": "Eurostat Statistics REST API / JSON-stat 2.0",
-      "discovery_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?lang=EN&format=JSON&geo=DE&freq=M&coicop18=TOTAL",
+      "discovery_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?lang=EN&format=JSON&geo=DE&freq=M&coicop18=TOTAL&unit=I25",
       "accept": "application/json",
       "expected_content_types": [
         "application/json"
       ],
-      "notes": "Active HICP dataset prc_hicp_minr; complete monthly all-items series. Unit dimension includes I25 (index 2025=100), I15 (index 2015=100), RCH_M (monthly rate), RCH_A (annual rate), RCH_MV12MAVR (moving 12-month average rate)."
+      "notes": "Monthly Germany all-items HICP index, pinned to unit I25 (index, 2025=100) to avoid mixing index and rate dimensions."
     },
     {
       "source_id": "eurostat_deu_unemployment_total_sa_latest",
       "organization": "Eurostat",
       "country": "DEU",
       "protocol": "Eurostat Statistics REST API / JSON-stat 2.0",
-      "discovery_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?lang=EN&format=JSON&freq=M&s_adj=SA&age=TOTAL&unit=PC_ACT&sex=T&geo=DE&time=2026-10",
+      "discovery_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?lang=EN&format=JSON&freq=M&s_adj=SA&age=TOTAL&unit=PC_ACT&sex=T&geo=DE",
       "accept": "application/json",
       "expected_content_types": [
         "application/json"
       ],
-      "notes": "Monthly unemployment rate, total sex, total age group (15–74), seasonally adjusted; verify dimension codes and latest period."
+      "notes": "Full monthly Germany unemployment rate history; total sex, total age group, seasonally adjusted; percentage of labour force."
     },
     {
       "source_id": "eurostat_deu_gdp_quarterly_cross_section",
