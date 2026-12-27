@@ -103,6 +103,7 @@ istat_codelists = read_json("istat_sdmx_codelists.json")
 istat_gdp_constraints = read_json("istat_gdp_available_constraints.json")
 istat_gdp_observation_test = read_json("istat_gdp_observation_test.json")
 istat_rss_catalogue = read_json("istat_rss_catalogue.json")
+bcb_sgs_discovery = read_json("bcb_sgs_odata_discovery.json")
 statbel_cpi = read_csv("statbel_belgium_cpi.csv")
 statbel_cpi_metadata = read_json("statbel_belgium_cpi_metadata.json")
 statbel_unemployment = read_csv("statbel_belgium_unemployment.csv")
@@ -1839,6 +1840,42 @@ elif page == "Official National Data":
                 f"Catalogue request failed: {error.get('url', 'URL unavailable')} · "
                 f"{error.get('error_type', 'error')}"
             )
+
+    st.divider()
+    st.markdown("### Brazil · BCB SGS OData access validation")
+    st.write(
+        "The BCB SGS OData catalogue is checked separately from Brazil's existing "
+        "IBGE SIDRA IPCA index. This probe records access status only; it does not "
+        "create or infer macroeconomic observations."
+    )
+    bcb_catalogue_count = int(bcb_sgs_discovery.get("catalogue_count", 0) or 0)
+    bcb_samples = bcb_sgs_discovery.get("samples", [])
+    bcb_errors = bcb_sgs_discovery.get("errors", [])
+    b1, b2, b3 = st.columns(3)
+    b1.metric("BCB series discovered", f"{bcb_catalogue_count:,}")
+    b2.metric("Series observation samples", f"{len(bcb_samples):,}")
+    b3.metric("Catalogue request errors", f"{len(bcb_errors):,}")
+    st.caption(
+        f"Probe date: {bcb_sgs_discovery.get('checked_at', 'not recorded')} · "
+        f"API: {bcb_sgs_discovery.get('api', 'not recorded')}."
+    )
+    if bcb_errors:
+        st.warning(
+            "The GitHub Actions runner received HTTP 403 Forbidden for the five "
+            "BCB catalogue searches. This is an access restriction observed from "
+            "that runner, not evidence that the API is unavailable to all clients. "
+            "No BCB series have been admitted to the canonical national dataset."
+        )
+    with st.expander("BCB SGS OData request details", expanded=False):
+        for error in bcb_errors:
+            st.markdown(
+                f"**{error.get('search_term', 'Unknown search')}** · "
+                f"{error.get('error', 'No error detail recorded')}"
+            )
+        st.caption(
+            "Series discovery and observation retrieval are separate validation gates. "
+            "The existing IBGE IPCA index is retained and is not duplicated."
+        )
 
     st.markdown("### Monthly numeric and publication integration")
     if not monthly.empty:
