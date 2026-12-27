@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "purpose": "Curated methodological review of cross-country groups exposed by the national comparison page. Exact metadata-label matches are necessary for candidate grouping but are not sufficient evidence of comparability.",
+  "reviewed_at_utc": "2026-12-27",
+  "assessments": [
+    {
+      "indicator": "cpi_inflation_yoy_monthly",
+      "countries": [
+        "BEL",
+        "NLD"
+      ],
+      "status": "caution",
+      "label": "National CPI — not harmonised",
+      "explanation": "Belgium and the Netherlands publish national CPI inflation rates. Their national CPI baskets, weighting systems and implementation details are not established as identical by the stored metadata. A shared text label does not make these national CPI measures a harmonised cross-country series.",
+      "interpretation": "Use as a side-by-side view of each country's own national inflation measure only; do not interpret small differences as a like-for-like ranking. For EU cross-country inflation analysis, use Eurostat HICP series instead."
+    },
+    {
+      "indicator": "unemployment_rate_sa",
+      "countries": [
+        "AUS",
+        "CAN"
+      ],
+      "status": "caution",
+      "label": "National labour-force surveys — verify scope",
+      "explanation": "Both series are seasonally adjusted monthly unemployment rates, but the source descriptions do not establish identical survey populations, age coverage, operational definitions or estimation procedures across the Australian and Canadian labour-force surveys.",
+      "interpretation": "Treat the overlay as a descriptive comparison of national series, not a fully harmonised unemployment ranking. Prefer an internationally harmonised OECD/ILO series for inferential cross-country comparison."
+    },
+    {
+      "indicator": "hicp_index_monthly_2025_100",
+      "countries": [
+        "DEU",
+        "ITA"
+      ],
+      "status": "harmonised",
+      "label": "Eurostat HICP — harmonised dataset",
+      "explanation": "Both country series come from Eurostat dataset prc_hicp_minr, all-items COICOP aggregate, monthly frequency and unit I25 with the same 2025 reference base.",
+      "interpretation": "Suitable for like-for-like comparison of the harmonised HICP index within the common observed period. Index levels are relative to the common reference base; they do not measure absolute price levels."
+    },
+    {
+      "indicator": "real_gdp_quarterly_clv2020",
+      "countries": [
+        "DEU",
+        "ITA"
+      ],
+      "status": "qualified",
+      "label": "Eurostat quarterly national accounts — common accounting framework",
+      "explanation": "Both series come from Eurostat dataset namq_10_gdp with GDP at market prices, chain-linked volumes at 2020 reference year, seasonally and calendar adjusted, and the same unit (million euro). Eurostat notes that seasonal and calendar adjustment practices can vary by national statistical institute.",
+      "interpretation": "The common national-accounts concept supports comparison of the published real GDP volume series. Country-specific adjustment practices and revisions remain relevant; levels in million euro primarily reflect economic size, not performance. Compare growth rates or per-capita measures for different analytical questions.",
+      "methodology_url": "https://ec.europa.eu/eurostat/cache/metadata/en/na10_esms.htm"
+    },
+    {
+      "indicator": "unemployment_rate_monthly_sa",
+      "countries": [
+        "DEU",
+        "ITA"
+      ],
+      "status": "harmonised",
+      "label": "Eurostat monthly unemployment — harmonised dataset",
+      "explanation": "Both series come from Eurostat dataset une_rt_m with total sex, total age, seasonally adjusted frequency and percent of the labour force.",
+      "interpretation": "Suitable for like-for-like comparison of the harmonised Eurostat unemployment-rate series over their common period."
+    }
+  ]
+}
