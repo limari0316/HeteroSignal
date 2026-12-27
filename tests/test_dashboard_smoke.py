@@ -246,3 +246,11 @@ def test_japan_quarterly_gdp_periods_are_displayed_as_quarters() -> None:
     assert not app.exception
     assert any(metric.label == "First period" and "Q" in metric.value for metric in app.metric)
     assert any(metric.label == "Latest period" and "Q" in metric.value for metric in app.metric)
+
+
+def test_official_national_page_exposes_series_recency_review() -> None:
+    app = AppTest.from_file(str(APP_PATH), default_timeout=60).run()
+    app.radio[0].set_value("Official National Data").run()
+
+    assert not app.exception
+    assert any(item.label == "Series recency and update review" for item in app.get("expander"))
