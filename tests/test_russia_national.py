@@ -69,7 +69,7 @@ def test_parse_cbr_workbook_allows_indicator_specific_missing_values():
 
 
 def test_parse_cbr_workbook_rejects_duplicate_months():
-    with pytest.raises(ValueError, match="Duplicate country/indicator/date"):
+    with pytest.raises(ValueError, match="Bank of Russia workbook contains duplicate monthly observations"):
         parse_cbr_workbook(
             _workbook_bytes([
                 ["11.2026", 7.29, 14.0, 4.0],
