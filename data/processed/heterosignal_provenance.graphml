@@ -438581,12 +438581,6 @@
     <edge source="document:bc8de618084ca92d9b5f5decc39ef392d307c3bb70e42d4c9d455485ca7181be" target="source:Statistics Canada — The Daily: Labour">
       <data key="d17">published_by</data>
     </edge>
-    <edge source="document:bc8de618084ca92d9b5f5decc39ef392d307c3bb70e42d4c9d455485ca7181be" target="signal:labour_weakness">
-      <data key="d17">has_signal</data>
-      <data key="d18">-1.0</data>
-      <data key="d19">0.0</data>
-      <data key="d20">1.0</data>
-    </edge>
     <edge source="document:92d45edd3d1a504911018c3988f496e6d2881600153297f6d7ec23eddb7428bf" target="source:Statistics Canada — The Daily: Labour">
       <data key="d17">published_by</data>
     </edge>
