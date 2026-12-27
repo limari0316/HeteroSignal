@@ -989,8 +989,13 @@ elif page == "Official National Data":
         st.warning("No supplementary official national observations are available in this repository snapshot.")
     else:
         country_labels = {
-            "BEL": "Belgium", "FRA": "France", "JPN": "Japan",
-            "LUX": "Luxembourg", "NLD": "Netherlands",
+            "AUS": "Australia", "AUT": "Austria", "BEL": "Belgium",
+            "BRA": "Brazil", "CAN": "Canada", "CHE": "Switzerland",
+            "DEU": "Germany", "ESP": "Spain", "FRA": "France",
+            "GBR": "United Kingdom", "IND": "India", "ITA": "Italy",
+            "JPN": "Japan", "KOR": "South Korea", "LUX": "Luxembourg",
+            "NLD": "Netherlands", "RUS": "Russia", "SGP": "Singapore",
+            "SWE": "Sweden", "USA": "United States",
         }
         available_countries = sorted(official_national["country"].dropna().unique().tolist())
         selected_code = st.selectbox(
@@ -1022,11 +1027,21 @@ elif page == "Official National Data":
             "real_gdp_growth_quarterly": "Real GDP growth · quarterly",
             "real_gdp_level_chain_linked_quarterly_sa_ca": "Real GDP level · quarterly, chain-linked",
             "nominal_gdp_current_prices_quarterly_sa_ca": "Nominal GDP level · quarterly, current prices",
+            "hicp_index_monthly_2025_100": "HICP index · monthly (2025=100)",
+            "real_gdp_quarterly_clv2020": "Real GDP level · quarterly, chain-linked 2020 prices",
+            "cpi_all_items_oecd_index": "CPI index · all items (OECD)",
+            "cpi_inflation_yoy_oecd": "CPI inflation · year-on-year (OECD)",
+            "unemployment_rate_monthly_sa_15plus_oecd": "Unemployment rate · monthly, seasonally adjusted, age 15+",
+            "inflation_target": "Inflation target · Bank of Russia",
+            "inflation_yoy_monthly": "Inflation · year-on-year",
+            "key_rate_month_end": "Key rate · month-end",
+            "cpi_u_sa": "CPI-U · seasonally adjusted",
+            "nonfarm_employment_sa": "Nonfarm employment · seasonally adjusted",
         }
         available_series = sorted(country_frame["indicator"].unique().tolist())
         selected_indicator = st.selectbox(
             "Official series", available_series,
-            format_func=lambda code: indicator_labels.get(code, code),
+            format_func=lambda code: indicator_labels.get(code, code.replace("_", " ").title()),
         )
         series = country_frame[country_frame["indicator"] == selected_indicator].sort_values("date")
         latest = series.iloc[-1]
