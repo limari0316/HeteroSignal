@@ -1206,7 +1206,7 @@ elif page == "Data & Knowledge Graph":
             file_name="heterosignal_us_monthly_provenance_graph.metadata.json",
             mime="application/json",
         )
-        with st.expander("U.S. graph composition")
+        with st.expander("U.S. graph composition"):
             st.write("**Nodes**")
             st.dataframe(
                 pd.DataFrame([{"Node type": k.replace("_", " ").title(), "Count": v} for k, v in monthly_nodes.items()]).sort_values("Count", ascending=False),
