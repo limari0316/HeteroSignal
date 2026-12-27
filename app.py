@@ -1254,6 +1254,92 @@ elif page == "Official National Data":
             "SWE": "Sweden", "USA": "United States",
         }
         available_countries = sorted(official_national["country"].dropna().unique().tolist())
+
+        # Make the complete canonical national layer auditable from the dashboard.
+        series_inventory = pd.DataFrame(national_metadata.get("series", []))
+        observed_series_count = int(
+            official_national[["country", "indicator"]].drop_duplicates().shape[0]
+        )
+        missing_periods_total = (
+            int(pd.to_numeric(series_inventory.get("missing_periods_within_range", pd.Series(dtype=float)), errors="coerce").fillna(0).sum())
+            if not series_inventory.empty else 0
+        )
+        incomplete_series_count = (
+            int(pd.to_numeric(series_inventory.get("missing_periods_within_range", pd.Series(dtype=float)), errors="coerce").fillna(0).gt(0).sum())
+            if not series_inventory.empty else 0
+        )
+        coverage_metrics = st.columns(4)
+        coverage_metrics[0].metric("National countries", f"{len(available_countries)}")
+        coverage_metrics[1].metric("National series", f"{observed_series_count}")
+        coverage_metrics[2].metric("National observations", f"{len(official_national):,}")
+        coverage_metrics[3].metric("Series with missing periods", f"{incomplete_series_count}")
+        if not series_inventory.empty:
+            expected_series_count = int(national_metadata.get("series_count", len(series_inventory)))
+            if len(series_inventory) != expected_series_count or observed_series_count != expected_series_count:
+                st.warning(
+                    "The national-series inventory metadata and the canonical observations table do not agree. "
+                    "Review the data build before interpreting coverage figures."
+                )
+            with st.expander("Full national-series inventory and coverage", expanded=False):
+                country_inventory = (
+                    official_national.groupby("country", as_index=False)
+                    .agg(
+                        series=("indicator", "nunique"),
+                        observations=("value", "size"),
+                        frequencies=("frequency", lambda values: ", ".join(sorted(values.dropna().astype(str).unique()))),
+                        latest_observation=("date", "max"),
+                    )
+                    .sort_values("country")
+                )
+                country_inventory["country_name"] = country_inventory["country"].map(country_labels).fillna(country_inventory["country"])
+                st.markdown("**Country-level coverage**")
+                st.dataframe(
+                    country_inventory[["country_name", "country", "series", "observations", "frequencies", "latest_observation"]].rename(columns={
+                        "country_name": "Country", "country": "ISO-3", "series": "Series",
+                        "observations": "Observations", "frequencies": "Published frequencies",
+                        "latest_observation": "Latest observation",
+                    }),
+                    use_container_width=True, hide_index=True,
+                )
+                inventory_view = series_inventory.copy()
+                inventory_view["country_name"] = inventory_view["country"].map(country_labels).fillna(inventory_view["country"])
+                expected_periods = pd.to_numeric(
+                    inventory_view["expected_periods_within_range"], errors="coerce"
+                )
+                inventory_view["coverage_pct"] = (
+                    100 * pd.to_numeric(inventory_view["observations"], errors="coerce")
+                    / expected_periods.where(expected_periods.gt(0))
+                )
+                inventory_columns = [
+                    "country_name", "country", "indicator", "frequency", "observations",
+                    "expected_periods_within_range", "missing_periods_within_range",
+                    "coverage_pct", "first_date", "last_date", "unit", "index_base", "source",
+                ]
+                inventory_columns = [column for column in inventory_columns if column in inventory_view]
+                st.markdown("**All canonical national series**")
+                st.dataframe(
+                    inventory_view[inventory_columns].rename(columns={
+                        "country_name": "Country", "country": "ISO-3", "indicator": "Series code",
+                        "frequency": "Frequency", "observations": "Observations",
+                        "expected_periods_within_range": "Expected periods",
+                        "missing_periods_within_range": "Missing periods", "coverage_pct": "Coverage (%)",
+                        "first_date": "First date", "last_date": "Latest date", "unit": "Unit",
+                        "index_base": "Index / price base", "source": "Publisher",
+                    }),
+                    use_container_width=True, hide_index=True,
+                    column_config={"Coverage (%)": st.column_config.NumberColumn(format="%.2f%%")},
+                )
+                st.caption(
+                    f"{missing_periods_total:,} missing periods across {incomplete_series_count} series "
+                    "within their observed date ranges. Missing periods are disclosed, not imputed."
+                )
+                st.download_button(
+                    "Download complete national-series inventory",
+                    data=inventory_view.to_csv(index=False).encode("utf-8-sig"),
+                    file_name="heterosignal_national_series_inventory.csv",
+                    mime="text/csv",
+                    key="download_national_series_inventory",
+                )
         selected_code = st.selectbox(
             "Country", available_countries,
             format_func=lambda code: f"{country_labels.get(code, code)} ({code})",
