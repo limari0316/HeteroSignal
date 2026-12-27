@@ -42,10 +42,11 @@
         "DEU",
         "ITA"
       ],
-      "status": "harmonised",
-      "label": "Eurostat quarterly national accounts — common definition",
-      "explanation": "Both series come from Eurostat dataset namq_10_gdp with GDP at market prices, chain-linked volumes at 2020 reference year, seasonally and calendar adjusted, and the same unit (million euro).",
-      "interpretation": "Suitable for comparing the published real GDP volume series. Values are country GDP levels, not per-capita output; use growth rates or per-capita measures for different analytical questions."
+      "status": "qualified",
+      "label": "Eurostat quarterly national accounts — common accounting framework",
+      "explanation": "Both series come from Eurostat dataset namq_10_gdp with GDP at market prices, chain-linked volumes at 2020 reference year, seasonally and calendar adjusted, and the same unit (million euro). Eurostat notes that seasonal and calendar adjustment practices can vary by national statistical institute.",
+      "interpretation": "The common national-accounts concept supports comparison of the published real GDP volume series. Country-specific adjustment practices and revisions remain relevant; levels in million euro primarily reflect economic size, not performance. Compare growth rates or per-capita measures for different analytical questions.",
+      "methodology_url": "https://ec.europa.eu/eurostat/cache/metadata/en/na10_esms.htm"
     },
     {
       "indicator": "unemployment_rate_monthly_sa",
