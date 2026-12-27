@@ -127,6 +127,17 @@ def test_official_national_page_exposes_japan_native_frequency_series() -> None:
     assert "Download selected Japan series" in [item.label for item in app.get("download_button")]
 
 
+def test_official_national_page_exposes_istat_validation_without_claiming_observations() -> None:
+    app = AppTest.from_file(str(APP_PATH), default_timeout=60).run()
+    app.radio[0].set_value("Official National Data").run()
+
+    assert not app.exception
+    assert any("Istat national-source validation" in item.value for item in app.markdown)
+    assert any(metric.label == "Istat dataflows discovered" for metric in app.metric)
+    assert any(metric.label == "GDP tests with numeric rows" for metric in app.metric)
+    assert any("not observed GDP values" in item.value for item in app.info)
+
+
 def test_official_national_page_exposes_statbel_cpi_and_unemployment_explorers() -> None:
     app = AppTest.from_file(str(APP_PATH), default_timeout=60).run()
     app.radio[0].set_value("Official National Data").run()
