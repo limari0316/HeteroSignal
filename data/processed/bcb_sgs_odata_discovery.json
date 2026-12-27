@@ -19,27 +19,37 @@
     {
       "stage": "catalogue",
       "search_term": "IPCA",
-      "error": "403 Client Error: Forbidden for url: https://www3.bcb.gov.br/sgspub/rest/odata/Series?search=IPCA"
+      "http_status": 403,
+      "status": "forbidden",
+      "error": "HTTP 403 Forbidden returned by the BCB SGS OData /Series endpoint from the GitHub Actions runner."
     },
     {
       "stage": "catalogue",
       "search_term": "IBC-Br",
-      "error": "403 Client Error: Forbidden for url: https://www3.bcb.gov.br/sgspub/rest/odata/Series?search=IBC-Br"
+      "http_status": 403,
+      "status": "forbidden",
+      "error": "HTTP 403 Forbidden returned by the BCB SGS OData /Series endpoint from the GitHub Actions runner."
     },
     {
       "stage": "catalogue",
       "search_term": "PIB",
-      "error": "403 Client Error: Forbidden for url: https://www3.bcb.gov.br/sgspub/rest/odata/Series?search=PIB"
+      "http_status": 403,
+      "status": "forbidden",
+      "error": "HTTP 403 Forbidden returned by the BCB SGS OData /Series endpoint from the GitHub Actions runner."
     },
     {
       "stage": "catalogue",
       "search_term": "desemprego",
-      "error": "403 Client Error: Forbidden for url: https://www3.bcb.gov.br/sgspub/rest/odata/Series?search=desemprego"
+      "http_status": 403,
+      "status": "forbidden",
+      "error": "HTTP 403 Forbidden returned by the BCB SGS OData /Series endpoint from the GitHub Actions runner."
     },
     {
       "stage": "catalogue",
       "search_term": "Selic",
-      "error": "403 Client Error: Forbidden for url: https://www3.bcb.gov.br/sgspub/rest/odata/Series?search=Selic"
+      "http_status": 403,
+      "status": "forbidden",
+      "error": "HTTP 403 Forbidden returned by the BCB SGS OData /Series endpoint from the GitHub Actions runner."
     }
   ],
   "interpretation": "Discovery and three-observation transport probes only. All five catalogue searches returned HTTP 403 Forbidden from the GitHub Actions runner. This records a runner-side access restriction, not global API unavailability. No series or observations are admitted to canonical datasets."
