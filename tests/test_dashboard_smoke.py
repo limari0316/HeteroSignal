@@ -132,3 +132,25 @@ def test_official_national_page_exposes_bls_monthly_and_text_integration() -> No
         "Only 5 of 66 joined rows contain both numeric BLS observations" in item.value
         for item in app.warning
     )
+
+
+
+def test_data_catalogue_exposes_national_source_discovery_registry() -> None:
+    app = AppTest.from_file(str(APP_PATH), default_timeout=60).run()
+    app.radio[0].set_value("Data Catalogue & Coverage").run()
+
+    assert not app.exception
+    assert any(
+        metric.label == "Organizations in source registry" and metric.value == "100"
+        for metric in app.metric
+    )
+    assert any(select.label == "Registry country" for select in app.selectbox)
+    assert any(select.label == "Registry status" for select in app.selectbox)
+    assert any(
+        item.label == "Documented API, RSS and download endpoints"
+        for item in app.get("expander")
+    )
+    assert any(
+        item.label == "Official API catalogue discovery probes"
+        for item in app.get("expander")
+    )
