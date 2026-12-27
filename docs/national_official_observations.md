@@ -33,7 +33,7 @@ The canonical `international_indicators.csv` remains the annual six-indicator WD
 | United Kingdom (GBR) | 467 | 1 | Monthly all-items CPI index, 2015=100 |
 | United States (USA) | 103 | 3 | Monthly CPI-U, U-3 unemployment and nonfarm employment |
 
-The 20-country national layer is complete against the project's planned country list. Coverage depth is not uniform: some countries have only one to three validated series, and source-specific definitions and frequencies remain distinct. The annual WDI panel remains a separate cross-country comparison dataset.
+The 20-country national layer is complete against the project's planned country list. Coverage depth is not uniform: some countries have only one to three validated series, and source-specific definitions and frequencies remain distinct. Of 91 series, 87 have complete coverage across their observed date ranges; four contain documented gaps: Belgium's CPI index (80 months, May 1940–December 1946), Belgium's year-on-year CPI inflation (92 months, May 1940–December 1947, including the 12-month calculation gap after the index interruption), and the U.S. seasonally adjusted CPI-U and unemployment series (both missing October 2025). No missing observations are imputed. The annual WDI panel remains a separate cross-country comparison dataset; 116 of its 120 country-indicator series are complete, with gaps in U.S. 2025 inflation, U.S. 2025 trade, Japan 2025 trade and Luxembourg 2000–2001 FDI.
 
 ## Schema
 
