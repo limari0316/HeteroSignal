@@ -81,6 +81,6 @@ The first four real-GDP level periods and the earliest year-on-year comparison p
 
 ## Project-level result after integration
 
-- 15 countries, 18,599 observations and 76 series in `national_official_observations.csv`.
-- Provenance graph: 22,310 nodes and 66,074 edges, including 21,714 numeric observation nodes.
-- 68 files covered by the processed-data integrity manifest.
+- 20 countries, 22,288 observations and 91 series in `national_official_observations.csv` (snapshot 2026-12-27; later integrations supersede the original Austria/Sweden batch).
+- Provenance graph: 26,012 nodes and 77,141 edges, including 25,403 numeric observation nodes.
+- 72 files covered by the processed-data integrity manifest.
