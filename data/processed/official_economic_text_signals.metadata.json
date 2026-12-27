@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_official_economic_text_signals",
-  "retrieved_at_utc": "2026-12-27T19:33:19.028123+00:00",
+  "retrieved_at_utc": "2026-12-27T19:59:59.232390+00:00",
   "configured_sources": [
     "ecb_press",
     "federal_reserve_press",
@@ -638,6 +638,16 @@
     "labour_weakness": 1,
     "economic_slowdown": 0
   },
+  "documents_with_macro_topic": 191,
+  "macro_topic_document_rate": 0.3866396761133603,
+  "macro_topic_document_counts": {
+    "inflation_prices": 95,
+    "labour_employment": 37,
+    "output_activity": 47,
+    "trade_external": 16,
+    "investment_business": 18,
+    "household_demand": 4
+  },
   "source_coverage": [
     {
       "source": "Banca d'Italia — official press releases",
@@ -904,5 +914,5 @@
     }
   ],
   "output_file": "official_economic_text_signals.csv",
-  "note": "Derived rule-based signals from RSS/Atom titles and available text fields. Raw feed text is not stored. Review source terms and copyright conditions before redistribution or research use."
+  "note": "Derived directional signals and non-directional macro-topic coverage from RSS/Atom titles and available text fields. Macro-topic mentions are not risk classifications. Raw feed text is not stored. Review source terms and copyright conditions before redistribution or research use."
 }
