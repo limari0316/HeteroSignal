@@ -163,6 +163,49 @@ def _contains_phrase(text: str, phrase: str) -> bool:
     return re.search(rf"(?<!\w){tokens}(?!\w)", text) is not None
 
 
+
+_CONTEXT_CUE_PATTERNS: dict[str, tuple[str, ...]] = {
+    "negation": (
+        r"\b(?:not|no|never|without|did not|does not|has not|have not|had not|failed to)\b",
+        r"\b(?:ne.*pas|ne.*plus|sans|nunca|sin|non|mai|senza|nicht|kein|ohne|inte)\b",
+    ),
+    "conditional_or_forecast": (
+        r"\b(?:would|could|might|may|if|scenario|forecast|forecasts|projected|expected|potential|potentially|could lead|is likely to|is set to|aims to|designed to)\b",
+        r"\b(?:podria|podrian|previsto|prevista|potrebbe|potrebbero|pourrait|konnte|konnten|sollte|prognose|skulle)\b",
+    ),
+    "historical_or_prior_period": (
+        r"\b(?:historical|historically|previously|prior to|in the past|last year|years ago|earlier period|previous period|former|historique|auparavant|anteriormente|precedentemente|historisch|tidigare)\b",
+        r"\b(?:19|20)\d{2}\b",
+    ),
+    "limited_population_or_sector": (
+        r"\b(?:regional|region|province|provincial|municipality|municipal|industry|industries|sector|sectors|among|youth|young people|aged \d+|age group|selected|part time|temporary positions|full time|small businesses|households|in some regions)\b",
+        r"\b(?:secteur|secteurs|jeunes|sector|provincia|regioni|settore|regionen|branchen|ungdomar)\b",
+    ),
+    "methodological_or_framework": (
+        r"\b(?:methodology|methodological|the model|model based|model-based|neural network|forecasting model|research objective|analytical framework|framework aims|simulation|econometric model|forecasting objective)\b",
+        r"\b(?:metodolog|modelo econometrico|modello econometrico|modele econometrique|methodik|modellbasiert)\b",
+    ),
+}
+
+
+def _context_flags(text: str, phrase: str) -> list[str]:
+    """Flag context requiring human review without changing the phrase score.
+
+    Inspect every occurrence so a cue elsewhere in the document is not missed
+    merely because the first occurrence has a narrower context.
+    """
+    matches = list(re.finditer(rf"(?<!\\w){re.escape(phrase)}(?!\\w)", text))
+    if not matches:
+        return []
+    contexts = [
+        text[max(0, match.start() - 180):min(len(text), match.end() + 180)]
+        for match in matches
+    ]
+    return [
+        flag for flag, patterns in _CONTEXT_CUE_PATTERNS.items()
+        if any(re.search(pattern, context) for context in contexts for pattern in patterns)
+    ]
+
 def extract_text_signals(
     texts: pd.DataFrame,
     *,
@@ -199,17 +242,20 @@ def extract_text_signals(
             "negative_terms_by_category": {},
             "risk_terms_by_category": {},
             "resilience_terms_by_category": {},
+            "context_flags_by_category": {},
         }
         matched_terms: list[str] = []
         matched_terms_by_category: dict[str, list[str]] = {}
         positive_terms_by_category: dict[str, list[str]] = {}
         negative_terms_by_category: dict[str, list[str]] = {}
+        context_flags_by_category: dict[str, list[str]] = {}
 
         for category, polarities in rules.items():
             score = 0
             category_terms: list[str] = []
             positive_category_terms: list[str] = []
             negative_category_terms: list[str] = []
+            category_context_flags: list[str] = []
             candidates: list[tuple[str, int, str]] = []
             for polarity, weight in (("positive", 1), ("negative", -1)):
                 for phrase in polarities.get(polarity, ()):
@@ -231,12 +277,16 @@ def extract_text_signals(
                     positive_category_terms.append(phrase)
                 else:
                     negative_category_terms.append(phrase)
+                flags = _context_flags(normalised, phrase_normalised)
+                if flags:
+                    category_context_flags.append(f"{phrase} [{', '.join(flags)}]")
             output[category] = score
             output[f"{category}_risk_matches"] = len(positive_category_terms)
             output[f"{category}_resilience_matches"] = len(negative_category_terms)
             matched_terms_by_category[category] = category_terms
             positive_terms_by_category[category] = positive_category_terms
             negative_terms_by_category[category] = negative_category_terms
+            context_flags_by_category[category] = category_context_flags
 
         output["matched_terms"] = matched_terms
         output["matched_terms_by_category"] = matched_terms_by_category
@@ -245,6 +295,9 @@ def extract_text_signals(
         # Explicit semantic aliases avoid making consumers infer direction from polarity names.
         output["risk_terms_by_category"] = positive_terms_by_category
         output["resilience_terms_by_category"] = negative_terms_by_category
+        output["context_flags_by_category"] = context_flags_by_category
+        output["context_flag_count"] = sum(len(flags) for flags in context_flags_by_category.values())
+        output["context_review_required"] = output["context_flag_count"] > 0
         output["signal_count"] = len(matched_terms)
         output["positive_signal_count"] = sum(len(terms) for terms in positive_terms_by_category.values())
         output["negative_signal_count"] = sum(len(terms) for terms in negative_terms_by_category.values())
