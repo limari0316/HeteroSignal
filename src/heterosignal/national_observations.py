@@ -137,3 +137,99 @@ def assess_series_recency(
         "recency_status",
     ] = "Review update status"
     return result
+
+
+def detect_robust_change_candidates(
+    observations: pd.DataFrame,
+    threshold: float = 8.0,
+    minimum_observations: int = 6,
+) -> pd.DataFrame:
+    """Screen large one-period changes using a within-series MAD score.
+
+    This is a review queue, not an error detector: real shocks, rebasing,
+    source revisions and extraction problems can all produce large changes.
+    A zero-MAD series is flagged when a change differs from its otherwise
+    constant median first difference; its robust z-score is left undefined.
+    """
+    required = {
+        "country", "indicator", "date", "value", "frequency",
+        "unit", "source",
+    }
+    missing = sorted(required - set(observations.columns))
+    if missing:
+        raise ValueError(f"Observations are missing columns: {missing}")
+    if threshold <= 0:
+        raise ValueError("threshold must be positive")
+    if minimum_observations < 3:
+        raise ValueError("minimum_observations must be at least 3")
+
+    findings: list[dict] = []
+    frame = observations.copy()
+    frame["date"] = pd.to_datetime(frame["date"], errors="coerce")
+    frame["value"] = pd.to_numeric(frame["value"], errors="coerce")
+    frame = frame.dropna(subset=["country", "indicator", "date", "value"])
+
+    for (country, indicator), series in frame.groupby(
+        ["country", "indicator"], sort=True
+    ):
+        series = series.sort_values("date")
+        if len(series) < minimum_observations:
+            continue
+        values = series["value"].to_numpy(dtype=float)
+        deltas = values[1:] - values[:-1]
+        if len(deltas) < minimum_observations - 1:
+            continue
+        median_delta = float(pd.Series(deltas).median())
+        deviations = abs(pd.Series(deltas) - median_delta)
+        mad = float(deviations.median())
+        if mad > 0:
+            scores = 0.6745 * deviations / mad
+            selected = scores >= threshold
+            reason = "robust_mad_threshold"
+        else:
+            selected = deviations > 1e-12
+            scores = pd.Series(float("nan"), index=deviations.index)
+            reason = "non_median_change_with_zero_mad"
+
+        records = series.reset_index(drop=True)
+        for position in selected[selected].index:
+            previous = records.iloc[position]
+            current = records.iloc[position + 1]
+            change = float(deltas[position])
+            previous_value = float(previous["value"])
+            pct_change = (
+                100.0 * change / abs(previous_value)
+                if previous_value != 0 else float("nan")
+            )
+            findings.append({
+                "country": str(country),
+                "indicator": str(indicator),
+                "date": current["date"],
+                "previous_date": previous["date"],
+                "previous_value": previous_value,
+                "value": float(current["value"]),
+                "absolute_change": change,
+                "percent_change": pct_change,
+                "robust_z": (
+                    float(scores.iloc[position])
+                    if pd.notna(scores.iloc[position]) else float("nan")
+                ),
+                "screening_reason": reason,
+                "frequency": str(current["frequency"]),
+                "unit": str(current["unit"]),
+                "source": str(current["source"]),
+            })
+
+    columns = [
+        "country", "indicator", "date", "previous_date", "previous_value",
+        "value", "absolute_change", "percent_change", "robust_z",
+        "screening_reason", "frequency", "unit", "source",
+    ]
+    result = pd.DataFrame(findings, columns=columns)
+    if not result.empty:
+        result = result.sort_values(
+            ["robust_z", "absolute_change"],
+            ascending=[False, False],
+            na_position="last",
+        ).reset_index(drop=True)
+    return result
