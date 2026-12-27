@@ -98,6 +98,10 @@ france_pilot_metadata = read_json("insee_fr_pilot_metadata.json")
 netherlands_pilot_metadata = read_json("cbs_nld_pilot_metadata.json")
 luxembourg_pilot_metadata = read_json("statec_lu_pilot_metadata.json")
 belgium_pilot_metadata = read_json("nbb_belgium_gdp_pilot_metadata.json")
+statbel_cpi = read_csv("statbel_belgium_cpi.csv")
+statbel_cpi_metadata = read_json("statbel_belgium_cpi_metadata.json")
+statbel_unemployment = read_csv("statbel_belgium_unemployment.csv")
+statbel_unemployment_metadata = read_json("statbel_belgium_unemployment_metadata.json")
 national_reconciliation = read_csv("national_wdi_reconciliation.csv")
 text_metadata = read_json("official_economic_text_signals.metadata.json")
 national_metadata = read_json("national_official_observations.metadata.json")
@@ -119,6 +123,12 @@ if not bls.empty:
     bls["date"] = pd.to_datetime(bls["date"], errors="coerce")
 if not official_national.empty:
     official_national["date"] = pd.to_datetime(official_national["date"], errors="coerce")
+if not statbel_cpi.empty:
+    statbel_cpi["date"] = pd.to_datetime(statbel_cpi["date"], errors="coerce")
+    statbel_cpi["base_year"] = pd.to_numeric(statbel_cpi["base_year"], errors="coerce")
+if not statbel_unemployment.empty:
+    statbel_unemployment["date"] = pd.to_datetime(statbel_unemployment["date"], errors="coerce")
+    statbel_unemployment["value"] = pd.to_numeric(statbel_unemployment["value"], errors="coerce")
 
 st.sidebar.title("HeteroSignal")
 st.sidebar.caption("Heterogeneous economic data integration")
@@ -1530,6 +1540,153 @@ elif page == "Official National Data":
         )
     else:
         st.info("The separate U.S. BLS monthly observation file is unavailable.")
+
+    st.divider()
+    st.markdown("### Belgium · Statbel monthly CPI and quarterly unemployment")
+    st.write(
+        "These provider-specific Statbel extracts remain separate from the canonical national table. "
+        "CPI index levels are filtered by their published base year; quarterly unemployment retains "
+        "its sex and age-group breakdown."
+    )
+
+    if not statbel_cpi.empty:
+        cpi_view = statbel_cpi.copy()
+        cpi_view["base_year"] = pd.to_numeric(cpi_view["base_year"], errors="coerce")
+        cpi_base_years = sorted(cpi_view["base_year"].dropna().astype(int).unique().tolist())
+        if cpi_base_years:
+            default_base_index = cpi_base_years.index(2025) if 2025 in cpi_base_years else len(cpi_base_years) - 1
+            selected_cpi_base = st.selectbox(
+                "Statbel CPI base year",
+                cpi_base_years,
+                index=default_base_index,
+                key="statbel_cpi_base_year",
+            )
+            cpi_base_view = cpi_view[cpi_view["base_year"] == selected_cpi_base].copy()
+            cpi_measure_labels = {
+                "cpi_index": "CPI index",
+                "cpi_inflation": "CPI inflation",
+                "health_index": "Health index",
+                "health_index_moving_average": "Health index · moving average",
+                "index_without_energy": "Index excluding energy",
+                "index_without_petroleum": "Index excluding petroleum",
+            }
+            cpi_measure_options = [
+                column for column in cpi_measure_labels
+                if column in cpi_base_view.columns
+                and pd.to_numeric(cpi_base_view[column], errors="coerce").notna().any()
+            ]
+            if cpi_measure_options:
+                selected_cpi_measure = st.selectbox(
+                    "Statbel CPI measure",
+                    cpi_measure_options,
+                    format_func=lambda code: cpi_measure_labels.get(code, code),
+                    key="statbel_cpi_measure",
+                )
+                cpi_base_view[selected_cpi_measure] = pd.to_numeric(
+                    cpi_base_view[selected_cpi_measure], errors="coerce"
+                )
+                selected_cpi = cpi_base_view.dropna(
+                    subset=["date", selected_cpi_measure]
+                ).sort_values("date").copy()
+                cpi_label = cpi_measure_labels.get(selected_cpi_measure, selected_cpi_measure)
+                c1, c2, c3 = st.columns(3)
+                c1.metric("Statbel CPI observations", f"{len(selected_cpi):,}")
+                c2.metric("First month", selected_cpi["date"].min().strftime("%Y-%m"))
+                c3.metric("Latest month", selected_cpi["date"].max().strftime("%Y-%m"))
+                cpi_figure = px.line(
+                    selected_cpi, x="date", y=selected_cpi_measure, markers=True,
+                    title=f"Belgium · {cpi_label} · base {selected_cpi_base}",
+                )
+                cpi_figure.update_layout(
+                    height=380, xaxis_title="Month",
+                    yaxis_title=("Percent" if "inflation" in selected_cpi_measure else "Index points"),
+                )
+                st.plotly_chart(cpi_figure, use_container_width=True)
+                cpi_columns = [
+                    column for column in [
+                        "date", "year", "month", "base_year", selected_cpi_measure,
+                        "cpi_weight", "health_weight", "source", "source_url",
+                    ] if column in selected_cpi.columns
+                ]
+                st.dataframe(
+                    selected_cpi[cpi_columns].sort_values("date", ascending=False),
+                    use_container_width=True, hide_index=True,
+                )
+                st.download_button(
+                    "Download selected Statbel CPI series",
+                    data=selected_cpi.to_csv(index=False).encode("utf-8"),
+                    file_name=f"bel_statbel_{selected_cpi_measure}_base_{selected_cpi_base}.csv",
+                    mime="text/csv", key="download_statbel_cpi",
+                )
+                st.caption(
+                    f"Official source: Statbel · {statbel_cpi_metadata.get('first_date', '—')} to "
+                    f"{statbel_cpi_metadata.get('last_date', '—')} in the full extract. "
+                    "Index values from different base years are not joined or compared."
+                )
+        else:
+            st.warning("Statbel CPI data contain no usable base-year values.")
+    else:
+        st.info("The Statbel monthly CPI extract is unavailable.")
+
+    if not statbel_unemployment.empty:
+        unemployment_view = statbel_unemployment.dropna(subset=["date", "value"]).copy()
+        sex_options = ["All"] + sorted(unemployment_view["sex"].dropna().astype(str).unique())
+        age_options = ["All"] + sorted(unemployment_view["age_group"].dropna().astype(str).unique())
+        u1, u2 = st.columns(2)
+        with u1:
+            selected_unemployment_sex = st.selectbox(
+                "Statbel unemployment sex", sex_options, key="statbel_unemployment_sex"
+            )
+        with u2:
+            selected_unemployment_age = st.selectbox(
+                "Statbel unemployment age group", age_options, key="statbel_unemployment_age"
+            )
+        if selected_unemployment_sex != "All":
+            unemployment_view = unemployment_view[
+                unemployment_view["sex"].astype(str) == selected_unemployment_sex
+            ]
+        if selected_unemployment_age != "All":
+            unemployment_view = unemployment_view[
+                unemployment_view["age_group"].astype(str) == selected_unemployment_age
+            ]
+        unemployment_view = unemployment_view.sort_values("date")
+        if not unemployment_view.empty:
+            u1, u2, u3 = st.columns(3)
+            u1.metric("Quarterly observations", f"{len(unemployment_view):,}")
+            u2.metric("First quarter", str(unemployment_view["period"].min()))
+            u3.metric("Last quarter", str(unemployment_view["period"].max()))
+            unemployment_figure = px.line(
+                unemployment_view, x="date", y="value",
+                color="age_group" if selected_unemployment_age == "All" else None,
+                line_dash="sex" if selected_unemployment_sex == "All" else None,
+                markers=True, title="Belgium · Statbel quarterly unemployment rate",
+                hover_data=["period", "sex", "age_group"],
+            )
+            unemployment_figure.update_layout(
+                height=380, xaxis_title="Quarter", yaxis_title="Percent",
+            )
+            st.plotly_chart(unemployment_figure, use_container_width=True)
+            st.dataframe(
+                unemployment_view[[
+                    "period", "sex", "age_group", "value", "unit", "population", "methodology"
+                ]],
+                use_container_width=True, hide_index=True,
+            )
+            st.download_button(
+                "Download selected Statbel unemployment series",
+                data=unemployment_view.to_csv(index=False).encode("utf-8"),
+                file_name="bel_statbel_unemployment_quarterly.csv",
+                mime="text/csv", key="download_statbel_unemployment",
+            )
+        else:
+            st.info("No Statbel unemployment observations match the selected breakdown.")
+        st.caption(
+            f"Official source: Statbel · {statbel_unemployment_metadata.get('first_period', '—')} to "
+            f"{statbel_unemployment_metadata.get('last_period', '—')}. "
+            "This is a sex/age breakdown cube, not a single all-population unemployment series."
+        )
+    else:
+        st.info("The Statbel quarterly unemployment extract is unavailable.")
 
     st.markdown("### Monthly numeric and publication integration")
     if not monthly.empty:
