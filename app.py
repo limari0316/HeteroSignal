@@ -27,6 +27,22 @@ SIGNALS = {
     "economic_slowdown": "Economic slowdown",
 }
 
+def format_period_label(value: object, frequency: object) -> str:
+    """Format observation dates using the source series' native frequency."""
+    date = pd.to_datetime(value, errors="coerce")
+    if pd.isna(date):
+        return str(value)
+    normalized_frequency = str(frequency).strip().lower()
+    if normalized_frequency in {"annual", "annually", "year", "yearly"}:
+        return date.strftime("%Y")
+    if normalized_frequency in {"quarterly", "quarter"}:
+        return f"{date.year} Q{date.quarter}"
+    if normalized_frequency in {"monthly", "month"}:
+        return date.strftime("%Y-%m")
+    if normalized_frequency in {"weekly", "week"}:
+        return f"{date.isocalendar().year}-W{date.isocalendar().week:02d}"
+    return date.strftime("%Y-%m-%d")
+
 
 @st.cache_data
 def read_csv(name: str) -> pd.DataFrame:
@@ -1426,8 +1442,8 @@ elif page == "Official National Data":
         first = series.iloc[0]
         m1, m2, m3, m4 = st.columns(4)
         m1.metric("Observations", f"{len(series):,}")
-        m2.metric("First period", first["date"].strftime("%Y-%m"))
-        m3.metric("Latest period", latest["date"].strftime("%Y-%m"))
+        m2.metric("First period", format_period_label(first["date"], first["frequency"]))
+        m3.metric("Latest period", format_period_label(latest["date"], latest["frequency"]))
         m4.metric("Latest value", f"{float(latest['value']):,.2f}")
         st.caption(
             f"Frequency: {latest['frequency']} · Unit: {latest['unit']} · "
@@ -1720,12 +1736,18 @@ elif page == "Official National Data":
         japan_selected["date"] = pd.to_datetime(japan_selected["date"], errors="coerce")
         japan_selected["value"] = pd.to_numeric(japan_selected["value"], errors="coerce")
         japan_selected = japan_selected.dropna(subset=["date", "value"]).sort_values("date")
-        j1, j2, j3 = st.columns(3)
-        j1.metric("Observations", f"{len(japan_selected):,}")
-        j2.metric("First period", japan_selected["date"].min().strftime("%Y-%m"))
-        j3.metric("Latest period", japan_selected["date"].max().strftime("%Y-%m"))
         japan_unit = str(japan_selected["unit"].iloc[0])
         japan_frequency = str(japan_selected["frequency"].iloc[0])
+        j1, j2, j3 = st.columns(3)
+        j1.metric("Observations", f"{len(japan_selected):,}")
+        j2.metric(
+            "First period",
+            format_period_label(japan_selected["date"].min(), japan_frequency),
+        )
+        j3.metric(
+            "Latest period",
+            format_period_label(japan_selected["date"].max(), japan_frequency),
+        )
         japan_figure = px.line(
             japan_selected, x="date", y="value", markers=True,
             title=f"Japan · {japan_labels.get(selected_japan_indicator, selected_japan_indicator)}",

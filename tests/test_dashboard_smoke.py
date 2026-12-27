@@ -209,3 +209,17 @@ def test_official_national_page_exposes_bcb_odata_access_status() -> None:
     assert any("BCB SGS OData access validation" in item.value for item in app.markdown)
     assert any(metric.label == "BCB series discovered" and metric.value == "0" for metric in app.metric)
     assert any("HTTP 403 Forbidden" in item.value for item in app.warning)
+
+
+def test_japan_quarterly_gdp_periods_are_displayed_as_quarters() -> None:
+    app = AppTest.from_file(str(APP_PATH), default_timeout=60).run()
+    app.radio[0].set_value("Official National Data").run()
+
+    japan_indicator = next(
+        select for select in app.selectbox if select.label == "Japan official series"
+    )
+    japan_indicator.set_value("real_gdp_chained_2020_sa_annual_rate").run()
+
+    assert not app.exception
+    assert any(metric.label == "First period" and "Q" in metric.value for metric in app.metric)
+    assert any(metric.label == "Latest period" and "Q" in metric.value for metric in app.metric)
