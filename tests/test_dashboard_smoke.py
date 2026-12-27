@@ -119,6 +119,20 @@ def test_official_national_page_exposes_full_series_inventory_and_coverage() -> 
     assert any(item.label == "Download complete national-series inventory" for item in app.get("download_button"))
 
 
+def test_official_national_page_exposes_statbel_cpi_and_unemployment_explorers() -> None:
+    app = AppTest.from_file(str(APP_PATH), default_timeout=60).run()
+    app.radio[0].set_value("Official National Data").run()
+
+    assert not app.exception
+    assert any(select.label == "Statbel CPI base year" for select in app.selectbox)
+    assert any(select.label == "Statbel CPI measure" for select in app.selectbox)
+    assert any(select.label == "Statbel unemployment sex" for select in app.selectbox)
+    assert any(select.label == "Statbel unemployment age group" for select in app.selectbox)
+    labels = [item.label for item in app.get("download_button")]
+    assert "Download selected Statbel CPI series" in labels
+    assert "Download selected Statbel unemployment series" in labels
+
+
 def test_official_national_page_exposes_bls_monthly_and_text_integration() -> None:
     app = AppTest.from_file(str(APP_PATH), default_timeout=60).run()
     app.radio[0].set_value("Official National Data").run()
