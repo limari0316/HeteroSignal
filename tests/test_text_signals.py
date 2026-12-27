@@ -132,3 +132,27 @@ def test_text_signals_preserve_both_directions_when_net_score_cancels() -> None:
     assert result["negative_terms_by_category"]["labour_weakness"] == ["unemployment rate declined"]
     assert result["risk_terms_by_category"]["labour_weakness"] == ["employment fell"]
     assert result["resilience_terms_by_category"]["labour_weakness"] == ["unemployment rate declined"]
+
+
+def test_context_cues_are_flagged_without_silently_changing_signal_scores() -> None:
+    documents = pd.DataFrame({
+        "document_id": ["scoped_forecast", "negated", "plain"],
+        "text": [
+            "The model forecasts inflationary pressures in 2028 among youth in selected provinces.",
+            "Consumer prices did not rise during the month.",
+            "Consumer prices rose during the month.",
+        ],
+    })
+    result = extract_text_signals(documents).set_index("document_id")
+
+    assert result.loc["scoped_forecast", "inflation_pressure"] == 1
+    flags = result.loc["scoped_forecast", "context_flags_by_category"]["inflation_pressure"][0]
+    assert "conditional_or_forecast" in flags
+    assert "historical_or_prior_period" in flags
+    assert "limited_population_or_sector" in flags
+    assert "methodological_or_framework" in flags
+    assert bool(result.loc["scoped_forecast", "context_review_required"])
+
+    assert result.loc["negated", "inflation_pressure"] == 1
+    assert "negation" in result.loc["negated", "context_flags_by_category"]["inflation_pressure"][0]
+    assert not bool(result.loc["plain", "context_review_required"])
