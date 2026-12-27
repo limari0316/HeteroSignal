@@ -1868,6 +1868,138 @@ elif page == "Data Catalogue & Coverage":
     else:
         st.info("No national/WDI reconciliation records are available.")
 
+    st.markdown("### Official national-source pilot datasets")
+    st.write(
+        "Four provider-specific pilot extracts are already committed in the repository. "
+        "They are presented here as a separate evidence layer and are not silently merged "
+        "into the canonical WDI or consolidated national-observations panels."
+    )
+
+    pilot_specs = [
+        {
+            "key": "France · INSEE",
+            "country": "France",
+            "provider": "INSEE BDM",
+            "csv": "insee_fr_annual_pilot.csv",
+            "metadata": "insee_fr_pilot_metadata.json",
+        },
+        {
+            "key": "Netherlands · CBS",
+            "country": "Netherlands",
+            "provider": "Statistics Netherlands (CBS)",
+            "csv": "cbs_nld_annual_pilot.csv",
+            "metadata": "cbs_nld_pilot_metadata.json",
+        },
+        {
+            "key": "Luxembourg · STATEC",
+            "country": "Luxembourg",
+            "provider": "STATEC LUSTAT",
+            "csv": "statec_lu_annual_pilot.csv",
+            "metadata": "statec_lu_pilot_metadata.json",
+        },
+        {
+            "key": "Belgium · NBB",
+            "country": "Belgium",
+            "provider": "National Bank of Belgium (NBB.Stat)",
+            "csv": "nbb_belgium_gdp_pilot.csv",
+            "metadata": "nbb_belgium_gdp_pilot_metadata.json",
+        },
+    ]
+
+    pilot_inventory = []
+    pilot_payloads = {}
+    for spec in pilot_specs:
+        pilot_metadata = read_json(spec["metadata"])
+        pilot_frame = read_csv(spec["csv"])
+        pilot_payloads[spec["key"]] = (pilot_frame, pilot_metadata, spec)
+        source_count = pilot_metadata.get(
+            "source_observations",
+            pilot_metadata.get("raw_observations", pilot_metadata.get("observation_count")),
+        )
+        if source_count is None and isinstance(pilot_metadata.get("sources"), list):
+            source_count = sum(
+                int(item.get("observations", 0) or 0)
+                for item in pilot_metadata["sources"]
+            )
+        frequency_values = set()
+        for source in pilot_metadata.get("sources", []):
+            if source.get("frequency"):
+                frequency_values.add(str(source["frequency"]))
+        for retrieval in pilot_metadata.get("retrievals", {}).values():
+            series = retrieval.get("series", {})
+            if series.get("frequency"):
+                frequency_values.add(str(series["frequency"]))
+        pilot_inventory.append({
+            "Country": spec["country"],
+            "Provider": spec["provider"],
+            "Source observations": source_count,
+            "Export rows": len(pilot_frame),
+            "Frequencies in source metadata": ", ".join(sorted(frequency_values)) or "See metadata",
+            "Extraction status": pilot_metadata.get("status", "status_not_recorded"),
+        })
+
+    pilot_inventory_frame = pd.DataFrame(pilot_inventory)
+    p1, p2, p3 = st.columns(3)
+    p1.metric("Provider-specific pilots", f"{len(pilot_specs)}")
+    p2.metric("Countries represented", f"{pilot_inventory_frame['Country'].nunique()}")
+    p3.metric(
+        "Pilot CSV rows",
+        f"{sum(len(payload[0]) for payload in pilot_payloads.values()):,}",
+    )
+    st.dataframe(pilot_inventory_frame, use_container_width=True, hide_index=True)
+    st.caption(
+        "Source-observation counts come from each provider's extraction metadata; export-row counts "
+        "refer to the committed CSV files. These quantities are not interchangeable."
+    )
+
+    selected_pilot = st.selectbox(
+        "Pilot dataset",
+        [spec["key"] for spec in pilot_specs],
+        key="official_pilot_dataset",
+    )
+    selected_pilot_frame, selected_pilot_metadata, selected_pilot_spec = pilot_payloads[selected_pilot]
+    if selected_pilot_frame.empty:
+        st.warning(
+            f"The committed extract {selected_pilot_spec['csv']} is empty or unavailable. "
+            "The metadata record remains available below."
+        )
+    else:
+        st.caption(
+            f"{selected_pilot_spec['csv']} · {len(selected_pilot_frame):,} rows · "
+            f"{len(selected_pilot_frame.columns):,} columns."
+        )
+        st.dataframe(
+            selected_pilot_frame.head(250),
+            use_container_width=True,
+            hide_index=True,
+        )
+        pilot_csv_path = DATA / selected_pilot_spec["csv"]
+        st.download_button(
+            "Download selected official pilot CSV",
+            data=pilot_csv_path.read_bytes(),
+            file_name=selected_pilot_spec["csv"],
+            mime="text/csv",
+            key="official_pilot_csv_download",
+        )
+    with st.expander("Inspect selected pilot extraction metadata"):
+        st.json(selected_pilot_metadata, expanded=False)
+        metadata_path = DATA / selected_pilot_spec["metadata"]
+        st.download_button(
+            "Download selected pilot metadata",
+            data=metadata_path.read_bytes(),
+            file_name=selected_pilot_spec["metadata"],
+            mime="application/json",
+            key="official_pilot_metadata_download",
+        )
+    st.info(
+        "Methodological boundary: quarterly GDP, annual GDP, monthly CPI/HICP and unemployment "
+        "rates retain their source definitions and frequencies. Index levels are not treated as "
+        "inflation rates; chain-linked volume levels are not compared with nominal GDP; annual "
+        "aggregates are not substituted for native-frequency observations. Each pilot remains "
+        "source-specific until definitions, units, seasonal adjustment and aggregation rules are "
+        "reconciled and independently validated."
+    )
+
     st.markdown("### Processed repository files")
     st.write(
         "This inventory is generated from the actual data/processed directory at runtime. "
