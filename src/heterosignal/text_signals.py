@@ -170,7 +170,7 @@ _CONTEXT_CUE_PATTERNS: dict[str, tuple[str, ...]] = {
         r"\b(?:ne.*pas|ne.*plus|sans|nunca|sin|non|mai|senza|nicht|kein|ohne|inte)\b",
     ),
     "conditional_or_forecast": (
-        r"\b(?:would|could|might|may|if|scenario|forecast|projected|expected|potential|potentially|could lead|is likely to|is set to|aims to|designed to)\b",
+        r"\b(?:would|could|might|may|if|scenario|forecast|forecasts|projected|expected|potential|potentially|could lead|is likely to|is set to|aims to|designed to)\b",
         r"\b(?:podria|podrian|previsto|prevista|potrebbe|potrebbero|pourrait|konnte|konnten|sollte|prognose|skulle)\b",
     ),
     "historical_or_prior_period": (
@@ -182,7 +182,7 @@ _CONTEXT_CUE_PATTERNS: dict[str, tuple[str, ...]] = {
         r"\b(?:secteur|secteurs|jeunes|sector|provincia|regioni|settore|regionen|branchen|ungdomar)\b",
     ),
     "methodological_or_framework": (
-        r"\b(?:methodology|methodological|model based|model-based|neural network|forecasting model|research objective|analytical framework|framework aims|simulation|econometric model|forecasting objective)\b",
+        r"\b(?:methodology|methodological|the model|model based|model-based|neural network|forecasting model|research objective|analytical framework|framework aims|simulation|econometric model|forecasting objective)\b",
         r"\b(?:metodolog|modelo econometrico|modello econometrico|modele econometrique|methodik|modellbasiert)\b",
     ),
 }
