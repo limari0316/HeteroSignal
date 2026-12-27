@@ -1900,7 +1900,9 @@ elif page == "Data Catalogue & Coverage":
         registry_countries = sorted(registry["country_code"].loc[registry["country_code"] != ""].unique())
         registry_statuses = sorted(registry["status"].unique())
         r1, r2, r3 = st.columns(3)
-        r1.metric("Organizations in source registry", f"{registry['source_id'].nunique():,}")
+        distinct_organizations = int(registry["source_id"].nunique())
+        metadata_organization_count = source_registry_metadata.get("organization_count")
+        r1.metric("Distinct organization IDs", f"{distinct_organizations:,}")
         r2.metric("Countries represented", f"{len(registry_countries):,}")
         r3.metric(
             "Unverified candidates",
@@ -1930,9 +1932,16 @@ elif page == "Data Catalogue & Coverage":
         ]
         registry_columns = [column for column in registry_columns if column in registry_view.columns]
         st.caption(
-            f"Showing {len(registry_view):,} of {len(registry):,} registered organizations. "
-            "Organization counts are distinct from feed counts and publication counts."
+            f"Showing {len(registry_view):,} of {len(registry):,} registry records, "
+            f"representing {distinct_organizations:,} distinct organization IDs. "
+            "Registry records, organizations, configured feeds and publications are different counts."
         )
+        if metadata_organization_count is not None and int(metadata_organization_count) != distinct_organizations:
+            st.warning(
+                f"Registry metadata reports {metadata_organization_count} organizations, but the current "
+                f"CSV contains {distinct_organizations} distinct organization IDs across {len(registry):,} rows. "
+                "The registry count needs reconciliation before it is quoted as a definitive total."
+            )
         st.dataframe(
             registry_view[registry_columns],
             use_container_width=True, hide_index=True,
