@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_official_economic_text_signals",
-  "retrieved_at_utc": "2026-12-24T15:54:41.417507+00:00",
+  "retrieved_at_utc": "2026-12-27T19:33:19.028123+00:00",
   "configured_sources": [
     "ecb_press",
     "federal_reserve_press",
@@ -39,6 +39,7 @@
     "statcan_economic_accounts",
     "statcan_labour",
     "statcan_international_trade",
+    "statcan_prices",
     "cbr_english_press",
     "cbr_english_news",
     "cbr_english_events",
@@ -111,14 +112,13 @@
     },
     {
       "source_id": "statcan_prices",
-      "status": "error",
-      "error_type": "HTTPError",
-      "message": "HTTP Error 522: <none>"
+      "status": "success_with_records",
+      "documents": 40
     },
     {
       "source_id": "cbr_english_press",
       "status": "success_with_records",
-      "documents": 21
+      "documents": 17
     },
     {
       "source_id": "cbr_english_news",
@@ -168,7 +168,7 @@
     {
       "source_id": "banca_italia_press",
       "status": "success_with_records",
-      "documents": 3
+      "documents": 1
     },
     {
       "source_id": "scb_statistical_news",
@@ -354,10 +354,26 @@
       "description_date_samples": []
     },
     {
+      "source_id": "statcan_prices",
+      "root_element": "feed",
+      "entry_elements_found": 61,
+      "documents_accepted": 40,
+      "skipped_missing_title": 0,
+      "skipped_missing_link": 0,
+      "skipped_missing_or_unparseable_date": 0,
+      "missing_link_field_samples": [],
+      "missing_date_field_samples": [],
+      "missing_date_content_samples": [],
+      "entry_tag_samples": [],
+      "entry_attribute_samples": [],
+      "description_link_samples": [],
+      "description_date_samples": []
+    },
+    {
       "source_id": "cbr_english_press",
       "root_element": "rss",
-      "entry_elements_found": 21,
-      "documents_accepted": 21,
+      "entry_elements_found": 17,
+      "documents_accepted": 17,
       "skipped_missing_title": 0,
       "skipped_missing_link": 0,
       "skipped_missing_or_unparseable_date": 0,
@@ -452,7 +468,7 @@
     {
       "source_id": "ine_novedades",
       "root_element": "rss",
-      "entry_elements_found": 177,
+      "entry_elements_found": 171,
       "documents_accepted": 40,
       "skipped_missing_title": 0,
       "skipped_missing_link": 19,
@@ -567,8 +583,8 @@
     {
       "source_id": "banca_italia_press",
       "root_element": "rss",
-      "entry_elements_found": 3,
-      "documents_accepted": 3,
+      "entry_elements_found": 1,
+      "documents_accepted": 1,
       "skipped_missing_title": 0,
       "skipped_missing_link": 0,
       "skipped_missing_or_unparseable_date": 0,
@@ -597,25 +613,19 @@
       "description_date_samples": []
     }
   ],
-  "source_errors": [
-    {
-      "source_id": "statcan_prices",
-      "error_type": "HTTPError",
-      "message": "HTTP Error 522: <none>"
-    }
-  ],
-  "document_count": 464,
-  "duplicate_documents_removed": 32,
-  "signal_rows": 464,
-  "documents_with_signal": 4,
-  "document_signal_rate": 0.008620689655172414,
+  "source_errors": [],
+  "document_count": 494,
+  "duplicate_documents_removed": 36,
+  "signal_rows": 494,
+  "documents_with_signal": 5,
+  "document_signal_rate": 0.010121457489878543,
   "documents_with_risk_signal": 4,
-  "document_risk_signal_rate": 0.008620689655172414,
-  "documents_with_resilience_signal": 0,
+  "document_risk_signal_rate": 0.008097165991902834,
+  "documents_with_resilience_signal": 1,
   "documents_with_mixed_evidence": 0,
   "category_document_counts": {
     "inflation_pressure": 2,
-    "labour_weakness": 2,
+    "labour_weakness": 3,
     "economic_slowdown": 0
   },
   "category_risk_document_counts": {
@@ -625,13 +635,13 @@
   },
   "category_resilience_document_counts": {
     "inflation_pressure": 0,
-    "labour_weakness": 0,
+    "labour_weakness": 1,
     "economic_slowdown": 0
   },
   "source_coverage": [
     {
       "source": "Banca d'Italia — official press releases",
-      "documents": 3,
+      "documents": 1,
       "documents_with_signal": 0,
       "documents_with_risk_signal": 0,
       "documents_with_resilience_signal": 0,
@@ -667,12 +677,12 @@
     },
     {
       "source": "Bank of Russia — English press releases",
-      "documents": 21,
+      "documents": 17,
       "documents_with_signal": 1,
       "documents_with_risk_signal": 1,
       "documents_with_resilience_signal": 0,
-      "signal_rate": 0.047619047619047616,
-      "risk_signal_rate": 0.047619047619047616
+      "signal_rate": 0.058823529411764705,
+      "risk_signal_rate": 0.058823529411764705
     },
     {
       "source": "Destatis — official press releases",
@@ -785,11 +795,20 @@
     {
       "source": "Statistics Canada — The Daily: Labour",
       "documents": 32,
-      "documents_with_signal": 2,
+      "documents_with_signal": 3,
       "documents_with_risk_signal": 2,
-      "documents_with_resilience_signal": 0,
-      "signal_rate": 0.0625,
+      "documents_with_resilience_signal": 1,
+      "signal_rate": 0.09375,
       "risk_signal_rate": 0.0625
+    },
+    {
+      "source": "Statistics Canada — The Daily: Prices and price indexes",
+      "documents": 36,
+      "documents_with_signal": 0,
+      "documents_with_risk_signal": 0,
+      "documents_with_resilience_signal": 0,
+      "signal_rate": 0.0,
+      "risk_signal_rate": 0.0
     },
     {
       "source": "Statistics Netherlands (CBS) — all news items",
@@ -849,12 +868,12 @@
     },
     {
       "language": "en",
-      "documents": 364,
-      "documents_with_signal": 4,
+      "documents": 394,
+      "documents_with_signal": 5,
       "documents_with_risk_signal": 4,
-      "documents_with_resilience_signal": 0,
-      "signal_rate": 0.01098901098901099,
-      "risk_signal_rate": 0.01098901098901099
+      "documents_with_resilience_signal": 1,
+      "signal_rate": 0.012690355329949238,
+      "risk_signal_rate": 0.01015228426395939
     },
     {
       "language": "es",
