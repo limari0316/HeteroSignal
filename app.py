@@ -307,6 +307,12 @@ if page == "Overview":
         st.caption("Links observations, indicators, documents and source records; edges describe provenance, not causality.")
 
     st.markdown("### Current evidence and limitations")
+    if "has_macro_topic" in documents.columns:
+        topic_docs = int(pd.to_numeric(documents["has_macro_topic"], errors="coerce").fillna(0).gt(0).sum())
+        st.metric("Documents mentioning macroeconomic topics", f"{topic_docs:,} / {doc_count:,}")
+        st.caption("Broad topic coverage is separate from directional risk/resilience phrase matches.")
+    else:
+        st.caption("Broad macro-topic coverage will appear after the next successful RSS extraction run.")
     text_left, text_right = st.columns(2)
     with text_left:
         st.metric("Documents with rule matches", f"{signal_matches} / {doc_count}" if doc_count else "0")
@@ -909,9 +915,33 @@ elif page == "News & Signals":
             f"{successful} of {configured} configured feeds succeeded · "
             f"Languages represented: {language_summary}."
         )
+        if "has_macro_topic" in docs.columns:
+            topic_flag = pd.to_numeric(docs["has_macro_topic"], errors="coerce").fillna(0).gt(0)
+            topic_n = int(topic_flag.sum())
+            topic_cols = [col for col in docs.columns if col.startswith("topic_")]
+            topic_labels = {
+                "topic_inflation_prices": "Inflation & prices",
+                "topic_labour_employment": "Labour & employment",
+                "topic_output_activity": "Output & activity",
+                "topic_trade_external": "Trade & external sector",
+                "topic_investment_business": "Investment & business",
+                "topic_household_demand": "Households & demand",
+            }
+            st.markdown("### Macro-topic coverage (non-directional)")
+            st.metric("Documents mentioning at least one macro topic", f"{topic_n:,} / {total:,}",
+                      f"{topic_n / total:.1%}" if total else "0%")
+            topic_rows = [{
+                "Macro topic": topic_labels.get(col, col),
+                "Documents": int(pd.to_numeric(docs[col], errors="coerce").fillna(0).gt(0).sum()),
+            } for col in topic_cols]
+            if topic_rows:
+                st.dataframe(pd.DataFrame(topic_rows), hide_index=True, use_container_width=True)
+        else:
+            st.warning("Macro-topic coverage is not yet present in this RSS snapshot. Run the collection workflow to regenerate it.")
         st.info(
-            "Interpretation boundary: a phrase match is a screening flag for human review, not a risk probability, "
-            "sentiment score, verified event, or prediction. A document can contain both directions. "
+            "Interpretation boundary: macro-topic coverage only indicates that a topic is mentioned. "
+            "Directional phrase matches are separate screening flags for human review, not risk probabilities, "
+            "sentiment scores, verified events, or predictions. A document can contain both directions. "
             "No match does not mean that no economic risk exists."
         )
 
