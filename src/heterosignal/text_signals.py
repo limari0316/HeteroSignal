@@ -197,6 +197,8 @@ def extract_text_signals(
             "matched_terms_by_category": {},
             "positive_terms_by_category": {},
             "negative_terms_by_category": {},
+            "risk_terms_by_category": {},
+            "resilience_terms_by_category": {},
         }
         matched_terms: list[str] = []
         matched_terms_by_category: dict[str, list[str]] = {}
@@ -240,6 +242,9 @@ def extract_text_signals(
         output["matched_terms_by_category"] = matched_terms_by_category
         output["positive_terms_by_category"] = positive_terms_by_category
         output["negative_terms_by_category"] = negative_terms_by_category
+        # Explicit semantic aliases avoid making consumers infer direction from polarity names.
+        output["risk_terms_by_category"] = positive_terms_by_category
+        output["resilience_terms_by_category"] = negative_terms_by_category
         output["signal_count"] = len(matched_terms)
         output["positive_signal_count"] = sum(len(terms) for terms in positive_terms_by_category.values())
         output["negative_signal_count"] = sum(len(terms) for terms in negative_terms_by_category.values())
