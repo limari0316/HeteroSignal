@@ -56,6 +56,18 @@ def test_national_comparison_page_renders_compatible_series() -> None:
     )
 
 
+def test_source_registry_and_annotation_review_page_renders() -> None:
+    app = AppTest.from_file(str(APP_PATH), default_timeout=60).run()
+    app.radio[0].set_value("Sources & Annotation QA").run()
+
+    assert not app.exception
+    assert any(metric.label == "Organizations" and metric.value == "102" for metric in app.metric)
+    assert any(metric.label == "Documented endpoints" and metric.value == "65" for metric in app.metric)
+    assert any(metric.label == "Reviewed annotations" and metric.value == "9" for metric in app.metric)
+    assert any(item.label == "Download national organization registry" for item in app.get("download_button"))
+    assert any(item.label == "Download documented endpoint inventory" for item in app.get("download_button"))
+
+
 def test_dashboard_data_catalogue_exposes_processed_datasets() -> None:
     app = AppTest.from_file(str(APP_PATH), default_timeout=45).run()
     app.radio[0].set_value("Data Catalogue & Coverage").run()
