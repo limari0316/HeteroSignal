@@ -163,7 +163,7 @@ def test_detect_robust_change_candidates_handles_zero_mad_without_division() -> 
 def test_detect_robust_change_candidates_skips_changes_across_missing_periods() -> None:
     from heterosignal.national_observations import detect_robust_change_candidates
 
-    increments = [1, 2, 1, 2, 1, 100]
+    increments = [1, 1, 1, 1, 1, 100]
     values = [10]
     for increment in increments:
         values.append(values[-1] + increment)
