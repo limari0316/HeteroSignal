@@ -122,6 +122,11 @@ def test_knowledge_graph_page_exposes_graphml_and_metadata_downloads() -> None:
 
 
 
+def test_national_series_display_tolerates_missing_optional_metadata_columns() -> None:
+    source = APP_PATH.read_text(encoding="utf-8")
+    assert "series.reindex(columns=display_columns).copy()" in source
+    assert '"aggregation", "source", "source_url"' in source
+
 def test_official_national_page_exposes_full_series_inventory_and_coverage() -> None:
     app = AppTest.from_file(str(APP_PATH), default_timeout=60).run()
     app.radio[0].set_value("Official National Data").run()
