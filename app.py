@@ -1736,6 +1736,8 @@ elif page == "Official National Data":
         japan_selected["date"] = pd.to_datetime(japan_selected["date"], errors="coerce")
         japan_selected["value"] = pd.to_numeric(japan_selected["value"], errors="coerce")
         japan_selected = japan_selected.dropna(subset=["date", "value"]).sort_values("date")
+        japan_unit = str(japan_selected["unit"].iloc[0])
+        japan_frequency = str(japan_selected["frequency"].iloc[0])
         j1, j2, j3 = st.columns(3)
         j1.metric("Observations", f"{len(japan_selected):,}")
         j2.metric(
@@ -1746,8 +1748,6 @@ elif page == "Official National Data":
             "Latest period",
             format_period_label(japan_selected["date"].max(), japan_frequency),
         )
-        japan_unit = str(japan_selected["unit"].iloc[0])
-        japan_frequency = str(japan_selected["frequency"].iloc[0])
         japan_figure = px.line(
             japan_selected, x="date", y="value", markers=True,
             title=f"Japan · {japan_labels.get(selected_japan_indicator, selected_japan_indicator)}",
