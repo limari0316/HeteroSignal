@@ -1923,7 +1923,7 @@ elif page == "Data Catalogue & Coverage":
                     lux_rows.append({
                         "year": row["year"], "country": row.get("country", "LUX"),
                         "indicator": indicator_name, "value": value, "unit": unit_name,
-                        "observations": row.get("hicp_months" if "hicp" in indicator_name else "unemployment_months", 1),
+                        "observations": (row.get("hicp_months", 1) if "hicp" in indicator_name else (row.get("unemployment_months", 1) if "unemployment" in indicator_name else 1)),
                         "aggregation": "Provider-specific annual pilot aggregation; see metadata.",
                     })
         if lux_rows:
@@ -1939,7 +1939,7 @@ elif page == "Data Catalogue & Coverage":
             "FRA": "France", "NLD": "Netherlands", "LUX": "Luxembourg", "BEL": "Belgium"
         }
         p1, p2, p3, p4 = st.columns(4)
-        p1.metric("Pilot countries", f"{pilot_annual['country'].nunique()}")
+        p1.metric("Annual pilot countries", f"{pilot_annual['country'].nunique()}")
         p2.metric("Annual pilot rows", f"{len(pilot_annual):,}")
         p3.metric("Belgium GDP observations", f"{len(belgium_national):,}")
         p4.metric("Provider extracts", "4")
