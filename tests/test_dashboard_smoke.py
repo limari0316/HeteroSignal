@@ -20,6 +20,18 @@ def test_official_national_page_description_covers_annual_series() -> None:
     assert "monthly, quarterly or annual frequency" in source
 
 
+def test_official_national_page_formats_annual_periods_as_years() -> None:
+    app = AppTest.from_file(str(APP_PATH), default_timeout=60).run()
+    app.radio[0].set_value("Official National Data").run()
+    app.selectbox[0].set_value("FRA").run()
+    app.selectbox[1].set_value("hicp_index_annual_mean_2025_100").run()
+
+    assert not app.exception
+    metric_values = {item.label: item.value for item in app.metric}
+    assert metric_values["First period"] == "2000"
+    assert metric_values["Latest period"] == "2025"
+
+
 def test_official_national_page_exposes_all_countries_and_south_korea() -> None:
     app = AppTest.from_file(str(APP_PATH), default_timeout=30).run()
     app.radio[0].set_value("Official National Data").run()
