@@ -205682,6 +205682,14 @@
       <data key="d5">Bank of Russia — English news</data>
       <data key="d6">Bank of Russia — English news</data>
     </node>
+    <node id="document:258b09b60f6ea610004acd88b3e5f200c5dc720939131a6d7a7b8f2ccd412902">
+      <data key="d2">document</data>
+      <data key="d5">Terms and conditions of the Bank of Russia standing deposit facilities</data>
+      <data key="d12">258b09b60f6ea610004acd88b3e5f200c5dc720939131a6d7a7b8f2ccd412902</data>
+      <data key="d13">2026-12-27T22:01:24+00:00</data>
+      <data key="d14">https://www.cbr.ru/eng/DKP/depfNew/</data>
+      <data key="d15">en</data>
+    </node>
     <node id="document:94e51e949a790061044a2b9caa33256d9a342f530f7e7e1c04b094892f88e1fc">
       <data key="d2">document</data>
       <data key="d5">'Regional Economy: Commentaries by Bank of Russia Main Branches' No. 48 • December 2026</data>
@@ -205744,14 +205752,6 @@
       <data key="d12">a55772dddbde621f9544428a1c5a64fd2279fb64028d74fb202ce88a8fb54079</data>
       <data key="d13">2026-12-25T03:18:23+00:00</data>
       <data key="d14">https://www.cbr.ru/eng/DKP/creditco/</data>
-      <data key="d15">en</data>
-    </node>
-    <node id="document:258b09b60f6ea610004acd88b3e5f200c5dc720939131a6d7a7b8f2ccd412902">
-      <data key="d2">document</data>
-      <data key="d5">Terms and conditions of the Bank of Russia standing deposit facilities</data>
-      <data key="d12">258b09b60f6ea610004acd88b3e5f200c5dc720939131a6d7a7b8f2ccd412902</data>
-      <data key="d13">2026-12-24T22:00:55+00:00</data>
-      <data key="d14">https://www.cbr.ru/eng/DKP/depfNew/</data>
       <data key="d15">en</data>
     </node>
     <node id="document:8ca0010ab78f91cc052d2193796b95fa1b1b6fa714e00169ec1926dab0d26aa5">
@@ -282590,6 +282590,9 @@
     <edge source="geography:RUS" target="document:0091672d67ea6bb72b9f1a429b7fb549b500572809a6fe568b4654bbe1042213">
       <data key="d17">has_document</data>
     </edge>
+    <edge source="geography:RUS" target="document:258b09b60f6ea610004acd88b3e5f200c5dc720939131a6d7a7b8f2ccd412902">
+      <data key="d17">has_document</data>
+    </edge>
     <edge source="geography:RUS" target="document:94e51e949a790061044a2b9caa33256d9a342f530f7e7e1c04b094892f88e1fc">
       <data key="d17">has_document</data>
     </edge>
@@ -282612,9 +282615,6 @@
       <data key="d17">has_document</data>
     </edge>
     <edge source="geography:RUS" target="document:a55772dddbde621f9544428a1c5a64fd2279fb64028d74fb202ce88a8fb54079">
-      <data key="d17">has_document</data>
-    </edge>
-    <edge source="geography:RUS" target="document:258b09b60f6ea610004acd88b3e5f200c5dc720939131a6d7a7b8f2ccd412902">
       <data key="d17">has_document</data>
     </edge>
     <edge source="geography:RUS" target="document:8ca0010ab78f91cc052d2193796b95fa1b1b6fa714e00169ec1926dab0d26aa5">
@@ -438581,6 +438581,12 @@
     <edge source="document:bc8de618084ca92d9b5f5decc39ef392d307c3bb70e42d4c9d455485ca7181be" target="source:Statistics Canada — The Daily: Labour">
       <data key="d17">published_by</data>
     </edge>
+    <edge source="document:bc8de618084ca92d9b5f5decc39ef392d307c3bb70e42d4c9d455485ca7181be" target="signal:labour_weakness">
+      <data key="d17">has_signal</data>
+      <data key="d18">-1.0</data>
+      <data key="d19">0.0</data>
+      <data key="d20">1.0</data>
+    </edge>
     <edge source="document:92d45edd3d1a504911018c3988f496e6d2881600153297f6d7ec23eddb7428bf" target="source:Statistics Canada — The Daily: Labour">
       <data key="d17">published_by</data>
     </edge>
@@ -438902,6 +438908,9 @@
     <edge source="document:0091672d67ea6bb72b9f1a429b7fb549b500572809a6fe568b4654bbe1042213" target="source:Bank of Russia — English press releases">
       <data key="d17">published_by</data>
     </edge>
+    <edge source="document:258b09b60f6ea610004acd88b3e5f200c5dc720939131a6d7a7b8f2ccd412902" target="source:Bank of Russia — English news">
+      <data key="d17">published_by</data>
+    </edge>
     <edge source="document:94e51e949a790061044a2b9caa33256d9a342f530f7e7e1c04b094892f88e1fc" target="source:Bank of Russia — English news">
       <data key="d17">published_by</data>
     </edge>
@@ -438924,9 +438933,6 @@
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:a55772dddbde621f9544428a1c5a64fd2279fb64028d74fb202ce88a8fb54079" target="source:Bank of Russia — English news">
-      <data key="d17">published_by</data>
-    </edge>
-    <edge source="document:258b09b60f6ea610004acd88b3e5f200c5dc720939131a6d7a7b8f2ccd412902" target="source:Bank of Russia — English news">
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:8ca0010ab78f91cc052d2193796b95fa1b1b6fa714e00169ec1926dab0d26aa5" target="source:Bank of Russia — English news">
