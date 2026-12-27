@@ -1,7 +1,10 @@
 """Runtime smoke tests for the Streamlit dashboard."""
 
 from pathlib import Path
+import json
 import re
+
+import pandas as pd
 
 from streamlit.testing.v1 import AppTest
 
@@ -14,6 +17,57 @@ def test_dashboard_overview_renders_without_exception() -> None:
     assert not app.exception
     assert any("National observations" in metric.label for metric in app.metric)
     assert any("National country-series" in metric.label for metric in app.metric)
+
+
+def test_dashboard_sections_display_complete_repository_snapshots() -> None:
+    data_dir = Path(__file__).resolve().parents[1] / "data" / "processed"
+    wdi = pd.read_csv(data_dir / "international_indicators.csv")
+    national = pd.read_csv(data_dir / "national_official_observations.csv")
+    publications = pd.read_csv(data_dir / "official_economic_text_signals.csv")
+    graph = json.loads((data_dir / "heterosignal_provenance_graph.metadata.json").read_text(encoding="utf-8"))
+    forecast = pd.read_csv(data_dir / "ml_gdp_growth_metrics.csv")
+
+    # Overview: canonical WDI and national layers must both be represented.
+    overview = AppTest.from_file(str(APP_PATH), default_timeout=60).run()
+    overview_metrics = {metric.label: metric.value for metric in overview.metric}
+    assert overview_metrics["WDI observations"] == f"{len(wdi):,}"
+    assert overview_metrics["National observations"] == f"{len(national):,}"
+
+    # Forecasting: the dashboard must expose the saved holdout evaluation size.
+    model = AppTest.from_file(str(APP_PATH), default_timeout=60).run()
+    model.radio[0].set_value("Forecasting & Model Evaluation").run()
+    model_metrics = {metric.label: metric.value for metric in model.metric}
+    assert model_metrics["Test observations"] == f"{int(forecast.n_test.max()):,}"
+
+    # News: no subset or stale copy may silently replace the full publication CSV.
+    news = AppTest.from_file(str(APP_PATH), default_timeout=60).run()
+    news.radio[0].set_value("News & Signals").run()
+    news_metrics = {metric.label: metric.value for metric in news.metric}
+    country_publications = publications[publications["geography_level"] == "country"]
+    regional_publications = publications[publications["geography_level"] == "region"]
+    assert news_metrics["Documents collected"] == f"{len(publications):,}"
+    assert news_metrics["Countries with publications"] == f"{country_publications.country.nunique()} / 20"
+    assert news_metrics["National publication records"] == f"{len(country_publications):,}"
+    assert news_metrics["Regional records (EMU etc.)"] == f"{len(regional_publications):,}"
+
+    # Knowledge graph: dashboard headline counts must match its graph metadata.
+    graph_page = AppTest.from_file(str(APP_PATH), default_timeout=60).run()
+    graph_page.radio[0].set_value("Data & Knowledge Graph").run()
+    graph_metrics = {metric.label: metric.value for metric in graph_page.metric[:4]}
+    assert graph_metrics["Nodes"] == f"{int(graph['node_count']):,}"
+    assert graph_metrics["Relationships"] == f"{int(graph['edge_count']):,}"
+
+    # Official National Data and the catalogue must expose the same canonical row count.
+    official = AppTest.from_file(str(APP_PATH), default_timeout=60).run()
+    official.radio[0].set_value("Official National Data").run()
+    official_metrics = {metric.label: metric.value for metric in official.metric}
+    assert official_metrics["National observations"] == f"{len(national):,}"
+
+    catalogue = AppTest.from_file(str(APP_PATH), default_timeout=60).run()
+    catalogue.radio[0].set_value("Data Catalogue & Coverage").run()
+    catalogue_metrics = {metric.label: metric.value for metric in catalogue.metric}
+    assert catalogue_metrics["Official publications"] == f"{len(publications):,}"
+    assert catalogue_metrics["WDI observations"] == f"{len(wdi):,}"
 
 
 def test_official_national_page_description_covers_annual_series() -> None:
