@@ -26,6 +26,18 @@ def test_official_national_page_exposes_all_countries_and_south_korea() -> None:
 
 
 
+def test_country_explorer_exposes_native_frequency_series() -> None:
+    app = AppTest.from_file(str(APP_PATH), default_timeout=45).run()
+    app.radio[0].set_value("Country Explorer").run()
+
+    assert not app.exception
+    assert any(
+        "national" in select.label.lower()
+        and any("cpi" in str(option).lower() for option in select.options)
+        for select in app.selectbox
+    )
+
+
 def test_dashboard_data_catalogue_exposes_processed_datasets() -> None:
     app = AppTest.from_file(str(APP_PATH), default_timeout=45).run()
     app.radio[0].set_value("Data Catalogue & Coverage").run()
