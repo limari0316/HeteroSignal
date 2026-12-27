@@ -1,0 +1,46 @@
+{
+  "provider": "Banco Central do Brasil — Sistema Gerenciador de Séries Temporais (SGS)",
+  "country": "BRA",
+  "api": "OData",
+  "base_url": "https://www3.bcb.gov.br/sgspub/rest/odata",
+  "checked_at": "2026-12-27",
+  "search_terms": [
+    "IPCA",
+    "IBC-Br",
+    "PIB",
+    "desemprego",
+    "Selic"
+  ],
+  "catalogue_count": 0,
+  "catalogue": [],
+  "sampled_series_count": 0,
+  "samples": [],
+  "errors": [
+    {
+      "stage": "catalogue",
+      "search_term": "IPCA",
+      "error": "403 Client Error: Forbidden for url: https://www3.bcb.gov.br/sgspub/rest/odata/Series?search=IPCA"
+    },
+    {
+      "stage": "catalogue",
+      "search_term": "IBC-Br",
+      "error": "403 Client Error: Forbidden for url: https://www3.bcb.gov.br/sgspub/rest/odata/Series?search=IBC-Br"
+    },
+    {
+      "stage": "catalogue",
+      "search_term": "PIB",
+      "error": "403 Client Error: Forbidden for url: https://www3.bcb.gov.br/sgspub/rest/odata/Series?search=PIB"
+    },
+    {
+      "stage": "catalogue",
+      "search_term": "desemprego",
+      "error": "403 Client Error: Forbidden for url: https://www3.bcb.gov.br/sgspub/rest/odata/Series?search=desemprego"
+    },
+    {
+      "stage": "catalogue",
+      "search_term": "Selic",
+      "error": "403 Client Error: Forbidden for url: https://www3.bcb.gov.br/sgspub/rest/odata/Series?search=Selic"
+    }
+  ],
+  "interpretation": "Discovery and three-observation transport probes only. All five catalogue searches returned HTTP 403 Forbidden from the GitHub Actions runner. This records a runner-side access restriction, not global API unavailability. No series or observations are admitted to canonical datasets."
+}
