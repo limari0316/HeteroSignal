@@ -400,8 +400,92 @@ elif page == "Country Explorer":
             )
         else:
             st.info("No source observations for this indicator in the selected period.")
+    st.markdown("### Supplementary national statistics")
+    st.write(
+        "The national layer below is loaded from the same canonical processed dataset used by "
+        "the repository catalogue. It retains each source series at its published frequency."
+    )
+    if official_national.empty:
+        st.info("No supplementary national series are available for this country.")
+    else:
+        native_country = official_national[official_national["country"] == country].copy()
+        if native_country.empty:
+            st.info("No national-frequency series are currently integrated for this country.")
+        else:
+            native_indicators = sorted(native_country["indicator"].dropna().astype(str).unique())
+            def native_label(code: str) -> str:
+                item = native_country[native_country["indicator"] == code].iloc[0]
+                details = [str(item.get("frequency", "frequency unavailable")),
+                           str(item.get("unit", "unit unavailable"))]
+                base = item.get("index_base")
+                if pd.notna(base) and str(base).strip():
+                    details.append(f"base {base}")
+                return f"{code} · " + " · ".join(details)
+
+            native_indicator = st.selectbox(
+                "Choose a national series",
+                native_indicators,
+                format_func=native_label,
+                key="country_native_indicator",
+            )
+            native_series = native_country[
+                native_country["indicator"] == native_indicator
+            ].sort_values("date").copy()
+            if not native_series.empty:
+                first = native_series.iloc[0]
+                st.caption(
+                    f"Source: {first.get('source', 'Not recorded')} · "
+                    f"Frequency: {first.get('frequency', 'Not recorded')} · "
+                    f"Unit: {first.get('unit', 'Not recorded')} · "
+                    f"Index base: {first.get('index_base') if pd.notna(first.get('index_base')) else 'Not applicable'}"
+                )
+                fig = px.line(
+                    native_series, x="date", y="value", markers=True,
+                    title=f"{native_indicator} · {country_names.get(country, country)}",
+                    hover_data={
+                        "unit": True, "source": True, "frequency": True,
+                        "index_base": True, "aggregation": True,
+                    },
+                )
+                fig.update_layout(
+                    height=390, xaxis_title="Observation date",
+                    yaxis_title=str(first.get("unit", "Value")),
+                    margin=dict(l=10, r=10, t=55, b=10),
+                )
+                st.plotly_chart(fig, use_container_width=True)
+                native_columns = [
+                    c for c in ["date", "value", "unit", "frequency", "index_base",
+                                "source", "aggregation", "source_url"]
+                    if c in native_series.columns
+                ]
+                st.dataframe(
+                    native_series[native_columns].rename(columns={
+                        "date": "Observation date", "value": "Value", "unit": "Unit",
+                        "frequency": "Frequency", "index_base": "Index base",
+                        "source": "Publisher", "aggregation": "Series definition",
+                        "source_url": "Official source",
+                    }),
+                    use_container_width=True,
+                    hide_index=True,
+                    column_config={
+                        "Observation date": st.column_config.DateColumn(format="YYYY-MM-DD"),
+                        "Value": st.column_config.NumberColumn(format="%.4f"),
+                        "Official source": st.column_config.LinkColumn(display_text="Open source"),
+                    },
+                )
+                st.download_button(
+                    "Download selected national series",
+                    data=native_series.to_csv(index=False).encode("utf-8"),
+                    file_name=f"{country}_{native_indicator}.csv",
+                    mime="text/csv",
+                    key="download_country_native_series",
+                )
+            st.caption(
+                "National series are not blended into the annual WDI charts. Different frequencies, "
+                "index bases, seasonal-adjustment conventions and indicator definitions remain separate."
+            )
     st.caption(
-        "Historical observations from the committed World Bank WDI extract. Missing values are not zero; "
+        "Historical WDI observations are from the committed World Bank extract. Missing values are not zero; "
         "year-to-year differences are descriptive, not causal."
     )
 
