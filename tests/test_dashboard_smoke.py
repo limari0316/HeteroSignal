@@ -119,6 +119,14 @@ def test_official_national_page_exposes_full_series_inventory_and_coverage() -> 
     assert any(item.label == "Download complete national-series inventory" for item in app.get("download_button"))
 
 
+def test_official_national_page_exposes_japan_native_frequency_series() -> None:
+    app = AppTest.from_file(str(APP_PATH), default_timeout=60).run()
+    app.radio[0].set_value("Official National Data").run()
+    assert not app.exception
+    assert any(select.label == "Japan official series" for select in app.selectbox)
+    assert "Download selected Japan series" in [item.label for item in app.get("download_button")]
+
+
 def test_official_national_page_exposes_statbel_cpi_and_unemployment_explorers() -> None:
     app = AppTest.from_file(str(APP_PATH), default_timeout=60).run()
     app.radio[0].set_value("Official National Data").run()
