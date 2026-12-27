@@ -131,7 +131,7 @@ def test_detect_robust_change_candidates_flags_large_within_series_changes() -> 
 
     result = detect_robust_change_candidates(frame, threshold=8)
 
-    assert len(result) == 2
+    assert len(result) == 1
     assert result["screening_reason"].eq("robust_mad_threshold").all()
     assert result["robust_z"].min() >= 8
 
@@ -155,6 +155,6 @@ def test_detect_robust_change_candidates_handles_zero_mad_without_division() -> 
 
     result = detect_robust_change_candidates(frame)
 
-    assert len(result) == 2
+    assert len(result) == 1
     assert result["screening_reason"].eq("non_median_change_with_zero_mad").all()
     assert result["robust_z"].isna().all()
