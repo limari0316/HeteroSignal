@@ -13,7 +13,7 @@ The application provides eight analytical sections:
 - **Forecasting & Model Evaluation** — target and chronological split explanation, five-method GDP-growth holdout benchmark, expanding-window validation, year/country error diagnostics, Random Forest permutation importance and a separate rolling-origin baseline explorer.
 - **News & Signals** — searchable and filterable official-publication register, directional phrase-match diagnostics, an independent risk-direction review queue, publication activity, publisher/language coverage and feed errors. The current snapshot includes English, German, French, Spanish and Swedish publications; Italian-language records are not yet represented. Filtered results and the complete collected snapshot can be exported as CSV.
 - **Data & Knowledge Graph** — international and separate U.S. monthly provenance graph composition, relationship explanations, metadata and direct GraphML links for Gephi Lite.
-- **Data Catalogue & Coverage** — inventory of processed assets, country/series coverage, reconciliation diagnostics and downloadable dataset previews. It also exposes the separate national source-discovery registry, documented API/RSS/download endpoints and experimental API-catalogue probes. The dashboard calculates distinct organization IDs from the current registry file and flags any mismatch with its metadata; organization records, documented endpoints, configured feeds and successful retrievals are counted separately.
+- **Data Catalogue & Coverage** — inventory of processed assets, country/series coverage, reconciliation diagnostics and downloadable dataset previews. It also exposes the separate national source-discovery registry, documented API/RSS/download endpoints and experimental API-catalogue probes. The dashboard calculates distinct organization IDs from the current registry file and flags any mismatch with its metadata; organization records, documented endpoints, configured feeds and successful retrievals are counted separately. A dedicated official-source pilot explorer displays annual INSEE, CBS and STATEC extracts plus Belgium NBB GDP at native annual/quarterly frequency, with provider metadata, methodology notes, filters, charts and CSV exports. Pilot data remain separate from canonical panels.
 
 ## Run locally
 
@@ -53,3 +53,15 @@ A separate U.S. monthly BLS graph contains 608 nodes and 1,241 relationships in 
 ## Synthetic demonstration
 
 The bundled synthetic example uses fictional countries and illustrative values. It demonstrates the integration workflow only and must not be interpreted as real economic evidence.
+
+
+## Official-source pilot explorer
+
+The Data Catalogue & Coverage page includes four committed provider-specific pilot extracts:
+
+- **France (INSEE BDM):** annual HICP, inflation, real GDP growth and unemployment aggregates derived from monthly/quarterly source series.
+- **Netherlands (CBS):** annual unemployment, HICP/CPI index and derived HICP inflation series.
+- **Luxembourg (STATEC):** annual HICP index, HICP inflation, unemployment and real GDP growth.
+- **Belgium (NBB.Stat):** GDP levels at quarterly and annual frequency, retaining the distinction between chain-linked real GDP and nominal GDP at current prices.
+
+The annual explorer standardises only the display schema (country, year, indicator, value, unit, source observations and aggregation note). It does not claim that provider definitions are harmonised. Belgium's NBB data remain in a separate native-frequency explorer. Each provider's metadata and limitations are available in the dashboard. These pilots are not merged into the canonical WDI panel or national official observations table until indicator definitions, units, index bases, frequency and aggregation have been reconciled.
