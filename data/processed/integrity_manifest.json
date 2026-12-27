@@ -1,7 +1,7 @@
 {
   "algorithm": "sha256",
-  "generated_at_utc": "2026-12-26T21:27:47.561420Z",
-  "file_count": 70,
+  "generated_at_utc": "2026-12-27T09:11:58.412195Z",
+  "file_count": 71,
   "files": [
     {
       "path": "data/processed/australia_national_observations.csv",
@@ -70,13 +70,13 @@
     },
     {
       "path": "data/processed/heterosignal_provenance.graphml",
-      "size_bytes": 20395661,
-      "sha256": "5d27675640ba57415c5013eeea7dd0ab43558941ef3cab00ce90c9cecd888a5c"
+      "size_bytes": 20750690,
+      "sha256": "d8725c7b86518c0730aaabdd423bd0cbd410c611e8a0539383bc3481c2d1b232"
     },
     {
       "path": "data/processed/heterosignal_provenance_graph.metadata.json",
       "size_bytes": 780,
-      "sha256": "f6fe9af3f1de14fcbcce645e9ae3a54d54acb3f7c51bb9f171680c992091afa4"
+      "sha256": "e587c7f20da3a95343909cbf9d828a46837e1408d0372e7d30c4147e85da3408"
     },
     {
       "path": "data/processed/heterosignal_us_monthly_provenance.graphml",
@@ -200,13 +200,13 @@
     },
     {
       "path": "data/processed/national_official_observations.csv",
-      "size_bytes": 5633451,
-      "sha256": "000c09f5453c66b7879dd9ea71a63c9c26776fdeed8ab5240448dde8e7890b58"
+      "size_bytes": 5828365,
+      "sha256": "5e401f94cad589a98f473b9939352d953a971b590117ced355deda2ea35e3abd"
     },
     {
       "path": "data/processed/national_official_observations.metadata.json",
-      "size_bytes": 52135,
-      "sha256": "18761533f34c6325666a09330c5a00d93cd83273dc2003b15a6e3fbadf4f6570"
+      "size_bytes": 54517,
+      "sha256": "1a8204be2379f462145830676bfca472e1c9d44b07ab2c0de6e55344c24f968f"
     },
     {
       "path": "data/processed/national_wdi_reconciliation.csv",
@@ -257,6 +257,11 @@
       "path": "data/processed/public_api_probe.metadata.json",
       "size_bytes": 624951,
       "sha256": "f65aac7706de207c7cae358ce47b6337484b206f91422a83cbd30bd747df6140"
+    },
+    {
+      "path": "data/processed/russia_national_observations.csv",
+      "size_bytes": 194999,
+      "sha256": "375d2c5d8834ff62f5acb144cd89073c435e2bf9dbe60809ba59fb748a5399e0"
     },
     {
       "path": "data/processed/singapore_national_observations.csv",

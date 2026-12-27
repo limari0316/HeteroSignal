@@ -1,7 +1,7 @@
 {
   "dataset": "national_official_observations",
-  "generated_at_utc": "2026-12-26T21:27:41.133148+00:00",
-  "rows": 20666,
+  "generated_at_utc": "2026-12-27T09:11:49.518745+00:00",
+  "rows": 21103,
   "countries": [
     "AUS",
     "AUT",
@@ -18,11 +18,12 @@
     "JPN",
     "LUX",
     "NLD",
+    "RUS",
     "SGP",
     "SWE",
     "USA"
   ],
-  "series_count": 85,
+  "series_count": 88,
   "series": [
     {
       "country": "AUS",
@@ -1043,6 +1044,51 @@
       "missing_periods_within_range": 0,
       "first_date": "2003-01-01",
       "last_date": "2025-12-01"
+    },
+    {
+      "country": "RUS",
+      "indicator": "inflation_target",
+      "frequency": "monthly",
+      "unit": "percent",
+      "index_base": null,
+      "source": "Bank of Russia (inflation source: Rosstat)",
+      "source_url": "https://www.cbr.ru/Queries/UniDbQuery/DownloadExcel/200266?From=01.09.2013&Posted=True&To=30.11.2026&FromDate=09%2F17%2F2013&ToDate=11%2F30%2F2026&backUrl=%2Feng%2Fhd_base%2Finfl%2F%3FUniDbQuery.From%3D01.09.2013%26UniDbQuery.Posted%3DTrue%26UniDbQuery.To%3D30.11.2026",
+      "aggregation": "published Bank of Russia inflation target",
+      "observations": 119,
+      "expected_periods_within_range": 119,
+      "missing_periods_within_range": 0,
+      "first_date": "2017-01-01",
+      "last_date": "2026-11-01"
+    },
+    {
+      "country": "RUS",
+      "indicator": "inflation_yoy_monthly",
+      "frequency": "monthly",
+      "unit": "percent",
+      "index_base": null,
+      "source": "Bank of Russia (inflation source: Rosstat)",
+      "source_url": "https://www.cbr.ru/Queries/UniDbQuery/DownloadExcel/200266?From=01.09.2013&Posted=True&To=30.11.2026&FromDate=09%2F17%2F2013&ToDate=11%2F30%2F2026&backUrl=%2Feng%2Fhd_base%2Finfl%2F%3FUniDbQuery.From%3D01.09.2013%26UniDbQuery.Posted%3DTrue%26UniDbQuery.To%3D30.11.2026",
+      "aggregation": "published monthly year-on-year CPI inflation rate; inflation source attributed by the Bank of Russia to Rosstat",
+      "observations": 159,
+      "expected_periods_within_range": 159,
+      "missing_periods_within_range": 0,
+      "first_date": "2013-09-01",
+      "last_date": "2026-11-01"
+    },
+    {
+      "country": "RUS",
+      "indicator": "key_rate_month_end",
+      "frequency": "monthly",
+      "unit": "percent",
+      "index_base": null,
+      "source": "Bank of Russia (inflation source: Rosstat)",
+      "source_url": "https://www.cbr.ru/Queries/UniDbQuery/DownloadExcel/200266?From=01.09.2013&Posted=True&To=30.11.2026&FromDate=09%2F17%2F2013&ToDate=11%2F30%2F2026&backUrl=%2Feng%2Fhd_base%2Finfl%2F%3FUniDbQuery.From%3D01.09.2013%26UniDbQuery.Posted%3DTrue%26UniDbQuery.To%3D30.11.2026",
+      "aggregation": "Bank of Russia key policy rate quoted as at the last day of each month",
+      "observations": 159,
+      "expected_periods_within_range": 159,
+      "missing_periods_within_range": 0,
+      "first_date": "2013-09-01",
+      "last_date": "2026-11-01"
     },
     {
       "country": "SGP",
