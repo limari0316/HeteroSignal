@@ -99,3 +99,19 @@ def test_knowledge_graph_page_exposes_graphml_and_metadata_downloads() -> None:
     assert "Download international graph metadata" in labels
     assert "Download U.S. monthly provenance GraphML" in labels
     assert "Download U.S. monthly graph metadata" in labels
+
+
+
+def test_official_national_page_exposes_bls_monthly_and_text_integration() -> None:
+    app = AppTest.from_file(str(APP_PATH), default_timeout=60).run()
+    app.radio[0].set_value("Official National Data").run()
+
+    assert not app.exception
+    assert any(metric.label == "BLS monthly observations" for metric in app.metric)
+    assert any(select.label == "BLS indicator" for select in app.selectbox)
+    assert any(select.label == "Integrated geography" for select in app.selectbox)
+    assert any(metric.label == "Both sources present" for metric in app.metric)
+    assert any(
+        "Only 5 of 66 joined rows contain both numeric BLS observations" in item.value
+        for item in app.warning
+    )
