@@ -110,3 +110,51 @@ def test_assess_series_recency_flags_future_dates() -> None:
         as_of="2026-12-27",
     )
     assert result.loc[0, "recency_status"] == "Future-dated"
+
+
+def test_detect_robust_change_candidates_flags_large_within_series_changes() -> None:
+    from heterosignal.national_observations import detect_robust_change_candidates
+
+    increments = [1, 2, 3, 2, 1, 2, 20, 2, 3, 1, 2]
+    values = [10]
+    for increment in increments:
+        values.append(values[-1] + increment)
+    frame = pd.DataFrame({
+        "country": "TST",
+        "indicator": "synthetic_rate",
+        "date": pd.date_range("2020-01-01", periods=len(values), freq="MS"),
+        "value": values,
+        "frequency": "monthly",
+        "unit": "index_points",
+        "source": "synthetic test",
+    })
+
+    result = detect_robust_change_candidates(frame, threshold=8)
+
+    assert len(result) == 2
+    assert result["screening_reason"].eq("robust_mad_threshold").all()
+    assert result["robust_z"].min() >= 8
+
+
+def test_detect_robust_change_candidates_handles_zero_mad_without_division() -> None:
+    from heterosignal.national_observations import detect_robust_change_candidates
+
+    increments = [1, 1, 1, 1, 1, 1, 20, 1, 1, 1, 1]
+    values = [10]
+    for increment in increments:
+        values.append(values[-1] + increment)
+    frame = pd.DataFrame({
+        "country": "TST",
+        "indicator": "synthetic_rate",
+        "date": pd.date_range("2020-01-01", periods=len(values), freq="MS"),
+        "value": values,
+        "frequency": "monthly",
+        "unit": "index_points",
+        "source": "synthetic test",
+    })
+
+    result = detect_robust_change_candidates(frame)
+
+    assert len(result) == 2
+    assert result["screening_reason"].eq("non_median_change_with_zero_mad").all()
+    assert result["robust_z"].isna().all()
