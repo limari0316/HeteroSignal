@@ -61,8 +61,8 @@ def test_source_registry_and_annotation_review_page_renders() -> None:
     app.radio[0].set_value("Sources & Annotation QA").run()
 
     assert not app.exception
-    assert any(metric.label == "Organizations" and metric.value == "102" for metric in app.metric)
-    assert any(metric.label == "Documented endpoints" and metric.value == "65" for metric in app.metric)
+    assert any(metric.label == "Unique organizations" and metric.value == "101" for metric in app.metric)
+    assert any(metric.label == "Documented endpoints" and metric.value == "66" for metric in app.metric)
     assert any(metric.label == "Reviewed annotations" and metric.value == "9" for metric in app.metric)
     assert any(item.label == "Download national organization registry" for item in app.get("download_button"))
     assert any(item.label == "Download documented endpoint inventory" for item in app.get("download_button"))
