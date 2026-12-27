@@ -76,3 +76,26 @@ def test_news_signals_page_reports_languages_and_exposes_publication_exports() -
     assert any("Download filtered publications" in item.label for item in app.get("download_button"))
     assert any("Download complete publication snapshot" in item.label
                for item in app.get("download_button"))
+
+
+def test_forecasting_page_exposes_saved_predictions_and_model_design() -> None:
+    app = AppTest.from_file(str(APP_PATH), default_timeout=60).run()
+    app.radio[0].set_value("Forecasting & Model Evaluation").run()
+
+    assert not app.exception
+    assert any("Inspect model design and data limitations" in item.label for item in app.get("expander"))
+    assert any(select.label == "Prediction country" for select in app.selectbox)
+    assert any(select.label == "Prediction method" for select in app.selectbox)
+    assert any(select.label == "Forecast country" for select in app.selectbox)
+
+
+def test_knowledge_graph_page_exposes_graphml_and_metadata_downloads() -> None:
+    app = AppTest.from_file(str(APP_PATH), default_timeout=60).run()
+    app.radio[0].set_value("Data & Knowledge Graph").run()
+
+    assert not app.exception
+    labels = [item.label for item in app.get("download_button")]
+    assert "Download international provenance GraphML" in labels
+    assert "Download international graph metadata" in labels
+    assert "Download U.S. monthly provenance GraphML" in labels
+    assert "Download U.S. monthly graph metadata" in labels
