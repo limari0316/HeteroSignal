@@ -19,6 +19,7 @@ from urllib.request import Request, urlopen
 import pandas as pd
 
 from heterosignal.multilingual_signals import extract_multilingual_text_signals
+from heterosignal.macro_topic_coverage import extract_macro_topic_coverage
 
 DOCUMENT_COLUMNS = [
     "document_id",
@@ -369,6 +370,15 @@ def build_rss_signal_extract(
                 "signal_count",
                 "positive_signal_count",
                 "negative_signal_count",
+                "topic_inflation_prices",
+                "topic_labour_employment",
+                "topic_output_activity",
+                "topic_trade_external",
+                "topic_investment_business",
+                "topic_household_demand",
+                "macro_topics_matched",
+                "macro_topic_count",
+                "has_macro_topic",
             ]
         )
 
@@ -378,5 +388,15 @@ def build_rss_signal_extract(
         id_column="document_id",
         language_column="language",
     )
+    topics = extract_macro_topic_coverage(
+        documents,
+        text_column="text",
+        id_column="document_id",
+        language_column="language",
+    )
     provenance = documents.drop(columns=["text"]).copy()
-    return provenance.merge(signals, on="document_id", how="inner", validate="one_to_one")
+    return (
+        provenance
+        .merge(signals, on="document_id", how="inner", validate="one_to_one")
+        .merge(topics, on="document_id", how="inner", validate="one_to_one")
+    )

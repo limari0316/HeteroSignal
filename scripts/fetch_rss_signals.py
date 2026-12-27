@@ -129,6 +129,17 @@ def fetch_configured_signals(
         column: int(resilience_counts[f"{column}_resilience_matches"].gt(0).sum())
         for column in signal_columns
     }
+    topic_columns = [column for column in signals.columns if column.startswith("topic_")]
+    topic_document_counts = {
+        column.removeprefix("topic_"): int(
+            pd.to_numeric(signals[column], errors="coerce").fillna(0).gt(0).sum()
+        )
+        for column in topic_columns
+    }
+    macro_topic_documents = (
+        pd.to_numeric(signals["has_macro_topic"], errors="coerce").fillna(0).gt(0)
+        if "has_macro_topic" in signals else pd.Series(False, index=signals.index)
+    )
     metadata: dict[str, object] = {
         "dataset_name": config.get("dataset_name", "official_economic_text_signals"),
         "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -150,11 +161,15 @@ def fetch_configured_signals(
         "category_document_counts": category_matches,
         "category_risk_document_counts": category_risk_matches,
         "category_resilience_document_counts": category_resilience_matches,
+        "documents_with_macro_topic": int(macro_topic_documents.sum()),
+        "macro_topic_document_rate": float(macro_topic_documents.mean()) if len(signals) else 0.0,
+        "macro_topic_document_counts": topic_document_counts,
         "source_coverage": source_coverage.to_dict(orient="records"),
         "language_coverage": language_coverage.to_dict(orient="records"),
         "output_file": output_path.name,
         "note": (
-            "Derived rule-based signals from RSS/Atom titles and available text fields. "
+            "Derived directional signals and non-directional macro-topic coverage from RSS/Atom titles "
+            "and available text fields. Macro-topic mentions are not risk classifications. "
             "Raw feed text is not stored. Review source terms and copyright "
             "conditions before redistribution or research use."
         ),
