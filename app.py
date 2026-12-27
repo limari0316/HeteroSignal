@@ -127,6 +127,7 @@ statbel_unemployment_metadata = read_json("statbel_belgium_unemployment_metadata
 national_reconciliation = read_csv("national_wdi_reconciliation.csv")
 text_metadata = read_json("official_economic_text_signals.metadata.json")
 national_metadata = read_json("national_official_observations.metadata.json")
+national_comparability_assessment = read_json("national_comparability_assessment.json")
 wdi_metadata = read_json("international_indicators.metadata.json")
 integrity_manifest = read_json("integrity_manifest.json")
 source_registry = read_source_registry_csv("national_organization_registry.csv")
@@ -2030,6 +2031,36 @@ elif page == "National Data Comparison":
             selected_group = selected_group[
                 selected_group["country"].isin(selected_countries)
             ].sort_values(["date", "country"])
+
+            selected_group_countries = set(selected_group["country"].dropna().astype(str).unique())
+            assessment = None
+            if len(selected_group_countries) >= 2:
+                for candidate in national_comparability_assessment.get("assessments", []):
+                    if (
+                        candidate.get("indicator") == str(definition["indicator"])
+                        and selected_group_countries.issubset(set(candidate.get("countries", [])))
+                    ):
+                        assessment = candidate
+                        break
+            if assessment:
+                if assessment.get("status") == "harmonised":
+                    st.info(
+                        f"Methodological assessment — {assessment.get('label', 'Harmonised source definition')}: "
+                        f"{assessment.get('explanation', '')} "
+                        f"Interpretation: {assessment.get('interpretation', '')}"
+                    )
+                else:
+                    st.warning(
+                        f"Comparability caution — {assessment.get('label', 'National definitions')}: "
+                        f"{assessment.get('explanation', '')} "
+                        f"Interpretation: {assessment.get('interpretation', '')}"
+                    )
+            elif len(selected_group_countries) >= 2:
+                st.warning(
+                    "Methodological comparability has not been independently established for this "
+                    "combination. Matching stored labels are a screening rule, not proof that survey "
+                    "populations, index baskets, seasonal adjustment or statistical methods are equivalent."
+                )
 
             if selected_group.empty:
                 st.info("Select at least one country with observations.")
