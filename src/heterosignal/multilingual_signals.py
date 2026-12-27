@@ -57,7 +57,7 @@ DEFAULT_MULTILINGUAL_LEXICONS: dict[str, dict[str, dict[str, tuple[str, ...]]]] 
     },
     "de": {
         "inflation_pressure": {
-            "positive": ("inflationsdruck", "anstieg der preise", "preisdruck"),
+            "positive": ("inflationsdruck", "preisdruck", "anstieg der verbraucherpreise", "steigende erzeugerpreise", "steigende energiepreise"),
             "negative": ("disinflation", "rückgang der inflation", "preisstabilität"),
         },
         "labour_weakness": {
@@ -116,7 +116,7 @@ _EXTENDED_TERMS: dict[str, dict[str, dict[str, tuple[str, ...]]]] = {
         },
         "economic_slowdown": {
             "positive": ("recul du produit intérieur brut", "contraction du pib", "baisse de la production industrielle", "recul de la production manufacturière", "baisse des ventes au détail", "affaiblissement de la consommation des ménages", "recul de l'investissement des entreprises", "baisse des volumes exportés", "dégradation du climat des affaires", "contraction de la demande", "risque de récession accru"),
-            "negative": ("hausse du produit intérieur brut", "croissance du pib", "hausse de la production industrielle", "progression des ventes au détail", "reprise de la consommation des ménages", "hausse de l'investissement des entreprises", "amélioration du climat des affaires", "expansion de la demande"),
+            "negative": ("hausse du produit intérieur brut", "hausse de la production industrielle", "progression des ventes au détail", "reprise de la consommation des ménages", "hausse de l'investissement des entreprises", "amélioration du climat des affaires", "expansion de la demande"),
         },
     },
     "es": {
@@ -130,7 +130,7 @@ _EXTENDED_TERMS: dict[str, dict[str, dict[str, tuple[str, ...]]]] = {
         },
         "economic_slowdown": {
             "positive": ("descenso del producto interior bruto", "contracción del pib", "caída de la producción industrial", "descenso de la producción manufacturera", "caída de las ventas minoristas", "debilidad del consumo de los hogares", "descenso de la inversión empresarial", "caída de los volúmenes de exportación", "deterioro de la confianza empresarial", "contracción de la demanda", "aumento del riesgo de recesión"),
-            "negative": ("aumento del producto interior bruto", "crecimiento del pib", "aumento de la producción industrial", "aumento de las ventas minoristas", "fortalecimiento del consumo de los hogares", "aumento de la inversión empresarial", "mejora de la confianza empresarial", "expansión de la demanda"),
+            "negative": ("aumento del producto interior bruto", "aumento de la producción industrial", "aumento de las ventas minoristas", "fortalecimiento del consumo de los hogares", "aumento de la inversión empresarial", "mejora de la confianza empresarial", "expansión de la demanda"),
         },
     },
     "de": {

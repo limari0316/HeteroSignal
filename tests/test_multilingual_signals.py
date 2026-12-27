@@ -107,3 +107,30 @@ def test_expanded_lexicon_does_not_flag_neutral_macro_topic_mentions() -> None:
     result = extract_multilingual_text_signals(documents)
     signal_columns = ["inflation_pressure", "labour_weakness", "economic_slowdown"]
     assert (result[signal_columns] == 0).all().all()
+
+
+def test_ambiguous_generic_phrases_do_not_create_directional_signals() -> None:
+    documents = pd.DataFrame([
+        {"document_id": "generic-prices", "language": "en", "text": "The report discusses higher prices and a price decline in international merchandise trade."},
+        {"document_id": "generic-growth", "language": "en", "text": "Corporate lending growth accelerated and GDP declined in a narrow environmental account."},
+        {"document_id": "spanish-topic", "language": "es", "text": "Contabilidad nacional trimestral: crecimiento del PIB."},
+    ])
+
+    result = extract_multilingual_text_signals(documents).set_index("document_id")
+    signal_columns = ["inflation_pressure", "labour_weakness", "economic_slowdown"]
+    assert (result.loc["generic-prices", signal_columns] == 0).all()
+    assert (result.loc["generic-growth", signal_columns] == 0).all()
+    assert result.loc["spanish-topic", "economic_slowdown"] == 0
+
+
+def test_specific_price_and_output_direction_phrases_remain_detectable() -> None:
+    documents = pd.DataFrame([
+        {"document_id": "consumer-price", "language": "en", "text": "Consumer prices rose and real GDP declined."},
+        {"document_id": "producer-price", "language": "de", "text": "Steigende Erzeugerpreise und Rückgang der Industrieproduktion."},
+    ])
+
+    result = extract_multilingual_text_signals(documents).set_index("document_id")
+    assert result.loc["consumer-price", "inflation_pressure"] == 1
+    assert result.loc["consumer-price", "economic_slowdown"] == 1
+    assert result.loc["producer-price", "inflation_pressure"] == 1
+    assert result.loc["producer-price", "economic_slowdown"] == 1
