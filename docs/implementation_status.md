@@ -9,6 +9,7 @@ This section supersedes earlier interim counts elsewhere in this implementation 
 
 - **National official observations:** 20/20 target countries represented; 22,288 observations across 91 native-frequency series. The South Korea OECD integration contributes monthly CPI index, published CPI year-on-year inflation and seasonally adjusted unemployment (age 15+); all three series passed coverage checks with no missing months or duplicate dates.
 - **Annual WDI baseline:** 3,115 observations for 20 countries and six indicators over 2000–2025 (99.84% of 3,120 possible cells); 116/120 country-indicator series are complete. Four series contain gaps; missing values remain explicit.
+- **National-series coverage:** 87/91 series have no missing periods within their observed ranges. The four incomplete series are Belgium CPI index and derived year-on-year inflation (historical wartime source gap), plus U.S. CPI-U and unemployment (October 2025 absent). No values are interpolated.
 - **International provenance graph:** 26,012 nodes and 77,141 directed edges, including 25,403 numeric observation nodes, 464 document nodes, 21 geography nodes, 74 indicator nodes, 48 source nodes and two signal-category nodes. The graph records provenance, not causality.
 - **Separate U.S. monthly graph:** 608 nodes and 1,241 directed edges; it remains a separate BLS/text integration experiment.
 - **Processed-data integrity:** SHA-256 manifest covers 72 files and its verification step passed.
