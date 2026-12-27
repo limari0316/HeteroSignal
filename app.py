@@ -329,6 +329,23 @@ if page == "Overview":
             "The project does not currently provide a validated universal risk score or live early-warning alerts."
         )
 
+    risk_columns = [f"{signal}_risk_matches" for signal in SIGNALS if f"{signal}_risk_matches" in documents.columns]
+    resilience_columns = [f"{signal}_resilience_matches" for signal in SIGNALS if f"{signal}_resilience_matches" in documents.columns]
+    if risk_columns and resilience_columns:
+        risk_evidence = documents[risk_columns].apply(pd.to_numeric, errors="coerce").fillna(0).gt(0).any(axis=1)
+        resilience_evidence = documents[resilience_columns].apply(pd.to_numeric, errors="coerce").fillna(0).gt(0).any(axis=1)
+        mixed_evidence = risk_evidence & resilience_evidence
+        st.markdown("#### Direction of matched evidence")
+        direction_left, direction_middle, direction_right = st.columns(3)
+        direction_left.metric("Documents with risk evidence", f"{int(risk_evidence.sum()):,}")
+        direction_middle.metric("Documents with resilience evidence", f"{int(resilience_evidence.sum()):,}")
+        direction_right.metric("Documents with mixed evidence", f"{int(mixed_evidence.sum()):,}")
+        st.caption(
+            "Risk and resilience evidence can coexist in one document. "
+            "These counts overlap and are not additive; phrase matches indicate text direction, "
+            "not verified macroeconomic conditions."
+        )
+
     article_attempted = int(text_metadata.get("article_pages_attempted", 0)) if text_metadata else 0
     article_enriched = int(text_metadata.get("article_pages_enriched", 0)) if text_metadata else 0
     article_unavailable = int(text_metadata.get("article_pages_unavailable", 0)) if text_metadata else 0
