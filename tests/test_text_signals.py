@@ -172,9 +172,8 @@ def test_context_flags_do_not_leak_across_sentences_or_treat_years_as_history() 
 
     separate_flags = result.loc[
         "separate_sentences", "context_flags_by_category"
-    ]["inflation_pressure"][0]
-    assert "negation" not in separate_flags
-    assert "historical_or_prior_period" not in separate_flags
+    ]["inflation_pressure"]
+    assert separate_flags == []
 
     future_flags = result.loc[
         "future_year", "context_flags_by_category"
