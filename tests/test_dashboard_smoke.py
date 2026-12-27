@@ -53,7 +53,7 @@ def test_dashboard_sections_display_complete_repository_snapshots() -> None:
     # Knowledge graph: dashboard headline counts must match its graph metadata.
     graph_page = AppTest.from_file(str(APP_PATH), default_timeout=60).run()
     graph_page.radio[0].set_value("Data & Knowledge Graph").run()
-    graph_metrics = {metric.label: metric.value for metric in graph_page.metric}
+    graph_metrics = {metric.label: metric.value for metric in graph_page.metric[:4]}
     assert graph_metrics["Nodes"] == f"{int(graph['node_count']):,}"
     assert graph_metrics["Relationships"] == f"{int(graph['edge_count']):,}"
 
