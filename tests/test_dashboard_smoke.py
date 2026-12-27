@@ -131,6 +131,7 @@ def test_official_national_page_exposes_full_series_inventory_and_coverage() -> 
     assert any(metric.label == "National series" and metric.value == "91" for metric in app.metric)
     assert any(metric.label == "National observations" and metric.value == "22,288" for metric in app.metric)
     assert any(item.label == "Full national-series inventory and coverage" for item in app.get("expander"))
+    assert any(item.label == "Explicit missing-period audit" for item in app.get("expander"))
     assert any(item.label == "Download complete national-series inventory" for item in app.get("download_button"))
 
 
