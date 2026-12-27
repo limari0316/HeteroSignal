@@ -949,7 +949,7 @@ elif page == "News & Signals":
         k4.metric("Resilience-direction matches", f"{resilience_n:,}")
         language_labels = {
             "de": "German", "en": "English", "es": "Spanish",
-            "fr": "French", "sv": "Swedish",
+            "fr": "French", "it": "Italian", "sv": "Swedish",
         }
         snapshot_languages = sorted({
             language_labels.get(str(code).lower(), str(code).upper())
