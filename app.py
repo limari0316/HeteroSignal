@@ -767,10 +767,19 @@ elif page == "News & Signals":
         k2.metric("With phrase matches", f"{matched:,}", f"{matched / total:.1%}" if total else "0%")
         k3.metric("Risk-direction matches", f"{risk_n:,}")
         k4.metric("Resilience-direction matches", f"{resilience_n:,}")
+        language_labels = {
+            "de": "German", "en": "English", "es": "Spanish",
+            "fr": "French", "sv": "Swedish",
+        }
+        snapshot_languages = sorted({
+            language_labels.get(str(code).lower(), str(code).upper())
+            for code in docs["language"].dropna().astype(str).unique()
+        }) if "language" in docs else []
+        language_summary = ", ".join(snapshot_languages) if snapshot_languages else "not recorded"
         st.caption(
             f"Feed run: {retrieved[:10] if retrieved else 'date not recorded'} · "
             f"{successful} of {configured} configured feeds succeeded · "
-            f"{docs.language.nunique() if 'language' in docs else 0} language(s) represented."
+            f"Languages represented: {language_summary}."
         )
         st.info(
             "Interpretation boundary: a phrase match is a screening flag for human review, not a risk probability, "
@@ -825,6 +834,23 @@ elif page == "News & Signals":
             filtered = filtered[filtered["title"].fillna("").str.contains(search_text.strip(), case=False, regex=False)]
         filtered = filtered.sort_values("published_at", ascending=False, na_position="last")
         st.caption(f"Showing {len(filtered):,} of {total:,} collected publications.")
+        export_left, export_right = st.columns(2)
+        with export_left:
+            st.download_button(
+                "Download filtered publications",
+                data=filtered.to_csv(index=False).encode("utf-8-sig"),
+                file_name="heterosignal_filtered_publications.csv",
+                mime="text/csv",
+                key="news_filtered_csv_download",
+            )
+        with export_right:
+            st.download_button(
+                "Download complete publication snapshot",
+                data=docs.to_csv(index=False).encode("utf-8-sig"),
+                file_name="heterosignal_all_publications.csv",
+                mime="text/csv",
+                key="news_all_csv_download",
+            )
         display_columns = [
             c for c in ["published_at", "country", "geography_level", "source", "title", "language",
                         "has_risk_match", "has_resilience_match", "source_url"] if c in filtered.columns
@@ -988,9 +1014,9 @@ elif page == "News & Signals":
             with st.expander(f"Feed errors ({len(errors)})"):
                 st.dataframe(pd.DataFrame(errors), use_container_width=True, hide_index=True)
         st.caption(
-            "The current snapshot is English-only, despite multilingual lexicons being configured. "
-            "The feed collector stores publication metadata and matched-term evidence, not full article text. "
-            "Publisher coverage and phrase-match rates depend on the feeds available in this run."
+            f"The current snapshot contains {language_summary} publications. "
+            "Language coverage is uneven and depends on the configured feeds that returned records. "
+            "The collector stores publication metadata and matched-term evidence, not full article text."
         )
 
 elif page == "Data & Knowledge Graph":
