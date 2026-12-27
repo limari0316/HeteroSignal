@@ -64,10 +64,13 @@ official_national = read_csv("national_official_observations.csv")
 documents = read_csv("official_economic_text_signals.csv")
 coverage = read_csv("coverage_report.csv")
 ml_metrics = read_csv("ml_gdp_growth_metrics.csv")
+ml_predictions = read_csv("ml_gdp_growth_predictions.csv")
+ml_metadata = read_json("ml_gdp_growth_metadata.json")
 ml_diagnostics = read_csv("ml_gdp_growth_diagnostics.csv")
 ml_temporal = read_csv("ml_gdp_growth_temporal_validation.csv")
 ml_importance = read_csv("ml_gdp_growth_feature_importance.csv")
 forecast_metrics = read_csv("forecast_baseline_metrics.csv")
+forecast_predictions = read_csv("forecast_baseline_predictions.csv")
 bls = read_csv("us_monthly_indicators.csv")
 monthly = read_csv("us_monthly_integrated_features.csv")
 graph = read_json("heterosignal_provenance_graph.metadata.json")
@@ -548,6 +551,17 @@ elif page == "Forecasting & Model Evaluation":
         "These are retrospective experiments on historical WDI data. They do not reconstruct "
         "what information was available to forecasters in real time, and they are not crisis alerts."
     )
+    if ml_metadata:
+        with st.expander("Inspect model design and data limitations"):
+            st.write(f"**Experiment:** {ml_metadata.get('experiment', 'Not recorded')}")
+            st.write(f"**Source:** {ml_metadata.get('source_file', 'Not recorded')}")
+            st.write(f"**Feature lags:** {ml_metadata.get('feature_lag_design', {})}")
+            st.write(
+                f"**Rows:** {ml_metadata.get('rows_used', '—')} used; "
+                f"{ml_metadata.get('rows_excluded_for_incomplete_lags', '—')} excluded for incomplete lags. "
+                f"**Countries:** {ml_metadata.get('n_countries', '—')}."
+            )
+            st.write(f"**Caveat:** {ml_metadata.get('caveat', 'No caveat recorded')}")
 
     st.markdown("### 1. Chronological holdout benchmark")
     if not ml_metrics.empty:
@@ -600,6 +614,37 @@ elif page == "Forecasting & Model Evaluation":
             "The best holdout R² is modest. A positive R² does not by itself establish reliable forecasting, "
             "and these results are not a validated early-warning system."
         )
+
+        if not ml_predictions.empty:
+            st.markdown("### Holdout predictions · actual versus estimated GDP growth")
+            prediction_countries = sorted(ml_predictions["country"].dropna().unique())
+            prediction_models = sorted(ml_predictions["model"].dropna().unique())
+            p1, p2 = st.columns(2)
+            with p1:
+                prediction_country = st.selectbox("Prediction country", prediction_countries)
+            with p2:
+                prediction_model = st.selectbox("Prediction method", prediction_models)
+            prediction_view = ml_predictions[
+                (ml_predictions["country"] == prediction_country)
+                & (ml_predictions["model"] == prediction_model)
+            ].copy().sort_values("date")
+            if not prediction_view.empty:
+                prediction_long = prediction_view.melt(
+                    id_vars=["date"],
+                    value_vars=["actual_gdp_growth", "predicted_gdp_growth"],
+                    var_name="series", value_name="GDP growth",
+                )
+                prediction_long["series"] = prediction_long["series"].map({
+                    "actual_gdp_growth": "Actual",
+                    "predicted_gdp_growth": "Predicted",
+                })
+                fig = px.line(
+                    prediction_long, x="date", y="GDP growth", color="series", markers=True,
+                    title=f"Actual and predicted GDP growth · {prediction_country} · {prediction_model.replace('_', ' ').title()}",
+                )
+                fig.update_layout(height=360, xaxis_title="Holdout year", yaxis_title="GDP growth (%)")
+                st.plotly_chart(fig, use_container_width=True)
+                st.dataframe(prediction_view, use_container_width=True, hide_index=True)
 
         if not ml_temporal.empty:
             st.markdown("### 2. Expanding-window temporal validation")
@@ -717,6 +762,32 @@ elif page == "Forecasting & Model Evaluation":
             fig.update_layout(height=360, xaxis_title="", yaxis_title="Forecast error (indicator units)")
             st.plotly_chart(fig, use_container_width=True)
             st.dataframe(fc, use_container_width=True, hide_index=True)
+            if not forecast_predictions.empty:
+                prediction_rows = forecast_predictions[
+                    (forecast_predictions["country"] == fc_country)
+                    & (forecast_predictions["indicator"] == fc_indicator)
+                ].copy()
+                if not prediction_rows.empty:
+                    prediction_rows["target_date"] = pd.to_datetime(
+                        prediction_rows["target_date"], errors="coerce"
+                    )
+                    prediction_rows = prediction_rows.sort_values("target_date")
+                    baseline_long = prediction_rows.melt(
+                        id_vars=["target_date", "model"],
+                        value_vars=["actual", "prediction"],
+                        var_name="series", value_name="value",
+                    )
+                    baseline_long["series"] = baseline_long["series"].map({
+                        "actual": "Actual", "prediction": "Predicted"
+                    })
+                    fig = px.line(
+                        baseline_long, x="target_date", y="value", color="series",
+                        line_dash="model", markers=True,
+                        title=f"Rolling-origin predictions · {fc_country} · {INDICATORS.get(fc_indicator, fc_indicator)}",
+                    )
+                    fig.update_layout(height=390, xaxis_title="Forecast target year", yaxis_title="Indicator value")
+                    st.plotly_chart(fig, use_container_width=True)
+                    st.dataframe(prediction_rows, use_container_width=True, hide_index=True)
     else:
         st.info("Rolling-origin baseline metrics are not available in this data snapshot.")
     st.caption("All displayed forecasts are historical back-tests. No future value is presented as an observed fact.")
@@ -1086,7 +1157,21 @@ elif page == "Data & Knowledge Graph":
             "Open international GraphML in Gephi Lite",
             "https://lite.gephi.org/?file=https%3A%2F%2Fraw.githubusercontent.com%2Flimari0316%2FHeteroSignal%2Fmain%2Fdata%2Fprocessed%2Fheterosignal_provenance.graphml",
         )
-        st.caption("GraphML can also be downloaded from the repository and opened in Gephi or another GraphML-compatible tool.")
+        graph_path = DATA / "heterosignal_provenance.graphml"
+        if graph_path.exists():
+            st.download_button(
+                "Download international provenance GraphML",
+                data=graph_path.read_bytes(),
+                file_name="heterosignal_provenance.graphml",
+                mime="application/graphml+xml",
+            )
+        st.download_button(
+            "Download international graph metadata",
+            data=json.dumps(graph, indent=2),
+            file_name="heterosignal_provenance_graph.metadata.json",
+            mime="application/json",
+        )
+        st.caption("GraphML can be opened in Gephi or another GraphML-compatible tool; the JSON file documents graph counts and provenance inputs.")
     else:
         st.warning("International graph metadata is unavailable.")
 
@@ -1106,6 +1191,20 @@ elif page == "Data & Knowledge Graph":
         st.link_button(
             "Open U.S. monthly GraphML in Gephi Lite",
             "https://lite.gephi.org/?file=https%3A%2F%2Fraw.githubusercontent.com%2Flimari0316%2FHeteroSignal%2Fmain%2Fdata%2Fprocessed%2Fheterosignal_us_monthly_provenance.graphml",
+        )
+        monthly_graph_path = DATA / "heterosignal_us_monthly_provenance.graphml"
+        if monthly_graph_path.exists():
+            st.download_button(
+                "Download U.S. monthly provenance GraphML",
+                data=monthly_graph_path.read_bytes(),
+                file_name="heterosignal_us_monthly_provenance.graphml",
+                mime="application/graphml+xml",
+            )
+        st.download_button(
+            "Download U.S. monthly graph metadata",
+            data=json.dumps(monthly_graph, indent=2),
+            file_name="heterosignal_us_monthly_provenance_graph.metadata.json",
+            mime="application/json",
         )
         with st.expander("U.S. graph composition"):
             st.write("**Nodes**")
