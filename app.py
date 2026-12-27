@@ -77,6 +77,9 @@ netherlands_national = read_csv("cbs_nld_annual_pilot.csv")
 luxembourg_national = read_csv("statec_lu_annual_pilot.csv")
 national_reconciliation = read_csv("national_wdi_reconciliation.csv")
 text_metadata = read_json("official_economic_text_signals.metadata.json")
+national_metadata = read_json("national_official_observations.metadata.json")
+wdi_metadata = read_json("international_indicators.metadata.json")
+integrity_manifest = read_json("integrity_manifest.json")
 
 if observations.empty:
     st.error("The official WDI dataset could not be loaded. Check the repository data files.")
@@ -94,7 +97,7 @@ st.sidebar.title("HeteroSignal")
 st.sidebar.caption("Heterogeneous economic data integration")
 page = st.sidebar.radio(
     "Explore",
-    ["Overview", "Country Explorer", "Official National Data", "Forecasting & Model Evaluation", "News & Signals", "Data & Knowledge Graph", "National Data Comparison"],
+    ["Overview", "Country Explorer", "Official National Data", "Forecasting & Model Evaluation", "News & Signals", "Data & Knowledge Graph", "National Data Comparison", "Data Catalogue & Coverage"],
 )
 st.sidebar.divider()
 st.sidebar.caption("Dataset mode")
@@ -1273,6 +1276,199 @@ elif page == "National Data Comparison":
         st.markdown(
             "[Read the national-source admission matrix](https://github.com/limari0316/HeteroSignal/blob/main/docs/national_series_admission_matrix.md)"
         )
+
+
+elif page == "Data Catalogue & Coverage":
+    st.subheader("Data Catalogue & Coverage")
+    st.write(
+        "A repository-wide inventory of the processed datasets used by HeteroSignal. "
+        "The catalogue distinguishes canonical analytical datasets, country-level source extracts, "
+        "model outputs, publication records, metadata and graph exports."
+    )
+
+    national_series = national_metadata.get("series", [])
+    national_series_frame = pd.DataFrame(national_series)
+    national_country_count = (
+        official_national["country"].nunique() if not official_national.empty else 0
+    )
+    national_observation_count = len(official_national)
+    wdi_country_count = observations["country"].nunique()
+    document_count = len(documents)
+    processed_files = sorted(
+        path for path in DATA.iterdir()
+        if path.is_file() and not path.name.startswith(".")
+    )
+    csv_files = [path.name for path in processed_files if path.suffix.lower() == ".csv"]
+    json_files = [path.name for path in processed_files if path.suffix.lower() == ".json"]
+
+    st.markdown("### Repository data snapshot")
+    k1, k2, k3, k4, k5 = st.columns(5)
+    k1.metric("Countries in national layer", f"{national_country_count}/20")
+    k2.metric("National observations", f"{national_observation_count:,}")
+    k3.metric("Native-frequency series", f"{len(national_series):,}")
+    k4.metric("WDI observations", f"{len(observations):,}")
+    k5.metric("Official publications", f"{document_count:,}")
+    st.caption(
+        f"National layer generated: {national_metadata.get('generated_at_utc', 'not recorded')} · "
+        f"WDI extract retrieved: {wdi_metadata.get('retrieved_at_utc', 'not recorded')} · "
+        f"Publication snapshot: {text_metadata.get('retrieved_at_utc', 'not recorded')}."
+    )
+
+    st.markdown("### National-data coverage by country")
+    if not national_series_frame.empty:
+        national_series_frame["missing_periods_within_range"] = pd.to_numeric(
+            national_series_frame["missing_periods_within_range"], errors="coerce"
+        ).fillna(0)
+        country_coverage = national_series_frame.groupby("country", as_index=False).agg(
+            series=("indicator", "nunique"),
+            observations=("observations", "sum"),
+            incomplete_series=("missing_periods_within_range", lambda values: int(values.gt(0).sum())),
+            first_period=("first_date", "min"),
+            latest_period=("last_date", "max"),
+        )
+        country_coverage["country_name"] = country_coverage["country"].map({
+            "AUS": "Australia", "AUT": "Austria", "BEL": "Belgium",
+            "BRA": "Brazil", "CAN": "Canada", "CHE": "Switzerland",
+            "DEU": "Germany", "ESP": "Spain", "FRA": "France",
+            "GBR": "United Kingdom", "IND": "India", "ITA": "Italy",
+            "JPN": "Japan", "KOR": "South Korea", "LUX": "Luxembourg",
+            "NLD": "Netherlands", "RUS": "Russia", "SGP": "Singapore",
+            "SWE": "Sweden", "USA": "United States",
+        }).fillna(country_coverage["country"])
+        st.dataframe(
+            country_coverage[[
+                "country_name", "country", "series", "observations",
+                "incomplete_series", "first_period", "latest_period",
+            ]].rename(columns={
+                "country_name": "Country", "country": "ISO-3",
+                "series": "Series", "observations": "Observations",
+                "incomplete_series": "Series with gaps",
+                "first_period": "First period", "latest_period": "Latest period",
+            }).sort_values("Country"),
+            use_container_width=True, hide_index=True,
+        )
+        st.caption(
+            "A series with gaps is not automatically defective: some source histories contain genuine "
+            "missing periods. Values are not interpolated. The table reports each series' observed range."
+        )
+    else:
+        st.warning("National-series metadata is unavailable.")
+
+    st.markdown("### World Bank WDI panel coverage")
+    if not coverage.empty:
+        coverage_display = coverage.copy()
+        coverage_display["indicator_name"] = coverage_display["indicator"].map(INDICATORS).fillna(
+            coverage_display["indicator"]
+        )
+        st.dataframe(
+            coverage_display[[
+                "country", "indicator_name", "expected_years", "observed_years",
+                "missing_years", "completeness_pct",
+            ]].rename(columns={
+                "country": "Country", "indicator_name": "Indicator",
+                "expected_years": "Expected years", "observed_years": "Observed years",
+                "missing_years": "Missing years", "completeness_pct": "Completeness (%)",
+            }),
+            use_container_width=True, hide_index=True,
+        )
+    else:
+        st.info("WDI coverage report is not available.")
+
+    st.markdown("### National-source versus WDI reconciliation")
+    if not national_reconciliation.empty:
+        recon_summary = national_reconciliation.groupby(
+            ["country", "concept", "national_indicator"], as_index=False
+        ).agg(
+            common_years=("year", "nunique"),
+            first_year=("year", "min"),
+            last_year=("year", "max"),
+            mean_absolute_difference=("absolute_difference", "mean"),
+            max_absolute_difference=("absolute_difference", "max"),
+        )
+        st.caption(
+            f"{len(national_reconciliation):,} diagnostic comparisons across "
+            f"{len(recon_summary):,} country–concept groups. This is a partial reconciliation, "
+            "not a complete comparison of all 20 national layers."
+        )
+        st.dataframe(recon_summary, use_container_width=True, hide_index=True)
+        with st.expander("Inspect individual reconciliation observations"):
+            selected_recon_country = st.selectbox(
+                "Reconciliation country",
+                sorted(national_reconciliation["country"].dropna().unique()),
+                key="catalogue_recon_country",
+            )
+            recon_rows = national_reconciliation[
+                national_reconciliation["country"] == selected_recon_country
+            ].sort_values(["concept", "year"])
+            st.dataframe(recon_rows, use_container_width=True, hide_index=True)
+    else:
+        st.info("No national/WDI reconciliation records are available.")
+
+    st.markdown("### Processed repository files")
+    st.write(
+        "This inventory is generated from the actual data/processed directory at runtime. "
+        "It includes canonical datasets, country extracts, intermediate source files, model outputs, "
+        "metadata, integrity records and graph exports."
+    )
+    asset_rows = []
+    for path in processed_files:
+        asset_rows.append({
+            "File": path.name,
+            "Format": path.suffix.lower().lstrip(".").upper() or "Other",
+            "Size (KB)": round(path.stat().st_size / 1024, 1),
+        })
+    asset_frame = pd.DataFrame(asset_rows)
+    st.metric("Processed assets discovered", f"{len(asset_frame):,}")
+    st.dataframe(
+        asset_frame.sort_values(["Format", "File"]),
+        use_container_width=True, hide_index=True,
+    )
+
+    if csv_files:
+        st.markdown("#### Inspect a CSV dataset")
+        selected_csv = st.selectbox(
+            "CSV file", csv_files,
+            index=csv_files.index("national_official_observations.csv")
+            if "national_official_observations.csv" in csv_files else 0,
+            key="catalogue_csv_file",
+        )
+        selected_frame = read_csv(selected_csv)
+        st.caption(
+            f"{len(selected_frame):,} rows · {len(selected_frame.columns):,} columns · "
+            f"showing up to the first 100 rows."
+        )
+        st.dataframe(selected_frame.head(100), use_container_width=True, hide_index=True)
+        csv_path = DATA / selected_csv
+        st.download_button(
+            "Download selected CSV",
+            data=csv_path.read_bytes(),
+            file_name=selected_csv,
+            mime="text/csv",
+            key="catalogue_csv_download",
+        )
+
+    if json_files:
+        with st.expander("Inspect a JSON metadata or diagnostic file"):
+            selected_json = st.selectbox(
+                "JSON file", json_files, key="catalogue_json_file"
+            )
+            st.json(read_json(selected_json), expanded=False)
+
+    st.markdown("### Data integration rules")
+    st.info(
+        "The dashboard keeps the annual WDI panel and native-frequency national observations as "
+        "separate analytical layers. Monthly, quarterly and annual series are not silently resampled "
+        "or combined. CPI and HICP, index levels and inflation rates, and index series with different "
+        "base years remain distinct. The country-level files are source extracts; the consolidated "
+        "national_official_observations.csv is the canonical national-series table."
+    )
+    manifest_files = integrity_manifest.get("files", [])
+    if isinstance(manifest_files, list):
+        st.caption(
+            f"Integrity manifest: {len(manifest_files):,} recorded file entries · "
+            f"manifest generated at {integrity_manifest.get('generated_at_utc', 'timestamp not recorded')}."
+        )
+
 
 st.divider()
 st.caption("HeteroSignal · Research prototype · Data sources and methodological limitations are documented in the GitHub repository.")
