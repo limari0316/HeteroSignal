@@ -64,3 +64,15 @@ def test_dashboard_data_catalogue_exposes_processed_datasets() -> None:
         "official_economic_text_signals.csv" in select.options
         for select in app.selectbox
     )
+
+
+def test_news_signals_page_reports_languages_and_exposes_publication_exports() -> None:
+    app = AppTest.from_file(str(APP_PATH), default_timeout=45).run()
+    app.radio[0].set_value("News & Signals").run()
+
+    assert not app.exception
+    assert any("Languages represented: English, French, German, Spanish, Swedish" in item.value
+               for item in app.caption)
+    assert any("Download filtered publications" in item.label for item in app.get("download_button"))
+    assert any("Download complete publication snapshot" in item.label
+               for item in app.get("download_button"))
