@@ -64,7 +64,7 @@ class _ArticleTextParser(HTMLParser):
 
     @staticmethod
     def _clean(parts: list[str]) -> str:
-        return re.sub(r"\\s+", " ", " ".join(parts)).strip()
+        return re.sub(r"\s+", " ", " ".join(parts)).strip()
 
     def result(self, min_chars: int = 250, max_chars: int = 12000) -> str:
         article = self._clean(self.article_parts)
@@ -90,7 +90,7 @@ def fetch_article_text(url: str, *, timeout: int = 10) -> str:
             payload = response.read(1_500_000)
     except (HTTPError, URLError, TimeoutError, OSError, ValueError):
         return ""
-    charset_match = re.search(rb"charset=['\"]?([\\w-]+)", payload[:4096], re.I)
+    charset_match = re.search(rb"charset=['\"]?([\w-]+)", payload[:4096], re.I)
     encoding = charset_match.group(1).decode("ascii", errors="ignore") if charset_match else "utf-8"
     try:
         html_text = payload.decode(encoding, errors="replace")
