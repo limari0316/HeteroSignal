@@ -61,3 +61,39 @@ def combine_official_observations(
 
     result["index_base"] = result["index_base"].where(result["index_base"].notna(), "")
     return result.sort_values(OBSERVATION_KEY).reset_index(drop=True)
+
+
+
+def period_coverage_details(frame: pd.DataFrame) -> tuple[int, int, list[str]]:
+    """Return expected periods, missing count and explicit missing labels.
+
+    Coverage is calculated at the series' native monthly, quarterly or annual
+    frequency. Irregular and daily series are not assigned an artificial
+    regular calendar.
+    """
+    if frame.empty:
+        return 0, 0, []
+    frequencies = frame["frequency"].dropna().astype(str).unique()
+    if len(frequencies) != 1:
+        raise ValueError("A series must contain exactly one observation frequency")
+    frequency = frequencies[0]
+    frequency_map = {"monthly": "M", "quarterly": "Q", "annual": "Y"}
+    period_frequency = frequency_map.get(frequency)
+    if period_frequency is None:
+        return len(frame), 0, []
+
+    dates = pd.to_datetime(frame["date"], errors="raise")
+    actual_periods = pd.PeriodIndex(dates, freq=period_frequency).unique().sort_values()
+    expected_periods = pd.period_range(
+        start=actual_periods.min(),
+        end=actual_periods.max(),
+        freq=period_frequency,
+    )
+    missing = expected_periods.difference(actual_periods)
+    if frequency == "quarterly":
+        labels = [f"{period.year}-Q{period.quarter}" for period in missing]
+    elif frequency == "annual":
+        labels = [str(period.year) for period in missing]
+    else:
+        labels = [str(period) for period in missing]
+    return len(expected_periods), len(missing), labels
