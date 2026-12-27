@@ -98,6 +98,11 @@ france_pilot_metadata = read_json("insee_fr_pilot_metadata.json")
 netherlands_pilot_metadata = read_json("cbs_nld_pilot_metadata.json")
 luxembourg_pilot_metadata = read_json("statec_lu_pilot_metadata.json")
 belgium_pilot_metadata = read_json("nbb_belgium_gdp_pilot_metadata.json")
+istat_dataflow_discovery = read_json("istat_sdmx_dataflow_discovery.json")
+istat_codelists = read_json("istat_sdmx_codelists.json")
+istat_gdp_constraints = read_json("istat_gdp_available_constraints.json")
+istat_gdp_observation_test = read_json("istat_gdp_observation_test.json")
+istat_rss_catalogue = read_json("istat_rss_catalogue.json")
 statbel_cpi = read_csv("statbel_belgium_cpi.csv")
 statbel_cpi_metadata = read_json("statbel_belgium_cpi_metadata.json")
 statbel_unemployment = read_csv("statbel_belgium_unemployment.csv")
@@ -1742,6 +1747,98 @@ elif page == "Official National Data":
         )
     else:
         st.info("The validated Japan official series are not available in the canonical national observations file.")
+
+    st.divider()
+    st.markdown("### Italy · Istat national-source validation")
+    st.write(
+        "Italy's current numeric national series in this dashboard are sourced from Eurostat. "
+        "The following Istat checks document national-source discovery and validation status; "
+        "metadata availability is not treated as numeric observations."
+    )
+    dataflow_catalogue = istat_dataflow_discovery.get("dataflow_catalogue", {})
+    dataflow_count = int(dataflow_catalogue.get("dataflow_count", 0) or 0)
+    relevant_dataflows = dataflow_catalogue.get("relevant_dataflows", [])
+    codelist_result = istat_codelists.get("result", {})
+    codelist_count = int(codelist_result.get("codelist_count", 0) or 0)
+    constraint_values = istat_gdp_constraints.get("values_preview", [])
+    observation_results = istat_gdp_observation_test.get("results", [])
+    successful_observation_tests = sum(
+        1 for item in observation_results
+        if item.get("status") in {"success", "retrieved", "non_empty"}
+        and int(item.get("row_count", 0) or 0) > 0
+    )
+    rss_feeds = istat_rss_catalogue.get("feeds", [])
+    rss_successes = sum(1 for item in rss_feeds if item.get("status") in {"success", "retrieved"})
+    i1, i2, i3, i4 = st.columns(4)
+    i1.metric("Istat dataflows discovered", f"{dataflow_count:,}")
+    i2.metric("Topic-matched dataflows", f"{len(relevant_dataflows):,}")
+    i3.metric("Codelists retrieved", f"{codelist_count:,}")
+    i4.metric("GDP tests with numeric rows", f"{successful_observation_tests}/{len(observation_results)}")
+    st.caption(
+        f"Metadata snapshot: {istat_dataflow_discovery.get('generated_at_utc', 'timestamp not recorded')} · "
+        f"SDMX catalogue status: {dataflow_catalogue.get('status', 'not recorded')}."
+    )
+    if istat_gdp_constraints.get("status") == "retrieved":
+        st.info(
+            f"Istat GDP availability constraints were retrieved successfully "
+            f"({len(constraint_values)} previewed dimension values). These describe valid query combinations, "
+            "not observed GDP values."
+        )
+    else:
+        st.warning("Istat GDP availability-constraint metadata could not be retrieved.")
+    with st.expander("Istat GDP observation test details", expanded=False):
+        for result in observation_results:
+            st.markdown(
+                f"**{result.get('name', 'Unnamed test')}** · "
+                f"{result.get('status', 'status unavailable')} · "
+                f"HTTP {result.get('http_status', '—')} · "
+                f"{int(result.get('row_count', 0) or 0)} numeric rows"
+            )
+            if result.get("error"):
+                st.caption(str(result["error"]))
+        st.caption(
+            "The stored tests currently do not establish a validated Istat GDP observation series. "
+            "No values are added to the canonical national panel from these probes."
+        )
+    with st.expander("Istat SDMX discovery and codelist coverage", expanded=False):
+        st.write(
+            f"Dataflow catalogue: {dataflow_count:,} entries; "
+            f"{len(relevant_dataflows):,} entries matched broad topic filters. "
+            "Topic matches require manual review before series selection."
+        )
+        st.write(
+            f"{codelist_count:,} codelists retrieved. "
+            "Codelists describe dimensions and category codes, not measured economic values."
+        )
+        topic_rows = []
+        for item in relevant_dataflows[:30]:
+            english_names = [
+                name.get("text") for name in item.get("names", [])
+                if name.get("language") == "en" and name.get("text")
+            ]
+            topic_rows.append({
+                "Dataflow": item.get("id", ""),
+                "Name": english_names[0] if english_names else item.get("id", ""),
+                "Matched topics": ", ".join(item.get("matched_topics", [])),
+            })
+        if topic_rows:
+            st.dataframe(pd.DataFrame(topic_rows), use_container_width=True, hide_index=True)
+    with st.expander("Istat press-release feed discovery", expanded=False):
+        st.write(
+            f"Validated feeds: {rss_successes}/{len(rss_feeds)}. "
+            "Feed discovery is separate from the project's ingested official-publication dataset."
+        )
+        for feed in rss_feeds:
+            st.markdown(
+                f"- **{feed.get('label', 'Unnamed feed')}** · {feed.get('status', 'unknown status')}"
+            )
+            if feed.get("error"):
+                st.caption(str(feed["error"]))
+        for error in istat_rss_catalogue.get("catalogue_errors", []):
+            st.caption(
+                f"Catalogue request failed: {error.get('url', 'URL unavailable')} · "
+                f"{error.get('error_type', 'error')}"
+            )
 
     st.markdown("### Monthly numeric and publication integration")
     if not monthly.empty:
