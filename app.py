@@ -46,6 +46,13 @@ def read_repo_csv(relative_path: str) -> pd.DataFrame:
     return pd.read_csv(path) if path.exists() else pd.DataFrame()
 
 
+@st.cache_data
+def read_repo_json(relative_path: str) -> dict:
+    """Read version-controlled JSON metadata outside data/processed."""
+    path = ROOT / relative_path
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
 st.set_page_config(
     page_title="HeteroSignal | Economic Intelligence",
     page_icon="🌐",
@@ -93,6 +100,7 @@ national_metadata = read_json("national_official_observations.metadata.json")
 wdi_metadata = read_json("international_indicators.metadata.json")
 integrity_manifest = read_json("integrity_manifest.json")
 source_registry = read_repo_csv("data/source_registry/national_organization_registry.csv")
+source_registry_metadata = read_repo_json("data/source_registry/registry_metadata.json")
 documented_endpoints = read_repo_csv("data/source_registry/documented_endpoints.csv")
 annotation_queue = read_repo_csv("data/annotations/annotation_queue.csv")
 reviewed_annotations = read_repo_csv("data/annotations/reviewed_annotations.csv")
@@ -1751,17 +1759,32 @@ elif page == "Sources & Annotation QA":
         st.warning("The national source registry is unavailable.")
     else:
         registry = source_registry.copy()
+        registry_rows = len(registry)
+        duplicate_rows = int(registry.duplicated(subset=["source_id"], keep="last").sum()) if "source_id" in registry else 0
+        if "source_id" in registry:
+            registry = registry.drop_duplicates(subset=["source_id"], keep="last")
         registry["status"] = registry["status"].fillna("status_not_recorded").astype(str)
         registry["country"] = registry["country"].fillna("Not recorded").astype(str)
         registry["organization"] = registry["organization"].fillna("Unnamed organization").astype(str)
         r1, r2, r3, r4 = st.columns(4)
-        r1.metric("Organizations", f"{len(registry):,}")
+        r1.metric("Unique organizations", f"{registry['source_id'].nunique() if 'source_id' in registry else len(registry):,}")
         r2.metric("Countries", f"{registry['country_code'].nunique():,}")
         r3.metric("Documented endpoints", f"{len(documented_endpoints):,}")
         r4.metric(
             "Unverified candidates",
             f"{int(registry['status'].str.contains('candidate_unverified', case=False).sum()):,}",
         )
+        declared_count = source_registry_metadata.get("organization_count")
+        if duplicate_rows:
+            st.warning(
+                f"The source file contains {registry_rows:,} rows and {duplicate_rows:,} duplicate "
+                "organization rows. The table keeps the latest row for each source_id."
+            )
+        if declared_count is not None and int(declared_count) != len(registry):
+            st.warning(
+                f"Registry metadata declares {int(declared_count):,} organizations, but "
+                f"{len(registry):,} unique source_id values are present. This discrepancy needs reconciliation."
+            )
         status_summary = (
             registry.groupby("status", as_index=False)
             .size()
