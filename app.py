@@ -935,6 +935,18 @@ elif page == "News & Signals":
         else:
             docs["resilience_matched_phrases"] = ""
 
+        if "context_review_required" not in docs:
+            docs["context_review_required"] = False
+        else:
+            docs["context_review_required"] = docs["context_review_required"].fillna(False).astype(bool)
+        context_review_n = int(docs["context_review_required"].sum())
+        if "context_flags_by_category" in docs:
+            docs["context_review_flags"] = docs["context_flags_by_category"].apply(
+                lambda value: format_directional_phrases(value, SIGNALS)
+            )
+        else:
+            docs["context_review_flags"] = ""
+
         configured = len(text_metadata.get("configured_sources", []))
         successful = len(text_metadata.get("successful_sources", []))
         retrieved = text_metadata.get("retrieved_at_utc")
@@ -948,6 +960,12 @@ elif page == "News & Signals":
         k2.metric("With phrase matches", f"{matched:,}", f"{matched / total:.1%}" if total else "0%")
         k3.metric("Risk-direction matches", f"{risk_n:,}")
         k4.metric("Resilience-direction matches", f"{resilience_n:,}")
+        st.metric("Documents flagged for context review", f"{context_review_n:,}")
+        st.caption(
+            "Context flags identify possible negation, forecasts, historical periods, "
+            "limited populations/sectors or methodological discussion. They do not remove "
+            "matches or change scores; they prioritize human review."
+        )
         language_labels = {
             "de": "German", "en": "English", "es": "Spanish",
             "fr": "French", "it": "Italian", "sv": "Swedish",
@@ -1092,7 +1110,7 @@ elif page == "News & Signals":
             evidence_columns = [
                 c for c in [
                     "published_at", "country", "source", "title",
-                    "Risk categories", "risk_matched_phrases", "source_url",
+                    "Risk categories", "risk_matched_phrases", "context_review_flags", "source_url",
                 ] if c in risk_evidence.columns
             ]
             st.markdown("#### Risk-direction evidence")
@@ -1107,6 +1125,7 @@ elif page == "News & Signals":
                     "source": "Publisher",
                     "title": "Publication title",
                     "risk_matched_phrases": "Risk-direction phrases",
+                    "context_review_flags": "Context review flags",
                     "source_url": "Official source",
                 }),
                 use_container_width=True,
@@ -1131,7 +1150,7 @@ elif page == "News & Signals":
             resilience_columns = [
                 c for c in [
                     "published_at", "country", "source", "title",
-                    "Resilience categories", "resilience_matched_phrases", "source_url",
+                    "Resilience categories", "resilience_matched_phrases", "context_review_flags", "source_url",
                 ] if c in resilience_evidence.columns
             ]
             st.markdown("#### Resilience-direction evidence")
@@ -1146,6 +1165,7 @@ elif page == "News & Signals":
                     "source": "Publisher",
                     "title": "Publication title",
                     "resilience_matched_phrases": "Resilience-direction phrases",
+                    "context_review_flags": "Context review flags",
                     "source_url": "Official source",
                 }),
                 use_container_width=True,
