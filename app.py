@@ -11,6 +11,7 @@ import streamlit as st
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data" / "processed"
+SOURCE_REGISTRY = ROOT / "data" / "source_registry"
 
 INDICATORS = {
     "NY.GDP.MKTP.KD.ZG": "GDP growth",
@@ -36,6 +37,18 @@ def read_csv(name: str) -> pd.DataFrame:
 @st.cache_data
 def read_json(name: str) -> dict:
     path = DATA / name
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+@st.cache_data
+def read_source_registry_csv(name: str) -> pd.DataFrame:
+    path = SOURCE_REGISTRY / name
+    return pd.read_csv(path) if path.exists() else pd.DataFrame()
+
+
+@st.cache_data
+def read_source_registry_json(name: str) -> dict:
+    path = SOURCE_REGISTRY / name
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
 
@@ -85,6 +98,10 @@ text_metadata = read_json("official_economic_text_signals.metadata.json")
 national_metadata = read_json("national_official_observations.metadata.json")
 wdi_metadata = read_json("international_indicators.metadata.json")
 integrity_manifest = read_json("integrity_manifest.json")
+source_registry = read_source_registry_csv("national_organization_registry.csv")
+documented_endpoints = read_source_registry_csv("documented_endpoints.csv")
+source_registry_metadata = read_source_registry_json("registry_metadata.json")
+api_catalogue = read_json("official_api_catalogues.json")
 
 if observations.empty:
     st.error("The official WDI dataset could not be loaded. Check the repository data files.")
@@ -1870,6 +1887,102 @@ elif page == "Data Catalogue & Coverage":
         asset_frame.sort_values(["Format", "File"]),
         use_container_width=True, hide_index=True,
     )
+
+    st.markdown("### Official national-source discovery registry")
+    st.write(
+        "This registry is stored separately from processed observations. It tracks organizations "
+        "and documented access routes; a listed candidate is not automatically an operational data feed."
+    )
+    if not source_registry.empty:
+        registry = source_registry.copy()
+        registry["country_code"] = registry["country_code"].fillna("").astype(str)
+        registry["status"] = registry["status"].fillna("status_not_recorded").astype(str)
+        registry_countries = sorted(registry["country_code"].loc[registry["country_code"] != ""].unique())
+        registry_statuses = sorted(registry["status"].unique())
+        r1, r2, r3 = st.columns(3)
+        r1.metric("Organizations in source registry", f"{registry['source_id'].nunique():,}")
+        r2.metric("Countries represented", f"{len(registry_countries):,}")
+        r3.metric(
+            "Unverified candidates",
+            f"{int(registry['status'].eq('candidate_unverified').sum()):,}",
+        )
+        f1, f2 = st.columns(2)
+        with f1:
+            registry_country_filter = st.selectbox(
+                "Registry country",
+                ["All countries"] + registry_countries,
+                key="source_registry_country",
+            )
+        with f2:
+            registry_status_filter = st.selectbox(
+                "Registry status",
+                ["All statuses"] + registry_statuses,
+                key="source_registry_status",
+            )
+        registry_view = registry.copy()
+        if registry_country_filter != "All countries":
+            registry_view = registry_view[registry_view["country_code"] == registry_country_filter]
+        if registry_status_filter != "All statuses":
+            registry_view = registry_view[registry_view["status"] == registry_status_filter]
+        registry_columns = [
+            "country", "country_code", "organization", "organization_type",
+            "status", "retrieval_method", "language", "verification_note",
+        ]
+        registry_columns = [column for column in registry_columns if column in registry_view.columns]
+        st.caption(
+            f"Showing {len(registry_view):,} of {len(registry):,} registered organizations. "
+            "Organization counts are distinct from feed counts and publication counts."
+        )
+        st.dataframe(
+            registry_view[registry_columns],
+            use_container_width=True, hide_index=True,
+        )
+        with st.expander("Registry methodology and regional providers"):
+            st.write(source_registry_metadata.get("important_methodology", "Methodology not recorded."))
+            st.json(source_registry_metadata.get("regional_sources", []), expanded=False)
+    else:
+        st.info("The national organization source registry is not available in this repository snapshot.")
+
+    if not documented_endpoints.empty:
+        with st.expander("Documented API, RSS and download endpoints"):
+            endpoint_columns = [
+                "country_code", "organization", "channel_type", "endpoint_or_base_url",
+                "format", "access_requirements", "verification_status_and_notes",
+            ]
+            endpoint_columns = [column for column in endpoint_columns if column in documented_endpoints.columns]
+            st.caption(
+                f"{len(documented_endpoints):,} documented endpoint records. "
+                "Verification notes distinguish tested integrations from documented or untested interfaces."
+            )
+            st.dataframe(
+                documented_endpoints[endpoint_columns],
+                use_container_width=True, hide_index=True,
+            )
+
+    api_probe_records = api_catalogue.get("sources", [])
+    api_probe_frame = pd.DataFrame(api_probe_records)
+    if not api_probe_frame.empty:
+        with st.expander("Official API catalogue discovery probes"):
+            st.caption(
+                "These are discovery attempts, not validated datasets. A successful catalogue response "
+                "still requires provider-specific indicator mapping and observation-level validation."
+            )
+            if "status" in api_probe_frame.columns:
+                probe_status = api_probe_frame["status"].fillna("not_recorded").value_counts()
+                st.dataframe(
+                    probe_status.rename_axis("Probe status").reset_index(name="Sources"),
+                    use_container_width=True, hide_index=True,
+                )
+            probe_columns = [
+                column for column in [
+                    "organization", "country", "source_id", "status",
+                    "error_type", "error", "catalogue_url",
+                ] if column in api_probe_frame.columns
+            ]
+            st.dataframe(
+                api_probe_frame[probe_columns],
+                use_container_width=True, hide_index=True,
+            )
 
     if csv_files:
         st.markdown("#### Inspect a CSV dataset")
