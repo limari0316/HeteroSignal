@@ -189,16 +189,22 @@ _CONTEXT_CUE_PATTERNS: dict[str, tuple[str, ...]] = {
 
 
 def _context_flags(text: str, phrase: str) -> list[str]:
-    """Flag context requiring human review without changing the phrase score."""
-    match = re.search(rf"(?<!\w){re.escape(phrase)}(?!\w)", text)
-    if match is None:
+    """Flag context requiring human review without changing the phrase score.
+
+    Inspect every occurrence so a cue elsewhere in the document is not missed
+    merely because the first occurrence has a narrower context.
+    """
+    matches = list(re.finditer(rf"(?<!\\w){re.escape(phrase)}(?!\\w)", text))
+    if not matches:
         return []
-    context = text[max(0, match.start() - 180):min(len(text), match.end() + 180)]
+    contexts = [
+        text[max(0, match.start() - 180):min(len(text), match.end() + 180)]
+        for match in matches
+    ]
     return [
         flag for flag, patterns in _CONTEXT_CUE_PATTERNS.items()
-        if any(re.search(pattern, context) for pattern in patterns)
+        if any(re.search(pattern, context) for context in contexts for pattern in patterns)
     ]
-
 
 def extract_text_signals(
     texts: pd.DataFrame,
