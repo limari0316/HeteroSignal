@@ -130,3 +130,5 @@ def test_text_signals_preserve_both_directions_when_net_score_cancels() -> None:
     assert result["labour_weakness_resilience_matches"] == 1
     assert result["positive_terms_by_category"]["labour_weakness"] == ["employment fell"]
     assert result["negative_terms_by_category"]["labour_weakness"] == ["unemployment rate declined"]
+    assert result["risk_terms_by_category"]["labour_weakness"] == ["employment fell"]
+    assert result["resilience_terms_by_category"]["labour_weakness"] == ["unemployment rate declined"]

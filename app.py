@@ -920,15 +920,16 @@ elif page == "News & Signals":
         docs["has_resilience_match"] = docs[resilience_cols].gt(0).any(axis=1)
         docs["has_any_match"] = docs["has_risk_match"] | docs["has_resilience_match"]
         docs["publication_year"] = docs["published_at"].dt.year
-        # The persisted positive/negative phrase maps represent risk/resilience direction.
-        if "positive_terms_by_category" in docs:
-            docs["risk_matched_phrases"] = docs["positive_terms_by_category"].apply(
+        risk_phrase_column = "risk_terms_by_category" if "risk_terms_by_category" in docs else "positive_terms_by_category"
+        resilience_phrase_column = "resilience_terms_by_category" if "resilience_terms_by_category" in docs else "negative_terms_by_category"
+        if risk_phrase_column in docs:
+            docs["risk_matched_phrases"] = docs[risk_phrase_column].apply(
                 lambda value: format_directional_phrases(value, SIGNALS)
             )
         else:
             docs["risk_matched_phrases"] = ""
-        if "negative_terms_by_category" in docs:
-            docs["resilience_matched_phrases"] = docs["negative_terms_by_category"].apply(
+        if resilience_phrase_column in docs:
+            docs["resilience_matched_phrases"] = docs[resilience_phrase_column].apply(
                 lambda value: format_directional_phrases(value, SIGNALS)
             )
         else:
