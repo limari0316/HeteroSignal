@@ -72,7 +72,9 @@ ml_importance = read_csv("ml_gdp_growth_feature_importance.csv")
 forecast_metrics = read_csv("forecast_baseline_metrics.csv")
 forecast_predictions = read_csv("forecast_baseline_predictions.csv")
 bls = read_csv("us_monthly_indicators.csv")
+bls_metadata = read_json("us_monthly_indicators.metadata.json")
 monthly = read_csv("us_monthly_integrated_features.csv")
+monthly_metadata = read_json("us_monthly_integrated_features.metadata.json")
 graph = read_json("heterosignal_provenance_graph.metadata.json")
 monthly_graph = read_json("heterosignal_us_monthly_provenance_graph.metadata.json")
 france_national = read_csv("insee_fr_annual_pilot.csv")
@@ -1355,6 +1357,124 @@ elif page == "Official National Data":
         st.caption(
             "This supplementary national-source layer does not replace the six-indicator annual World Bank WDI panel."
         )
+
+
+    st.divider()
+    st.markdown("### U.S. monthly BLS observations")
+    if not bls.empty:
+        bls_view = bls.copy().sort_values(["indicator", "date"])
+        bls_indicators = sorted(bls_view["indicator"].dropna().unique())
+        bls_labels = {
+            "cpi_u_sa": "CPI-U · seasonally adjusted",
+            "unemployment_rate_sa": "Unemployment rate · seasonally adjusted",
+            "nonfarm_employment_sa": "Nonfarm payroll employment · seasonally adjusted",
+        }
+        selected_bls_indicator = st.selectbox(
+            "BLS indicator",
+            bls_indicators,
+            format_func=lambda code: bls_labels.get(code, code.replace("_", " ").title()),
+            key="bls_indicator_explorer",
+        )
+        selected_bls = bls_view[bls_view["indicator"] == selected_bls_indicator].copy()
+        b1, b2, b3 = st.columns(3)
+        b1.metric("BLS monthly observations", f"{len(bls_view):,}")
+        b2.metric("First month", selected_bls["date"].min().strftime("%Y-%m"))
+        b3.metric("Latest month", selected_bls["date"].max().strftime("%Y-%m"))
+        fig = px.line(
+            selected_bls,
+            x="date",
+            y="value",
+            markers=True,
+            title=bls_labels.get(selected_bls_indicator, selected_bls_indicator),
+            hover_data=["source_series_id", "status", "footnotes"],
+        )
+        fig.update_layout(
+            height=390,
+            xaxis_title="Observation month",
+            yaxis_title=str(selected_bls["unit"].iloc[0]),
+        )
+        st.plotly_chart(fig, use_container_width=True)
+        bls_columns = [
+            column for column in [
+                "date", "value", "unit", "status", "footnotes",
+                "source", "source_series_id",
+            ] if column in selected_bls.columns
+        ]
+        st.dataframe(
+            selected_bls[bls_columns].sort_values("date", ascending=False),
+            use_container_width=True,
+            hide_index=True,
+        )
+        preliminary_count = int(
+            selected_bls["status"].astype(str).str.lower().eq("preliminary").sum()
+        ) if "status" in selected_bls else 0
+        st.caption(
+            f"Official source: {bls_metadata.get('source', 'U.S. Bureau of Labor Statistics')}. "
+            f"Preliminary observations in the selected series: {preliminary_count}. "
+            "The chart preserves the published index, rate or employment unit; these measures are not combined."
+        )
+        st.download_button(
+            "Download selected BLS series",
+            data=selected_bls.to_csv(index=False).encode("utf-8"),
+            file_name=f"us_bls_{selected_bls_indicator}.csv",
+            mime="text/csv",
+            key="download_selected_bls_series",
+        )
+    else:
+        st.info("The separate U.S. BLS monthly observation file is unavailable.")
+
+    st.markdown("### Monthly numeric and publication integration")
+    if not monthly.empty:
+        coverage_counts = monthly_metadata.get("source_coverage_counts", {})
+        both_count = int(coverage_counts.get("both", monthly["source_coverage"].eq("both").sum()))
+        numeric_only_count = int(coverage_counts.get("left_only", monthly["source_coverage"].eq("left_only").sum()))
+        publications_only_count = int(coverage_counts.get("right_only", monthly["source_coverage"].eq("right_only").sum()))
+        i1, i2, i3, i4 = st.columns(4)
+        i1.metric("Joined country-month rows", f"{len(monthly):,}")
+        i2.metric("Geographies", f"{monthly['country'].nunique():,}")
+        i3.metric("Both sources present", f"{both_count:,}")
+        i4.metric("Unmatched rows", f"{numeric_only_count + publications_only_count:,}")
+        st.caption(
+            f"Integration snapshot: {monthly_metadata.get('retrieved_at_utc', 'timestamp not recorded')} · "
+            f"Numeric source: {monthly_metadata.get('numeric_source_file', 'not recorded')} · "
+            f"Publication source: {monthly_metadata.get('text_source_file', 'not recorded')}."
+        )
+        integration_country = st.selectbox(
+            "Integrated geography",
+            sorted(monthly["country"].dropna().astype(str).unique()),
+            index=sorted(monthly["country"].dropna().astype(str).unique()).index("USA")
+            if "USA" in set(monthly["country"].dropna().astype(str)) else 0,
+            key="monthly_integration_country",
+        )
+        integration_view = monthly[monthly["country"].astype(str) == integration_country].copy()
+        integration_columns = [
+            column for column in [
+                "country", "period", "cpi_u_sa", "unemployment_rate_sa",
+                "nonfarm_employment_sa", "inflation_pressure", "labour_weakness",
+                "economic_slowdown", "document_count", "source_coverage",
+            ] if column in integration_view.columns
+        ]
+        st.dataframe(
+            integration_view[integration_columns].sort_values("period"),
+            use_container_width=True,
+            hide_index=True,
+        )
+        st.download_button(
+            "Download filtered monthly integration",
+            data=integration_view.to_csv(index=False).encode("utf-8"),
+            file_name=f"heterosignal_monthly_integration_{integration_country}.csv",
+            mime="text/csv",
+            key="download_monthly_integration",
+        )
+        st.warning(
+            f"Only {both_count} of {len(monthly):,} joined rows contain both numeric BLS observations "
+            f"and publication records; {numeric_only_count} are numeric-only and "
+            f"{publications_only_count} are publication-only. The full outer join preserves unmatched "
+            "rows. This is a data-alignment diagnostic, not evidence that publication phrases predict "
+            "the monthly economic indicators."
+        )
+    else:
+        st.info("The separate U.S. monthly integration dataset is unavailable.")
 
 elif page == "National Data Comparison":
     st.subheader("National Data Comparison")
