@@ -47,7 +47,7 @@ def fetch_configured_signals(config_path: Path, output_path: Path) -> tuple[pd.D
     duplicate_documents_removed = before_deduplication - len(all_documents)
 
     article_enrichment = {"article_pages_attempted": 0, "article_pages_enriched": 0, "article_pages_unavailable": 0}
-    if config.get("fetch_article_text", True):
+    if config.get("fetch_article_text", False):
         all_documents, article_enrichment = enrich_documents_with_article_text(
             all_documents,
             max_articles_per_source=int(config.get("max_article_pages_per_source", 10)),
