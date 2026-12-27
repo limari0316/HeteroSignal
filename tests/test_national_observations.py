@@ -158,3 +158,29 @@ def test_detect_robust_change_candidates_handles_zero_mad_without_division() -> 
     assert len(result) == 1
     assert result["screening_reason"].eq("non_median_change_with_zero_mad").all()
     assert result["robust_z"].isna().all()
+
+
+def test_detect_robust_change_candidates_skips_changes_across_missing_periods() -> None:
+    from heterosignal.national_observations import detect_robust_change_candidates
+
+    increments = [1, 2, 1, 2, 1, 100]
+    values = [10]
+    for increment in increments:
+        values.append(values[-1] + increment)
+    frame = pd.DataFrame({
+        "country": "TST",
+        "indicator": "synthetic_rate",
+        "date": pd.to_datetime([
+            "2020-01-01", "2020-02-01", "2020-03-01",
+            "2020-04-01", "2020-05-01", "2020-06-01",
+            "2020-12-01",
+        ]),
+        "value": values,
+        "frequency": "monthly",
+        "unit": "index_points",
+        "source": "synthetic test",
+    })
+
+    result = detect_robust_change_candidates(frame)
+
+    assert result.empty
