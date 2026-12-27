@@ -51,6 +51,17 @@ def main() -> None:
         "countries": sorted(observations["country"].unique().tolist()),
         "series_count": len(series),
         "series": series,
+        "vintage_tracking": {
+            "snapshot_timestamp_field": "generated_at_utc",
+            "source_release_timestamps_recorded": False,
+            "historical_source_vintages_preserved": False,
+            "revision_deltas_available": False,
+            "interpretation": (
+                "This is a single assembled snapshot. generated_at_utc records assembly time, "
+                "not each publisher's release time or source retrieval time. Historical source "
+                "vintages and revision deltas cannot be reconstructed from this dataset alone."
+            ),
+        },
         "policy": (
             "Supplementary national-source layer. It preserves native frequency, "
             "units, index bases and source URLs. It does not replace the annual WDI panel."
