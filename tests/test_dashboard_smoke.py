@@ -15,6 +15,11 @@ def test_dashboard_overview_renders_without_exception() -> None:
     assert any("National country-series" in metric.label for metric in app.metric)
 
 
+def test_official_national_page_description_covers_annual_series() -> None:
+    source = APP_PATH.read_text(encoding="utf-8")
+    assert "monthly, quarterly or annual frequency" in source
+
+
 def test_official_national_page_exposes_all_countries_and_south_korea() -> None:
     app = AppTest.from_file(str(APP_PATH), default_timeout=30).run()
     app.radio[0].set_value("Official National Data").run()
