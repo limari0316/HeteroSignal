@@ -1,7 +1,7 @@
 {
   "dataset": "national_official_observations",
-  "generated_at_utc": "2026-12-27T09:11:49.518745+00:00",
-  "rows": 21103,
+  "generated_at_utc": "2026-12-27T09:13:53.655862+00:00",
+  "rows": 22288,
   "countries": [
     "AUS",
     "AUT",
@@ -16,6 +16,7 @@
     "IND",
     "ITA",
     "JPN",
+    "KOR",
     "LUX",
     "NLD",
     "RUS",
@@ -23,7 +24,7 @@
     "SWE",
     "USA"
   ],
-  "series_count": 88,
+  "series_count": 91,
   "series": [
     {
       "country": "AUS",
@@ -788,6 +789,51 @@
       "expected_periods_within_range": 887,
       "missing_periods_within_range": 0,
       "first_date": "1953-01-01",
+      "last_date": "2026-11-01"
+    },
+    {
+      "country": "KOR",
+      "indicator": "cpi_all_items_oecd_index",
+      "frequency": "monthly",
+      "unit": "index_points",
+      "index_base": null,
+      "source": "OECD Data Explorer (SDMX)",
+      "source_url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/KOR.M.N.CPI.IX._T.N.?startPeriod=1996-01&dimensionAtObservation=AllDimensions&format=csvfilewithlabels",
+      "aggregation": "OECD-published national all-items CPI index; native monthly observation; index reference base retained as unspecified because the extracted series does not establish a single verified base.",
+      "observations": 371,
+      "expected_periods_within_range": 371,
+      "missing_periods_within_range": 0,
+      "first_date": "1996-01-01",
+      "last_date": "2026-11-01"
+    },
+    {
+      "country": "KOR",
+      "indicator": "cpi_inflation_yoy_oecd",
+      "frequency": "monthly",
+      "unit": "percent",
+      "index_base": null,
+      "source": "OECD Data Explorer (SDMX)",
+      "source_url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/KOR.M.N.CPI.PA._T.N.GY?startPeriod=1996-01&dimensionAtObservation=AllDimensions&format=csvfilewithlabels",
+      "aggregation": "OECD-published national all-items CPI annual growth rate; monthly year-on-year percent change; not recalculated from index levels.",
+      "observations": 371,
+      "expected_periods_within_range": 371,
+      "missing_periods_within_range": 0,
+      "first_date": "1996-01-01",
+      "last_date": "2026-11-01"
+    },
+    {
+      "country": "KOR",
+      "indicator": "unemployment_rate_monthly_sa_15plus_oecd",
+      "frequency": "monthly",
+      "unit": "percent",
+      "index_base": null,
+      "source": "OECD Data Explorer (SDMX)",
+      "source_url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_LFS@DF_IALFS_UNE_M,1.0/KOR..._Z.Y._T.Y_GE15..M?startPeriod=1990-01&dimensionAtObservation=AllDimensions&format=csvfilewithlabels",
+      "aggregation": "OECD-published monthly unemployment rate; total sex; age 15 years and over; calendar and seasonally adjusted; percent of labour force.",
+      "observations": 443,
+      "expected_periods_within_range": 443,
+      "missing_periods_within_range": 0,
+      "first_date": "1990-01-01",
       "last_date": "2026-11-01"
     },
     {

@@ -1,7 +1,7 @@
 {
   "algorithm": "sha256",
-  "generated_at_utc": "2026-12-27T09:11:58.412195Z",
-  "file_count": 71,
+  "generated_at_utc": "2026-12-27T09:14:03.758544Z",
+  "file_count": 72,
   "files": [
     {
       "path": "data/processed/australia_national_observations.csv",
@@ -70,13 +70,13 @@
     },
     {
       "path": "data/processed/heterosignal_provenance.graphml",
-      "size_bytes": 20750690,
-      "sha256": "d8725c7b86518c0730aaabdd423bd0cbd410c611e8a0539383bc3481c2d1b232"
+      "size_bytes": 21784512,
+      "sha256": "30631c720e5546f127a323f481c64888dddac6868e74aeacb5be92184a3ad716"
     },
     {
       "path": "data/processed/heterosignal_provenance_graph.metadata.json",
       "size_bytes": 780,
-      "sha256": "e587c7f20da3a95343909cbf9d828a46837e1408d0372e7d30c4147e85da3408"
+      "sha256": "b1c2835e183329ded294d43da9bede71d5db2b1632a74780bab84d1c64ad64be"
     },
     {
       "path": "data/processed/heterosignal_us_monthly_provenance.graphml",
@@ -169,6 +169,11 @@
       "sha256": "4b7e45fd04ffe9407fde57949ffa87456bfc2b52b8110e889f53c2caab410970"
     },
     {
+      "path": "data/processed/korea_national_observations.csv",
+      "size_bytes": 515557,
+      "sha256": "192341c81b9dc69ed3a212e575c3012d6d0dcceb6c8de307fa050812877cd819"
+    },
+    {
       "path": "data/processed/ml_gdp_growth_diagnostics.csv",
       "size_bytes": 10853,
       "sha256": "efdc7b82b3cbb9975ed4da91879ece591bb600c4c4f493bb0993678957c57286"
@@ -200,13 +205,13 @@
     },
     {
       "path": "data/processed/national_official_observations.csv",
-      "size_bytes": 5828365,
-      "sha256": "5e401f94cad589a98f473b9939352d953a971b590117ced355deda2ea35e3abd"
+      "size_bytes": 6343837,
+      "sha256": "d19bfbdb3240e529d11635629cf548b54365d0261b83d7c99e4c79fb77493329"
     },
     {
       "path": "data/processed/national_official_observations.metadata.json",
-      "size_bytes": 54517,
-      "sha256": "1a8204be2379f462145830676bfca472e1c9d44b07ab2c0de6e55344c24f968f"
+      "size_bytes": 56863,
+      "sha256": "2eb78d52f71e646afd50648ec929ca7d814d2754fb4568ba03a36b9bdca02678"
     },
     {
       "path": "data/processed/national_wdi_reconciliation.csv",
