@@ -82,3 +82,31 @@ def test_period_coverage_details_does_not_invent_gaps_for_irregular_series() -> 
     })
 
     assert period_coverage_details(frame) == (2, 0, [])
+
+
+def test_assess_series_recency_uses_frequency_aware_screening_thresholds() -> None:
+    from heterosignal.national_observations import assess_series_recency
+
+    inventory = pd.DataFrame({
+        "frequency": ["monthly", "quarterly", "annual", "irregular"],
+        "last_date": ["2026-09-01", "2026-06-01", "2023-07-01", "2020-01-01"],
+    })
+    result = assess_series_recency(inventory, as_of="2026-12-27")
+
+    assert result["recency_status"].tolist() == [
+        "Review update status",
+        "Within screening window",
+        "Review update status",
+        "Not assessed",
+    ]
+    assert result["review_threshold_days"].tolist()[:3] == [100, 200, 800]
+
+
+def test_assess_series_recency_flags_future_dates() -> None:
+    from heterosignal.national_observations import assess_series_recency
+
+    result = assess_series_recency(
+        pd.DataFrame({"frequency": ["monthly"], "last_date": ["2027-01-01"]}),
+        as_of="2026-12-27",
+    )
+    assert result.loc[0, "recency_status"] == "Future-dated"
