@@ -12,7 +12,8 @@ The application provides eight analytical sections:
 - **National Data Comparison** — side-by-side national-source and WDI comparisons, with distinct CPI/HICP concepts and explicit frequency/definition notes.
 - **Forecasting & Model Evaluation** — target and chronological split explanation, five-method GDP-growth holdout benchmark, expanding-window validation, year/country error diagnostics, Random Forest permutation importance and a separate rolling-origin baseline explorer.
 - **News & Signals** — searchable and filterable official-publication register, directional phrase-match diagnostics, an independent risk-direction review queue, publication activity, publisher/language coverage and feed errors. The current snapshot includes English, German, French, Spanish and Swedish publications; Italian-language records are not yet represented. Filtered results and the complete collected snapshot can be exported as CSV.
-- **Data & Knowledge Graph** — international and separate U.S. monthly provenance graph composition, relationship explanations, metadata and direct GraphML links for Gephi Lite.\n- **Data Catalogue & Coverage** — inventory of processed assets, country/series coverage, reconciliation diagnostics and downloadable dataset previews.
+- **Data & Knowledge Graph** — international and separate U.S. monthly provenance graph composition, relationship explanations, metadata and direct GraphML links for Gephi Lite.
+- **Data Catalogue & Coverage** — inventory of processed assets, country/series coverage, reconciliation diagnostics and downloadable dataset previews.
 
 ## Run locally
 
