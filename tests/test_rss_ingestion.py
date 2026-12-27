@@ -457,3 +457,25 @@ def test_fetch_rss_documents_diagnoses_links_and_dates_in_description(monkeypatc
         ["https://ine.es/dyngs/Prensa/es/nota.htm"]
     ]
     assert diagnostics[0]["description_date_samples"] == [["23/12/2026"]]
+
+
+def test_build_rss_signal_extract_adds_separate_macro_topic_coverage() -> None:
+    documents = pd.DataFrame([{
+        "document_id": "topic-only",
+        "country": "USA",
+        "geography_level": "country",
+        "published_at": "2024-01-01T12:00:00+00:00",
+        "source": "Federal Reserve",
+        "source_url": "https://example.org/release",
+        "title": "Economic overview",
+        "language": "en",
+        "text": "The release discusses inflation, employment, GDP and exports.",
+    }])
+
+    result = rss_ingestion.build_rss_signal_extract(documents)
+
+    assert result.loc[0, "has_macro_topic"] == 1
+    assert result.loc[0, "macro_topic_count"] >= 4
+    assert result.loc[0, "signal_count"] == 0
+    assert "topic_inflation_prices" in result.columns
+    assert "macro_topics_matched" in result.columns
