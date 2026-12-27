@@ -107,6 +107,18 @@ def test_knowledge_graph_page_exposes_graphml_and_metadata_downloads() -> None:
 
 
 
+def test_official_national_page_exposes_full_series_inventory_and_coverage() -> None:
+    app = AppTest.from_file(str(APP_PATH), default_timeout=60).run()
+    app.radio[0].set_value("Official National Data").run()
+
+    assert not app.exception
+    assert any(metric.label == "National countries" and metric.value == "20" for metric in app.metric)
+    assert any(metric.label == "National series" and metric.value == "91" for metric in app.metric)
+    assert any(metric.label == "National observations" and metric.value == "22,288" for metric in app.metric)
+    assert any(item.label == "Full national-series inventory and coverage" for item in app.get("expander"))
+    assert any(item.label == "Download complete national-series inventory" for item in app.get("download_button"))
+
+
 def test_official_national_page_exposes_bls_monthly_and_text_integration() -> None:
     app = AppTest.from_file(str(APP_PATH), default_timeout=60).run()
     app.radio[0].set_value("Official National Data").run()
