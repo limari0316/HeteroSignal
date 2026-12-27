@@ -146,7 +146,9 @@ def detect_robust_change_candidates(
 ) -> pd.DataFrame:
     """Screen large one-period changes using a within-series MAD score.
 
-    This is a review queue, not an error detector: real shocks, rebasing,
+    Only consecutive native-frequency observations are compared. This avoids
+    treating the endpoints of a long missing-data gap as a one-period change.
+    The result is a review queue, not an error detector: real shocks, rebasing,
     source revisions and extraction problems can all produce large changes.
     A zero-MAD series is flagged when a change differs from its otherwise
     constant median first difference; its robust z-score is left undefined.
@@ -175,10 +177,38 @@ def detect_robust_change_candidates(
         series = series.sort_values("date")
         if len(series) < minimum_observations:
             continue
-        values = series["value"].to_numpy(dtype=float)
-        deltas = values[1:] - values[:-1]
-        if len(deltas) < minimum_observations - 1:
+        records = series.reset_index(drop=True)
+        frequency = str(records["frequency"].iloc[0])
+        dates = records["date"].tolist()
+        adjacent_positions = []
+        for position in range(len(dates) - 1):
+            previous_date = dates[position]
+            current_date = dates[position + 1]
+            if frequency == "monthly":
+                period_gap = (
+                    current_date.year * 12 + current_date.month
+                    - previous_date.year * 12 - previous_date.month
+                )
+            elif frequency == "quarterly":
+                previous_quarter = previous_date.year * 4 + previous_date.quarter
+                current_quarter = current_date.year * 4 + current_date.quarter
+                period_gap = current_quarter - previous_quarter
+            elif frequency == "annual":
+                period_gap = current_date.year - previous_date.year
+            elif frequency == "daily":
+                period_gap = (current_date.date() - previous_date.date()).days
+            else:
+                period_gap = None
+            if period_gap == 1:
+                adjacent_positions.append(position)
+
+        if len(adjacent_positions) < minimum_observations - 1:
             continue
+        values = records["value"].to_numpy(dtype=float)
+        deltas = [
+            float(values[position + 1] - values[position])
+            for position in adjacent_positions
+        ]
         median_delta = float(pd.Series(deltas).median())
         deviations = abs(pd.Series(deltas) - median_delta)
         mad = float(deviations.median())
@@ -191,11 +221,11 @@ def detect_robust_change_candidates(
             scores = pd.Series(float("nan"), index=deviations.index)
             reason = "non_median_change_with_zero_mad"
 
-        records = series.reset_index(drop=True)
-        for position in selected[selected].index:
+        for change_index in selected[selected].index:
+            position = adjacent_positions[change_index]
             previous = records.iloc[position]
             current = records.iloc[position + 1]
-            change = float(deltas[position])
+            change = float(deltas[change_index])
             previous_value = float(previous["value"])
             pct_change = (
                 100.0 * change / abs(previous_value)
@@ -211,8 +241,8 @@ def detect_robust_change_candidates(
                 "absolute_change": change,
                 "percent_change": pct_change,
                 "robust_z": (
-                    float(scores.iloc[position])
-                    if pd.notna(scores.iloc[position]) else float("nan")
+                    float(scores.iloc[change_index])
+                    if pd.notna(scores.iloc[change_index]) else float("nan")
                 ),
                 "screening_reason": reason,
                 "frequency": str(current["frequency"]),
@@ -227,9 +257,14 @@ def detect_robust_change_candidates(
     ]
     result = pd.DataFrame(findings, columns=columns)
     if not result.empty:
-        result = result.sort_values(
-            ["robust_z", "absolute_change"],
-            ascending=[False, False],
-            na_position="last",
-        ).reset_index(drop=True)
+        result = (
+            result.assign(_change_magnitude=result["absolute_change"].abs())
+            .sort_values(
+                ["robust_z", "_change_magnitude"],
+                ascending=[False, False],
+                na_position="last",
+            )
+            .drop(columns="_change_magnitude")
+            .reset_index(drop=True)
+        )
     return result
