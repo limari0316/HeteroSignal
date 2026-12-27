@@ -1688,6 +1688,61 @@ elif page == "Official National Data":
     else:
         st.info("The Statbel quarterly unemployment extract is unavailable.")
 
+    st.divider()
+    st.markdown("### Japan · official monthly CPI, monthly unemployment and quarterly real GDP")
+    japan_series = official_national[
+        official_national["country"].astype(str).eq("JPN")
+        & official_national["indicator"].astype(str).isin([
+            "cpi_all_items_2025_100",
+            "unemployment_rate_sa",
+            "real_gdp_chained_2020_sa_annual_rate",
+        ])
+    ].copy() if not official_national.empty else pd.DataFrame()
+    japan_labels = {
+        "cpi_all_items_2025_100": "All-items CPI · 2025=100",
+        "unemployment_rate_sa": "Unemployment rate · seasonally adjusted",
+        "real_gdp_chained_2020_sa_annual_rate": "Real GDP · chained 2020 prices · annual-rate presentation",
+    }
+    if not japan_series.empty:
+        japan_codes = [code for code in japan_labels if code in set(japan_series["indicator"].astype(str))]
+        selected_japan_indicator = st.selectbox(
+            "Japan official series", japan_codes,
+            format_func=lambda code: japan_labels.get(code, code),
+            key="japan_official_indicator",
+        )
+        japan_selected = japan_series[japan_series["indicator"].astype(str) == selected_japan_indicator].copy()
+        japan_selected["date"] = pd.to_datetime(japan_selected["date"], errors="coerce")
+        japan_selected["value"] = pd.to_numeric(japan_selected["value"], errors="coerce")
+        japan_selected = japan_selected.dropna(subset=["date", "value"]).sort_values("date")
+        j1, j2, j3 = st.columns(3)
+        j1.metric("Observations", f"{len(japan_selected):,}")
+        j2.metric("First period", japan_selected["date"].min().strftime("%Y-%m"))
+        j3.metric("Latest period", japan_selected["date"].max().strftime("%Y-%m"))
+        japan_unit = str(japan_selected["unit"].iloc[0])
+        japan_frequency = str(japan_selected["frequency"].iloc[0])
+        japan_figure = px.line(
+            japan_selected, x="date", y="value", markers=True,
+            title=f"Japan · {japan_labels.get(selected_japan_indicator, selected_japan_indicator)}",
+            hover_data=[column for column in ["source", "frequency", "index_base", "aggregation"] if column in japan_selected.columns],
+        )
+        japan_figure.update_layout(height=390, xaxis_title="Observation period", yaxis_title=japan_unit)
+        st.plotly_chart(japan_figure, use_container_width=True)
+        japan_columns = [column for column in ["date", "value", "unit", "frequency", "index_base", "source", "source_url", "aggregation"] if column in japan_selected.columns]
+        st.dataframe(japan_selected[japan_columns].sort_values("date", ascending=False), use_container_width=True, hide_index=True)
+        st.download_button(
+            "Download selected Japan series",
+            data=japan_selected.to_csv(index=False).encode("utf-8"),
+            file_name=f"japan_{selected_japan_indicator}.csv",
+            mime="text/csv", key="download_japan_official_series",
+        )
+        st.caption(
+            f"Official source: {japan_selected['source'].iloc[0]} · {japan_frequency} frequency · {japan_unit}. "
+            "CPI is an index, not an inflation rate; real GDP is seasonally adjusted and presented at an annual rate. "
+            "These series retain their native frequency and are not resampled into the annual WDI panel."
+        )
+    else:
+        st.info("The validated Japan official series are not available in the canonical national observations file.")
+
     st.markdown("### Monthly numeric and publication integration")
     if not monthly.empty:
         coverage_counts = monthly_metadata.get("source_coverage_counts", {})
