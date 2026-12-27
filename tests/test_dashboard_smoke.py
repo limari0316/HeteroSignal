@@ -19,7 +19,7 @@ def test_official_national_page_exposes_all_countries_and_south_korea() -> None:
 
     assert not app.exception
     assert len(app.selectbox[0].options) == 20
-    assert "KOR" in app.selectbox[0].options
+    assert any(option.endswith("(KOR)") for option in app.selectbox[0].options)
 
     app.selectbox[0].set_value("KOR").run()
     assert not app.exception
