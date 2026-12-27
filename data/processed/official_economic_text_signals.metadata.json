@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_official_economic_text_signals",
-  "retrieved_at_utc": "2026-12-27T19:59:59.232390+00:00",
+  "retrieved_at_utc": "2026-12-27T20:34:18.177953+00:00",
   "configured_sources": [
     "ecb_press",
     "federal_reserve_press",
@@ -616,37 +616,40 @@
   "source_errors": [],
   "document_count": 494,
   "duplicate_documents_removed": 36,
+  "article_pages_attempted": 204,
+  "article_pages_enriched": 188,
+  "article_pages_unavailable": 16,
   "signal_rows": 494,
-  "documents_with_signal": 5,
-  "document_signal_rate": 0.010121457489878543,
-  "documents_with_risk_signal": 4,
-  "document_risk_signal_rate": 0.008097165991902834,
-  "documents_with_resilience_signal": 1,
-  "documents_with_mixed_evidence": 0,
+  "documents_with_signal": 37,
+  "document_signal_rate": 0.07489878542510121,
+  "documents_with_risk_signal": 28,
+  "document_risk_signal_rate": 0.05668016194331984,
+  "documents_with_resilience_signal": 16,
+  "documents_with_mixed_evidence": 7,
   "category_document_counts": {
-    "inflation_pressure": 2,
-    "labour_weakness": 3,
-    "economic_slowdown": 0
+    "inflation_pressure": 22,
+    "labour_weakness": 13,
+    "economic_slowdown": 8
   },
   "category_risk_document_counts": {
-    "inflation_pressure": 2,
-    "labour_weakness": 2,
-    "economic_slowdown": 0
+    "inflation_pressure": 21,
+    "labour_weakness": 4,
+    "economic_slowdown": 4
   },
   "category_resilience_document_counts": {
-    "inflation_pressure": 0,
-    "labour_weakness": 1,
-    "economic_slowdown": 0
+    "inflation_pressure": 1,
+    "labour_weakness": 11,
+    "economic_slowdown": 4
   },
-  "documents_with_macro_topic": 191,
-  "macro_topic_document_rate": 0.3866396761133603,
+  "documents_with_macro_topic": 246,
+  "macro_topic_document_rate": 0.4979757085020243,
   "macro_topic_document_counts": {
-    "inflation_prices": 95,
-    "labour_employment": 37,
-    "output_activity": 47,
-    "trade_external": 16,
-    "investment_business": 18,
-    "household_demand": 4
+    "inflation_prices": 138,
+    "labour_employment": 74,
+    "output_activity": 84,
+    "trade_external": 40,
+    "investment_business": 49,
+    "household_demand": 13
   },
   "source_coverage": [
     {
@@ -661,11 +664,11 @@
     {
       "source": "Bank of Canada press releases",
       "documents": 10,
-      "documents_with_signal": 0,
-      "documents_with_risk_signal": 0,
-      "documents_with_resilience_signal": 0,
-      "signal_rate": 0.0,
-      "risk_signal_rate": 0.0
+      "documents_with_signal": 2,
+      "documents_with_risk_signal": 1,
+      "documents_with_resilience_signal": 2,
+      "signal_rate": 0.2,
+      "risk_signal_rate": 0.1
     },
     {
       "source": "Bank of Russia — English news",
@@ -679,11 +682,11 @@
     {
       "source": "Bank of Russia — English news, speeches and events",
       "documents": 40,
-      "documents_with_signal": 0,
-      "documents_with_risk_signal": 0,
-      "documents_with_resilience_signal": 0,
-      "signal_rate": 0.0,
-      "risk_signal_rate": 0.0
+      "documents_with_signal": 3,
+      "documents_with_risk_signal": 2,
+      "documents_with_resilience_signal": 1,
+      "signal_rate": 0.075,
+      "risk_signal_rate": 0.05
     },
     {
       "source": "Bank of Russia — English press releases",
@@ -697,47 +700,47 @@
     {
       "source": "Destatis — official press releases",
       "documents": 10,
-      "documents_with_signal": 0,
-      "documents_with_risk_signal": 0,
+      "documents_with_signal": 1,
+      "documents_with_risk_signal": 1,
       "documents_with_resilience_signal": 0,
-      "signal_rate": 0.0,
-      "risk_signal_rate": 0.0
+      "signal_rate": 0.1,
+      "risk_signal_rate": 0.1
     },
     {
       "source": "European Central Bank press releases",
       "documents": 14,
-      "documents_with_signal": 0,
-      "documents_with_risk_signal": 0,
+      "documents_with_signal": 2,
+      "documents_with_risk_signal": 2,
       "documents_with_resilience_signal": 0,
-      "signal_rate": 0.0,
-      "risk_signal_rate": 0.0
+      "signal_rate": 0.14285714285714285,
+      "risk_signal_rate": 0.14285714285714285
     },
     {
       "source": "European Central Bank statistical press releases",
       "documents": 15,
-      "documents_with_signal": 0,
-      "documents_with_risk_signal": 0,
+      "documents_with_signal": 1,
+      "documents_with_risk_signal": 1,
       "documents_with_resilience_signal": 0,
-      "signal_rate": 0.0,
-      "risk_signal_rate": 0.0
+      "signal_rate": 0.06666666666666667,
+      "risk_signal_rate": 0.06666666666666667
     },
     {
       "source": "Federal Reserve monetary policy releases",
       "documents": 10,
-      "documents_with_signal": 0,
-      "documents_with_risk_signal": 0,
-      "documents_with_resilience_signal": 0,
-      "signal_rate": 0.0,
-      "risk_signal_rate": 0.0
+      "documents_with_signal": 3,
+      "documents_with_risk_signal": 3,
+      "documents_with_resilience_signal": 3,
+      "signal_rate": 0.3,
+      "risk_signal_rate": 0.3
     },
     {
       "source": "Federal Reserve press releases",
       "documents": 20,
-      "documents_with_signal": 0,
-      "documents_with_risk_signal": 0,
-      "documents_with_resilience_signal": 0,
-      "signal_rate": 0.0,
-      "risk_signal_rate": 0.0
+      "documents_with_signal": 1,
+      "documents_with_risk_signal": 1,
+      "documents_with_resilience_signal": 1,
+      "signal_rate": 0.05,
+      "risk_signal_rate": 0.05
     },
     {
       "source": "Insee — national releases and updates",
@@ -751,20 +754,20 @@
     {
       "source": "Instituto Nacional de Estadística — news and press releases",
       "documents": 40,
-      "documents_with_signal": 0,
-      "documents_with_risk_signal": 0,
-      "documents_with_resilience_signal": 0,
-      "signal_rate": 0.0,
-      "risk_signal_rate": 0.0
+      "documents_with_signal": 2,
+      "documents_with_risk_signal": 1,
+      "documents_with_resilience_signal": 1,
+      "signal_rate": 0.05,
+      "risk_signal_rate": 0.025
     },
     {
       "source": "Reserve Bank of Australia Bulletin",
       "documents": 2,
-      "documents_with_signal": 1,
-      "documents_with_risk_signal": 1,
+      "documents_with_signal": 2,
+      "documents_with_risk_signal": 2,
       "documents_with_resilience_signal": 0,
-      "signal_rate": 0.5,
-      "risk_signal_rate": 0.5
+      "signal_rate": 1.0,
+      "risk_signal_rate": 1.0
     },
     {
       "source": "Reserve Bank of Australia Statement on Monetary Policy",
@@ -787,38 +790,38 @@
     {
       "source": "Statistics Canada — The Daily: Economic accounts",
       "documents": 40,
-      "documents_with_signal": 0,
-      "documents_with_risk_signal": 0,
+      "documents_with_signal": 1,
+      "documents_with_risk_signal": 1,
       "documents_with_resilience_signal": 0,
-      "signal_rate": 0.0,
-      "risk_signal_rate": 0.0
+      "signal_rate": 0.025,
+      "risk_signal_rate": 0.025
     },
     {
       "source": "Statistics Canada — The Daily: International trade",
       "documents": 9,
-      "documents_with_signal": 0,
-      "documents_with_risk_signal": 0,
+      "documents_with_signal": 2,
+      "documents_with_risk_signal": 2,
       "documents_with_resilience_signal": 0,
-      "signal_rate": 0.0,
-      "risk_signal_rate": 0.0
+      "signal_rate": 0.2222222222222222,
+      "risk_signal_rate": 0.2222222222222222
     },
     {
       "source": "Statistics Canada — The Daily: Labour",
       "documents": 32,
-      "documents_with_signal": 3,
-      "documents_with_risk_signal": 2,
-      "documents_with_resilience_signal": 1,
-      "signal_rate": 0.09375,
-      "risk_signal_rate": 0.0625
+      "documents_with_signal": 7,
+      "documents_with_risk_signal": 4,
+      "documents_with_resilience_signal": 5,
+      "signal_rate": 0.21875,
+      "risk_signal_rate": 0.125
     },
     {
       "source": "Statistics Canada — The Daily: Prices and price indexes",
       "documents": 36,
-      "documents_with_signal": 0,
-      "documents_with_risk_signal": 0,
-      "documents_with_resilience_signal": 0,
-      "signal_rate": 0.0,
-      "risk_signal_rate": 0.0
+      "documents_with_signal": 2,
+      "documents_with_risk_signal": 1,
+      "documents_with_resilience_signal": 1,
+      "signal_rate": 0.05555555555555555,
+      "risk_signal_rate": 0.027777777777777776
     },
     {
       "source": "Statistics Netherlands (CBS) — all news items",
@@ -832,29 +835,29 @@
     {
       "source": "Statistics Netherlands (CBS) — macroeconomy releases",
       "documents": 22,
-      "documents_with_signal": 0,
-      "documents_with_risk_signal": 0,
-      "documents_with_resilience_signal": 0,
-      "signal_rate": 0.0,
-      "risk_signal_rate": 0.0
+      "documents_with_signal": 2,
+      "documents_with_risk_signal": 1,
+      "documents_with_resilience_signal": 1,
+      "signal_rate": 0.09090909090909091,
+      "risk_signal_rate": 0.045454545454545456
     },
     {
       "source": "Statistics Netherlands (CBS) — prices releases",
       "documents": 34,
-      "documents_with_signal": 0,
-      "documents_with_risk_signal": 0,
+      "documents_with_signal": 3,
+      "documents_with_risk_signal": 3,
       "documents_with_resilience_signal": 0,
-      "signal_rate": 0.0,
-      "risk_signal_rate": 0.0
+      "signal_rate": 0.08823529411764706,
+      "risk_signal_rate": 0.08823529411764706
     },
     {
       "source": "Statistics Sweden — statistical news",
       "documents": 10,
-      "documents_with_signal": 0,
-      "documents_with_risk_signal": 0,
-      "documents_with_resilience_signal": 0,
-      "signal_rate": 0.0,
-      "risk_signal_rate": 0.0
+      "documents_with_signal": 2,
+      "documents_with_risk_signal": 1,
+      "documents_with_resilience_signal": 1,
+      "signal_rate": 0.2,
+      "risk_signal_rate": 0.1
     },
     {
       "source": "UK Office for National Statistics — release calendar",
@@ -870,29 +873,29 @@
     {
       "language": "de",
       "documents": 10,
-      "documents_with_signal": 0,
-      "documents_with_risk_signal": 0,
+      "documents_with_signal": 1,
+      "documents_with_risk_signal": 1,
       "documents_with_resilience_signal": 0,
-      "signal_rate": 0.0,
-      "risk_signal_rate": 0.0
+      "signal_rate": 0.1,
+      "risk_signal_rate": 0.1
     },
     {
       "language": "en",
       "documents": 394,
-      "documents_with_signal": 5,
-      "documents_with_risk_signal": 4,
-      "documents_with_resilience_signal": 1,
-      "signal_rate": 0.012690355329949238,
-      "risk_signal_rate": 0.01015228426395939
+      "documents_with_signal": 32,
+      "documents_with_risk_signal": 25,
+      "documents_with_resilience_signal": 14,
+      "signal_rate": 0.08121827411167512,
+      "risk_signal_rate": 0.06345177664974619
     },
     {
       "language": "es",
       "documents": 40,
-      "documents_with_signal": 0,
-      "documents_with_risk_signal": 0,
-      "documents_with_resilience_signal": 0,
-      "signal_rate": 0.0,
-      "risk_signal_rate": 0.0
+      "documents_with_signal": 2,
+      "documents_with_risk_signal": 1,
+      "documents_with_resilience_signal": 1,
+      "signal_rate": 0.05,
+      "risk_signal_rate": 0.025
     },
     {
       "language": "fr",
@@ -906,13 +909,13 @@
     {
       "language": "sv",
       "documents": 10,
-      "documents_with_signal": 0,
-      "documents_with_risk_signal": 0,
-      "documents_with_resilience_signal": 0,
-      "signal_rate": 0.0,
-      "risk_signal_rate": 0.0
+      "documents_with_signal": 2,
+      "documents_with_risk_signal": 1,
+      "documents_with_resilience_signal": 1,
+      "signal_rate": 0.2,
+      "risk_signal_rate": 0.1
     }
   ],
   "output_file": "official_economic_text_signals.csv",
-  "note": "Derived directional signals and non-directional macro-topic coverage from RSS/Atom titles and available text fields. Macro-topic mentions are not risk classifications. Raw feed text is not stored. Review source terms and copyright conditions before redistribution or research use."
+  "note": "Derived directional signals and non-directional macro-topic coverage from RSS/Atom titles, available feed text, and (where successfully fetched) linked article-page text. Article text is transient and is not stored in the derived export. Macro-topic mentions are not risk classifications. Review source terms and copyright conditions before redistribution or research use."
 }
