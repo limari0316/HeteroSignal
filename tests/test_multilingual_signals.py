@@ -70,3 +70,17 @@ def test_multilingual_matching_normalizes_accents_and_punctuation() -> None:
     assert result.loc["fr-accent", "inflation_pressure"] == -1
     assert result.loc["fr-decomposed", "inflation_pressure"] == -1
     assert result.loc["en-hyphen", "labour_weakness"] == 1
+
+
+def test_expanded_lexicons_cover_additional_official_economic_phrases() -> None:
+    documents = pd.DataFrame([
+        {"document_id": "en", "language": "en", "text": "Core inflation accelerated and the labour market deteriorated."},
+        {"document_id": "fr", "language": "fr", "text": "L'inflation persistante et la détérioration du marché du travail."},
+        {"document_id": "es", "language": "es", "text": "Inflación elevada y deterioro del mercado laboral."},
+        {"document_id": "de", "language": "de", "text": "Anhaltend hohe Inflation und Verschlechterung am Arbeitsmarkt."},
+        {"document_id": "sv", "language": "sv", "text": "Ihållande hög inflation och försämrad arbetsmarknad."},
+    ])
+    result = extract_multilingual_text_signals(documents).set_index("document_id")
+    for document_id in documents["document_id"]:
+        assert result.loc[document_id, "inflation_pressure"] > 0
+        assert result.loc[document_id, "labour_weakness"] > 0
