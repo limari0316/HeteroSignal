@@ -50,3 +50,17 @@ to a generic CPI, GDP or unemployment indicator before these checks.
 PYTHONPATH=src python scripts/probe_bcb_sgs_odata.py
 pytest tests/test_bcb_sgs_odata.py
 ```
+
+## Runtime result — 27 December 2026
+
+The GitHub Actions runner completed the probe, but all five `/Series` catalogue
+searches (IPCA, IBC-Br, PIB, desemprego and Selic) returned HTTP 403 Forbidden.
+Consequently, the snapshot contains zero discovered series and zero observation
+samples. The successful workflow step means the diagnostic script completed and
+saved its result; it does **not** mean the provider granted access.
+
+This is recorded as a runner-side access restriction. It is not evidence that
+the BCB service is globally unavailable. No BCB numeric observations are added
+to the canonical panel. The dashboard exposes the 403 result in the Brazil
+source-validation section, and the full diagnostic JSON is retained in
+`data/processed/bcb_sgs_odata_discovery.json`.
