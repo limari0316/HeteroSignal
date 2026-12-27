@@ -60,6 +60,15 @@ def test_national_comparison_page_renders_compatible_series() -> None:
     source = APP_PATH.read_text(encoding="utf-8")
     assert "compatibility.at[idx, 'aggregation']" in source
     assert "definition = compatibility.loc[selected_choice]" in source
+    assert "national_comparability_assessment.json" in source
+    assert "Methodological comparability has not been independently established" in source
+    assert "Comparability caution" in source
+    assert "Methodological assessment" in source
+
+    # The first alphabetic group is the national CPI pair (Belgium/Netherlands).
+    definition_select.set_value(0).run()
+    assert not app.exception
+    assert any("national CPI baskets" in item.value for item in app.warning)
 
 
 def test_dashboard_data_catalogue_exposes_processed_datasets() -> None:
