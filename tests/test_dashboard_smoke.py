@@ -1,6 +1,7 @@
 """Runtime smoke tests for the Streamlit dashboard."""
 
 from pathlib import Path
+import re
 
 from streamlit.testing.v1 import AppTest
 
@@ -158,6 +159,13 @@ def test_official_national_page_exposes_bls_monthly_and_text_integration() -> No
 
     assert not app.exception
     assert any(metric.label == "BLS monthly observations" for metric in app.metric)
+    month_metrics = {
+        metric.label: metric.value
+        for metric in app.metric
+        if metric.label in {"First month", "Latest month"}
+    }
+    assert set(month_metrics) == {"First month", "Latest month"}
+    assert all(re.fullmatch(r"\d{4}-\d{2}", value) for value in month_metrics.values())
     assert any(select.label == "BLS indicator" for select in app.selectbox)
     assert any(select.label == "Integrated geography" for select in app.selectbox)
     assert any(metric.label == "Both sources present" for metric in app.metric)
