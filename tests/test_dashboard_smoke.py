@@ -150,3 +150,29 @@ def test_data_catalogue_exposes_national_source_discovery_registry() -> None:
         item.label == "Official API catalogue discovery probes"
         for item in app.get("expander")
     )
+
+
+
+def test_data_catalogue_exposes_official_pilot_extracts_and_metadata() -> None:
+    app = AppTest.from_file(str(APP_PATH), default_timeout=60).run()
+    app.radio[0].set_value("Data Catalogue & Coverage").run()
+
+    assert not app.exception
+    assert any("Official national-source pilot datasets" in item.value for item in app.markdown)
+    pilot_select = next(
+        select for select in app.selectbox if select.label == "Pilot dataset"
+    )
+    assert set(pilot_select.options) == {
+        "France · INSEE",
+        "Netherlands · CBS",
+        "Luxembourg · STATEC",
+        "Belgium · NBB",
+    }
+    assert any(
+        item.label == "Download selected official pilot CSV"
+        for item in app.get("download_button")
+    )
+    assert any(
+        item.label == "Download selected pilot metadata"
+        for item in app.get("download_button")
+    )
