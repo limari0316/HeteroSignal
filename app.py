@@ -1461,38 +1461,45 @@ elif page == "Official National Data":
                 with st.expander("Large period-to-period change screening", expanded=False):
                     st.metric("Changes flagged for review", f"{len(change_candidates):,}")
                     if not change_candidates.empty:
-                        country_choices = ["All countries", *sorted(change_candidates["country"].unique())]
-                        selected_change_country = st.selectbox(
-                            "Country for change review",
-                            country_choices,
-                            key="national_change_review_country",
+                        show_all_change_countries = st.checkbox(
+                            "Show all countries",
+                            value=True,
+                            key="national_change_review_all_countries",
                         )
                         change_view = change_candidates.copy()
-                        if selected_change_country != "All countries":
+                        if not show_all_change_countries:
+                            selected_change_country = st.selectbox(
+                                "Country for change review",
+                                available_countries,
+                                key="national_change_review_country",
+                            )
                             change_view = change_view.loc[
                                 change_view["country"].eq(selected_change_country)
                             ]
-                        st.dataframe(
-                            change_view[[
-                                "country", "indicator", "date", "previous_value",
-                                "value", "absolute_change", "percent_change",
-                                "robust_z", "unit", "source",
-                            ]].rename(columns={
-                                "country": "ISO-3", "indicator": "Series code",
-                                "date": "Period", "previous_value": "Previous value",
-                                "value": "Current value", "absolute_change": "Change",
-                                "percent_change": "Change (%)", "robust_z": "Robust z-score",
-                                "unit": "Unit", "source": "Publisher",
-                            }),
-                            use_container_width=True, hide_index=True,
-                        )
-                        st.download_button(
-                            "Download change-review candidates",
-                            data=change_view.to_csv(index=False).encode("utf-8-sig"),
-                            file_name="heterosignal_national_change_review.csv",
-                            mime="text/csv",
-                            key="download_national_change_review",
-                        )
+                        if change_view.empty:
+                            st.caption("No large changes were flagged for this country under the current screening rules.")
+                        else:
+                            st.dataframe(
+                                change_view[[
+                                    "country", "indicator", "date", "previous_value",
+                                    "value", "absolute_change", "percent_change",
+                                    "robust_z", "unit", "source",
+                                ]].rename(columns={
+                                    "country": "ISO-3", "indicator": "Series code",
+                                    "date": "Period", "previous_value": "Previous value",
+                                    "value": "Current value", "absolute_change": "Change",
+                                    "percent_change": "Change (%)", "robust_z": "Robust z-score",
+                                    "unit": "Unit", "source": "Publisher",
+                                }),
+                                use_container_width=True, hide_index=True,
+                            )
+                            st.download_button(
+                                "Download change-review candidates",
+                                data=change_view.to_csv(index=False).encode("utf-8-sig"),
+                                file_name="heterosignal_national_change_review.csv",
+                                mime="text/csv",
+                                key="download_national_change_review",
+                            )
                     st.caption(
                         "Screening compares first differences within each country-indicator series using a "
                         "median absolute deviation (MAD) score. Large changes are review candidates, not "
