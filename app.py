@@ -1416,6 +1416,39 @@ elif page == "Official National Data":
                             "Periods before the first or after the latest observation are not counted. "
                             "No values are interpolated or imputed."
                         )
+                from heterosignal.national_observations import assess_series_recency
+                recency_view = assess_series_recency(
+                    series_inventory,
+                    as_of=pd.Timestamp.now(tz="UTC"),
+                )
+                review_rows = recency_view.loc[
+                    recency_view["recency_status"].eq("Review update status")
+                    | recency_view["recency_status"].eq("Future-dated")
+                ].copy()
+                with st.expander("Series recency and update review", expanded=False):
+                    recency_counts = recency_view["recency_status"].value_counts()
+                    r1, r2, r3 = st.columns(3)
+                    r1.metric("Within screening window", int(recency_counts.get("Within screening window", 0)))
+                    r2.metric("Review update status", int(recency_counts.get("Review update status", 0)))
+                    r3.metric("Not assessed", int(recency_counts.get("Not assessed", 0)))
+                    if not review_rows.empty:
+                        st.dataframe(
+                            review_rows[[
+                                "country", "indicator", "frequency", "last_date",
+                                "age_days", "review_threshold_days", "source",
+                            ]].rename(columns={
+                                "country": "ISO-3", "indicator": "Series code",
+                                "frequency": "Frequency", "last_date": "Latest observation",
+                                "age_days": "Age (days)", "review_threshold_days": "Screening threshold (days)",
+                                "source": "Publisher",
+                            }).sort_values("Age (days)", ascending=False),
+                            use_container_width=True, hide_index=True,
+                        )
+                    st.caption(
+                        "Screening thresholds are monthly: 100 days; quarterly: 200 days; annual: 800 days. "
+                        "A flag means the snapshot should be checked against the publisher's release calendar; "
+                        "it does not prove that the source is late. Daily and irregular series are not assessed."
+                    )
                 st.download_button(
                     "Download complete national-series inventory",
                     data=inventory_view.to_csv(index=False).encode("utf-8-sig"),

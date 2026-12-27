@@ -97,3 +97,43 @@ def period_coverage_details(frame: pd.DataFrame) -> tuple[int, int, list[str]]:
     else:
         labels = [str(period) for period in missing]
     return len(expected_periods), len(missing), labels
+
+
+def assess_series_recency(
+    inventory: pd.DataFrame,
+    as_of: str | pd.Timestamp | None = None,
+) -> pd.DataFrame:
+    """Add frequency-aware review flags for potentially outdated series.
+
+    These are screening thresholds, not source-specific release deadlines:
+    monthly 100 days, quarterly 200 days, annual 800 days. Daily and
+    irregular series are left unclassified because release cadence is
+    source-dependent.
+    """
+    required = {"frequency", "last_date"}
+    missing = sorted(required - set(inventory.columns))
+    if missing:
+        raise ValueError(f"Series inventory is missing columns: {missing}")
+
+    result = inventory.copy()
+    reference_date = pd.Timestamp(as_of) if as_of is not None else pd.Timestamp.now(tz="UTC")
+    if reference_date.tzinfo is not None:
+        reference_date = reference_date.tz_convert("UTC").tz_localize(None)
+    reference_date = reference_date.normalize()
+    latest = pd.to_datetime(result["last_date"], errors="coerce")
+    result["age_days"] = (reference_date - latest.dt.normalize()).dt.days
+    thresholds = {"monthly": 100, "quarterly": 200, "annual": 800}
+    result["review_threshold_days"] = result["frequency"].map(thresholds).astype("Int64")
+    result["recency_status"] = "Not assessed"
+    assessable = result["review_threshold_days"].notna() & latest.notna()
+    result.loc[assessable & result["age_days"].lt(0), "recency_status"] = "Future-dated"
+    result.loc[
+        assessable & result["age_days"].ge(0)
+        & result["age_days"].le(result["review_threshold_days"].fillna(-1)),
+        "recency_status",
+    ] = "Within screening window"
+    result.loc[
+        assessable & result["age_days"].gt(result["review_threshold_days"].fillna(-1)),
+        "recency_status",
+    ] = "Review update status"
+    return result
