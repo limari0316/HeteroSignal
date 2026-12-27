@@ -39,6 +39,20 @@ def read_json(name: str) -> dict:
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
 
+@st.cache_data
+def read_repo_csv(relative_path: str) -> pd.DataFrame:
+    """Read a version-controlled CSV outside data/processed."""
+    path = ROOT / relative_path
+    return pd.read_csv(path) if path.exists() else pd.DataFrame()
+
+
+@st.cache_data
+def read_repo_json(relative_path: str) -> dict:
+    """Read version-controlled JSON metadata outside data/processed."""
+    path = ROOT / relative_path
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
 st.set_page_config(
     page_title="HeteroSignal | Economic Intelligence",
     page_icon="🌐",
@@ -85,6 +99,13 @@ text_metadata = read_json("official_economic_text_signals.metadata.json")
 national_metadata = read_json("national_official_observations.metadata.json")
 wdi_metadata = read_json("international_indicators.metadata.json")
 integrity_manifest = read_json("integrity_manifest.json")
+source_registry = read_repo_csv("data/source_registry/national_organization_registry.csv")
+source_registry_metadata = read_repo_json("data/source_registry/registry_metadata.json")
+documented_endpoints = read_repo_csv("data/source_registry/documented_endpoints.csv")
+annotation_queue = read_repo_csv("data/annotations/annotation_queue.csv")
+reviewed_annotations = read_repo_csv("data/annotations/reviewed_annotations.csv")
+excluded_annotations = read_repo_csv("data/annotations/excluded_annotations.csv")
+supplementary_review_queue = read_repo_csv("data/annotations/supplementary_review_queue.csv")
 
 if observations.empty:
     st.error("The official WDI dataset could not be loaded. Check the repository data files.")
@@ -102,7 +123,7 @@ st.sidebar.title("HeteroSignal")
 st.sidebar.caption("Heterogeneous economic data integration")
 page = st.sidebar.radio(
     "Explore",
-    ["Overview", "Country Explorer", "Official National Data", "Forecasting & Model Evaluation", "News & Signals", "Data & Knowledge Graph", "National Data Comparison", "Data Catalogue & Coverage"],
+    ["Overview", "Country Explorer", "Official National Data", "Forecasting & Model Evaluation", "News & Signals", "Data & Knowledge Graph", "National Data Comparison", "Sources & Annotation QA", "Data Catalogue & Coverage"],
 )
 st.sidebar.divider()
 st.sidebar.caption("Dataset mode")
@@ -1722,6 +1743,164 @@ elif page == "National Data Comparison":
         "reconciliation dataset and Data Catalogue. WDI annual indicators are not merged "
         "into native monthly or quarterly charts because their definitions and frequencies "
         "are not universally equivalent."
+    )
+
+
+elif page == "Sources & Annotation QA":
+    st.subheader("Official Source Registry & Annotation QA")
+    st.write(
+        "Explore the national-organization discovery registry, documented data-access "
+        "endpoints and the human-review workflow for publication signals. Registry "
+        "candidates are not treated as active feeds unless their status says so."
+    )
+
+    st.markdown("### National organization registry")
+    if source_registry.empty:
+        st.warning("The national source registry is unavailable.")
+    else:
+        registry = source_registry.copy()
+        registry_rows = len(registry)
+        duplicate_rows = int(registry.duplicated(subset=["source_id"], keep="last").sum()) if "source_id" in registry else 0
+        if "source_id" in registry:
+            registry = registry.drop_duplicates(subset=["source_id"], keep="last")
+        registry["status"] = registry["status"].fillna("status_not_recorded").astype(str)
+        registry["country"] = registry["country"].fillna("Not recorded").astype(str)
+        registry["organization"] = registry["organization"].fillna("Unnamed organization").astype(str)
+        r1, r2, r3, r4 = st.columns(4)
+        r1.metric("Unique organizations", f"{registry['source_id'].nunique() if 'source_id' in registry else len(registry):,}")
+        r2.metric("Countries", f"{registry['country_code'].nunique():,}")
+        r3.metric("Documented endpoints", f"{len(documented_endpoints):,}")
+        r4.metric(
+            "Unverified candidates",
+            f"{int(registry['status'].str.contains('candidate_unverified', case=False).sum()):,}",
+        )
+        declared_count = source_registry_metadata.get("organization_count")
+        if duplicate_rows:
+            st.warning(
+                f"The source file contains {registry_rows:,} rows and {duplicate_rows:,} duplicate "
+                "organization rows. The table keeps the latest row for each source_id."
+            )
+        if declared_count is not None and int(declared_count) != len(registry):
+            st.warning(
+                f"Registry metadata declares {int(declared_count):,} organizations, but "
+                f"{len(registry):,} unique source_id values are present. This discrepancy needs reconciliation."
+            )
+        status_summary = (
+            registry.groupby("status", as_index=False)
+            .size()
+            .rename(columns={"status": "Registry status", "size": "Organizations"})
+            .sort_values("Organizations", ascending=False)
+        )
+        st.dataframe(status_summary, use_container_width=True, hide_index=True)
+        country_options = ["All countries"] + sorted(registry["country"].unique().tolist())
+        selected_registry_country = st.selectbox(
+            "Filter organizations by country",
+            country_options,
+            key="registry_country_filter",
+        )
+        registry_view = registry.copy()
+        if selected_registry_country != "All countries":
+            registry_view = registry_view[registry_view["country"] == selected_registry_country]
+        st.dataframe(
+            registry_view[[
+                column for column in [
+                    "country", "country_code", "organization", "organization_type",
+                    "topic_tags", "status", "retrieval_method", "language",
+                ] if column in registry_view.columns
+            ]],
+            use_container_width=True,
+            hide_index=True,
+        )
+        st.download_button(
+            "Download national organization registry",
+            data=source_registry.to_csv(index=False).encode("utf-8"),
+            file_name="national_organization_registry.csv",
+            mime="text/csv",
+        )
+        st.caption(
+            "An organization is not the same as an endpoint or a publication. "
+            "Unverified candidates are discovery backlog, not operational sources."
+        )
+
+    st.markdown("### Documented API and feed endpoints")
+    if documented_endpoints.empty:
+        st.info("No documented endpoint inventory is available.")
+    else:
+        endpoint_view = documented_endpoints.copy()
+        endpoint_search = st.text_input(
+            "Search endpoint inventory",
+            placeholder="Country, organization, API, RSS, or status",
+            key="endpoint_search",
+        )
+        if endpoint_search.strip():
+            searchable = endpoint_view.fillna("").astype(str).agg(" ".join, axis=1)
+            endpoint_view = endpoint_view[searchable.str.contains(
+                endpoint_search.strip(), case=False, regex=False
+            )]
+        st.caption(
+            f"{len(endpoint_view):,} endpoint records shown from "
+            f"{len(documented_endpoints):,} documented records."
+        )
+        st.dataframe(endpoint_view, use_container_width=True, hide_index=True)
+        st.download_button(
+            "Download documented endpoint inventory",
+            data=documented_endpoints.to_csv(index=False).encode("utf-8"),
+            file_name="documented_endpoints.csv",
+            mime="text/csv",
+        )
+
+    st.divider()
+    st.markdown("### Human annotation and NLP review")
+    q1, q2, q3, q4 = st.columns(4)
+    q1.metric("Awaiting review", f"{len(annotation_queue):,}")
+    q2.metric("Reviewed annotations", f"{len(reviewed_annotations):,}")
+    q3.metric("Excluded records", f"{len(excluded_annotations):,}")
+    q4.metric("Supplementary candidates", f"{len(supplementary_review_queue):,}")
+
+    if not reviewed_annotations.empty:
+        reviewed = reviewed_annotations.copy()
+        label_columns = [
+            column for column in [
+                "inflation_pressure", "labour_weakness", "economic_slowdown"
+            ] if column in reviewed.columns
+        ]
+        for column in label_columns:
+            reviewed[column] = pd.to_numeric(reviewed[column], errors="coerce")
+        if label_columns:
+            label_summary = pd.DataFrame({
+                "Signal category": [SIGNALS.get(column, column) for column in label_columns],
+                "Positive human labels": [
+                    int(reviewed[column].eq(1).sum()) for column in label_columns
+                ],
+                "Negative human labels": [
+                    int(reviewed[column].eq(0).sum()) for column in label_columns
+                ],
+                "Unlabelled": [int(reviewed[column].isna().sum()) for column in label_columns],
+            })
+            st.dataframe(label_summary, use_container_width=True, hide_index=True)
+        st.dataframe(
+            reviewed[[column for column in [
+                "published_at", "country", "source", "title", *label_columns,
+                "annotator_id", "annotation_notes",
+            ] if column in reviewed.columns]],
+            use_container_width=True,
+            hide_index=True,
+        )
+    else:
+        st.info("No completed human annotations are available.")
+
+    if not annotation_queue.empty:
+        with st.expander("Inspect records awaiting annotation"):
+            st.dataframe(annotation_queue, use_container_width=True, hide_index=True)
+    if not supplementary_review_queue.empty:
+        with st.expander("Inspect supplementary review candidates"):
+            st.dataframe(supplementary_review_queue, use_container_width=True, hide_index=True)
+    if not excluded_annotations.empty:
+        with st.expander("Inspect excluded records and reasons"):
+            st.dataframe(excluded_annotations, use_container_width=True, hide_index=True)
+    st.caption(
+        "The annotation set is a small human-review pilot. It is not yet a representative "
+        "benchmark and must not be used to claim validated NLP precision, recall or F1."
     )
 
 
