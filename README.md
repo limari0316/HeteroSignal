@@ -11,7 +11,7 @@ HeteroSignal is an educational research and portfolio prototype exploring how he
 
 [Open the HeteroSignal Streamlit dashboard](https://heterosignal-isjva8onc8s2fbhmuurx5u.streamlit.app/)
 
-The dashboard has seven sections: Overview, Country Explorer, Official National Data, National Data Comparison, Forecasting & Model Evaluation, News & Signals, and Data & Knowledge Graph. It presents historical observations and experimental outputs; it does not provide a validated universal risk score or live early-warning alerts. See [dashboard documentation](docs/dashboard.md).
+The dashboard has eight sections: Overview, Country Explorer, Official National Data, National Data Comparison, Forecasting & Model Evaluation, News & Signals, and Data & Knowledge Graph. It presents historical observations and experimental outputs; it does not provide a validated universal risk score or live early-warning alerts. See [dashboard documentation](docs/dashboard.md).
 
 ## Research focus
 
@@ -27,9 +27,9 @@ The main technical challenge is integrating information with different schemas, 
 - Provenance-aware RSS/Atom ingestion across 24 configured official feeds after retiring the repeatedly timing-out Istat RSS endpoint. The latest committed retrieval snapshot (2026-12-24 15:54 UTC) contains 464 unique records; 23 of 24 feeds returned records. Statistics Sweden contributed 10 Swedish-language records; Banca d’Italia returned 3 and INE returned 40. Three of four Statistics Canada feeds succeeded in this snapshot; the prices feed returned a transient HTTP 522 error. National publication records currently cover eleven countries (Canada, Russia, United States, Australia, United Kingdom, Germany, France, Spain, the Netherlands, Italy and Sweden), plus separate euro-area regional records. Four documents (0.86%) contain at least one rule-based risk-direction match. These are screening flags, not estimates of economic risk prevalence or NLP accuracy.
 - An annual World Bank WDI panel covering 20 countries and six indicators over 2000–2025. The latest committed extract contains 3,115 observations and 116 of 120 complete country-indicator series.
 - A separate official U.S. BLS monthly macro panel (CPI, unemployment and nonfarm payrolls), with an experimental text-and-data integration graph.
-- A GraphML provenance graph connecting geographies, sources, indicators, observations, documents and derived signal categories. The current international graph contains 26,012 nodes and 77,141 directed relationships, including 25,403 numeric observation nodes; a separate U.S. monthly graph contains 240 nodes and 549 relationships. These are provenance graphs, not causal models.
+- A GraphML provenance graph connecting geographies, sources, indicators, observations, documents and derived signal categories. The current international graph contains 26,012 nodes and 77,141 directed relationships, including 25,403 numeric observation nodes; a separate U.S. monthly graph contains 608 nodes and 1,241 relationships. These are provenance graphs, not causal models.
 - Naive and moving-average forecasting baselines, expanding-window rolling-origin evaluation, and a lagged-feature GDP-growth benchmark comparing tree-based machine-learning methods.
-- A Streamlit dashboard for exploring official WDI observations, native-frequency national datasets, national/WDI comparisons, country coverage, model evaluation, official text signals and provenance-graph metadata.
+- A Streamlit dashboard for exploring official WDI observations, native-frequency national datasets, national/WDI comparisons, country coverage, model evaluation, official text signals and provenance-graph metadata.\n- **Data Catalogue & Coverage** — processed asset inventory, country and series coverage, reconciliation diagnostics and CSV/JSON inspection.
 - PostgreSQL schema, optional idempotent WDI loader, analytical SQL and PostgreSQL integration tests in CI.
 - SHA-256 integrity manifests for processed datasets, provenance sidecars, metrics and graph exports.
 

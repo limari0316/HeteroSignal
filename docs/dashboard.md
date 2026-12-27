@@ -4,15 +4,15 @@ The live Streamlit application is available at:
 
 [Open HeteroSignal](https://heterosignal-isjva8onc8s2fbhmuurx5u.streamlit.app/)
 
-The application provides seven analytical sections:
+The application provides eight analytical sections:
 
-- **Overview** — international coverage, latest available country values, map, data-pipeline summary and limitations.
+- **Overview** — international coverage, latest available country values, map, data-pipeline summary and limitations. The page reports the annual WDI panel and native-frequency national layer separately, including country, observation, series and frequency counts.
 - **Country Explorer** — country profiles with latest values for all six WDI indicators, historical trends, peer comparisons and country-specific coverage diagnostics.
 - **Official National Data** — native monthly, quarterly and annual observations with publisher, source URL, index base, unit and annualisation/aggregation metadata.
 - **National Data Comparison** — side-by-side national-source and WDI comparisons, with distinct CPI/HICP concepts and explicit frequency/definition notes.
 - **Forecasting & Model Evaluation** — target and chronological split explanation, five-method GDP-growth holdout benchmark, expanding-window validation, year/country error diagnostics, Random Forest permutation importance and a separate rolling-origin baseline explorer.
 - **News & Signals** — searchable and filterable official-publication register, directional phrase-match diagnostics, an independent risk-direction review queue, publication activity, publisher/language coverage and feed errors. The current snapshot includes English, German, French, Spanish and Swedish publications; Italian-language records are not yet represented.
-- **Data & Knowledge Graph** — international and separate U.S. monthly provenance graph composition, relationship explanations, metadata and direct GraphML links for Gephi Lite.
+- **Data & Knowledge Graph** — international and separate U.S. monthly provenance graph composition, relationship explanations, metadata and direct GraphML links for Gephi Lite.\n- **Data Catalogue & Coverage** — inventory of processed assets, country/series coverage, reconciliation diagnostics and downloadable dataset previews.
 
 ## Run locally
 

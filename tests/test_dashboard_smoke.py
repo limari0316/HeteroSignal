@@ -11,6 +11,8 @@ APP_PATH = Path(__file__).resolve().parents[1] / "app.py"
 def test_dashboard_overview_renders_without_exception() -> None:
     app = AppTest.from_file(str(APP_PATH), default_timeout=30).run()
     assert not app.exception
+    assert any("National observations" in metric.label for metric in app.metric)
+    assert any("National country-series" in metric.label for metric in app.metric)
 
 
 def test_official_national_page_exposes_all_countries_and_south_korea() -> None:
