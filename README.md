@@ -11,7 +11,7 @@ HeteroSignal is an educational research and portfolio prototype exploring how he
 
 [Open the HeteroSignal Streamlit dashboard](https://heterosignal-isjva8onc8s2fbhmuurx5u.streamlit.app/)
 
-The dashboard has eight sections: Overview, Country Explorer, Official National Data, National Data Comparison, Forecasting & Model Evaluation, News & Signals, and Data & Knowledge Graph. It presents historical observations and experimental outputs; it does not provide a validated universal risk score or live early-warning alerts. See [dashboard documentation](docs/dashboard.md).
+The dashboard has eight sections: Overview, Country Explorer, Official National Data, National Data Comparison, Forecasting & Model Evaluation, News & Signals, Data & Knowledge Graph, and Data Catalogue & Coverage. It presents historical observations and experimental outputs; it does not provide a validated universal risk score or live early-warning alerts. See [dashboard documentation](docs/dashboard.md).
 
 ## Research focus
 
