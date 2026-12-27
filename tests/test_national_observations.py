@@ -48,3 +48,37 @@ def test_combine_rejects_mixed_frequency_for_same_indicator(tmp_path):
                         "Statistics Bureau", "quarterly", "", "https://example.test/quarterly", "quarterly unemployment"]])
     with pytest.raises(ValueError, match="cannot mix observation frequencies"):
         combine_official_observations([monthly, quarterly])
+
+
+
+def test_period_coverage_details_identifies_monthly_gaps() -> None:
+    from heterosignal.national_observations import period_coverage_details
+
+    frame = pd.DataFrame({
+        "date": pd.to_datetime(["2025-01-01", "2025-03-01"]),
+        "frequency": ["monthly", "monthly"],
+    })
+
+    assert period_coverage_details(frame) == (3, 1, ["2025-02"])
+
+
+def test_period_coverage_details_formats_quarterly_gaps() -> None:
+    from heterosignal.national_observations import period_coverage_details
+
+    frame = pd.DataFrame({
+        "date": pd.to_datetime(["2025-01-01", "2025-07-01"]),
+        "frequency": ["quarterly", "quarterly"],
+    })
+
+    assert period_coverage_details(frame) == (3, 1, ["2025-Q2"])
+
+
+def test_period_coverage_details_does_not_invent_gaps_for_irregular_series() -> None:
+    from heterosignal.national_observations import period_coverage_details
+
+    frame = pd.DataFrame({
+        "date": pd.to_datetime(["2025-01-01", "2027-01-01"]),
+        "frequency": ["irregular", "irregular"],
+    })
+
+    assert period_coverage_details(frame) == (2, 0, [])

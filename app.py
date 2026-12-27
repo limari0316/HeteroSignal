@@ -1388,6 +1388,34 @@ elif page == "Official National Data":
                     f"{missing_periods_total:,} missing periods across {incomplete_series_count} series "
                     "within their observed date ranges. Missing periods are disclosed, not imputed."
                 )
+                gap_details = inventory_view.loc[
+                    pd.to_numeric(inventory_view["missing_periods_within_range"], errors="coerce").fillna(0).gt(0)
+                ].copy()
+                if not gap_details.empty:
+                    with st.expander("Explicit missing-period audit", expanded=False):
+                        gap_details["missing_period_labels"] = gap_details.get(
+                            "missing_period_labels", pd.Series(index=gap_details.index, dtype="object")
+                        ).apply(lambda values: ", ".join(values) if isinstance(values, list) else "")
+                        st.dataframe(
+                            gap_details[[
+                                "country", "indicator", "frequency",
+                                "missing_periods_within_range", "missing_period_labels",
+                                "first_date", "last_date", "source",
+                            ]].rename(columns={
+                                "country": "ISO-3", "indicator": "Series code",
+                                "frequency": "Frequency",
+                                "missing_periods_within_range": "Missing count",
+                                "missing_period_labels": "Missing periods",
+                                "first_date": "First date", "last_date": "Latest date",
+                                "source": "Publisher",
+                            }),
+                            use_container_width=True, hide_index=True,
+                        )
+                        st.caption(
+                            "The audit lists gaps inside each series' observed date range. "
+                            "Periods before the first or after the latest observation are not counted. "
+                            "No values are interpolated or imputed."
+                        )
                 st.download_button(
                     "Download complete national-series inventory",
                     data=inventory_view.to_csv(index=False).encode("utf-8-sig"),

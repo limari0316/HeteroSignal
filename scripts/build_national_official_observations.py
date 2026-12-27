@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from heterosignal.national_observations import combine_official_observations
+from heterosignal.national_observations import combine_official_observations, period_coverage_details
 from heterosignal.national_source_adapters import load_validated_national_sources
 
 DATA = Path("data/processed")
@@ -18,24 +18,6 @@ INPUTS = [
 ]
 
 
-def _period_coverage(frame: pd.DataFrame) -> tuple[int, int]:
-    frequency = str(frame["frequency"].iloc[0])
-    dates = pd.to_datetime(frame["date"], errors="raise")
-    first, last = dates.min(), dates.max()
-    if frequency == "monthly":
-        first_index = first.year * 12 + first.month - 1
-        last_index = last.year * 12 + last.month - 1
-    elif frequency == "quarterly":
-        first_index = first.year * 4 + (first.month - 1) // 3
-        last_index = last.year * 4 + (last.month - 1) // 3
-    elif frequency == "annual":
-        first_index, last_index = first.year, last.year
-    else:
-        return len(frame), 0
-    expected = last_index - first_index + 1
-    return expected, expected - len(frame)
-
-
 def main() -> None:
     national_source_frames = load_validated_national_sources(DATA)
     observations = combine_official_observations([*INPUTS, *national_source_frames])
@@ -44,7 +26,7 @@ def main() -> None:
 
     series = []
     for (country, indicator), frame in observations.groupby(["country", "indicator"], sort=True):
-        expected_periods, missing_periods = _period_coverage(frame)
+        expected_periods, missing_periods, missing_period_labels = period_coverage_details(frame)
         series.append({
             "country": country,
             "indicator": indicator,
@@ -57,6 +39,7 @@ def main() -> None:
             "observations": int(len(frame)),
             "expected_periods_within_range": int(expected_periods),
             "missing_periods_within_range": int(missing_periods),
+            "missing_period_labels": missing_period_labels,
             "first_date": frame["date"].min().date().isoformat(),
             "last_date": frame["date"].max().date().isoformat(),
         })
