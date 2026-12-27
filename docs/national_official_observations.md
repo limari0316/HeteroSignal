@@ -35,6 +35,16 @@ The canonical `international_indicators.csv` remains the annual six-indicator WD
 
 The 20-country national layer is complete against the project's planned country list. Coverage depth is not uniform: some countries have only one to three validated series, and source-specific definitions and frequencies remain distinct. Of 91 series, 87 have complete coverage across their observed date ranges; four contain documented gaps: Belgium's CPI index (80 months, May 1940–December 1946), Belgium's year-on-year CPI inflation (92 months, May 1940–December 1947, including the 12-month calculation gap after the index interruption), and the U.S. seasonally adjusted CPI-U and unemployment series (both missing October 2025). No missing observations are imputed. The builder now records the exact missing native-frequency periods in `missing_period_labels`, and the Official National Data page exposes them in an explicit missing-period audit. The annual WDI panel remains a separate cross-country comparison dataset; 116 of its 120 country-indicator series are complete, with gaps in U.S. 2025 inflation, U.S. 2025 trade, Japan 2025 trade and Luxembourg 2000–2001 FDI.
 
+## Snapshot recency, change screening and vintage limits
+
+The Official National Data page includes three quality-review tools:
+
+- **Missing-period audit:** lists exact missing periods inside each series' observed date range. No values are imputed.
+- **Recency review:** uses screening windows of 100 days for monthly series, 200 days for quarterly series and 800 days for annual series. These are broad review thresholds, not source-specific publication deadlines. A flagged series must be checked against its publisher's release calendar; irregular and daily series are not assessed.
+- **Large-change review:** calculates a median-absolute-deviation score on first differences within each country-indicator series. Large changes are review candidates, not confirmed errors. COVID-era shocks, historical inflation episodes, index rebasing, methodological breaks and source revisions may all create legitimate movements. The screen does not delete, smooth, winsorise or alter observations. Where the median absolute deviation is zero, non-median changes are shown without a fabricated z-score.
+
+The national metadata's `generated_at_utc` field records when the combined snapshot was assembled. It is not a publisher release timestamp or a source-specific retrieval timestamp. The current repository does not preserve systematic historical source vintages or revision deltas, so users cannot reconstruct what each publisher had released at a past date from this dataset alone. Forecasting results therefore use the saved revised historical observations and are not a real-time backtest.
+
 ## Schema
 
 | Field | Meaning |
