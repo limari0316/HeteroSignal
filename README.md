@@ -30,6 +30,7 @@ The main technical challenge is integrating information with different schemas, 
 - A GraphML provenance graph connecting geographies, sources, indicators, observations, documents and derived signal categories. The current international graph contains 26,012 nodes and 77,141 directed relationships, including 25,403 numeric observation nodes; a separate U.S. monthly graph contains 608 nodes and 1,241 relationships. These are provenance graphs, not causal models.
 - Naive and moving-average forecasting baselines, expanding-window rolling-origin evaluation, and a lagged-feature GDP-growth benchmark comparing tree-based machine-learning methods.
 - A Streamlit dashboard for exploring official WDI observations, native-frequency national datasets, national/WDI comparisons, country coverage, model evaluation, official text signals and provenance-graph metadata.
+- National-series quality controls: exact missing-period disclosure, frequency-aware recency screening, robust within-series large-change review and explicit disclosure that historical source vintages/revision deltas are not yet preserved.
 - **Data Catalogue & Coverage** — processed asset inventory, country and series coverage, reconciliation diagnostics and CSV/JSON inspection.
 - PostgreSQL schema, optional idempotent WDI loader, analytical SQL and PostgreSQL integration tests in CI.
 - SHA-256 integrity manifests for processed datasets, provenance sidecars, metrics and graph exports.

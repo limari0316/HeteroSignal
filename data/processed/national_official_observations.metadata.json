@@ -1661,5 +1661,12 @@
       "last_date": "2026-11-01"
     }
   ],
-  "policy": "Supplementary national-source layer. It preserves native frequency, units, index bases and source URLs. It does not replace the annual WDI panel."
+  "policy": "Supplementary national-source layer. It preserves native frequency, units, index bases and source URLs. It does not replace the annual WDI panel.",
+  "vintage_tracking": {
+    "snapshot_timestamp_field": "generated_at_utc",
+    "source_release_timestamps_recorded": false,
+    "historical_source_vintages_preserved": false,
+    "revision_deltas_available": false,
+    "interpretation": "This is a single assembled snapshot. generated_at_utc records assembly time, not each publisher's release time or source retrieval time. Historical source vintages and revision deltas cannot be reconstructed from this dataset alone."
+  }
 }
