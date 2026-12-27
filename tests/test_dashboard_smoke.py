@@ -150,3 +150,18 @@ def test_data_catalogue_exposes_national_source_discovery_registry() -> None:
         item.label == "Official API catalogue discovery probes"
         for item in app.get("expander")
     )
+
+
+
+def test_data_catalogue_exposes_official_source_pilot_explorer() -> None:
+    app = AppTest.from_file(str(APP_PATH), default_timeout=60).run()
+    app.radio[0].set_value("Data Catalogue & Coverage").run()
+
+    assert not app.exception
+    assert any("Official-source pilot datasets" in item.value for item in app.markdown)
+    assert any(select.label == "Pilot country" for select in app.selectbox)
+    assert any(select.label == "Annual pilot indicator" for select in app.selectbox)
+    assert any(select.label == "NBB observation frequency" for select in app.selectbox)
+    assert any(select.label == "NBB GDP series" for select in app.selectbox)
+    assert any(item.label == "Download selected annual pilot series" for item in app.get("download_button"))
+    assert any(item.label == "Download selected NBB series" for item in app.get("download_button"))
