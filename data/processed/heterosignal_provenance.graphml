@@ -438470,12 +438470,6 @@
     <edge source="document:87bdc116f238f461e8785251f0c3f630deec7362c110d50ac3138e41a9794a8d" target="source:Statistics Canada — The Daily: Economic accounts">
       <data key="d17">published_by</data>
     </edge>
-    <edge source="document:87bdc116f238f461e8785251f0c3f630deec7362c110d50ac3138e41a9794a8d" target="signal:economic_slowdown">
-      <data key="d17">has_signal</data>
-      <data key="d18">1.0</data>
-      <data key="d19">1.0</data>
-      <data key="d20">0.0</data>
-    </edge>
     <edge source="document:c7fef2f5c7234dbb13840ccc43ff7f1e9fb41c9eeaa77c1c4df259be388123e5" target="source:Statistics Canada — The Daily: Economic accounts">
       <data key="d17">published_by</data>
     </edge>
@@ -438740,23 +438734,11 @@
     <edge source="document:88e1d0d2b123322280a9c4785fa39cec7fbfc8c6d8153e1fa5fc68c96f1b5944" target="source:Statistics Canada — The Daily: International trade">
       <data key="d17">published_by</data>
     </edge>
-    <edge source="document:88e1d0d2b123322280a9c4785fa39cec7fbfc8c6d8153e1fa5fc68c96f1b5944" target="signal:inflation_pressure">
-      <data key="d17">has_signal</data>
-      <data key="d18">1.0</data>
-      <data key="d19">1.0</data>
-      <data key="d20">0.0</data>
-    </edge>
     <edge source="document:d9e22927af3928fb6093740a9025cb345b6442a409d41727ef72409e775c7eb7" target="source:Statistics Canada — The Daily: International trade">
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:e82dbad6a3fb750cd932d4ed7a05f09539260733edefb23a19e377f747d1ee84" target="source:Statistics Canada — The Daily: International trade">
       <data key="d17">published_by</data>
-    </edge>
-    <edge source="document:e82dbad6a3fb750cd932d4ed7a05f09539260733edefb23a19e377f747d1ee84" target="signal:inflation_pressure">
-      <data key="d17">has_signal</data>
-      <data key="d18">1.0</data>
-      <data key="d19">1.0</data>
-      <data key="d20">0.0</data>
     </edge>
     <edge source="document:fadd4044618ee3c0f3b30bc5f975d8611e09a917c9fe726fe864856e05c2483f" target="source:Statistics Canada — The Daily: International trade">
       <data key="d17">published_by</data>
@@ -438773,12 +438755,6 @@
     <edge source="document:a5e20088e213031baa1e4e25207bcc8e9d2d789c73829074b4ba2a8e9dae5be3" target="source:Statistics Canada — The Daily: Prices and price indexes">
       <data key="d17">published_by</data>
     </edge>
-    <edge source="document:a5e20088e213031baa1e4e25207bcc8e9d2d789c73829074b4ba2a8e9dae5be3" target="signal:inflation_pressure">
-      <data key="d17">has_signal</data>
-      <data key="d18">-1.0</data>
-      <data key="d19">0.0</data>
-      <data key="d20">1.0</data>
-    </edge>
     <edge source="document:b040f786a47bba816528d8427c653261c6cf33eaa69c580b26fcb3dd264a8368" target="source:Statistics Canada — The Daily: Prices and price indexes">
       <data key="d17">published_by</data>
     </edge>
@@ -438790,12 +438766,6 @@
     </edge>
     <edge source="document:e7250a70735133ff7c5710623d92dda6c920ae6986568342e36783771c04e46c" target="source:Statistics Canada — The Daily: Prices and price indexes">
       <data key="d17">published_by</data>
-    </edge>
-    <edge source="document:e7250a70735133ff7c5710623d92dda6c920ae6986568342e36783771c04e46c" target="signal:inflation_pressure">
-      <data key="d17">has_signal</data>
-      <data key="d18">1.0</data>
-      <data key="d19">1.0</data>
-      <data key="d20">0.0</data>
     </edge>
     <edge source="document:8c26901900833f2f1b9c1346f098420ed9acc806afe5fc1eb6635e1b3d843e72" target="source:Statistics Canada — The Daily: Prices and price indexes">
       <data key="d17">published_by</data>
@@ -439076,12 +439046,6 @@
     <edge source="document:0ba1b577496b012cc68bcbf304c03f33c2ba009d887ccec980331c84d780fad1" target="source:Bank of Russia — English news, speeches and events">
       <data key="d17">published_by</data>
     </edge>
-    <edge source="document:0ba1b577496b012cc68bcbf304c03f33c2ba009d887ccec980331c84d780fad1" target="signal:economic_slowdown">
-      <data key="d17">has_signal</data>
-      <data key="d18">-1.0</data>
-      <data key="d19">0.0</data>
-      <data key="d20">1.0</data>
-    </edge>
     <edge source="document:c5f437424357829db261d851554e76844f0675aee3a183d2e5351758fff9eca2" target="source:Bank of Russia — English news, speeches and events">
       <data key="d17">published_by</data>
     </edge>
@@ -439232,12 +439196,6 @@
     <edge source="document:47325411877c20580676adba57ccdebcc4849a8579bcdc775dca137c0728d3a1" target="source:Destatis — official press releases">
       <data key="d17">published_by</data>
     </edge>
-    <edge source="document:47325411877c20580676adba57ccdebcc4849a8579bcdc775dca137c0728d3a1" target="signal:inflation_pressure">
-      <data key="d17">has_signal</data>
-      <data key="d18">1.0</data>
-      <data key="d19">1.0</data>
-      <data key="d20">0.0</data>
-    </edge>
     <edge source="document:804391c311cb8006dfd6165f083cc9ee35b695a392b4956d27db4dcea283f861" target="source:Destatis — official press releases">
       <data key="d17">published_by</data>
     </edge>
@@ -439384,12 +439342,6 @@
     </edge>
     <edge source="document:5b49062f6abff2cd15d78092f86e0352216cfc7bd5e692a818a2ac195ceb67b2" target="source:Instituto Nacional de Estadística — news and press releases">
       <data key="d17">published_by</data>
-    </edge>
-    <edge source="document:5b49062f6abff2cd15d78092f86e0352216cfc7bd5e692a818a2ac195ceb67b2" target="signal:economic_slowdown">
-      <data key="d17">has_signal</data>
-      <data key="d18">-1.0</data>
-      <data key="d19">0.0</data>
-      <data key="d20">1.0</data>
     </edge>
     <edge source="document:4f74949d11dda406afd0b1ddef2c33dbe469f493b2bb9ab75b89842fbb833266" target="source:Instituto Nacional de Estadística — news and press releases">
       <data key="d17">published_by</data>
@@ -439735,12 +439687,6 @@
     </edge>
     <edge source="document:31bbc10c2263a3d9f5a30ee40b5740856ff3ab91022a70afa7e49ce8f5ebc9b2" target="source:Statistics Netherlands (CBS) — prices releases">
       <data key="d17">published_by</data>
-    </edge>
-    <edge source="document:31bbc10c2263a3d9f5a30ee40b5740856ff3ab91022a70afa7e49ce8f5ebc9b2" target="signal:inflation_pressure">
-      <data key="d17">has_signal</data>
-      <data key="d18">1.0</data>
-      <data key="d19">1.0</data>
-      <data key="d20">0.0</data>
     </edge>
     <edge source="document:8e941e396618def72b27de1df77bb2746a68f7e815617594aa9dce563a381a2f" target="source:Statistics Netherlands (CBS) — prices releases">
       <data key="d17">published_by</data>
