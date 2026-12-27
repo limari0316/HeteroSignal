@@ -4,6 +4,9 @@ on:
   push:
     paths:
       - "scripts/probe_swiss_brazil_sources.py"
+      - "scripts/probe_bcb_sgs_odata.py"
+      - "src/heterosignal/bcb_sgs_odata.py"
+      - "tests/test_bcb_sgs_odata.py"
       - "scripts/normalize_swiss_fso_cpi.py"
       - "scripts/extract_ibge_sidra_ipca.py"
       - "src/heterosignal/ibge_sidra.py"
@@ -33,7 +36,12 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install probe dependencies
-        run: python -m pip install pandas requests openpyxl
+        run: python -m pip install pandas requests openpyxl pytest
+      - name: Validate BCB SGS OData catalogue and bounded observations
+        run: PYTHONPATH=src python scripts/probe_bcb_sgs_odata.py
+        continue-on-error: true
+      - name: Test BCB SGS OData client
+        run: PYTHONPATH=src pytest -q tests/test_bcb_sgs_odata.py
       - name: Probe Swiss and Brazilian endpoints
         run: python scripts/probe_swiss_brazil_sources.py
         continue-on-error: true
@@ -67,6 +75,7 @@ jobs:
         with:
           name: swiss-brazil-source-probes
           path: |
+            data/processed/bcb_sgs_odata_discovery.json
             data/processed/*probe*.json
             data/processed/*schema*.json
             data/processed/swiss_fso_cpi_all_bases_source.xlsx
