@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_official_economic_text_signals",
-  "retrieved_at_utc": "2026-12-27T20:34:18.177953+00:00",
+  "retrieved_at_utc": "2026-12-27T21:35:41.197608+00:00",
   "configured_sources": [
     "ecb_press",
     "federal_reserve_press",
@@ -620,26 +620,26 @@
   "article_pages_enriched": 188,
   "article_pages_unavailable": 16,
   "signal_rows": 494,
-  "documents_with_signal": 37,
-  "document_signal_rate": 0.07489878542510121,
-  "documents_with_risk_signal": 28,
-  "document_risk_signal_rate": 0.05668016194331984,
-  "documents_with_resilience_signal": 16,
+  "documents_with_signal": 28,
+  "document_signal_rate": 0.05668016194331984,
+  "documents_with_risk_signal": 22,
+  "document_risk_signal_rate": 0.044534412955465584,
+  "documents_with_resilience_signal": 13,
   "documents_with_mixed_evidence": 7,
   "category_document_counts": {
-    "inflation_pressure": 22,
+    "inflation_pressure": 16,
     "labour_weakness": 13,
-    "economic_slowdown": 8
+    "economic_slowdown": 5
   },
   "category_risk_document_counts": {
-    "inflation_pressure": 21,
+    "inflation_pressure": 16,
     "labour_weakness": 4,
-    "economic_slowdown": 4
+    "economic_slowdown": 3
   },
   "category_resilience_document_counts": {
-    "inflation_pressure": 1,
+    "inflation_pressure": 0,
     "labour_weakness": 11,
-    "economic_slowdown": 4
+    "economic_slowdown": 2
   },
   "documents_with_macro_topic": 246,
   "macro_topic_document_rate": 0.4979757085020243,
@@ -682,10 +682,10 @@
     {
       "source": "Bank of Russia — English news, speeches and events",
       "documents": 40,
-      "documents_with_signal": 3,
+      "documents_with_signal": 2,
       "documents_with_risk_signal": 2,
-      "documents_with_resilience_signal": 1,
-      "signal_rate": 0.075,
+      "documents_with_resilience_signal": 0,
+      "signal_rate": 0.05,
       "risk_signal_rate": 0.05
     },
     {
@@ -700,11 +700,11 @@
     {
       "source": "Destatis — official press releases",
       "documents": 10,
-      "documents_with_signal": 1,
-      "documents_with_risk_signal": 1,
+      "documents_with_signal": 0,
+      "documents_with_risk_signal": 0,
       "documents_with_resilience_signal": 0,
-      "signal_rate": 0.1,
-      "risk_signal_rate": 0.1
+      "signal_rate": 0.0,
+      "risk_signal_rate": 0.0
     },
     {
       "source": "European Central Bank press releases",
@@ -754,10 +754,10 @@
     {
       "source": "Instituto Nacional de Estadística — news and press releases",
       "documents": 40,
-      "documents_with_signal": 2,
+      "documents_with_signal": 1,
       "documents_with_risk_signal": 1,
-      "documents_with_resilience_signal": 1,
-      "signal_rate": 0.05,
+      "documents_with_resilience_signal": 0,
+      "signal_rate": 0.025,
       "risk_signal_rate": 0.025
     },
     {
@@ -790,20 +790,20 @@
     {
       "source": "Statistics Canada — The Daily: Economic accounts",
       "documents": 40,
-      "documents_with_signal": 1,
-      "documents_with_risk_signal": 1,
+      "documents_with_signal": 0,
+      "documents_with_risk_signal": 0,
       "documents_with_resilience_signal": 0,
-      "signal_rate": 0.025,
-      "risk_signal_rate": 0.025
+      "signal_rate": 0.0,
+      "risk_signal_rate": 0.0
     },
     {
       "source": "Statistics Canada — The Daily: International trade",
       "documents": 9,
-      "documents_with_signal": 2,
-      "documents_with_risk_signal": 2,
+      "documents_with_signal": 0,
+      "documents_with_risk_signal": 0,
       "documents_with_resilience_signal": 0,
-      "signal_rate": 0.2222222222222222,
-      "risk_signal_rate": 0.2222222222222222
+      "signal_rate": 0.0,
+      "risk_signal_rate": 0.0
     },
     {
       "source": "Statistics Canada — The Daily: Labour",
@@ -817,11 +817,11 @@
     {
       "source": "Statistics Canada — The Daily: Prices and price indexes",
       "documents": 36,
-      "documents_with_signal": 2,
-      "documents_with_risk_signal": 1,
-      "documents_with_resilience_signal": 1,
-      "signal_rate": 0.05555555555555555,
-      "risk_signal_rate": 0.027777777777777776
+      "documents_with_signal": 0,
+      "documents_with_risk_signal": 0,
+      "documents_with_resilience_signal": 0,
+      "signal_rate": 0.0,
+      "risk_signal_rate": 0.0
     },
     {
       "source": "Statistics Netherlands (CBS) — all news items",
@@ -844,11 +844,11 @@
     {
       "source": "Statistics Netherlands (CBS) — prices releases",
       "documents": 34,
-      "documents_with_signal": 3,
-      "documents_with_risk_signal": 3,
+      "documents_with_signal": 2,
+      "documents_with_risk_signal": 2,
       "documents_with_resilience_signal": 0,
-      "signal_rate": 0.08823529411764706,
-      "risk_signal_rate": 0.08823529411764706
+      "signal_rate": 0.058823529411764705,
+      "risk_signal_rate": 0.058823529411764705
     },
     {
       "source": "Statistics Sweden — statistical news",
@@ -873,28 +873,28 @@
     {
       "language": "de",
       "documents": 10,
-      "documents_with_signal": 1,
-      "documents_with_risk_signal": 1,
+      "documents_with_signal": 0,
+      "documents_with_risk_signal": 0,
       "documents_with_resilience_signal": 0,
-      "signal_rate": 0.1,
-      "risk_signal_rate": 0.1
+      "signal_rate": 0.0,
+      "risk_signal_rate": 0.0
     },
     {
       "language": "en",
       "documents": 394,
-      "documents_with_signal": 32,
-      "documents_with_risk_signal": 25,
-      "documents_with_resilience_signal": 14,
-      "signal_rate": 0.08121827411167512,
-      "risk_signal_rate": 0.06345177664974619
+      "documents_with_signal": 25,
+      "documents_with_risk_signal": 20,
+      "documents_with_resilience_signal": 12,
+      "signal_rate": 0.06345177664974619,
+      "risk_signal_rate": 0.050761421319796954
     },
     {
       "language": "es",
       "documents": 40,
-      "documents_with_signal": 2,
+      "documents_with_signal": 1,
       "documents_with_risk_signal": 1,
-      "documents_with_resilience_signal": 1,
-      "signal_rate": 0.05,
+      "documents_with_resilience_signal": 0,
+      "signal_rate": 0.025,
       "risk_signal_rate": 0.025
     },
     {
