@@ -23,3 +23,19 @@ def test_official_national_page_exposes_all_countries_and_south_korea() -> None:
 
     app.selectbox[0].set_value("KOR").run()
     assert not app.exception
+
+
+
+def test_dashboard_data_catalogue_exposes_processed_datasets() -> None:
+    app = AppTest.from_file(str(APP_PATH), default_timeout=45).run()
+    app.radio[0].set_value("Data Catalogue & Coverage").run()
+
+    assert not app.exception
+    assert any(
+        "national_official_observations.csv" in select.options
+        for select in app.selectbox
+    )
+    assert any(
+        "official_economic_text_signals.csv" in select.options
+        for select in app.selectbox
+    )
