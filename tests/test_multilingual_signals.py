@@ -70,3 +70,40 @@ def test_multilingual_matching_normalizes_accents_and_punctuation() -> None:
     assert result.loc["fr-accent", "inflation_pressure"] == -1
     assert result.loc["fr-decomposed", "inflation_pressure"] == -1
     assert result.loc["en-hyphen", "labour_weakness"] == 1
+
+
+def test_expanded_macro_lexicon_covers_official_release_phrasing_in_all_feed_languages() -> None:
+    documents = pd.DataFrame([
+        {"document_id": "en", "language": "en", "text": "Core inflation remained elevated and industrial output declined."},
+        {"document_id": "fr", "language": "fr", "text": "La hausse des prix de l'énergie et la baisse de la production industrielle."},
+        {"document_id": "es", "language": "es", "text": "Aumento de los precios de la energía y caída de la producción industrial."},
+        {"document_id": "de", "language": "de", "text": "Steigende Energiepreise und Rückgang der Industrieproduktion."},
+        {"document_id": "sv", "language": "sv", "text": "Stigande energipriser och industriproduktionen minskade."},
+    ])
+
+    result = extract_multilingual_text_signals(documents).set_index("document_id")
+
+    assert result.loc["en", "inflation_pressure"] == 1
+    assert result.loc["en", "economic_slowdown"] == 1
+    assert result.loc["fr", "inflation_pressure"] == 1
+    assert result.loc["fr", "economic_slowdown"] == 1
+    assert result.loc["es", "inflation_pressure"] == 1
+    assert result.loc["es", "economic_slowdown"] == 1
+    assert result.loc["de", "inflation_pressure"] == 1
+    assert result.loc["de", "economic_slowdown"] == 1
+    assert result.loc["sv", "inflation_pressure"] == 1
+    assert result.loc["sv", "economic_slowdown"] == 1
+
+
+def test_expanded_lexicon_does_not_flag_neutral_macro_topic_mentions() -> None:
+    documents = pd.DataFrame([
+        {"document_id": "en", "language": "en", "text": "The release reports inflation, energy prices, employment, industrial production and GDP."},
+        {"document_id": "fr", "language": "fr", "text": "La publication présente l'inflation, les prix de l'énergie, l'emploi et la production industrielle."},
+        {"document_id": "es", "language": "es", "text": "La publicación presenta inflación, precios de la energía, empleo y producción industrial."},
+        {"document_id": "de", "language": "de", "text": "Der Bericht behandelt Inflation, Energiepreise, Beschäftigung und Industrieproduktion."},
+        {"document_id": "sv", "language": "sv", "text": "Rapporten behandlar inflation, energipriser, sysselsättning och industriproduktion."},
+    ])
+
+    result = extract_multilingual_text_signals(documents)
+    signal_columns = ["inflation_pressure", "labour_weakness", "economic_slowdown"]
+    assert (result[signal_columns] == 0).all().all()
