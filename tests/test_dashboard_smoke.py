@@ -38,6 +38,17 @@ def test_country_explorer_exposes_native_frequency_series() -> None:
     )
 
 
+def test_national_comparison_page_renders_compatible_series() -> None:
+    app = AppTest.from_file(str(APP_PATH), default_timeout=45).run()
+    app.radio[0].set_value("National Data Comparison").run()
+
+    assert not app.exception
+    assert any(
+        select.label == "Comparable series definition"
+        for select in app.selectbox
+    )
+
+
 def test_dashboard_data_catalogue_exposes_processed_datasets() -> None:
     app = AppTest.from_file(str(APP_PATH), default_timeout=45).run()
     app.radio[0].set_value("Data Catalogue & Coverage").run()
