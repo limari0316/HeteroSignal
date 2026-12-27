@@ -175,7 +175,6 @@ _CONTEXT_CUE_PATTERNS: dict[str, tuple[str, ...]] = {
     ),
     "historical_or_prior_period": (
         r"\b(?:historical|historically|previously|prior to|in the past|last year|years ago|earlier period|previous period|former|historique|auparavant|anteriormente|precedentemente|historisch|tidigare)\b",
-        r"\b(?:19|20)\d{2}\b",
     ),
     "limited_population_or_sector": (
         r"\b(?:regional|region|province|provincial|municipality|municipal|industry|industries|sector|sectors|among|youth|young people|aged \d+|age group|selected|part time|temporary positions|full time|small businesses|households|in some regions)\b",
@@ -189,21 +188,37 @@ _CONTEXT_CUE_PATTERNS: dict[str, tuple[str, ...]] = {
 
 
 def _context_flags(text: str, phrase: str) -> list[str]:
-    """Flag context requiring human review without changing the phrase score.
+    """Flag nearby context for each phrase occurrence without changing scores.
 
-    Inspect every occurrence so a cue elsewhere in the document is not missed
-    merely because the first occurrence has a narrower context.
+    Cues are evaluated within the sentence containing an occurrence. Calendar
+    years alone are not historical evidence: a year may describe a current
+    observation or a future forecast. Inspecting each occurrence preserves
+    mixed contexts when a phrase appears in more than one sentence.
     """
     matches = list(re.finditer(rf"(?<!\\w){re.escape(phrase)}(?!\\w)", text))
     if not matches:
         return []
-    contexts = [
-        text[max(0, match.start() - 180):min(len(text), match.end() + 180)]
-        for match in matches
-    ]
+
+    contexts: list[str] = []
+    for match in matches:
+        sentence_start = max(
+            (text.rfind(mark, 0, match.start()) for mark in ".!?"),
+            default=-1,
+        ) + 1
+        sentence_ends = [
+            position for mark in ".!?"
+            if (position := text.find(mark, match.end())) >= 0
+        ]
+        sentence_end = min(sentence_ends) + 1 if sentence_ends else len(text)
+        contexts.append(text[sentence_start:sentence_end])
+
     return [
         flag for flag, patterns in _CONTEXT_CUE_PATTERNS.items()
-        if any(re.search(pattern, context) for context in contexts for pattern in patterns)
+        if any(
+            re.search(pattern, context)
+            for context in contexts
+            for pattern in patterns
+        )
     ]
 
 def extract_text_signals(
