@@ -263,3 +263,12 @@ def test_official_national_page_exposes_large_change_review() -> None:
     assert not app.exception
     assert any(item.label == "Large period-to-period change screening"
                for item in app.get("expander"))
+
+
+def test_official_national_page_discloses_single_snapshot_vintage_limitations() -> None:
+    app = AppTest.from_file(str(APP_PATH), default_timeout=60).run()
+    app.radio[0].set_value("Official National Data").run()
+
+    assert not app.exception
+    assert any("Historical source vintages and revision deltas are not preserved"
+               in item.value for item in app.info)
