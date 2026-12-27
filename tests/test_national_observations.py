@@ -89,7 +89,7 @@ def test_assess_series_recency_uses_frequency_aware_screening_thresholds() -> No
 
     inventory = pd.DataFrame({
         "frequency": ["monthly", "quarterly", "annual", "irregular"],
-        "last_date": ["2026-09-01", "2026-06-01", "2023-07-01", "2020-01-01"],
+        "last_date": ["2026-09-01", "2026-07-01", "2023-07-01", "2020-01-01"],
     })
     result = assess_series_recency(inventory, as_of="2026-12-27")
 
