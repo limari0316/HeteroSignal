@@ -1578,7 +1578,14 @@ elif page == "Official National Data":
             margin=dict(l=10, r=10, t=55, b=10),
         )
         st.plotly_chart(fig, use_container_width=True)
-        display = series[["date", "value", "unit", "frequency", "index_base", "aggregation", "source", "source_url"]].copy()
+        display_columns = [
+            "date", "value", "unit", "frequency", "index_base",
+            "aggregation", "source", "source_url",
+        ]
+        # Some source extracts do not publish every descriptive metadata field.
+        # Reindex preserves all observations while representing absent metadata
+        # as empty columns instead of raising a KeyError on the whole page.
+        display = series.reindex(columns=display_columns).copy()
         display = display.sort_values("date", ascending=False).rename(columns={
             "date": "Period", "value": "Value", "unit": "Unit",
             "frequency": "Frequency", "index_base": "Index / price base",
