@@ -17,6 +17,8 @@ on:
       - "tests/test_germany_official.py"
       - "scripts/prepare_italy_national.py"
       - "scripts/prepare_russia_national.py"
+      - "scripts/prepare_korea_national.py"
+      - "tests/test_korea_official.py"
       - "tests/test_italy_official.py"
       - "tests/test_russia_national.py"
       - "tests/test_us_bls_national.py"
@@ -95,6 +97,8 @@ jobs:
         run: python scripts/prepare_italy_national.py --output-dir data/processed
       - name: Prepare Russia Bank of Russia monthly observations
         run: python scripts/prepare_russia_national.py --output-dir data/processed
+      - name: Prepare South Korea OECD monthly observations
+        run: python scripts/prepare_korea_national.py --output-dir data/processed
       - name: Compile Python modules
         run: python -m compileall -q src scripts app.py
       - name: Run test suite
@@ -132,6 +136,7 @@ jobs:
             data/processed/germany_national_observations.csv \
             data/processed/italy_national_observations.csv \
             data/processed/russia_national_observations.csv \
+            data/processed/korea_national_observations.csv \
             data/processed/japan_cpi_monthly_integrated.csv \
             data/processed/japan_unemployment_monthly_integrated.csv \
             data/processed/japan_real_gdp_quarterly_integrated.csv \

@@ -508,6 +508,9 @@ def load_validated_national_sources(data_dir: str | Path) -> list[pd.DataFrame]:
         normalize_flat_national_source(
             root / "russia_national_observations.csv", expected_country="RUS"
         ),
+        normalize_flat_national_source(
+            root / "korea_national_observations.csv", expected_country="KOR"
+        ),
         normalize_france_sources(
             root / "insee_fr_annual_pilot.csv",
             root / "insee_fr_monthly_quarterly_raw.csv",
