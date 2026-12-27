@@ -8,32 +8,32 @@ The canonical `international_indicators.csv` remains the annual six-indicator WD
 
 ## Current validated batch
 
-**Current verified snapshot: 20 countries · 22,288 observations · 91 series (2026-12-27).** Counts below are generated from the committed metadata file; observations retain native frequencies and source-specific definitions.
+**Current verified snapshot: 20 countries · 22,288 observations · 91 series (2026-12-27).**
 
 | Country | Observations | Series | Coverage represented |
 |---|---:|---:|---|
 | Australia (AUS) | 1,282 | 6 | Monthly CPI index and changes; seasonally adjusted and trend unemployment |
 | Austria (AUT) | 246 | 6 | Monthly CPI index and published changes on separate 2020=100 and 2025=100 bases |
-| Belgium (BEL) | 2,592 | 4 | Monthly CPI and inflation; quarterly nominal and real GDP |
+| Belgium (BEL) | 2,592 | 4 | Monthly CPI; quarterly nominal and real GDP |
 | Brazil (BRA) | 564 | 1 | Monthly IPCA index, December 1993=100 |
 | Canada (CAN) | 2,229 | 3 | Monthly CPI and unemployment; quarterly real GDP |
-| Switzerland (CHE) | 72 | 1 | Monthly CPI, December 2020=100; selected base only |
-| Germany (DEU) | 944 | 3 | Monthly HICP and unemployment; quarterly real GDP |
-| Spain (ESP) | 600 | 2 | Monthly all-items CPI index (2021=100) and published annual-change rate |
 | France (FRA) | 974 | 9 | Monthly HICP; quarterly unemployment and GDP growth; annual national aggregates |
-| United Kingdom (GBR) | 467 | 1 | Monthly all-items CPI index, 2015=100 |
+| Germany (DEU) | 944 | 3 | Monthly HICP and unemployment; quarterly real GDP |
 | India (IND) | 429 | 9 | Monthly CPI and PLFS; annual PLFS unemployment; quarterly nominal and real GDP |
 | Italy (ITA) | 1,020 | 3 | Monthly HICP and unemployment; quarterly real GDP |
 | Japan (JPN) | 1,701 | 3 | Monthly CPI and unemployment; quarterly real GDP |
-| South Korea (KOR) | 1,185 | 3 | Monthly OECD CPI index, published year-on-year CPI inflation and seasonally adjusted unemployment (15+) |
 | Luxembourg (LUX) | 727 | 6 | Monthly HICP and unemployment; annual aggregates |
 | Netherlands (NLD) | 1,405 | 11 | Monthly CPI, HICP and unemployment; annual aggregates |
-| Russia (RUS) | 437 | 3 | Monthly inflation target, CPI inflation and month-end key rate |
+| Russia (RUS) | 437 | 3 | Monthly CPI inflation, inflation target and month-end key rate |
 | Singapore (SGP) | 2,951 | 7 | Monthly CPI; quarterly unemployment and GDP; annual resident LFPR |
+| South Korea (KOR) | 1,185 | 3 | Monthly CPI index, published CPI year-on-year rate and seasonally adjusted unemployment |
+| Spain (ESP) | 600 | 2 | Monthly all-items CPI index (2021=100) and published annual-change rate |
 | Sweden (SWE) | 2,360 | 7 | Monthly CPI shadow/fixed indices and changes; monthly LFS unemployment; quarterly real GDP and YoY growth |
-| United States (USA) | 103 | 3 | Monthly CPI-U, unemployment and nonfarm employment |
+| Switzerland (CHE) | 72 | 1 | Monthly CPI, December 2020=100; selected base only |
+| United Kingdom (GBR) | 467 | 1 | Monthly all-items CPI index, 2015=100 |
+| United States (USA) | 103 | 3 | Monthly CPI-U, U-3 unemployment and nonfarm employment |
 
-The 20-country target set is now represented in the supplementary national layer. This does **not** mean every country has every indicator: coverage varies by source availability and validation. Missing series are not inferred or imputed. The canonical WDI panel remains a separate annual comparison dataset.
+The 20-country national layer is complete against the project's planned country list. Coverage depth is not uniform: some countries have only one to three validated series, and source-specific definitions and frequencies remain distinct. The annual WDI panel remains a separate cross-country comparison dataset.
 
 ## Schema
 
