@@ -139,7 +139,7 @@ def test_context_cues_are_flagged_without_silently_changing_signal_scores() -> N
         "document_id": ["scoped_forecast", "negated", "plain"],
         "text": [
             "The model forecasts inflationary pressures in 2028 among youth in selected provinces.",
-            "Consumer prices did not rise during the month.",
+            "The report did not say consumer prices rose during the month.",
             "Consumer prices rose during the month.",
         ],
     })
