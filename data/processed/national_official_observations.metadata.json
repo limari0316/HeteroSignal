@@ -1,6 +1,6 @@
 {
   "dataset": "national_official_observations",
-  "generated_at_utc": "2026-12-27T09:13:53.655862+00:00",
+  "generated_at_utc": "2026-12-27T17:10:12.859903+00:00",
   "rows": 22288,
   "countries": [
     "AUS",
@@ -38,9 +38,9 @@
       "observations": 31,
       "expected_periods_within_range": 31,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2024-04-01",
-      "last_date": "2026-10-01",
-      "missing_period_labels": []
+      "last_date": "2026-10-01"
     },
     {
       "country": "AUS",
@@ -54,9 +54,9 @@
       "observations": 30,
       "expected_periods_within_range": 30,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2024-05-01",
-      "last_date": "2026-10-01",
-      "missing_period_labels": []
+      "last_date": "2026-10-01"
     },
     {
       "country": "AUS",
@@ -70,9 +70,9 @@
       "observations": 30,
       "expected_periods_within_range": 30,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2024-05-01",
-      "last_date": "2026-10-01",
-      "missing_period_labels": []
+      "last_date": "2026-10-01"
     },
     {
       "country": "AUS",
@@ -86,9 +86,9 @@
       "observations": 19,
       "expected_periods_within_range": 19,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2025-04-01",
-      "last_date": "2026-10-01",
-      "missing_period_labels": []
+      "last_date": "2026-10-01"
     },
     {
       "country": "AUS",
@@ -102,9 +102,9 @@
       "observations": 586,
       "expected_periods_within_range": 586,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "1978-02-01",
-      "last_date": "2026-11-01",
-      "missing_period_labels": []
+      "last_date": "2026-11-01"
     },
     {
       "country": "AUS",
@@ -118,9 +118,9 @@
       "observations": 586,
       "expected_periods_within_range": 586,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "1978-02-01",
-      "last_date": "2026-11-01",
-      "missing_period_labels": []
+      "last_date": "2026-11-01"
     },
     {
       "country": "AUT",
@@ -134,9 +134,9 @@
       "observations": 71,
       "expected_periods_within_range": 71,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2021-01-01",
-      "last_date": "2026-11-01",
-      "missing_period_labels": []
+      "last_date": "2026-11-01"
     },
     {
       "country": "AUT",
@@ -150,9 +150,9 @@
       "observations": 11,
       "expected_periods_within_range": 11,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2026-01-01",
-      "last_date": "2026-11-01",
-      "missing_period_labels": []
+      "last_date": "2026-11-01"
     },
     {
       "country": "AUT",
@@ -166,9 +166,9 @@
       "observations": 71,
       "expected_periods_within_range": 71,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2021-01-01",
-      "last_date": "2026-11-01",
-      "missing_period_labels": []
+      "last_date": "2026-11-01"
     },
     {
       "country": "AUT",
@@ -182,9 +182,9 @@
       "observations": 11,
       "expected_periods_within_range": 11,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2026-01-01",
-      "last_date": "2026-11-01",
-      "missing_period_labels": []
+      "last_date": "2026-11-01"
     },
     {
       "country": "AUT",
@@ -198,9 +198,9 @@
       "observations": 71,
       "expected_periods_within_range": 71,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2021-01-01",
-      "last_date": "2026-11-01",
-      "missing_period_labels": []
+      "last_date": "2026-11-01"
     },
     {
       "country": "AUT",
@@ -214,9 +214,9 @@
       "observations": 11,
       "expected_periods_within_range": 11,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2026-01-01",
-      "last_date": "2026-11-01",
-      "missing_period_labels": []
+      "last_date": "2026-11-01"
     },
     {
       "country": "BEL",
@@ -230,8 +230,6 @@
       "observations": 1204,
       "expected_periods_within_range": 1284,
       "missing_periods_within_range": 80,
-      "first_date": "1920-01-01",
-      "last_date": "2026-12-01",
       "missing_period_labels": [
         "1940-05",
         "1940-06",
@@ -313,7 +311,9 @@
         "1946-10",
         "1946-11",
         "1946-12"
-      ]
+      ],
+      "first_date": "1920-01-01",
+      "last_date": "2026-12-01"
     },
     {
       "country": "BEL",
@@ -327,8 +327,6 @@
       "observations": 1180,
       "expected_periods_within_range": 1272,
       "missing_periods_within_range": 92,
-      "first_date": "1921-01-01",
-      "last_date": "2026-12-01",
       "missing_period_labels": [
         "1940-05",
         "1940-06",
@@ -422,7 +420,9 @@
         "1947-10",
         "1947-11",
         "1947-12"
-      ]
+      ],
+      "first_date": "1921-01-01",
+      "last_date": "2026-12-01"
     },
     {
       "country": "BEL",
@@ -436,9 +436,9 @@
       "observations": 104,
       "expected_periods_within_range": 104,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2000-01-01",
-      "last_date": "2025-10-01",
-      "missing_period_labels": []
+      "last_date": "2025-10-01"
     },
     {
       "country": "BEL",
@@ -452,9 +452,9 @@
       "observations": 104,
       "expected_periods_within_range": 104,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2000-01-01",
-      "last_date": "2025-10-01",
-      "missing_period_labels": []
+      "last_date": "2025-10-01"
     },
     {
       "country": "BRA",
@@ -468,9 +468,9 @@
       "observations": 564,
       "expected_periods_within_range": 564,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "1979-12-01",
-      "last_date": "2026-11-01",
-      "missing_period_labels": []
+      "last_date": "2026-11-01"
     },
     {
       "country": "CAN",
@@ -484,9 +484,9 @@
       "observations": 1355,
       "expected_periods_within_range": 1355,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "1914-01-01",
-      "last_date": "2026-11-01",
-      "missing_period_labels": []
+      "last_date": "2026-11-01"
     },
     {
       "country": "CAN",
@@ -500,9 +500,9 @@
       "observations": 263,
       "expected_periods_within_range": 263,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "1961-01-01",
-      "last_date": "2026-07-01",
-      "missing_period_labels": []
+      "last_date": "2026-07-01"
     },
     {
       "country": "CAN",
@@ -516,9 +516,9 @@
       "observations": 611,
       "expected_periods_within_range": 611,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "1976-01-01",
-      "last_date": "2026-11-01",
-      "missing_period_labels": []
+      "last_date": "2026-11-01"
     },
     {
       "country": "CHE",
@@ -532,9 +532,9 @@
       "observations": 72,
       "expected_periods_within_range": 72,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2020-12-01",
-      "last_date": "2026-11-01",
-      "missing_period_labels": []
+      "last_date": "2026-11-01"
     },
     {
       "country": "DEU",
@@ -548,9 +548,9 @@
       "observations": 371,
       "expected_periods_within_range": 371,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "1996-01-01",
-      "last_date": "2026-11-01",
-      "missing_period_labels": []
+      "last_date": "2026-11-01"
     },
     {
       "country": "DEU",
@@ -564,9 +564,9 @@
       "observations": 143,
       "expected_periods_within_range": 143,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "1991-01-01",
-      "last_date": "2026-07-01",
-      "missing_period_labels": []
+      "last_date": "2026-07-01"
     },
     {
       "country": "DEU",
@@ -580,9 +580,9 @@
       "observations": 430,
       "expected_periods_within_range": 430,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "1991-01-01",
-      "last_date": "2026-10-01",
-      "missing_period_labels": []
+      "last_date": "2026-10-01"
     },
     {
       "country": "ESP",
@@ -596,9 +596,9 @@
       "observations": 288,
       "expected_periods_within_range": 288,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2002-01-01",
-      "last_date": "2025-12-01",
-      "missing_period_labels": []
+      "last_date": "2025-12-01"
     },
     {
       "country": "ESP",
@@ -612,9 +612,9 @@
       "observations": 312,
       "expected_periods_within_range": 312,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2000-01-01",
-      "last_date": "2025-12-01",
-      "missing_period_labels": []
+      "last_date": "2025-12-01"
     },
     {
       "country": "FRA",
@@ -628,9 +628,9 @@
       "observations": 26,
       "expected_periods_within_range": 26,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2000-01-01",
-      "last_date": "2025-01-01",
-      "missing_period_labels": []
+      "last_date": "2025-01-01"
     },
     {
       "country": "FRA",
@@ -644,9 +644,9 @@
       "observations": 324,
       "expected_periods_within_range": 324,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "1999-01-01",
-      "last_date": "2025-12-01",
-      "missing_period_labels": []
+      "last_date": "2025-12-01"
     },
     {
       "country": "FRA",
@@ -660,9 +660,9 @@
       "observations": 26,
       "expected_periods_within_range": 26,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2000-01-01",
-      "last_date": "2025-01-01",
-      "missing_period_labels": []
+      "last_date": "2025-01-01"
     },
     {
       "country": "FRA",
@@ -676,9 +676,9 @@
       "observations": 26,
       "expected_periods_within_range": 26,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2000-01-01",
-      "last_date": "2025-01-01",
-      "missing_period_labels": []
+      "last_date": "2025-01-01"
     },
     {
       "country": "FRA",
@@ -692,9 +692,9 @@
       "observations": 312,
       "expected_periods_within_range": 312,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2000-01-01",
-      "last_date": "2025-12-01",
-      "missing_period_labels": []
+      "last_date": "2025-12-01"
     },
     {
       "country": "FRA",
@@ -708,9 +708,9 @@
       "observations": 26,
       "expected_periods_within_range": 26,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2000-01-01",
-      "last_date": "2025-01-01",
-      "missing_period_labels": []
+      "last_date": "2025-01-01"
     },
     {
       "country": "FRA",
@@ -724,9 +724,9 @@
       "observations": 104,
       "expected_periods_within_range": 104,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2000-01-01",
-      "last_date": "2025-10-01",
-      "missing_period_labels": []
+      "last_date": "2025-10-01"
     },
     {
       "country": "FRA",
@@ -740,9 +740,9 @@
       "observations": 26,
       "expected_periods_within_range": 26,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2000-01-01",
-      "last_date": "2025-01-01",
-      "missing_period_labels": []
+      "last_date": "2025-01-01"
     },
     {
       "country": "FRA",
@@ -756,9 +756,9 @@
       "observations": 104,
       "expected_periods_within_range": 104,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2000-01-01",
-      "last_date": "2025-10-01",
-      "missing_period_labels": []
+      "last_date": "2025-10-01"
     },
     {
       "country": "GBR",
@@ -772,9 +772,9 @@
       "observations": 467,
       "expected_periods_within_range": 467,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "1988-01-01",
-      "last_date": "2026-11-01",
-      "missing_period_labels": []
+      "last_date": "2026-11-01"
     },
     {
       "country": "IND",
@@ -788,9 +788,9 @@
       "observations": 167,
       "expected_periods_within_range": 167,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2013-01-01",
-      "last_date": "2026-11-01",
-      "missing_period_labels": []
+      "last_date": "2026-11-01"
     },
     {
       "country": "IND",
@@ -804,9 +804,9 @@
       "observations": 155,
       "expected_periods_within_range": 155,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2014-01-01",
-      "last_date": "2026-11-01",
-      "missing_period_labels": []
+      "last_date": "2026-11-01"
     },
     {
       "country": "IND",
@@ -820,9 +820,9 @@
       "observations": 20,
       "expected_periods_within_range": 20,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2025-04-01",
-      "last_date": "2026-11-01",
-      "missing_period_labels": []
+      "last_date": "2026-11-01"
     },
     {
       "country": "IND",
@@ -836,9 +836,9 @@
       "observations": 18,
       "expected_periods_within_range": 18,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2022-04-01",
-      "last_date": "2026-07-01",
-      "missing_period_labels": []
+      "last_date": "2026-07-01"
     },
     {
       "country": "IND",
@@ -852,9 +852,9 @@
       "observations": 18,
       "expected_periods_within_range": 18,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2022-04-01",
-      "last_date": "2026-07-01",
-      "missing_period_labels": []
+      "last_date": "2026-07-01"
     },
     {
       "country": "IND",
@@ -868,9 +868,9 @@
       "observations": 4,
       "expected_periods_within_range": 4,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2022-01-01",
-      "last_date": "2025-01-01",
-      "missing_period_labels": []
+      "last_date": "2025-01-01"
     },
     {
       "country": "IND",
@@ -884,9 +884,9 @@
       "observations": 20,
       "expected_periods_within_range": 20,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2025-04-01",
-      "last_date": "2026-11-01",
-      "missing_period_labels": []
+      "last_date": "2026-11-01"
     },
     {
       "country": "IND",
@@ -900,9 +900,9 @@
       "observations": 7,
       "expected_periods_within_range": 7,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2017-07-01",
-      "last_date": "2023-07-01",
-      "missing_period_labels": []
+      "last_date": "2023-07-01"
     },
     {
       "country": "IND",
@@ -916,9 +916,9 @@
       "observations": 20,
       "expected_periods_within_range": 20,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2025-04-01",
-      "last_date": "2026-11-01",
-      "missing_period_labels": []
+      "last_date": "2026-11-01"
     },
     {
       "country": "ITA",
@@ -932,9 +932,9 @@
       "observations": 371,
       "expected_periods_within_range": 371,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "1996-01-01",
-      "last_date": "2026-11-01",
-      "missing_period_labels": []
+      "last_date": "2026-11-01"
     },
     {
       "country": "ITA",
@@ -948,9 +948,9 @@
       "observations": 123,
       "expected_periods_within_range": 123,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "1996-01-01",
-      "last_date": "2026-07-01",
-      "missing_period_labels": []
+      "last_date": "2026-07-01"
     },
     {
       "country": "ITA",
@@ -964,9 +964,9 @@
       "observations": 526,
       "expected_periods_within_range": 526,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "1983-01-01",
-      "last_date": "2026-10-01",
-      "missing_period_labels": []
+      "last_date": "2026-10-01"
     },
     {
       "country": "JPN",
@@ -980,9 +980,9 @@
       "observations": 683,
       "expected_periods_within_range": 683,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "1970-01-01",
-      "last_date": "2026-11-01",
-      "missing_period_labels": []
+      "last_date": "2026-11-01"
     },
     {
       "country": "JPN",
@@ -996,9 +996,9 @@
       "observations": 131,
       "expected_periods_within_range": 131,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "1994-01-01",
-      "last_date": "2026-07-01",
-      "missing_period_labels": []
+      "last_date": "2026-07-01"
     },
     {
       "country": "JPN",
@@ -1012,9 +1012,9 @@
       "observations": 887,
       "expected_periods_within_range": 887,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "1953-01-01",
-      "last_date": "2026-11-01",
-      "missing_period_labels": []
+      "last_date": "2026-11-01"
     },
     {
       "country": "KOR",
@@ -1028,9 +1028,9 @@
       "observations": 371,
       "expected_periods_within_range": 371,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "1996-01-01",
-      "last_date": "2026-11-01",
-      "missing_period_labels": []
+      "last_date": "2026-11-01"
     },
     {
       "country": "KOR",
@@ -1044,9 +1044,9 @@
       "observations": 371,
       "expected_periods_within_range": 371,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "1996-01-01",
-      "last_date": "2026-11-01",
-      "missing_period_labels": []
+      "last_date": "2026-11-01"
     },
     {
       "country": "KOR",
@@ -1060,9 +1060,9 @@
       "observations": 443,
       "expected_periods_within_range": 443,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "1990-01-01",
-      "last_date": "2026-11-01",
-      "missing_period_labels": []
+      "last_date": "2026-11-01"
     },
     {
       "country": "LUX",
@@ -1076,9 +1076,9 @@
       "observations": 26,
       "expected_periods_within_range": 26,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2000-01-01",
-      "last_date": "2025-01-01",
-      "missing_period_labels": []
+      "last_date": "2025-01-01"
     },
     {
       "country": "LUX",
@@ -1092,9 +1092,9 @@
       "observations": 312,
       "expected_periods_within_range": 312,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2000-01-01",
-      "last_date": "2025-12-01",
-      "missing_period_labels": []
+      "last_date": "2025-12-01"
     },
     {
       "country": "LUX",
@@ -1108,9 +1108,9 @@
       "observations": 25,
       "expected_periods_within_range": 25,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2001-01-01",
-      "last_date": "2025-01-01",
-      "missing_period_labels": []
+      "last_date": "2025-01-01"
     },
     {
       "country": "LUX",
@@ -1124,9 +1124,9 @@
       "observations": 26,
       "expected_periods_within_range": 26,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2000-01-01",
-      "last_date": "2025-01-01",
-      "missing_period_labels": []
+      "last_date": "2025-01-01"
     },
     {
       "country": "LUX",
@@ -1140,9 +1140,9 @@
       "observations": 26,
       "expected_periods_within_range": 26,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2000-01-01",
-      "last_date": "2025-01-01",
-      "missing_period_labels": []
+      "last_date": "2025-01-01"
     },
     {
       "country": "LUX",
@@ -1156,9 +1156,9 @@
       "observations": 312,
       "expected_periods_within_range": 312,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2000-01-01",
-      "last_date": "2025-12-01",
-      "missing_period_labels": []
+      "last_date": "2025-12-01"
     },
     {
       "country": "NLD",
@@ -1172,9 +1172,9 @@
       "observations": 16,
       "expected_periods_within_range": 16,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2010-01-01",
-      "last_date": "2025-01-01",
-      "missing_period_labels": []
+      "last_date": "2025-01-01"
     },
     {
       "country": "NLD",
@@ -1188,9 +1188,9 @@
       "observations": 193,
       "expected_periods_within_range": 193,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2009-12-01",
-      "last_date": "2025-12-01",
-      "missing_period_labels": []
+      "last_date": "2025-12-01"
     },
     {
       "country": "NLD",
@@ -1204,9 +1204,9 @@
       "observations": 15,
       "expected_periods_within_range": 15,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2011-01-01",
-      "last_date": "2025-01-01",
-      "missing_period_labels": []
+      "last_date": "2025-01-01"
     },
     {
       "country": "NLD",
@@ -1220,9 +1220,9 @@
       "observations": 181,
       "expected_periods_within_range": 181,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2010-12-01",
-      "last_date": "2025-12-01",
-      "missing_period_labels": []
+      "last_date": "2025-12-01"
     },
     {
       "country": "NLD",
@@ -1236,9 +1236,9 @@
       "observations": 26,
       "expected_periods_within_range": 26,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2000-01-01",
-      "last_date": "2025-01-01",
-      "missing_period_labels": []
+      "last_date": "2025-01-01"
     },
     {
       "country": "NLD",
@@ -1252,9 +1252,9 @@
       "observations": 312,
       "expected_periods_within_range": 312,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2000-01-01",
-      "last_date": "2025-12-01",
-      "missing_period_labels": []
+      "last_date": "2025-12-01"
     },
     {
       "country": "NLD",
@@ -1268,9 +1268,9 @@
       "observations": 25,
       "expected_periods_within_range": 25,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2001-01-01",
-      "last_date": "2025-01-01",
-      "missing_period_labels": []
+      "last_date": "2025-01-01"
     },
     {
       "country": "NLD",
@@ -1284,9 +1284,9 @@
       "observations": 312,
       "expected_periods_within_range": 312,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2000-01-01",
-      "last_date": "2025-12-01",
-      "missing_period_labels": []
+      "last_date": "2025-12-01"
     },
     {
       "country": "NLD",
@@ -1300,9 +1300,9 @@
       "observations": 26,
       "expected_periods_within_range": 26,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2000-01-01",
-      "last_date": "2025-01-01",
-      "missing_period_labels": []
+      "last_date": "2025-01-01"
     },
     {
       "country": "NLD",
@@ -1316,9 +1316,9 @@
       "observations": 23,
       "expected_periods_within_range": 23,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2003-01-01",
-      "last_date": "2025-01-01",
-      "missing_period_labels": []
+      "last_date": "2025-01-01"
     },
     {
       "country": "NLD",
@@ -1332,9 +1332,9 @@
       "observations": 276,
       "expected_periods_within_range": 276,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2003-01-01",
-      "last_date": "2025-12-01",
-      "missing_period_labels": []
+      "last_date": "2025-12-01"
     },
     {
       "country": "RUS",
@@ -1348,9 +1348,9 @@
       "observations": 119,
       "expected_periods_within_range": 119,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2017-01-01",
-      "last_date": "2026-11-01",
-      "missing_period_labels": []
+      "last_date": "2026-11-01"
     },
     {
       "country": "RUS",
@@ -1364,9 +1364,9 @@
       "observations": 159,
       "expected_periods_within_range": 159,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2013-09-01",
-      "last_date": "2026-11-01",
-      "missing_period_labels": []
+      "last_date": "2026-11-01"
     },
     {
       "country": "RUS",
@@ -1380,9 +1380,9 @@
       "observations": 159,
       "expected_periods_within_range": 159,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2013-09-01",
-      "last_date": "2026-11-01",
-      "missing_period_labels": []
+      "last_date": "2026-11-01"
     },
     {
       "country": "SGP",
@@ -1396,9 +1396,9 @@
       "observations": 791,
       "expected_periods_within_range": 791,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "1961-01-01",
-      "last_date": "2026-11-01",
-      "missing_period_labels": []
+      "last_date": "2026-11-01"
     },
     {
       "country": "SGP",
@@ -1412,9 +1412,9 @@
       "observations": 791,
       "expected_periods_within_range": 791,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "1961-01-01",
-      "last_date": "2026-11-01",
-      "missing_period_labels": []
+      "last_date": "2026-11-01"
     },
     {
       "country": "SGP",
@@ -1428,9 +1428,9 @@
       "observations": 779,
       "expected_periods_within_range": 779,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "1962-01-01",
-      "last_date": "2026-11-01",
-      "missing_period_labels": []
+      "last_date": "2026-11-01"
     },
     {
       "country": "SGP",
@@ -1444,9 +1444,9 @@
       "observations": 207,
       "expected_periods_within_range": 207,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "1975-01-01",
-      "last_date": "2026-07-01",
-      "missing_period_labels": []
+      "last_date": "2026-07-01"
     },
     {
       "country": "SGP",
@@ -1460,9 +1460,9 @@
       "observations": 207,
       "expected_periods_within_range": 207,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "1975-01-01",
-      "last_date": "2026-07-01",
-      "missing_period_labels": []
+      "last_date": "2026-07-01"
     },
     {
       "country": "SGP",
@@ -1476,9 +1476,9 @@
       "observations": 37,
       "expected_periods_within_range": 37,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "1990-06-30",
-      "last_date": "2026-06-30",
-      "missing_period_labels": []
+      "last_date": "2026-06-30"
     },
     {
       "country": "SGP",
@@ -1492,9 +1492,9 @@
       "observations": 139,
       "expected_periods_within_range": 139,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "1992-01-01",
-      "last_date": "2026-07-01",
-      "missing_period_labels": []
+      "last_date": "2026-07-01"
     },
     {
       "country": "SWE",
@@ -1508,9 +1508,9 @@
       "observations": 11,
       "expected_periods_within_range": 11,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2026-01-01",
-      "last_date": "2026-11-01",
-      "missing_period_labels": []
+      "last_date": "2026-11-01"
     },
     {
       "country": "SWE",
@@ -1524,9 +1524,9 @@
       "observations": 563,
       "expected_periods_within_range": 563,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "1980-01-01",
-      "last_date": "2026-11-01",
-      "missing_period_labels": []
+      "last_date": "2026-11-01"
     },
     {
       "country": "SWE",
@@ -1540,9 +1540,9 @@
       "observations": 562,
       "expected_periods_within_range": 562,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "1980-02-01",
-      "last_date": "2026-11-01",
-      "missing_period_labels": []
+      "last_date": "2026-11-01"
     },
     {
       "country": "SWE",
@@ -1556,9 +1556,9 @@
       "observations": 551,
       "expected_periods_within_range": 551,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "1981-01-01",
-      "last_date": "2026-11-01",
-      "missing_period_labels": []
+      "last_date": "2026-11-01"
     },
     {
       "country": "SWE",
@@ -1572,9 +1572,9 @@
       "observations": 183,
       "expected_periods_within_range": 183,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "1981-01-01",
-      "last_date": "2026-07-01",
-      "missing_period_labels": []
+      "last_date": "2026-07-01"
     },
     {
       "country": "SWE",
@@ -1588,9 +1588,9 @@
       "observations": 179,
       "expected_periods_within_range": 179,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "1982-01-01",
-      "last_date": "2026-07-01",
-      "missing_period_labels": []
+      "last_date": "2026-07-01"
     },
     {
       "country": "SWE",
@@ -1604,9 +1604,9 @@
       "observations": 311,
       "expected_periods_within_range": 311,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2001-01-01",
-      "last_date": "2026-11-01",
-      "missing_period_labels": []
+      "last_date": "2026-11-01"
     },
     {
       "country": "USA",
@@ -1620,11 +1620,11 @@
       "observations": 34,
       "expected_periods_within_range": 35,
       "missing_periods_within_range": 1,
-      "first_date": "2024-01-01",
-      "last_date": "2026-11-01",
       "missing_period_labels": [
         "2025-10"
-      ]
+      ],
+      "first_date": "2024-01-01",
+      "last_date": "2026-11-01"
     },
     {
       "country": "USA",
@@ -1638,9 +1638,9 @@
       "observations": 35,
       "expected_periods_within_range": 35,
       "missing_periods_within_range": 0,
+      "missing_period_labels": [],
       "first_date": "2024-01-01",
-      "last_date": "2026-11-01",
-      "missing_period_labels": []
+      "last_date": "2026-11-01"
     },
     {
       "country": "USA",
@@ -1654,11 +1654,11 @@
       "observations": 34,
       "expected_periods_within_range": 35,
       "missing_periods_within_range": 1,
-      "first_date": "2024-01-01",
-      "last_date": "2026-11-01",
       "missing_period_labels": [
         "2025-10"
-      ]
+      ],
+      "first_date": "2024-01-01",
+      "last_date": "2026-11-01"
     }
   ],
   "policy": "Supplementary national-source layer. It preserves native frequency, units, index bases and source URLs. It does not replace the annual WDI panel."
