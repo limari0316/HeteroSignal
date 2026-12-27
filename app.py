@@ -149,6 +149,48 @@ if page == "Overview":
         f"{observed_cells:,} observed country–indicator–year cells out of {expected_cells:,} expected."
     )
 
+    # The native-frequency national layer is deliberately reported separately
+    # from the annual WDI panel: its monthly, quarterly and annual series are
+    # not resampled or silently combined with WDI observations.
+    native_country_count = (
+        int(official_national["country"].nunique())
+        if not official_national.empty else 0
+    )
+    native_series_count = (
+        int(official_national[["country", "indicator"]].drop_duplicates().shape[0])
+        if not official_national.empty else 0
+    )
+    native_frequency_count = (
+        int(official_national["frequency"].nunique())
+        if not official_national.empty and "frequency" in official_national
+        else 0
+    )
+    native_observation_count = len(official_national)
+
+    st.markdown("### Official national statistics · native frequency")
+    n1, n2, n3, n4 = st.columns(4)
+    n1.metric("Countries with national data", f"{native_country_count}")
+    n2.metric("National observations", f"{native_observation_count:,}")
+    n3.metric("National country-series", f"{native_series_count}")
+    n4.metric("Published frequencies", f"{native_frequency_count}")
+    if not official_national.empty and "frequency" in official_national:
+        frequency_summary = (
+            official_national.groupby("frequency", dropna=False)
+            .agg(observations=("value", "size"), countries=("country", "nunique"),
+                 series=("indicator", "nunique"))
+            .reset_index()
+            .rename(columns={"frequency": "Published frequency",
+                             "observations": "Observations",
+                             "countries": "Countries",
+                             "series": "Distinct indicator codes"})
+        )
+        st.dataframe(frequency_summary, use_container_width=True, hide_index=True)
+    st.caption(
+        "This is a separate national-source layer. Monthly, quarterly and annual "
+        "observations retain their published frequency and definitions; they are "
+        "not added to the annual WDI panel or interpolated to fill gaps."
+    )
+
     st.markdown("### Global economic picture")
     st.write(
         "Choose an indicator to inspect its latest available value in each country. "
