@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_official_economic_text_signals",
-  "retrieved_at_utc": "2026-12-27T21:57:21.585742+00:00",
+  "retrieved_at_utc": "2026-12-27T22:52:24.799847+00:00",
   "configured_sources": [
     "ecb_press",
     "federal_reserve_press",
@@ -617,18 +617,18 @@
   "document_count": 494,
   "duplicate_documents_removed": 36,
   "article_pages_attempted": 204,
-  "article_pages_enriched": 182,
-  "article_pages_unavailable": 22,
+  "article_pages_enriched": 188,
+  "article_pages_unavailable": 16,
   "signal_rows": 494,
-  "documents_with_signal": 27,
-  "document_signal_rate": 0.05465587044534413,
+  "documents_with_signal": 28,
+  "document_signal_rate": 0.05668016194331984,
   "documents_with_risk_signal": 22,
   "document_risk_signal_rate": 0.044534412955465584,
-  "documents_with_resilience_signal": 12,
+  "documents_with_resilience_signal": 13,
   "documents_with_mixed_evidence": 7,
   "category_document_counts": {
     "inflation_pressure": 16,
-    "labour_weakness": 12,
+    "labour_weakness": 13,
     "economic_slowdown": 5
   },
   "category_risk_document_counts": {
@@ -638,17 +638,17 @@
   },
   "category_resilience_document_counts": {
     "inflation_pressure": 0,
-    "labour_weakness": 10,
+    "labour_weakness": 11,
     "economic_slowdown": 2
   },
   "documents_with_macro_topic": 246,
   "macro_topic_document_rate": 0.4979757085020243,
   "macro_topic_document_counts": {
-    "inflation_prices": 137,
-    "labour_employment": 73,
-    "output_activity": 83,
-    "trade_external": 39,
-    "investment_business": 48,
+    "inflation_prices": 138,
+    "labour_employment": 74,
+    "output_activity": 84,
+    "trade_external": 40,
+    "investment_business": 49,
     "household_demand": 13
   },
   "source_coverage": [
@@ -808,10 +808,10 @@
     {
       "source": "Statistics Canada — The Daily: Labour",
       "documents": 32,
-      "documents_with_signal": 6,
+      "documents_with_signal": 7,
       "documents_with_risk_signal": 4,
-      "documents_with_resilience_signal": 4,
-      "signal_rate": 0.1875,
+      "documents_with_resilience_signal": 5,
+      "signal_rate": 0.21875,
       "risk_signal_rate": 0.125
     },
     {
@@ -882,10 +882,10 @@
     {
       "language": "en",
       "documents": 394,
-      "documents_with_signal": 24,
+      "documents_with_signal": 25,
       "documents_with_risk_signal": 20,
-      "documents_with_resilience_signal": 11,
-      "signal_rate": 0.06091370558375635,
+      "documents_with_resilience_signal": 12,
+      "signal_rate": 0.06345177664974619,
       "risk_signal_rate": 0.050761421319796954
     },
     {
