@@ -210,6 +210,11 @@
     "Added the official CBS macroeconomy and prices RSS channels to complement the all-news feed. Their records will be counted only after a retrieval run confirms successful parsing; duplicate source URLs are deduplicated across feeds.",
     "Added Banca d'Italia's official press-release RSS endpoint, discovered through the Bank's own RSS directory; inclusion is provisional until GitHub Actions confirms successful XML retrieval and parsed records.",
     "Removed Istat English RSS from active ingestion on 2026-12-24 after repeated runner timeouts. Istat remains documented as an explored SDMX provider; no observations were retrieved from the tested GDP dataflows.",
-    "Added Statistics Sweden's official statistical-news RSS feed, linked from its monitoring page. Swedish-language rule lexicons are supported; runtime feed validation is pending."
-  ]
+    "Added Statistics Sweden's official statistical-news RSS feed, linked from its monitoring page. Swedish-language rule lexicons are supported; runtime feed validation is pending.",
+    "The RSS workflow attempts transient HTTPS extraction from up to 10 linked article pages per source; only derived phrase matches and source provenance are persisted. Blocked or unavailable pages fall back to RSS text."
+  ],
+  "fetch_article_text": true,
+  "max_article_pages_per_source": 10,
+  "article_page_timeout_seconds": 10,
+  "article_page_workers": 8
 }
