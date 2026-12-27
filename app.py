@@ -38,6 +38,15 @@ def read_json(name: str) -> dict:
     path = DATA / name
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
+def format_national_period(value: pd.Timestamp, frequency: str) -> str:
+    """Format a national observation date using its published frequency."""
+    period = pd.Timestamp(value)
+    if frequency == "annual":
+        return period.strftime("%Y")
+    if frequency == "quarterly":
+        return f"{period.year}-Q{period.quarter}"
+    return period.strftime("%Y-%m")
+
 
 st.set_page_config(
     page_title="HeteroSignal | Economic Intelligence",
@@ -1302,8 +1311,8 @@ elif page == "Official National Data":
         first = series.iloc[0]
         m1, m2, m3, m4 = st.columns(4)
         m1.metric("Observations", f"{len(series):,}")
-        m2.metric("First period", first["date"].strftime("%Y-%m"))
-        m3.metric("Latest period", latest["date"].strftime("%Y-%m"))
+        m2.metric("First period", format_national_period(first["date"], str(first["frequency"])))
+        m3.metric("Latest period", format_national_period(latest["date"], str(latest["frequency"])))
         m4.metric("Latest value", f"{float(latest['value']):,.2f}")
         st.caption(
             f"Frequency: {latest['frequency']} · Unit: {latest['unit']} · "
