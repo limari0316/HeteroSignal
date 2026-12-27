@@ -15,29 +15,29 @@ DEFAULT_MULTILINGUAL_LEXICONS: dict[str, dict[str, dict[str, tuple[str, ...]]]] 
     "en": DEFAULT_LEXICON,
     "fr": {
         "inflation_pressure": {
-            "positive": ("hausse des prix", "pression inflationniste", "augmentation des prix", "pression sur les prix"),
-            "negative": ("désinflation", "recul de l'inflation", "inflation en baisse", "stabilité des prix"),
+            "positive": ("hausse des prix", "pression inflationniste", "augmentation des prix", "pression sur les prix", "accélération de l’inflation", "inflation persistante", "inflation supérieure aux attentes", "renchérissement du coût de la vie", "coût de la vie en hausse", "tensions sur les prix", "forte inflation", "inflation élevée"),
+            "negative": ("désinflation", "recul de l'inflation", "inflation en baisse", "stabilité des prix", "ralentissement de l’inflation", "modération des prix", "baisse des prix"),
         },
         "labour_weakness": {
-            "positive": ("hausse du chômage", "pertes d'emplois", "licenciements", "marché du travail fragile", "hausse du chômage"),
-            "negative": ("création d'emplois", "emploi en hausse", "baisse du chômage"),
+            "positive": ("hausse du chômage", "pertes d'emplois", "licenciements", "marché du travail fragile", "chômage en hausse", "détérioration du marché du travail", "emploi en recul", "destruction d’emplois", "demande de travail en baisse", "taux de chômage augmente"),
+            "negative": ("création d'emplois", "emploi en hausse", "baisse du chômage", "recul du chômage", "progression de l’emploi"),
         },
         "economic_slowdown": {
-            "positive": ("ralentissement économique", "contraction économique", "baisse de la production", "faiblesse de la demande", "croissance ralentit"),
+            "positive": ("ralentissement économique", "contraction économique", "baisse de la production", "faiblesse de la demande", "croissance ralentit", "activité économique en baisse", "recul de l’activité", "demande intérieure faible", "production industrielle en baisse", "perspectives économiques dégradées", "risques à la baisse pour la croissance"),
             "negative": ("reprise économique", "expansion de la production"),
         },
     },
     "es": {
         "inflation_pressure": {
-            "positive": ("presión inflacionaria", "aumento de los precios", "presiones sobre los precios"),
-            "negative": ("desinflación", "descenso de la inflación", "estabilidad de precios"),
+            "positive": ("presión inflacionaria", "aumento de los precios", "presiones sobre los precios", "aceleración de la inflación", "inflación persistente", "inflación elevada", "encarecimiento del coste de vida", "subida del coste de vida", "presiones inflacionistas", "precios al alza"),
+            "negative": ("desinflación", "descenso de la inflación", "estabilidad de precios", "moderación de la inflación", "caída de los precios"),
         },
         "labour_weakness": {
-            "positive": ("aumento del desempleo", "pérdida de empleo", "pérdida de puestos de trabajo", "despidos", "debilidad del mercado laboral"),
+            "positive": ("aumento del desempleo", "pérdida de empleo", "pérdida de puestos de trabajo", "despidos", "debilidad del mercado laboral", "subida de la tasa de paro", "deterioro del mercado laboral", "caída del empleo", "destrucción de empleo", "menor demanda de trabajo"),
             "negative": ("creación de empleo", "descenso del desempleo", "aumento del empleo"),
         },
         "economic_slowdown": {
-            "positive": ("desaceleración económica", "contracción económica", "caída de la producción", "debilidad de la demanda"),
+            "positive": ("desaceleración económica", "contracción económica", "caída de la producción", "debilidad de la demanda", "retroceso de la actividad económica", "caída de la actividad", "producción industrial disminuyó", "perspectivas económicas se deterioran", "riesgos a la baja para el crecimiento"),
             "negative": ("recuperación económica", "expansión de la producción"),
         },
     },
@@ -57,29 +57,29 @@ DEFAULT_MULTILINGUAL_LEXICONS: dict[str, dict[str, dict[str, tuple[str, ...]]]] 
     },
     "de": {
         "inflation_pressure": {
-            "positive": ("inflationsdruck", "anstieg der preise", "preisdruck"),
+            "positive": ("inflationsdruck", "anstieg der preise", "preisdruck", "beschleunigung der inflation", "anhaltend hohe inflation", "steigende lebenshaltungskosten", "hohe inflation", "inflation über den erwartungen", "zunehmender kostendruck"),
             "negative": ("disinflation", "rückgang der inflation", "preisstabilität"),
         },
         "labour_weakness": {
-            "positive": ("anstieg der arbeitslosigkeit", "stellenabbau", "entlassungen", "schwäche am arbeitsmarkt"),
+            "positive": ("anstieg der arbeitslosigkeit", "stellenabbau", "entlassungen", "schwäche am arbeitsmarkt", "steigende arbeitslosenquote", "verschlechterung am arbeitsmarkt", "rückgang der beschäftigung", "sinkende arbeitsnachfrage"),
             "negative": ("beschäftigungswachstum", "rückgang der arbeitslosigkeit", "zunahme der beschäftigung"),
         },
         "economic_slowdown": {
-            "positive": ("wirtschaftsabschwung", "wirtschaftliche kontraktion", "rückgang der produktion", "schwache nachfrage"),
+            "positive": ("wirtschaftsabschwung", "wirtschaftliche kontraktion", "rückgang der produktion", "schwache nachfrage", "rückgang der wirtschaftsleistung", "nachlassende wirtschaftsaktivität", "industrielle produktion sinkt", "verschlechterte wirtschaftsaussichten", "abwärtsrisiken für das wachstum"),
             "negative": ("wirtschaftliche erholung", "anstieg der produktion"),
         },
     },
     "sv": {
         "inflation_pressure": {
-            "positive": ("inflationstryck", "stigande priser", "ökande priser", "prisökningar"),
+            "positive": ("inflationstryck", "stigande priser", "ökande priser", "prisökningar", "accelererande inflation", "ihållande hög inflation", "ökade levnadskostnader", "hög inflation", "priserna fortsätter att stiga", "inflationen över förväntan"),
             "negative": ("lägre inflation", "fallande inflation", "prisstabilitet", "disinflation"),
         },
         "labour_weakness": {
-            "positive": ("ökad arbetslöshet", "stigande arbetslöshet", "förlorade arbetstillfällen", "varsel", "svag arbetsmarknad"),
+            "positive": ("ökad arbetslöshet", "stigande arbetslöshet", "förlorade arbetstillfällen", "varsel", "svag arbetsmarknad", "försämrad arbetsmarknad", "minskad sysselsättning", "fallande sysselsättning", "lägre efterfrågan på arbetskraft"),
             "negative": ("ökad sysselsättning", "minskad arbetslöshet", "fler arbetstillfällen"),
         },
         "economic_slowdown": {
-            "positive": ("ekonomisk avmattning", "ekonomisk nedgång", "minskad produktion", "svag efterfrågan"),
+            "positive": ("ekonomisk avmattning", "ekonomisk nedgång", "minskad produktion", "svag efterfrågan", "fallande ekonomisk aktivitet", "industriproduktionen minskar", "försämrade ekonomiska utsikter", "nedåtrisker för tillväxten"),
             "negative": ("ekonomisk återhämtning", "ökad produktion"),
         },
     },
