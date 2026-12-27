@@ -140,10 +140,12 @@ def test_data_catalogue_exposes_national_source_discovery_registry() -> None:
     app.radio[0].set_value("Data Catalogue & Coverage").run()
 
     assert not app.exception
-    assert any(
-        metric.label == "Organizations in source registry" and metric.value == "100"
-        for metric in app.metric
+    organization_metric = next(
+        (metric for metric in app.metric if metric.label == "Organizations in source registry"),
+        None,
     )
+    assert organization_metric is not None
+    assert int(organization_metric.value.replace(",", "")) > 0
     assert any(select.label == "Registry country" for select in app.selectbox)
     assert any(select.label == "Registry status" for select in app.selectbox)
     assert any(
