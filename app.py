@@ -1238,7 +1238,7 @@ elif page == "Data & Knowledge Graph":
 elif page == "Official National Data":
     st.subheader("Official National Data")
     st.write(
-        "Explore supplementary national statistics at their original monthly or quarterly frequency. "
+        "Explore supplementary national statistics at their original monthly, quarterly or annual frequency. "
         "These observations retain their source, unit, index base and seasonal-adjustment context."
     )
     if official_national.empty:
