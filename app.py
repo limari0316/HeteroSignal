@@ -9,6 +9,8 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
+from heterosignal.evidence import format_directional_phrases
+
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data" / "processed"
 SOURCE_REGISTRY = ROOT / "data" / "source_registry"
@@ -918,6 +920,19 @@ elif page == "News & Signals":
         docs["has_resilience_match"] = docs[resilience_cols].gt(0).any(axis=1)
         docs["has_any_match"] = docs["has_risk_match"] | docs["has_resilience_match"]
         docs["publication_year"] = docs["published_at"].dt.year
+        # The persisted positive/negative phrase maps represent risk/resilience direction.
+        if "positive_terms_by_category" in docs:
+            docs["risk_matched_phrases"] = docs["positive_terms_by_category"].apply(
+                lambda value: format_directional_phrases(value, SIGNALS)
+            )
+        else:
+            docs["risk_matched_phrases"] = ""
+        if "negative_terms_by_category" in docs:
+            docs["resilience_matched_phrases"] = docs["negative_terms_by_category"].apply(
+                lambda value: format_directional_phrases(value, SIGNALS)
+            )
+        else:
+            docs["resilience_matched_phrases"] = ""
 
         configured = len(text_metadata.get("configured_sources", []))
         successful = len(text_metadata.get("successful_sources", []))
@@ -1058,7 +1073,12 @@ elif page == "News & Signals":
             },
         )
 
-        st.markdown("### Risk-direction documents — review queue")
+        st.markdown("### Directional evidence — human review queues")
+        st.caption(
+            "The queues show phrases assigned to each direction separately. "
+            "They are screening evidence for review, not verified economic events."
+        )
+
         risk_evidence = docs.loc[docs["has_risk_match"]].copy()
         if not risk_evidence.empty:
             risk_evidence["Risk categories"] = risk_evidence.apply(
@@ -1071,12 +1091,13 @@ elif page == "News & Signals":
             evidence_columns = [
                 c for c in [
                     "published_at", "country", "source", "title",
-                    "Risk categories", "matched_terms",
+                    "Risk categories", "risk_matched_phrases", "source_url",
                 ] if c in risk_evidence.columns
             ]
+            st.markdown("#### Risk-direction evidence")
             st.caption(
                 f"{len(risk_evidence)} documents contain at least one risk-direction phrase. "
-                "This review queue is independent of the filters above."
+                "A document may also contain resilience evidence."
             )
             st.dataframe(
                 risk_evidence[evidence_columns].rename(columns={
@@ -1084,16 +1105,57 @@ elif page == "News & Signals":
                     "country": "Geography",
                     "source": "Publisher",
                     "title": "Publication title",
-                    "matched_terms": "Matched phrases",
+                    "risk_matched_phrases": "Risk-direction phrases",
+                    "source_url": "Official source",
                 }),
                 use_container_width=True,
                 hide_index=True,
                 column_config={
                     "Published": st.column_config.DatetimeColumn(format="YYYY-MM-DD"),
+                    "Official source": st.column_config.LinkColumn(display_text="Open publication"),
                 },
             )
         else:
             st.info("No risk-direction phrase matches are present in this data snapshot.")
+
+        resilience_evidence = docs.loc[docs["has_resilience_match"]].copy()
+        if not resilience_evidence.empty:
+            resilience_evidence["Resilience categories"] = resilience_evidence.apply(
+                lambda row: ", ".join(
+                    SIGNALS[col] for col in signal_cols
+                    if row[f"{col}_resilience_matches"] > 0
+                ),
+                axis=1,
+            )
+            resilience_columns = [
+                c for c in [
+                    "published_at", "country", "source", "title",
+                    "Resilience categories", "resilience_matched_phrases", "source_url",
+                ] if c in resilience_evidence.columns
+            ]
+            st.markdown("#### Resilience-direction evidence")
+            st.caption(
+                f"{len(resilience_evidence)} documents contain at least one resilience-direction phrase. "
+                "Positive developments are kept separate from risk-direction evidence."
+            )
+            st.dataframe(
+                resilience_evidence[resilience_columns].rename(columns={
+                    "published_at": "Published",
+                    "country": "Geography",
+                    "source": "Publisher",
+                    "title": "Publication title",
+                    "resilience_matched_phrases": "Resilience-direction phrases",
+                    "source_url": "Official source",
+                }),
+                use_container_width=True,
+                hide_index=True,
+                column_config={
+                    "Published": st.column_config.DatetimeColumn(format="YYYY-MM-DD"),
+                    "Official source": st.column_config.LinkColumn(display_text="Open publication"),
+                },
+            )
+        else:
+            st.info("No resilience-direction phrase matches are present in this data snapshot.")
 
         st.markdown("### What kinds of phrases were matched?")
         category_rows = []
