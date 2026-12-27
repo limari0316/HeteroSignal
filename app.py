@@ -93,6 +93,11 @@ monthly_graph = read_json("heterosignal_us_monthly_provenance_graph.metadata.jso
 france_national = read_csv("insee_fr_annual_pilot.csv")
 netherlands_national = read_csv("cbs_nld_annual_pilot.csv")
 luxembourg_national = read_csv("statec_lu_annual_pilot.csv")
+belgium_national = read_csv("nbb_belgium_gdp_pilot.csv")
+france_pilot_metadata = read_json("insee_fr_pilot_metadata.json")
+netherlands_pilot_metadata = read_json("cbs_nld_pilot_metadata.json")
+luxembourg_pilot_metadata = read_json("statec_lu_pilot_metadata.json")
+belgium_pilot_metadata = read_json("nbb_belgium_gdp_pilot_metadata.json")
 national_reconciliation = read_csv("national_wdi_reconciliation.csv")
 text_metadata = read_json("official_economic_text_signals.metadata.json")
 national_metadata = read_json("national_official_observations.metadata.json")
@@ -1867,6 +1872,189 @@ elif page == "Data Catalogue & Coverage":
             st.dataframe(recon_rows, use_container_width=True, hide_index=True)
     else:
         st.info("No national/WDI reconciliation records are available.")
+
+    st.markdown("### Official-source pilot datasets")
+    st.write(
+        "These provider-specific extracts are displayed as a separate research layer. "
+        "They are not merged into the canonical WDI panel or the consolidated national series table."
+    )
+
+    pilot_annual_frames = []
+    if not france_national.empty:
+        france_pilot = france_national.rename(columns={
+            "country_code": "country", "annual_value": "value",
+        }).copy()
+        pilot_annual_frames.append(france_pilot[
+            ["year", "country", "indicator", "value", "unit", "observations", "aggregation"]
+        ])
+    if not netherlands_national.empty:
+        netherlands_pilot = netherlands_national.rename(columns={
+            "country_code": "country", "annual_value": "value",
+            "source_observations": "observations",
+        }).copy()
+        pilot_annual_frames.append(netherlands_pilot[
+            ["year", "country", "indicator", "value", "unit", "observations", "aggregation"]
+        ])
+        nl_hicp = netherlands_national[
+            (netherlands_national["indicator"] == "hicp")
+            & pd.to_numeric(netherlands_national["annual_inflation_pct"], errors="coerce").notna()
+        ].copy()
+        if not nl_hicp.empty:
+            nl_hicp["indicator"] = "hicp_inflation_yoy_annual_mean"
+            nl_hicp["annual_value"] = pd.to_numeric(nl_hicp["annual_inflation_pct"], errors="coerce")
+            nl_hicp["unit"] = "%"
+            nl_hicp["aggregation"] = nl_hicp["inflation_method"]
+            pilot_annual_frames.append(nl_hicp.rename(columns={
+                "country_code": "country", "annual_value": "value",
+                "source_observations": "observations",
+            })[["year", "country", "indicator", "value", "unit", "observations", "aggregation"]])
+    if not luxembourg_national.empty:
+        lux_rows = []
+        lux_specs = {
+            "hicp_index_mean_2015_100": ("index (2015=100)", "hicp_index_mean_2015_100"),
+            "unemployment_rate_mean": ("%", "unemployment_rate_mean"),
+            "hicp_inflation_yoy_mean": ("%", "hicp_inflation_yoy_mean"),
+            "real_gdp_growth": ("%", "real_gdp_growth"),
+        }
+        for _, row in luxembourg_national.iterrows():
+            for indicator_name, (unit_name, column_name) in lux_specs.items():
+                value = pd.to_numeric(pd.Series([row.get(column_name)]), errors="coerce").iloc[0]
+                if pd.notna(value):
+                    lux_rows.append({
+                        "year": row["year"], "country": row.get("country", "LUX"),
+                        "indicator": indicator_name, "value": value, "unit": unit_name,
+                        "observations": row.get("hicp_months" if "hicp" in indicator_name else "unemployment_months", 1),
+                        "aggregation": "Provider-specific annual pilot aggregation; see metadata.",
+                    })
+        if lux_rows:
+            pilot_annual_frames.append(pd.DataFrame(lux_rows))
+
+    pilot_annual = pd.concat(pilot_annual_frames, ignore_index=True) if pilot_annual_frames else pd.DataFrame()
+    if not pilot_annual.empty:
+        pilot_annual["year"] = pd.to_numeric(pilot_annual["year"], errors="coerce")
+        pilot_annual["value"] = pd.to_numeric(pilot_annual["value"], errors="coerce")
+        pilot_annual = pilot_annual.dropna(subset=["year", "value"])
+        pilot_annual["year"] = pilot_annual["year"].astype(int)
+        pilot_country_names = {
+            "FRA": "France", "NLD": "Netherlands", "LUX": "Luxembourg", "BEL": "Belgium"
+        }
+        p1, p2, p3, p4 = st.columns(4)
+        p1.metric("Pilot countries", f"{pilot_annual['country'].nunique()}")
+        p2.metric("Annual pilot rows", f"{len(pilot_annual):,}")
+        p3.metric("Belgium GDP observations", f"{len(belgium_national):,}")
+        p4.metric("Provider extracts", "4")
+        pilot_country = st.selectbox(
+            "Pilot country",
+            sorted(pilot_annual["country"].dropna().unique()),
+            format_func=lambda code: f"{pilot_country_names.get(code, code)} ({code})",
+            key="official_pilot_country",
+        )
+        country_pilot = pilot_annual[pilot_annual["country"] == pilot_country].copy()
+        pilot_indicators = sorted(country_pilot["indicator"].dropna().unique())
+        pilot_indicator = st.selectbox(
+            "Annual pilot indicator", pilot_indicators, key="official_pilot_indicator"
+        )
+        selected_pilot_series = country_pilot[
+            country_pilot["indicator"] == pilot_indicator
+        ].sort_values("year")
+        pilot_unit_values = selected_pilot_series["unit"].dropna()
+        pilot_unit = str(pilot_unit_values.iloc[0]) if not pilot_unit_values.empty else "Value"
+        pilot_figure = px.line(
+            selected_pilot_series, x="year", y="value", markers=True,
+            title=f"{pilot_country_names.get(pilot_country, pilot_country)} · {pilot_indicator}",
+            hover_data=["observations", "aggregation"],
+        )
+        pilot_figure.update_layout(
+            xaxis_title="Year", yaxis_title=pilot_unit,
+            margin=dict(l=10, r=10, t=55, b=10),
+        )
+        st.plotly_chart(pilot_figure, use_container_width=True)
+        st.dataframe(
+            selected_pilot_series[[
+                "year", "value", "unit", "observations", "aggregation"
+            ]].rename(columns={
+                "year": "Year", "value": "Value", "unit": "Unit",
+                "observations": "Source observations", "aggregation": "Annual aggregation",
+            }),
+            use_container_width=True, hide_index=True,
+        )
+        st.download_button(
+            "Download selected annual pilot series",
+            data=selected_pilot_series.to_csv(index=False).encode("utf-8"),
+            file_name=f"{pilot_country.lower()}_{pilot_indicator}_pilot.csv",
+            mime="text/csv", key="download_selected_official_pilot",
+        )
+    else:
+        st.warning("Annual official-source pilot extracts are unavailable.")
+
+    if not belgium_national.empty:
+        st.markdown("#### Belgium · NBB native-frequency GDP pilot")
+        st.caption(
+            "Quarterly and annual observations are selectable at their original frequency. "
+            "Chain-linked real GDP and nominal GDP at current prices are separate concepts."
+        )
+        belgium_frequency = st.selectbox(
+            "NBB observation frequency",
+            sorted(belgium_national["frequency"].dropna().unique()),
+            key="nbb_pilot_frequency",
+        )
+        belgium_frequency_frame = belgium_national[
+            belgium_national["frequency"] == belgium_frequency
+        ].copy()
+        belgium_series = st.selectbox(
+            "NBB GDP series",
+            sorted(belgium_frequency_frame["indicator"].dropna().unique()),
+            key="nbb_pilot_series",
+        )
+        belgium_selected = belgium_frequency_frame[
+            belgium_frequency_frame["indicator"] == belgium_series
+        ].sort_values("date").copy()
+        belgium_selected["date"] = pd.to_datetime(belgium_selected["date"], errors="coerce")
+        belgium_fig = px.line(
+            belgium_selected, x="date", y="value", markers=True,
+            title=f"Belgium · {belgium_series}",
+            hover_data=["period", "unit", "series_key"],
+        )
+        belgium_fig.update_layout(
+            xaxis_title="Observation period", yaxis_title=str(belgium_selected["unit"].iloc[0]),
+            margin=dict(l=10, r=10, t=55, b=10),
+        )
+        st.plotly_chart(belgium_fig, use_container_width=True)
+        st.dataframe(
+            belgium_selected[[
+                "period", "value", "unit", "price_basis", "reference_year",
+                "adjustment", "series_key",
+            ]],
+            use_container_width=True, hide_index=True,
+        )
+        st.download_button(
+            "Download selected NBB series",
+            data=belgium_selected.to_csv(index=False).encode("utf-8"),
+            file_name=f"bel_nbb_{belgium_series}_{belgium_frequency}.csv",
+            mime="text/csv", key="download_nbb_pilot_series",
+        )
+
+    with st.expander("Pilot provenance, coverage and methodological limitations"):
+        pilot_metadata_items = [
+            ("France · INSEE", france_pilot_metadata),
+            ("Netherlands · CBS", netherlands_pilot_metadata),
+            ("Luxembourg · STATEC", luxembourg_pilot_metadata),
+            ("Belgium · NBB", belgium_pilot_metadata),
+        ]
+        for provider_label, metadata in pilot_metadata_items:
+            st.markdown(f"**{provider_label}**")
+            if metadata:
+                st.caption(
+                    f"Status: {metadata.get('status', 'not recorded')} · "
+                    f"Coverage target: {metadata.get('coverage_target', 'not recorded')}."
+                )
+                st.json(metadata.get("limitations", []), expanded=False)
+            else:
+                st.warning(f"Metadata unavailable for {provider_label}.")
+        st.info(
+            "These pilots retain provider-specific units, frequencies, index bases and aggregation rules. "
+            "They are exploratory source extracts, not yet reconciled into a common cross-country panel."
+        )
 
     st.markdown("### Processed repository files")
     st.write(
