@@ -1296,6 +1296,13 @@ elif page == "Official National Data":
         "Explore supplementary national statistics at their original monthly, quarterly or annual frequency. "
         "These observations retain their source, unit, index base and seasonal-adjustment context."
     )
+    snapshot_timestamp = national_metadata.get("generated_at_utc", "not recorded")
+    st.info(
+        f"Historical source vintages and revision deltas are not preserved. "
+        f"Current snapshot assembled at {snapshot_timestamp}; this is not a publisher release "
+        "timestamp or a source-specific retrieval timestamp. Analyses use the currently saved "
+        "historical values, not a real-time data vintage."
+    )
     if official_national.empty:
         st.warning("No supplementary official national observations are available in this repository snapshot.")
     else:
