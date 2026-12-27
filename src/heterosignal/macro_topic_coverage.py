@@ -14,7 +14,7 @@ MACRO_TOPIC_LEXICONS: dict[str, dict[str, tuple[str, ...]]] = {
     "en": {
         "inflation_prices": ("inflation", "consumer prices", "producer prices", "price index", "cost of living", "prices"),
         "labour_employment": ("unemployment", "employment", "labour market", "labor market", "wages", "payroll", "job vacancies"),
-        "output_activity": ("gross domestic product", "gdp", "economic activity", "industrial production", "manufacturing", "output", "business activity"),
+        "output_activity": ("gross domestic product", "gdp", "economic activity", "economic growth", "industrial production", "manufacturing", "output", "business activity"),
         "trade_external": ("international trade", "exports", "imports", "trade balance", "current account", "foreign trade"),
         "investment_business": ("business investment", "fixed investment", "capital expenditure", "foreign direct investment", "investment", "business confidence"),
         "household_demand": ("household consumption", "consumer spending", "retail sales", "consumer confidence", "household expenditure", "domestic demand"),
