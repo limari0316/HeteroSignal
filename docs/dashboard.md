@@ -47,7 +47,7 @@ Permutation importance is calculated for Random Forest on the holdout. It is des
 
 The latest international GraphML provenance graph metadata snapshot contains 26,012 nodes and 77,141 directed relationships: 25,403 numeric observations (3,115 annual WDI plus 22,288 national-source observations), 464 document records, 21 geography nodes (20 countries plus the euro-area region), 74 indicator nodes, 48 source nodes and two signal-category nodes. Relationships record geography-to-observation/document links, observation-to-indicator/source links, document-to-publisher links and four document-to-signal matches. The graph represents data lineage and rule-match provenance, not causal or semantic relationships.
 
-A separate U.S. monthly BLS graph contains 240 nodes and 549 relationships in its current metadata snapshot. It remains a distinct experiment and does not replace the international graph. Both graphs store metadata and derived signal matches, not raw article text. Dashboard counts are read from the corresponding graph metadata files and may change after a graph rebuild.
+A separate U.S. monthly BLS graph contains 608 nodes and 1,241 relationships in its current metadata snapshot. It remains a distinct experiment and does not replace the international graph. Both graphs store metadata and derived signal matches, not raw article text. Dashboard counts are read from the corresponding graph metadata files and may change after a graph rebuild.
 
 ## Synthetic demonstration
 

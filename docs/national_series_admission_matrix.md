@@ -11,6 +11,7 @@ This register decides whether each national pilot may be used as (a) a side-by-s
 | Country / source | Native series | Side-by-side comparison | Canonical WDI replacement | Decision and reason |
 |---|---|---|---|---|
 | France / INSEE | Annual real GDP volume growth (IDBANK 011779995) | **Admit, parallel comparator** | **Hold** | Direct annual real-volume growth; 26 overlapping years; very small observed difference from WDI in the current vintage. Confirm national-accounts vintage and definition before any replacement. |
+| Belgium / NBB | Annual real GDP growth derived from annual chain-linked-volume GDP level | **Admit, parallel comparator** | **Hold** | 25 overlapping years (2001–2025); mean absolute difference about 0.011 pp and maximum about 0.200 pp. This is a derived growth rate from a national level series; retain vintage and method. |
 | Netherlands / CBS | Annual GDP volume growth (table 85865ENG) | **Admit, parallel comparator** | **Hold** | Direct annual volume growth; 26 years; close WDI reconciliation. 2025 is provisional; preserve CBS status and vintage. |
 | Luxembourg / STATEC | Annual GDP growth in chain-linked volumes (DF_E2102, A.L24) | **Admit, parallel comparator** | **Hold** | Direct annual real growth; 26 years. Some revision-sensitive differences, especially at the end of the series, require vintage review. |
 | France / INSEE | Quarterly ILO unemployment, seasonally adjusted (IDBANK 011818543), annual mean of four quarters | **Admit, parallel comparator** | **Hold** | Conceptually close to WDI unemployment and complete 2000–2025 coverage. Annual mean of quarterly rates is a derived annual statistic; document ILO/population scope and seasonal adjustment. |
@@ -30,10 +31,11 @@ This register decides whether each national pilot may be used as (a) a side-by-s
 
 ## Reconciliation interpretation
 
-The current reconciliation file contains 270 country-indicator-year comparisons. The following summary statistics are descriptive and depend on the exact downloaded vintage:
+The current reconciliation file contains 295 country-indicator-year comparisons across Belgium, France, Luxembourg and the Netherlands (12 country-indicator groups). It is a limited diagnostic, not a complete 20-country harmonisation. The following summary statistics are descriptive and depend on the exact downloaded vintage:
 
 | Country | Comparison | Common years | Mean absolute difference |
 |---|---|---:|---:|
+| Belgium | Derived annual real GDP growth from NBB chain-linked level | 25 | approximately 0.011 pp |
 | France | Annual real GDP growth | 26 | approximately 0.0003 pp |
 | Netherlands | Annual real GDP growth | 26 | approximately 0.023 pp |
 | Luxembourg | Annual real GDP growth | 26 | approximately 0.095 pp |
@@ -45,7 +47,7 @@ The current reconciliation file contains 270 country-indicator-year comparisons.
 | Luxembourg | Derived HICP YoY mean vs WDI CPI | 25 | approximately 0.496 pp |
 | Netherlands | CPI from annual mean index vs WDI CPI | 15 | effectively 0.000 pp |
 
-Differences are not acceptance thresholds. Small differences do not prove conceptual identity; larger differences do not automatically mean extraction failure. CPI and HICP comparisons are deliberately labelled cross-concept diagnostics.
+These comparisons cover only four of the 20 countries; the remaining national series have not been fully reconciled against WDI. Differences are not acceptance thresholds. Small differences do not prove conceptual identity; larger differences do not automatically mean extraction failure. CPI and HICP comparisons are deliberately labelled cross-concept diagnostics.
 
 ## Implementation policy
 
