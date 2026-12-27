@@ -33,7 +33,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install probe dependencies
-        run: python -m pip install pandas requests openpyxl
+        run: python -m pip install pandas requests openpyxl pytest
       - name: Probe Swiss and Brazilian endpoints
         run: python scripts/probe_swiss_brazil_sources.py
         continue-on-error: true

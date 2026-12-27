@@ -198,3 +198,14 @@ def test_data_catalogue_exposes_official_source_pilot_explorer() -> None:
     assert any(select.label == "NBB GDP series" for select in app.selectbox)
     assert any(item.label == "Download selected annual pilot series" for item in app.get("download_button"))
     assert any(item.label == "Download selected NBB series" for item in app.get("download_button"))
+
+
+
+def test_official_national_page_exposes_bcb_odata_access_status() -> None:
+    app = AppTest.from_file(str(APP_PATH), default_timeout=60).run()
+    app.radio[0].set_value("Official National Data").run()
+
+    assert not app.exception
+    assert any("BCB SGS OData access validation" in item.value for item in app.markdown)
+    assert any(metric.label == "BCB series discovered" and metric.value == "0" for metric in app.metric)
+    assert any("HTTP 403 Forbidden" in item.value for item in app.warning)

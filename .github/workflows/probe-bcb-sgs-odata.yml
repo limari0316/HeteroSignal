@@ -1,0 +1,37 @@
+name: Validate Brazil BCB SGS OData
+
+on:
+  push:
+    paths:
+      - "scripts/probe_bcb_sgs_odata.py"
+      - "src/heterosignal/bcb_sgs_odata.py"
+      - "tests/test_bcb_sgs_odata.py"
+      - ".github/workflows/probe-bcb-sgs-odata.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-bcb-sgs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install probe dependencies
+        run: python -m pip install requests pytest
+      - name: Run BCB OData unit tests
+        run: PYTHONPATH=src pytest -q tests/test_bcb_sgs_odata.py
+      - name: Discover BCB series and probe recent observations
+        run: PYTHONPATH=src python scripts/probe_bcb_sgs_odata.py
+      - name: Upload BCB discovery results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bcb-sgs-odata-discovery
+          path: data/processed/bcb_sgs_odata_discovery.json
+          if-no-files-found: warn
