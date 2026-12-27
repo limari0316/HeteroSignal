@@ -1303,9 +1303,12 @@ elif page == "Official National Data":
                 )
                 inventory_view = series_inventory.copy()
                 inventory_view["country_name"] = inventory_view["country"].map(country_labels).fillna(inventory_view["country"])
+                expected_periods = pd.to_numeric(
+                    inventory_view["expected_periods_within_range"], errors="coerce"
+                )
                 inventory_view["coverage_pct"] = (
                     100 * pd.to_numeric(inventory_view["observations"], errors="coerce")
-                    / pd.to_numeric(inventory_view["expected_periods_within_range"], errors="coerce").replace(0, pd.NA)
+                    / expected_periods.where(expected_periods.gt(0))
                 )
                 inventory_columns = [
                     "country_name", "country", "indicator", "frequency", "observations",
