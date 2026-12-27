@@ -1987,22 +1987,21 @@ elif page == "National Data Comparison":
                 "national series individually."
             )
         else:
-            compatibility["choice"] = compatibility.apply(
-                lambda row: (
-                    f"{row['indicator']} · {row['frequency']} · {row['unit']} · "
-                    f"base={row['index_base'] or 'not stated'} · "
-                    f"{row['countries']} countries"
-                ),
-                axis=1,
-            )
+            compatibility = compatibility.reset_index(drop=True)
             selected_choice = st.selectbox(
                 "Comparable series definition",
-                compatibility["choice"].tolist(),
+                compatibility.index.tolist(),
+                format_func=lambda idx: (
+                    f"{compatibility.at[idx, 'indicator']} · "
+                    f"{compatibility.at[idx, 'frequency']} · "
+                    f"{compatibility.at[idx, 'unit']} · "
+                    f"base={compatibility.at[idx, 'index_base'] or 'not stated'} · "
+                    f"{compatibility.at[idx, 'countries']} countries · "
+                    f"{compatibility.at[idx, 'aggregation']}"
+                ),
                 key="national_compare_definition",
             )
-            definition = compatibility[
-                compatibility["choice"] == selected_choice
-            ].iloc[0]
+            definition = compatibility.loc[selected_choice]
             selected_group = compare_data[
                 (compare_data["indicator"] == definition["indicator"])
                 & (compare_data["frequency"] == definition["frequency"])

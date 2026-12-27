@@ -51,10 +51,15 @@ def test_national_comparison_page_renders_compatible_series() -> None:
     app.radio[0].set_value("National Data Comparison").run()
 
     assert not app.exception
-    assert any(
-        select.label == "Comparable series definition"
-        for select in app.selectbox
+    definition_select = next(
+        select for select in app.selectbox
+        if select.label == "Comparable series definition"
     )
+    assert len(definition_select.options) == len(set(definition_select.options))
+
+    source = APP_PATH.read_text(encoding="utf-8")
+    assert "compatibility.at[idx, 'aggregation']" in source
+    assert "definition = compatibility.loc[selected_choice]" in source
 
 
 def test_dashboard_data_catalogue_exposes_processed_datasets() -> None:
