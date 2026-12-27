@@ -329,6 +329,20 @@ if page == "Overview":
             "The project does not currently provide a validated universal risk score or live early-warning alerts."
         )
 
+    article_attempted = int(text_metadata.get("article_pages_attempted", 0)) if text_metadata else 0
+    article_enriched = int(text_metadata.get("article_pages_enriched", 0)) if text_metadata else 0
+    article_unavailable = int(text_metadata.get("article_pages_unavailable", 0)) if text_metadata else 0
+    if article_attempted:
+        st.markdown("### Linked article text enrichment")
+        a1, a2, a3 = st.columns(3)
+        a1.metric("Article pages attempted", f"{article_attempted:,}")
+        a2.metric("Successfully enriched", f"{article_enriched:,}")
+        a3.metric("Unavailable / fallback", f"{article_unavailable:,}")
+        st.caption(
+            "Article text is fetched transiently for signal extraction. "
+            "Only derived matches and source provenance are retained; unavailable pages fall back to RSS text."
+        )
+
     st.markdown("### Explore the platform")
     modules = [
         ("Country Explorer", "Inspect country-level histories, compare indicators and review coverage."),
