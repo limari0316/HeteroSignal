@@ -195,7 +195,7 @@ def _context_flags(text: str, phrase: str) -> list[str]:
     observation or a future forecast. Inspecting each occurrence preserves
     mixed contexts when a phrase appears in more than one sentence.
     """
-    matches = list(re.finditer(rf"(?<!\\w){re.escape(phrase)}(?!\\w)", text))
+    matches = list(re.finditer(rf"(?<!\w){re.escape(phrase)}(?!\w)", text))
     if not matches:
         return []
 
