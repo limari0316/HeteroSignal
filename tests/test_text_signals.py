@@ -246,7 +246,7 @@ def test_as_expected_observation_is_not_misclassified_as_a_forecast() -> None:
         "document_id": ["observed", "prospective"],
         "text": [
             "As expected, economic activity strengthened in the second quarter.",
-            "Economic activity is expected to strengthen in the next quarter.",
+            "Inflationary pressures are expected to rise in the next quarter.",
         ],
     })
     result = extract_text_signals(documents).set_index("document_id")
@@ -256,7 +256,7 @@ def test_as_expected_observation_is_not_misclassified_as_a_forecast() -> None:
     ]["economic_slowdown"]
     prospective_flags = result.loc[
         "prospective", "context_flags_by_category"
-    ]["economic_slowdown"]
+    ]["inflation_pressure"]
 
     assert observed_flags == []
     assert prospective_flags
