@@ -371,6 +371,7 @@ def build_rss_signal_extract(
                 "positive_signal_count",
                 "negative_signal_count",
                 "context_flags_by_category",
+                "document_context_flags",
                 "context_flag_count",
                 "context_review_required",
                 "topic_inflation_prices",
