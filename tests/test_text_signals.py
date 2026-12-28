@@ -262,3 +262,21 @@ def test_as_expected_observation_is_not_misclassified_as_a_forecast() -> None:
     assert prospective_flags
     assert "conditional_or_forecast" in prospective_flags[0]
 
+
+
+def test_generic_job_creation_does_not_imply_observed_labour_resilience() -> None:
+    documents = pd.DataFrame({
+        "document_id": ["framework", "observed"],
+        "text": [
+            "The policy framework aims to support job creation over the medium term.",
+            "Job creation remained strong during the quarter.",
+        ],
+    })
+    result = extract_text_signals(documents).set_index("document_id")
+
+    assert result.loc["framework", "labour_weakness"] == 0
+    assert result.loc["framework", "signal_count"] == 0
+    assert result.loc["observed", "labour_weakness"] == -1
+    assert result.loc["observed", "resilience_terms_by_category"]["labour_weakness"] == [
+        "job creation remained strong"
+    ]
