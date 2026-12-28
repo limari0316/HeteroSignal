@@ -206,8 +206,11 @@ def extract_multilingual_text_signals(
 
     frames: list[pd.DataFrame] = []
     for language, group in working.groupby("_language", sort=False):
+        extractor_columns = [id_column, text_column]
+        if "title" in group.columns:
+            extractor_columns.append("title")
         signals = extract_text_signals(
-            group[[id_column, text_column]],
+            group[extractor_columns],
             text_column=text_column,
             id_column=id_column,
             lexicon=selected_lexicons[language],
