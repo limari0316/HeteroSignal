@@ -947,6 +947,26 @@ elif page == "News & Signals":
         else:
             docs["context_review_flags"] = ""
 
+        if "document_context_flags" in docs:
+            def format_document_flags(value: object) -> str:
+                if isinstance(value, list):
+                    return ", ".join(str(flag) for flag in value)
+                if isinstance(value, str) and value.strip():
+                    try:
+                        parsed = json.loads(value)
+                    except (TypeError, ValueError):
+                        return value
+                    if isinstance(parsed, list):
+                        return ", ".join(str(flag) for flag in parsed)
+                return ""
+
+            document_flags = docs["document_context_flags"].apply(format_document_flags)
+            docs["context_review_flags"] = [
+                "; ".join(part for part in (phrase_flags, document_flags_value) if part)
+                for phrase_flags, document_flags_value
+                in zip(docs["context_review_flags"], document_flags)
+            ]
+
         configured = len(text_metadata.get("configured_sources", []))
         successful = len(text_metadata.get("successful_sources", []))
         retrieved = text_metadata.get("retrieved_at_utc")

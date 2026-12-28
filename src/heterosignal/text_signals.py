@@ -187,6 +187,34 @@ _CONTEXT_CUE_PATTERNS: dict[str, tuple[str, ...]] = {
 }
 
 
+_DOCUMENT_CONTEXT_CUE_PATTERNS: dict[str, tuple[str, ...]] = {
+    "conditional_or_forecast": (
+        r"\b(?:forecast|forecasts|forecasting|projection|projections|outlook)\b",
+        r"\b(?:prevision|previsioni|previsione|prognose|prognosen|proyeccion|proyecciones)\b",
+    ),
+    "limited_population_or_sector": (
+        r"\b(?:small businesses|small business|small firms|regional|provincial|selected sectors|selected industries|specific industries|households)\b",
+        r"\b(?:petites entreprises|pequenas empresas|piccole imprese|kleine unternehmen|småföretag)\b",
+    ),
+    "methodological_or_framework": (
+        r"\b(?:research|methodology|methodological|framework|model|modelling|modeling|neural network|simulation|econometric|forecasting model)\b",
+        r"\b(?:recherche|metodologia|metodología|ricerca|forschung|modell)\b",
+    ),
+}
+
+
+def _document_context_flags(value: object) -> list[str]:
+    """Identify document-level scope or research cues from metadata only."""
+    if not isinstance(value, str) or not value.strip():
+        return []
+    context = _normalise_text(value)
+    return [
+        flag
+        for flag, patterns in _DOCUMENT_CONTEXT_CUE_PATTERNS.items()
+        if any(re.search(pattern, context) for pattern in patterns)
+    ]
+
+
 def _context_flags(text: str, phrase: str) -> list[str]:
     """Flag nearby context for each phrase occurrence without changing scores.
 
@@ -227,6 +255,7 @@ def extract_text_signals(
     text_column: str = "text",
     id_column: str = "document_id",
     lexicon: Mapping[str, Mapping[str, tuple[str, ...]]] | None = None,
+    context_column: str | None = None,
 ) -> pd.DataFrame:
     """Extract auditable keyword signals from a table of text documents.
 
@@ -243,14 +272,22 @@ def extract_text_signals(
         raise ValueError(f"Missing text column: {text_column}")
     if id_column not in texts.columns:
         raise ValueError(f"Missing document ID column: {id_column}")
+    if context_column is not None and context_column not in texts.columns:
+        raise ValueError(f"Missing context column: {context_column}")
 
     rules = lexicon if lexicon is not None else DEFAULT_LEXICON
     rows: list[dict[str, object]] = []
 
     for _, record in texts.iterrows():
         normalised = _normalise_text(record[text_column])
+        document_context_flags = (
+            _document_context_flags(record[context_column])
+            if context_column is not None
+            else []
+        )
         output: dict[str, object] = {
             "document_id": record[id_column],
+            "document_context_flags": document_context_flags,
             "matched_terms": [],
             "matched_terms_by_category": {},
             "positive_terms_by_category": {},
@@ -311,7 +348,10 @@ def extract_text_signals(
         output["risk_terms_by_category"] = positive_terms_by_category
         output["resilience_terms_by_category"] = negative_terms_by_category
         output["context_flags_by_category"] = context_flags_by_category
-        output["context_flag_count"] = sum(len(flags) for flags in context_flags_by_category.values())
+        output["context_flag_count"] = (
+            sum(len(flags) for flags in context_flags_by_category.values())
+            + len(document_context_flags)
+        )
         output["context_review_required"] = output["context_flag_count"] > 0
         output["signal_count"] = len(matched_terms)
         output["positive_signal_count"] = sum(len(terms) for terms in positive_terms_by_category.values())

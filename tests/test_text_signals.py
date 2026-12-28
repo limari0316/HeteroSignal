@@ -199,3 +199,44 @@ def test_context_flags_union_distinct_occurrence_contexts() -> None:
     flags = result["context_flags_by_category"]["inflation_pressure"][0]
 
     assert "historical_or_prior_period" in flags
+
+
+def test_document_title_context_is_flagged_without_title_signal_leakage() -> None:
+    documents = pd.DataFrame({
+        "document_id": ["small-business", "research"],
+        "title": [
+            "Recent Developments in Small Business Economic Conditions",
+            "A Neural Network Model for Forecasting Inflation",
+        ],
+        "text": [
+            "Weak demand and business confidence deteriorated.",
+            "Inflationary pressures remain elevated.",
+        ],
+        "language": ["en", "en"],
+    })
+
+    from heterosignal.multilingual_signals import extract_multilingual_text_signals
+
+    result = extract_multilingual_text_signals(documents).set_index("document_id")
+
+    small_business = result.loc["small-business"]
+    assert small_business["economic_slowdown"] == 2
+    assert "limited_population_or_sector" in small_business["document_context_flags"]
+    assert "weak demand" in small_business["matched_terms_by_category"]["economic_slowdown"]
+
+    research = result.loc["research"]
+    assert research["inflation_pressure"] == 1
+    assert "methodological_or_framework" in research["document_context_flags"]
+    assert "conditional_or_forecast" in research["document_context_flags"]
+    assert "forecasting" not in research["matched_terms"]
+    assert research["context_review_required"]
+
+
+def test_document_title_context_is_optional_for_direct_extractor() -> None:
+    documents = pd.DataFrame({
+        "document_id": ["plain"],
+        "text": ["Inflationary pressures remain elevated."],
+    })
+    result = extract_text_signals(documents).iloc[0]
+    assert result["document_context_flags"] == []
+    assert not bool(result["context_review_required"])
