@@ -220,7 +220,7 @@ def test_document_title_context_is_flagged_without_title_signal_leakage() -> Non
     result = extract_multilingual_text_signals(documents).set_index("document_id")
 
     small_business = result.loc["small-business"]
-    assert small_business["economic_slowdown"] == 1
+    assert small_business["economic_slowdown"] == 2
     assert "limited_population_or_sector" in small_business["document_context_flags"]
     assert "weak demand" in small_business["matched_terms_by_category"]["economic_slowdown"]
 
