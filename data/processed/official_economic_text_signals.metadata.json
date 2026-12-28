@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_official_economic_text_signals",
-  "retrieved_at_utc": "2026-12-28T07:16:46.595639+00:00",
+  "retrieved_at_utc": "2026-12-28T07:53:36.772786+00:00",
   "configured_sources": [
     "ecb_press",
     "federal_reserve_press",
@@ -617,8 +617,8 @@
   "document_count": 494,
   "duplicate_documents_removed": 36,
   "article_pages_attempted": 204,
-  "article_pages_enriched": 188,
-  "article_pages_unavailable": 16,
+  "article_pages_enriched": 183,
+  "article_pages_unavailable": 21,
   "signal_rows": 494,
   "documents_with_signal": 27,
   "document_signal_rate": 0.05465587044534413,
@@ -641,14 +641,14 @@
     "labour_weakness": 10,
     "economic_slowdown": 2
   },
-  "documents_with_macro_topic": 247,
-  "macro_topic_document_rate": 0.5,
+  "documents_with_macro_topic": 245,
+  "macro_topic_document_rate": 0.4959514170040486,
   "macro_topic_document_counts": {
-    "inflation_prices": 139,
+    "inflation_prices": 136,
     "labour_employment": 74,
     "output_activity": 84,
-    "trade_external": 42,
-    "investment_business": 49,
+    "trade_external": 41,
+    "investment_business": 48,
     "household_demand": 13
   },
   "source_coverage": [
