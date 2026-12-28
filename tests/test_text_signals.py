@@ -148,7 +148,7 @@ def test_context_cues_are_flagged_without_silently_changing_signal_scores() -> N
     assert result.loc["scoped_forecast", "inflation_pressure"] == 1
     flags = result.loc["scoped_forecast", "context_flags_by_category"]["inflation_pressure"][0]
     assert "conditional_or_forecast" in flags
-    assert "historical_or_prior_period" in flags
+    assert "historical_or_prior_period" not in flags
     assert "limited_population_or_sector" in flags
     assert "methodological_or_framework" in flags
     assert bool(result.loc["scoped_forecast", "context_review_required"])
@@ -156,3 +156,46 @@ def test_context_cues_are_flagged_without_silently_changing_signal_scores() -> N
     assert result.loc["negated", "inflation_pressure"] == 1
     assert "negation" in result.loc["negated", "context_flags_by_category"]["inflation_pressure"][0]
     assert not bool(result.loc["plain", "context_review_required"])
+
+
+
+def test_context_flags_do_not_leak_across_sentences_or_treat_years_as_history() -> None:
+    documents = pd.DataFrame({
+        "document_id": ["separate_sentences", "future_year", "explicit_history"],
+        "text": [
+            "Inflationary pressures remain elevated. Earlier, the report said prices did not rise.",
+            "The model forecasts inflationary pressures in 2028.",
+            "Inflationary pressures were elevated in the previous period.",
+        ],
+    })
+    result = extract_text_signals(documents).set_index("document_id")
+
+    separate_flags = result.loc[
+        "separate_sentences", "context_flags_by_category"
+    ]["inflation_pressure"]
+    assert separate_flags == []
+
+    future_flags = result.loc[
+        "future_year", "context_flags_by_category"
+    ]["inflation_pressure"][0]
+    assert "conditional_or_forecast" in future_flags
+    assert "historical_or_prior_period" not in future_flags
+
+    history_flags = result.loc[
+        "explicit_history", "context_flags_by_category"
+    ]["inflation_pressure"][0]
+    assert "historical_or_prior_period" in history_flags
+
+
+def test_context_flags_union_distinct_occurrence_contexts() -> None:
+    documents = pd.DataFrame({
+        "document_id": ["two_occurrences"],
+        "text": [
+            "Inflationary pressures remain elevated. "
+            "The report says inflationary pressures were absent in the previous period."
+        ],
+    })
+    result = extract_text_signals(documents).iloc[0]
+    flags = result["context_flags_by_category"]["inflation_pressure"][0]
+
+    assert "historical_or_prior_period" in flags
