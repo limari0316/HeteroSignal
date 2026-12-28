@@ -195,7 +195,10 @@ def extract_multilingual_text_signals(
         raise ValueError("Document IDs cannot be missing")
 
     selected_lexicons = lexicons or DEFAULT_MULTILINGUAL_LEXICONS
-    working = documents[[id_column, text_column, language_column]].copy()
+    selected_columns = [id_column, text_column, language_column]
+    if "title" in documents.columns:
+        selected_columns.append("title")
+    working = documents[selected_columns].copy()
     working["_language"] = working[language_column].map(_normalise_language)
     unsupported = sorted(set(working["_language"]) - set(selected_lexicons))
     if unsupported:
@@ -208,6 +211,7 @@ def extract_multilingual_text_signals(
             text_column=text_column,
             id_column=id_column,
             lexicon=selected_lexicons[language],
+            context_column="title" if "title" in group.columns else None,
         )
         frames.append(signals)
 
