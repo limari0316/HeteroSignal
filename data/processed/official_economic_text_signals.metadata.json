@@ -1,6 +1,6 @@
 {
   "dataset_name": "heterosignal_official_economic_text_signals",
-  "retrieved_at_utc": "2026-12-28T06:55:03.035317+00:00",
+  "retrieved_at_utc": "2026-12-28T07:16:46.595639+00:00",
   "configured_sources": [
     "ecb_press",
     "federal_reserve_press",
@@ -47,6 +47,9 @@
     "destatis_press_releases",
     "insee_national_releases",
     "ine_novedades",
+    "cbs_all_news",
+    "cbs_macroeconomy",
+    "cbs_prices",
     "banca_italia_press",
     "scb_statistical_news"
   ],
@@ -149,21 +152,18 @@
     },
     {
       "source_id": "cbs_all_news",
-      "status": "error",
-      "error_type": "HTTPError",
-      "message": "HTTP Error 500: Internal Server Error"
+      "status": "success_with_records",
+      "documents": 40
     },
     {
       "source_id": "cbs_macroeconomy",
-      "status": "error",
-      "error_type": "HTTPError",
-      "message": "HTTP Error 500: Internal Server Error"
+      "status": "success_with_records",
+      "documents": 40
     },
     {
       "source_id": "cbs_prices",
-      "status": "error",
-      "error_type": "HTTPError",
-      "message": "HTTP Error 500: Internal Server Error"
+      "status": "success_with_records",
+      "documents": 40
     },
     {
       "source_id": "banca_italia_press",
@@ -533,6 +533,54 @@
       ]
     },
     {
+      "source_id": "cbs_all_news",
+      "root_element": "rss",
+      "entry_elements_found": 50,
+      "documents_accepted": 40,
+      "skipped_missing_title": 0,
+      "skipped_missing_link": 0,
+      "skipped_missing_or_unparseable_date": 0,
+      "missing_link_field_samples": [],
+      "missing_date_field_samples": [],
+      "missing_date_content_samples": [],
+      "entry_tag_samples": [],
+      "entry_attribute_samples": [],
+      "description_link_samples": [],
+      "description_date_samples": []
+    },
+    {
+      "source_id": "cbs_macroeconomy",
+      "root_element": "rss",
+      "entry_elements_found": 50,
+      "documents_accepted": 40,
+      "skipped_missing_title": 0,
+      "skipped_missing_link": 0,
+      "skipped_missing_or_unparseable_date": 0,
+      "missing_link_field_samples": [],
+      "missing_date_field_samples": [],
+      "missing_date_content_samples": [],
+      "entry_tag_samples": [],
+      "entry_attribute_samples": [],
+      "description_link_samples": [],
+      "description_date_samples": []
+    },
+    {
+      "source_id": "cbs_prices",
+      "root_element": "rss",
+      "entry_elements_found": 50,
+      "documents_accepted": 40,
+      "skipped_missing_title": 0,
+      "skipped_missing_link": 0,
+      "skipped_missing_or_unparseable_date": 0,
+      "missing_link_field_samples": [],
+      "missing_date_field_samples": [],
+      "missing_date_content_samples": [],
+      "entry_tag_samples": [],
+      "entry_attribute_samples": [],
+      "description_link_samples": [],
+      "description_date_samples": []
+    },
+    {
       "source_id": "banca_italia_press",
       "root_element": "rss",
       "entry_elements_found": 1,
@@ -565,59 +613,43 @@
       "description_date_samples": []
     }
   ],
-  "source_errors": [
-    {
-      "source_id": "cbs_all_news",
-      "error_type": "HTTPError",
-      "message": "HTTP Error 500: Internal Server Error"
-    },
-    {
-      "source_id": "cbs_macroeconomy",
-      "error_type": "HTTPError",
-      "message": "HTTP Error 500: Internal Server Error"
-    },
-    {
-      "source_id": "cbs_prices",
-      "error_type": "HTTPError",
-      "message": "HTTP Error 500: Internal Server Error"
-    }
-  ],
-  "document_count": 398,
-  "duplicate_documents_removed": 12,
-  "article_pages_attempted": 174,
-  "article_pages_enriched": 158,
+  "source_errors": [],
+  "document_count": 494,
+  "duplicate_documents_removed": 36,
+  "article_pages_attempted": 204,
+  "article_pages_enriched": 188,
   "article_pages_unavailable": 16,
-  "signal_rows": 398,
-  "documents_with_signal": 24,
-  "document_signal_rate": 0.06030150753768844,
-  "documents_with_risk_signal": 19,
-  "document_risk_signal_rate": 0.04773869346733668,
+  "signal_rows": 494,
+  "documents_with_signal": 27,
+  "document_signal_rate": 0.05465587044534413,
+  "documents_with_risk_signal": 22,
+  "document_risk_signal_rate": 0.044534412955465584,
   "documents_with_resilience_signal": 12,
   "documents_with_mixed_evidence": 7,
   "category_document_counts": {
-    "inflation_pressure": 14,
-    "labour_weakness": 13,
-    "economic_slowdown": 3
+    "inflation_pressure": 16,
+    "labour_weakness": 12,
+    "economic_slowdown": 5
   },
   "category_risk_document_counts": {
-    "inflation_pressure": 14,
+    "inflation_pressure": 16,
     "labour_weakness": 4,
-    "economic_slowdown": 2
+    "economic_slowdown": 3
   },
   "category_resilience_document_counts": {
     "inflation_pressure": 0,
-    "labour_weakness": 11,
-    "economic_slowdown": 1
+    "labour_weakness": 10,
+    "economic_slowdown": 2
   },
-  "documents_with_macro_topic": 188,
-  "macro_topic_document_rate": 0.4723618090452261,
+  "documents_with_macro_topic": 247,
+  "macro_topic_document_rate": 0.5,
   "macro_topic_document_counts": {
-    "inflation_prices": 95,
-    "labour_employment": 68,
-    "output_activity": 66,
-    "trade_external": 31,
-    "investment_business": 45,
-    "household_demand": 10
+    "inflation_prices": 139,
+    "labour_employment": 74,
+    "output_activity": 84,
+    "trade_external": 42,
+    "investment_business": 49,
+    "household_demand": 13
   },
   "source_coverage": [
     {
@@ -632,10 +664,10 @@
     {
       "source": "Bank of Canada press releases",
       "documents": 10,
-      "documents_with_signal": 2,
+      "documents_with_signal": 1,
       "documents_with_risk_signal": 1,
-      "documents_with_resilience_signal": 2,
-      "signal_rate": 0.2,
+      "documents_with_resilience_signal": 1,
+      "signal_rate": 0.1,
       "risk_signal_rate": 0.1
     },
     {
@@ -792,6 +824,33 @@
       "risk_signal_rate": 0.0
     },
     {
+      "source": "Statistics Netherlands (CBS) — all news items",
+      "documents": 40,
+      "documents_with_signal": 0,
+      "documents_with_risk_signal": 0,
+      "documents_with_resilience_signal": 0,
+      "signal_rate": 0.0,
+      "risk_signal_rate": 0.0
+    },
+    {
+      "source": "Statistics Netherlands (CBS) — macroeconomy releases",
+      "documents": 22,
+      "documents_with_signal": 2,
+      "documents_with_risk_signal": 1,
+      "documents_with_resilience_signal": 1,
+      "signal_rate": 0.09090909090909091,
+      "risk_signal_rate": 0.045454545454545456
+    },
+    {
+      "source": "Statistics Netherlands (CBS) — prices releases",
+      "documents": 34,
+      "documents_with_signal": 2,
+      "documents_with_risk_signal": 2,
+      "documents_with_resilience_signal": 0,
+      "signal_rate": 0.058823529411764705,
+      "risk_signal_rate": 0.058823529411764705
+    },
+    {
       "source": "Statistics Sweden — statistical news",
       "documents": 10,
       "documents_with_signal": 2,
@@ -822,12 +881,12 @@
     },
     {
       "language": "en",
-      "documents": 298,
-      "documents_with_signal": 21,
-      "documents_with_risk_signal": 17,
+      "documents": 394,
+      "documents_with_signal": 24,
+      "documents_with_risk_signal": 20,
       "documents_with_resilience_signal": 11,
-      "signal_rate": 0.07046979865771812,
-      "risk_signal_rate": 0.05704697986577181
+      "signal_rate": 0.06091370558375635,
+      "risk_signal_rate": 0.050761421319796954
     },
     {
       "language": "es",
