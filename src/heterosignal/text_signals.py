@@ -84,7 +84,9 @@ DEFAULT_LEXICON: dict[str, dict[str, tuple[str, ...]]] = {
         ),
         "negative": (
             "hiring increased",
-            "job creation",
+            "job creation increased",
+            "job creation remained strong",
+            "strong job creation",
             "unemployment fell",
             "employment increased",
             "job gains",
