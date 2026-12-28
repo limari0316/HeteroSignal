@@ -239,4 +239,4 @@ def test_document_title_context_is_optional_for_direct_extractor() -> None:
     })
     result = extract_text_signals(documents).iloc[0]
     assert result["document_context_flags"] == []
-    assert result["context_review_required"] is False
+    assert not bool(result["context_review_required"])
