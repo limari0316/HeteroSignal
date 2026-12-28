@@ -1,10 +1,10 @@
 {
   "dataset_name": "heterosignal_us_monthly_multisource_integration",
-  "retrieved_at_utc": "2026-12-25T20:25:18.410382+00:00",
+  "retrieved_at_utc": "2026-12-28T08:05:31.531226+00:00",
   "numeric_source_file": "us_monthly_indicators.csv",
   "text_source_file": "official_economic_text_signals.csv",
   "numeric_observation_rows": 103,
-  "text_document_rows": 464,
+  "text_document_rows": 494,
   "integrated_rows": 66,
   "geographies": [
     "AUS",
