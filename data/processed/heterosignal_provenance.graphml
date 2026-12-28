@@ -206007,6 +206007,14 @@
       <data key="d5">Bank of Russia — English news, speeches and events</data>
       <data key="d6">Bank of Russia — English news, speeches and events</data>
     </node>
+    <node id="document:66de5e10fde2d60b45bad5315f753607291e747fc4ca06ab133b648306d72801">
+      <data key="d2">document</data>
+      <data key="d5">Digital rubles: higher top-up limit</data>
+      <data key="d12">66de5e10fde2d60b45bad5315f753607291e747fc4ca06ab133b648306d72801</data>
+      <data key="d13">2026-12-25T15:39:00+00:00</data>
+      <data key="d14">https://www.cbr.ru/eng/press/event/?id=33114</data>
+      <data key="d15">en</data>
+    </node>
     <node id="document:82a139f8c1196bcc08d97b363827acf13b6fdafaa2ad66d4fb508b6c75eb04ad">
       <data key="d2">document</data>
       <data key="d5">Money supply and credit to economy grow less strongly in November than in October</data>
@@ -206317,14 +206325,6 @@
       <data key="d12">c93ed65d03e73ec016ffb76aa5beff148b61d9e0d4cba95e2b34af4d65baa4e5</data>
       <data key="d13">2026-11-30T15:00:00+00:00</data>
       <data key="d14">https://www.cbr.ru/eng/press/event/?id=33036</data>
-      <data key="d15">en</data>
-    </node>
-    <node id="document:9e2cfa1b5c9c66933761f952cd567fcbf170aea65af0fbb78480234d330803ba">
-      <data key="d2">document</data>
-      <data key="d5">Bank of Russia suspends transactions in digital currencies and digital rights for non-residents from unfriendly countries</data>
-      <data key="d12">9e2cfa1b5c9c66933761f952cd567fcbf170aea65af0fbb78480234d330803ba</data>
-      <data key="d13">2026-11-30T12:20:00+00:00</data>
-      <data key="d14">https://www.cbr.ru/eng/press/event/?id=33034</data>
       <data key="d15">en</data>
     </node>
     <node id="source:UK Office for National Statistics — release calendar">
@@ -282710,6 +282710,9 @@
     <edge source="geography:RUS" target="document:b4f7260916c9dcf7be288b959091537ccf8f61016e9da17745d59e6f0a762985">
       <data key="d17">has_document</data>
     </edge>
+    <edge source="geography:RUS" target="document:66de5e10fde2d60b45bad5315f753607291e747fc4ca06ab133b648306d72801">
+      <data key="d17">has_document</data>
+    </edge>
     <edge source="geography:RUS" target="document:82a139f8c1196bcc08d97b363827acf13b6fdafaa2ad66d4fb508b6c75eb04ad">
       <data key="d17">has_document</data>
     </edge>
@@ -282825,9 +282828,6 @@
       <data key="d17">has_document</data>
     </edge>
     <edge source="geography:RUS" target="document:c93ed65d03e73ec016ffb76aa5beff148b61d9e0d4cba95e2b34af4d65baa4e5">
-      <data key="d17">has_document</data>
-    </edge>
-    <edge source="geography:RUS" target="document:9e2cfa1b5c9c66933761f952cd567fcbf170aea65af0fbb78480234d330803ba">
       <data key="d17">has_document</data>
     </edge>
     <edge source="observation:RUS:BX.KLT.DINV.WD.GD.ZS:2000-01-01" target="indicator:BX.KLT.DINV.WD.GD.ZS">
@@ -439022,6 +439022,9 @@
     <edge source="document:b4f7260916c9dcf7be288b959091537ccf8f61016e9da17745d59e6f0a762985" target="source:Bank of Russia — English news">
       <data key="d17">published_by</data>
     </edge>
+    <edge source="document:66de5e10fde2d60b45bad5315f753607291e747fc4ca06ab133b648306d72801" target="source:Bank of Russia — English news, speeches and events">
+      <data key="d17">published_by</data>
+    </edge>
     <edge source="document:82a139f8c1196bcc08d97b363827acf13b6fdafaa2ad66d4fb508b6c75eb04ad" target="source:Bank of Russia — English news, speeches and events">
       <data key="d17">published_by</data>
     </edge>
@@ -439149,9 +439152,6 @@
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:c93ed65d03e73ec016ffb76aa5beff148b61d9e0d4cba95e2b34af4d65baa4e5" target="source:Bank of Russia — English news, speeches and events">
-      <data key="d17">published_by</data>
-    </edge>
-    <edge source="document:9e2cfa1b5c9c66933761f952cd567fcbf170aea65af0fbb78480234d330803ba" target="source:Bank of Russia — English news, speeches and events">
       <data key="d17">published_by</data>
     </edge>
     <edge source="document:58605f0121db3363365614983771f804cb6cc747f53d23c0f5383a38b5d5ab39" target="source:UK Office for National Statistics — release calendar">
